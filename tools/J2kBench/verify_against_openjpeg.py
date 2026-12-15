@@ -1,6 +1,6 @@
 import subprocess, numpy as np, itertools, sys, io
 from PIL import Image
-exe='C:/Users/Juri/AppData/Local/Temp/claude/9c6d55a825cd9fb7/6f479965-887f-4f04-8263-b3cde60b1029/scratchpad/j2kbench/J2kBench.dll'
+exe=sys.argv[1]  # path of J2kBench.dll
 rng=np.random.default_rng(7)
 def photo(w,h):
     yy,xx=np.mgrid[0:h,0:w]

@@ -46,8 +46,6 @@ tools/Releases/
 *.suo
 Thumbs.db
 
-# local Claude Code settings
-.claude/
 
 # self-test project build output
 tools/tetra/voice-selftest/bin/
