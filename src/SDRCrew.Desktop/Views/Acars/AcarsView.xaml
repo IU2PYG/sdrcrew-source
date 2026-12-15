@@ -124,6 +124,8 @@
                       </Expander>
                     </Border>
 
+                    <controls:ReceiverSMeterCard Module="Acars" WholePassband="True" />
+
                     <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
                       <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
                         <Expander.Header>

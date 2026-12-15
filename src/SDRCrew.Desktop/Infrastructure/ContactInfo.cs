@@ -21,6 +21,10 @@ namespace SDRCrew.Desktop.Infrastructure
         public const string YoutubeUrl = "https://www.youtube.com/channel/UCSAHgglGB3cc0H3-CYPdwkQ";
         public const string BuyMeACoffeeUrl = "https://buymeacoffee.com/iu2pyg";
 
+        // Public copy of the source of each release (GPLv3); refreshed by tools/publish-source.ps1 from release.ps1.
+        public const string SourceUrl = "https://github.com/IU2PYG/sdrcrew-source";
+        public static readonly Uri SourceUri = new(SourceUrl);
+
         public static readonly Uri EmailMailtoUri = new(EmailMailto);
         public static readonly Uri QrzUri = new(QrzUrl);
         public static readonly Uri BloggerUri = new(BloggerUrl);

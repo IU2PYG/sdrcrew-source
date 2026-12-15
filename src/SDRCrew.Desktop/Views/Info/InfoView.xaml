@@ -113,6 +113,12 @@
                     <StackPanel>
                         <TextBlock Text="{x:Static res:Strings.Info_CreditsTitle}" Style="{StaticResource ModuleTitle}" />
                         <TextBlock Text="{x:Static res:Strings.Info_CreditsBody}" Style="{StaticResource BodyText}" />
+                        <TextBlock Style="{StaticResource LinkRow}">
+                            <Run Text="• Source code (GPLv3): " />
+                            <Hyperlink NavigateUri="{x:Static infra:ContactInfo.SourceUri}" RequestNavigate="OnRequestNavigate">
+                                <Run Text="{x:Static infra:ContactInfo.SourceUrl}" />
+                            </Hyperlink>
+                        </TextBlock>
                     </StackPanel>
                 </Border>
 

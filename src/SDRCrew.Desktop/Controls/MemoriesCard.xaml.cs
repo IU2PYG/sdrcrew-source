@@ -16,9 +16,9 @@ namespace SDRCrew.Desktop.Controls
         }
 
         public void Attach(Func<long> getFrequencyHz, Action<long> setFrequencyHz, Func<DemodMode> getMode, Action<DemodMode> setMode,
-            string? tag = null, Func<string?>? suggestName = null)
+            string? tag = null, Func<string?>? suggestName = null, Func<bool>? getDigital = null, Action<bool>? setDigital = null)
         {
-            DataContext = new MemoriesCardViewModel(getFrequencyHz, setFrequencyHz, getMode, setMode, tag, suggestName);
+            DataContext = new MemoriesCardViewModel(getFrequencyHz, setFrequencyHz, getMode, setMode, tag, suggestName, getDigital, setDigital);
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)

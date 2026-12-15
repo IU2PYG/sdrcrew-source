@@ -566,7 +566,9 @@ namespace SDRCrew.Desktop.Controls
             // look completely dead to the mouse (a real bug reported live: "non rispetta lo zoom").
             // Falling back to a finer grid only when needed keeps at least ~20 distinct positions
             // reachable across the width no matter how far zoomed in.
-            var effectiveStep = Math.Max(1.0, Math.Min(step, span / 20));
+            // Zoomed in, the grid is much finer (1/200 of the visible span): dragging then follows the mouse almost freely
+            // instead of jumping by whole steps ("si sposta di quanto vuole lui").
+            var effectiveStep = Math.Max(1.0, Math.Min(step, span / (ZoomFactor > 1.05 ? 200 : 20)));
             return (long)Math.Round(Math.Round(hz / effectiveStep) * effectiveStep);
         }
 

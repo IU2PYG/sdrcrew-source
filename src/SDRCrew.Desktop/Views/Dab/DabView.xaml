@@ -101,6 +101,8 @@
                       </Expander>
                     </Border>
 
+                    <controls:ReceiverSMeterCard Module="Dab" WholePassband="True" />
+
                     <!-- "Prima sintonizzazione": calibration + channel scan + station search, in one go -->
                     <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
                       <Expander Style="{StaticResource CardExpander}" IsExpanded="True">

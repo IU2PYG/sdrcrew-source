@@ -44,6 +44,11 @@
   <data name="Common_MemoriesSearchPlaceholder" xml:space="preserve"><value>Buscar memória...</value></data>
   <data name="Common_MemoriesEmptyHint" xml:space="preserve"><value>Nenhuma memória salva. Sintonize uma frequência e pressione "+ Salvar".</value></data>
   <data name="Common_MemoriesRecallTooltip" xml:space="preserve"><value>Recuperar esta memória</value></data>
+  <data name="Common_MemoriesSelect" xml:space="preserve"><value>Selecionar</value></data>
+  <data name="Common_MemoriesDone" xml:space="preserve"><value>Concluído</value></data>
+  <data name="Common_MemoriesSelectAll" xml:space="preserve"><value>Todas</value></data>
+  <data name="Common_MemoriesDeleteSelected" xml:space="preserve"><value>Eliminar ({0})</value></data>
+  <data name="Common_MemoriesDeleteConfirm" xml:space="preserve"><value>Eliminar {0} memórias selecionadas?</value></data>
   <data name="Common_VfoSection" xml:space="preserve"><value>VFO</value></data>
   <data name="Common_AudioSection" xml:space="preserve"><value>ÁUDIO</value></data>
   <data name="Common_OffsetTuning" xml:space="preserve"><value>Offset tuning</value></data>

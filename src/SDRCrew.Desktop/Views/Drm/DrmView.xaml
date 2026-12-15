@@ -90,6 +90,8 @@
                         </StackPanel>
                       </Expander>
                     </Border>
+
+                    <controls:ReceiverSMeterCard Module="Drm" FrequencyOffsetHz="100000" />
                     <TextBlock Text="{Binding HintText}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" />
                 </StackPanel>
             </ScrollViewer>

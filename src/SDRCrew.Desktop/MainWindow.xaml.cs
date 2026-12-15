@@ -344,6 +344,13 @@ namespace SDRCrew.Desktop
             (_views.TryGetValue("sigid", out var v) ? v as Views.SigId.SigIdView : null)?.SearchFrequency(mhz, bandwidthHz, measurement);
         }
 
+        // the list sits inside a scrolling panel but swallows the wheel itself: pass it on, so the wheel scrolls the list of tabs
+        private void TabStrip_PreviewMouseWheel(object sender, System.Windows.Input.MouseWheelEventArgs e)
+        {
+            TabStripScroll.ScrollToVerticalOffset(TabStripScroll.VerticalOffset - e.Delta);
+            e.Handled = true;
+        }
+
         private void TabStrip_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (TabStrip.SelectedItem is not ModuleTab tab) return;

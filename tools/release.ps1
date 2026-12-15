@@ -128,5 +128,13 @@ if (-not $DraftOnly) {
     Write-Host "  tutti i file combaciano con quelli locali." -ForegroundColor Green
 }
 
+if (-not $DraftOnly -and -not $isAlpha) {
+    # GPLv3: the source of every public release goes out with it (clean snapshot -> github.com/IU2PYG/sdrcrew-source).
+    # Only a warning on failure: the release is already published. Commit the version bump first, the snapshot is made from HEAD.
+    Write-Host "== Sorgente pubblico (GitHub) ==" -ForegroundColor Cyan
+    try { & "$PSScriptRoot\publish-source.ps1" -Version $Version }
+    catch { Write-Host "  ATTENZIONE: sorgente pubblico NON aggiornato: $($_.Exception.Message) - rilancia: .\tools\publish-source.ps1 -Version $Version" -ForegroundColor Yellow }
+}
+
 Write-Host "`nFatto: SDRCrew $Version pubblicato su $repoUrl" -ForegroundColor Green
 if ($DraftOnly) { Write-Host "E' una bozza (-DraftOnly): pubblicala a mano dalla pagina Releases su Codeberg quando sei pronto." -ForegroundColor Yellow }

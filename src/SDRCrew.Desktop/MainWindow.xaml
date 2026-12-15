@@ -151,10 +151,10 @@
                     </Border>
                 </StackPanel>
 
-                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="TabStripScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto">
                     <ListBox x:Name="TabStrip" Background="Transparent" BorderThickness="0" Margin="8,0,8,12"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False"
-                             SelectionChanged="TabStrip_SelectionChanged">
+                             PreviewMouseWheel="TabStrip_PreviewMouseWheel" SelectionChanged="TabStrip_SelectionChanged">
                         <ListBox.GroupStyle>
                             <GroupStyle>
                                 <!-- each category collapses with the same arrow as the cards (⌄, turned sideways when closed) -->

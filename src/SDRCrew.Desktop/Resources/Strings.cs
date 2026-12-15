@@ -103,6 +103,11 @@ namespace SDRCrew.Desktop.Resources
         public static string Common_MemoriesSearchPlaceholder => Get("Common_MemoriesSearchPlaceholder");
         public static string Common_MemoriesEmptyHint => Get("Common_MemoriesEmptyHint");
         public static string Common_MemoriesRecallTooltip => Get("Common_MemoriesRecallTooltip");
+        public static string Common_MemoriesSelect => Get("Common_MemoriesSelect");
+        public static string Common_MemoriesDone => Get("Common_MemoriesDone");
+        public static string Common_MemoriesSelectAll => Get("Common_MemoriesSelectAll");
+        public static string Common_MemoriesDeleteSelected => Get("Common_MemoriesDeleteSelected");
+        public static string Common_MemoriesDeleteConfirm => Get("Common_MemoriesDeleteConfirm");
         public static string Common_VfoSection => Get("Common_VfoSection");
         public static string Common_AudioSection => Get("Common_AudioSection");
         public static string Common_OffsetTuning => Get("Common_OffsetTuning");

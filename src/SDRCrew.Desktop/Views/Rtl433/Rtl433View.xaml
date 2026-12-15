@@ -174,6 +174,8 @@
                       </Expander>
                     </Border>
 
+                    <controls:ReceiverSMeterCard Module="Rtl433" />
+
                     <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
                       <Expander Style="{StaticResource CardExpander}" IsExpanded="False">
                         <Expander.Header>

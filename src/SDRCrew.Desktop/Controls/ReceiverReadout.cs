@@ -16,6 +16,69 @@ namespace SDRCrew.Desktop.Controls
     // (ModuleManager's claims, or an explicit DeviceIndex for the tabs that don't claim through it) and reads the level the
     // hub measures on that dongle's IQ stream (RtlTcpHub.GetReading) - so it also works when the tab hands the IQ to an
     // external decoder. The level is an estimate (the RTL-SDR isn't calibrated), same convention as the SDR tab's S-meter.
+    // What the hub measures on a tab's dongle, turned into dBm / S-units: shared by the compact readout and the analogue S-meter card.
+    public readonly record struct ReceiverReading(bool Active, double FrequencyHz, double Dbm, double S9Dbm, bool Approximate, bool AtLimit);
+
+    public static class ReceiverLevel
+    {
+        private static ModuleManager? _manager;
+
+        public static int ResolveDevice(ModuleKind? module, int deviceIndex)
+        {
+            if (deviceIndex >= 0) return deviceIndex;
+            if (module is not { } kind) return -1;
+            _manager ??= App.Services?.GetService<ModuleManager>();
+            return _manager == null ? -1 : _manager.ActiveDevice(kind);
+        }
+
+        public static ReceiverReading Measure(ModuleKind? module, int deviceIndex, bool wholePassband, double frequencyOffsetHz)
+        {
+            var device = ResolveDevice(module, deviceIndex);
+            var r = device >= 0 ? RtlTcpHub.Instance.GetReading(device) : null;
+            if (r == null) return new ReceiverReading(false, 0, -150, -93, false, false);
+
+            // The channel is not at the dongle's centre when the tab tunes away from it (TETRA +500 kHz, APRS +100 kHz, dsd-neo a quarter of
+            // its capture rate): measure where the channel really is, or the meter reads the empty centre and shows S2 on a strong signal.
+            var offset = frequencyOffsetHz;
+            if (module == ModuleKind.DigitalVoice && _manager?.DigitalVoice is { IsRunning: true } dv && dv.FrequencyHz > 0)
+                offset = dv.FrequencyHz - r.CenterHz;
+            var dbfs = wholePassband ? r.TotalDbfs : r.ChannelDbfsAt(offset);
+            var gain = SDRCrew.Desktop.Infrastructure.SignalGain.Effective(device, r.DirectSampling, r.GainAuto, r.GainTenthsDb / 10.0);
+            var dbm = SDRCrew.Desktop.Infrastructure.SignalGain.Dbm(device, dbfs, wholePassband ? r.SampleRate : 25_000, r.SampleRate, gain, out var atLimit);
+            var s9 = r.CenterHz >= 30_000_000 ? -93 : -73;
+            var approx = r.GainAuto && r.DirectSampling == 0 && !SDRCrew.Web.Services.Sdrplay.SdrplayStages.IsSdrplayIndex(device);
+            return new ReceiverReading(true, r.CenterHz + offset, dbm, s9, approx, atLimit);
+        }
+    }
+
+    // The analogue S-meter card for the tabs whose view model has no signal level of its own: it reads the same hub measurement as ReceiverReadout.
+    public class ReceiverSMeterCard : SMeterCard
+    {
+        public static readonly DependencyProperty ModuleProperty = DependencyProperty.Register(nameof(Module), typeof(ModuleKind?), typeof(ReceiverSMeterCard), new PropertyMetadata(null));
+        public static readonly DependencyProperty DeviceIndexProperty = DependencyProperty.Register(nameof(DeviceIndex), typeof(int), typeof(ReceiverSMeterCard), new PropertyMetadata(-1));
+        public static readonly DependencyProperty WholePassbandProperty = DependencyProperty.Register(nameof(WholePassband), typeof(bool), typeof(ReceiverSMeterCard), new PropertyMetadata(false));
+        public static readonly DependencyProperty FrequencyOffsetHzProperty = DependencyProperty.Register(nameof(FrequencyOffsetHz), typeof(double), typeof(ReceiverSMeterCard), new PropertyMetadata(0.0));
+        public ModuleKind? Module { get => (ModuleKind?)GetValue(ModuleProperty); set => SetValue(ModuleProperty, value); }
+        public int DeviceIndex { get => (int)GetValue(DeviceIndexProperty); set => SetValue(DeviceIndexProperty, value); }
+        public bool WholePassband { get => (bool)GetValue(WholePassbandProperty); set => SetValue(WholePassbandProperty, value); }
+        public double FrequencyOffsetHz { get => (double)GetValue(FrequencyOffsetHzProperty); set => SetValue(FrequencyOffsetHzProperty, value); }
+
+        private readonly DispatcherTimer _timer;
+
+        public ReceiverSMeterCard()
+        {
+            _timer = new DispatcherTimer(TimeSpan.FromMilliseconds(250), DispatcherPriority.Background, (_, __) => Tick(), Dispatcher);
+            Loaded += (_, __) => { _timer.Start(); Tick(); };
+            Unloaded += (_, __) => _timer.Stop();
+        }
+
+        private void Tick()
+        {
+            var m = ReceiverLevel.Measure(Module, DeviceIndex, WholePassband, FrequencyOffsetHz);
+            Active = m.Active; Dbm = m.Dbm; S9Dbm = m.S9Dbm; Approximate = m.Approximate;
+        }
+    }
+
     public class ReceiverReadout : UserControl
     {
         private const double FullScaleDbmAtZeroGain = -45, AssumedAgcGainDb = 30;
@@ -47,8 +110,6 @@ namespace SDRCrew.Desktop.Controls
         private readonly MiniBar _bar = new();
         private readonly TextBlock _reading = new();
         private readonly DispatcherTimer _timer;
-        private ModuleManager? _manager;
-
         public ReceiverReadout()
         {
             _freq.FontFamily = new FontFamily("Segoe UI");
@@ -91,32 +152,11 @@ namespace SDRCrew.Desktop.Controls
 
         private void ApplyVisibility() => _freqBox.Visibility = ShowFrequency ? Visibility.Visible : Visibility.Collapsed;
 
-        private int ResolveDevice()
-        {
-            if (DeviceIndex >= 0) return DeviceIndex;
-            if (Module is not { } kind) return -1;
-            _manager ??= App.Services?.GetService<ModuleManager>();
-            if (_manager == null) return -1;
-            return _manager.ActiveDevice(kind);
-        }
-
         private void Tick()
         {
-            var device = ResolveDevice();
-            var r = device >= 0 ? RtlTcpHub.Instance.GetReading(device) : null;
-            if (r == null) { SetActive(false, "", -150, -93, false); return; }
-
-            // The channel is not at the dongle's centre when the tab tunes away from it (TETRA +500 kHz, APRS +100 kHz, dsd-neo a quarter of
-            // its capture rate): measure where the channel really is, or the meter reads the empty centre and shows S2 on a strong signal.
-            var offset = FrequencyOffsetHz;
-            if (Module == ModuleKind.DigitalVoice && _manager?.DigitalVoice is { IsRunning: true } dv && dv.FrequencyHz > 0)
-                offset = dv.FrequencyHz - r.CenterHz;
-            var dbfs = WholePassband ? r.TotalDbfs : r.ChannelDbfsAt(offset);
-            var gain = SDRCrew.Desktop.Infrastructure.SignalGain.Effective(device, r.DirectSampling, r.GainAuto, r.GainTenthsDb / 10.0);
-            var dbm = SDRCrew.Desktop.Infrastructure.SignalGain.Dbm(device, dbfs, WholePassband ? r.SampleRate : 25_000, r.SampleRate, gain, out var atLimit);
-            var s9 = r.CenterHz >= 30_000_000 ? -93 : -73;
-            var approx = r.GainAuto && r.DirectSampling == 0 && !SDRCrew.Web.Services.Sdrplay.SdrplayStages.IsSdrplayIndex(device);
-            SetActive(true, ((r.CenterHz + offset) / 1e6).ToString("0.0000", CultureInfo.InvariantCulture), dbm, s9, approx, atLimit);
+            var m = ReceiverLevel.Measure(Module, DeviceIndex, WholePassband, FrequencyOffsetHz);
+            if (!m.Active) { SetActive(false, "", -150, -93, false); return; }
+            SetActive(true, (m.FrequencyHz / 1e6).ToString("0.0000", CultureInfo.InvariantCulture), m.Dbm, m.S9Dbm, m.Approximate, m.AtLimit);
         }
 
         private void SetActive(bool active, string freqText, double dbm, double s9, bool approx, bool atLimit = false)

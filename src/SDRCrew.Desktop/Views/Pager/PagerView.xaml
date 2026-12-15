@@ -123,6 +123,8 @@
                       </Expander>
                     </Border>
 
+                    <controls:ReceiverSMeterCard Module="Pager" FrequencyOffsetHz="100000" />
+
                     <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
                       <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
                         <Expander.Header>

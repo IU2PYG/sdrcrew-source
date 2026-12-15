@@ -48,6 +48,14 @@ namespace SDRCrew.Desktop.Controls
             : $"{Dto.FrequencyMHz.ToString("0.0000", CultureInfo.InvariantCulture)} MHz · {Dto.Mode.ToString().ToUpperInvariant()}";
 
         public ICommand RecallCommand { get; }
+
+        // ticked in selection mode, for deleting several memories at once
+        private bool _isSelected;
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set { if (Set(ref _isSelected, value)) _owner.SelectionChanged(); }
+        }
     }
 
     public class MemoriesCardViewModel : ObservableObject
@@ -59,12 +67,17 @@ namespace SDRCrew.Desktop.Controls
         private readonly Action<DemodMode> _setMode;
         private readonly string? _tag;
         private readonly Func<string?>? _suggestName;
+        private readonly Func<bool>? _getDigital;
+        private readonly Action<bool>? _setDigital;
+        private bool _selectMode;
         private string _search = "";
 
         public MemoriesCardViewModel(Func<long> getFrequencyHz, Action<long> setFrequencyHz, Func<DemodMode> getMode, Action<DemodMode> setMode,
-            string? tag = null, Func<string?>? suggestName = null)
+            string? tag = null, Func<string?>? suggestName = null, Func<bool>? getDigital = null, Action<bool>? setDigital = null)
         {
             _tag = tag;
+            _getDigital = getDigital;
+            _setDigital = setDigital;
             _suggestName = suggestName;
             _getFrequencyHz = getFrequencyHz;
             _setFrequencyHz = setFrequencyHz;
@@ -72,6 +85,14 @@ namespace SDRCrew.Desktop.Controls
             _setMode = setMode;
 
             AddCommand = new RelayCommand(AddCurrent);
+            ToggleSelectCommand = new RelayCommand(() => SelectMode = !SelectMode);
+            SelectAllCommand = new RelayCommand(() =>
+            {
+                var all = RowsView.Cast<MemoryRow>().ToList();
+                var on = !all.All(r => r.IsSelected);      // everything ticked already: clear, otherwise tick all the visible ones
+                foreach (var r in all) r.IsSelected = on;
+            });
+            DeleteSelectedCommand = new RelayCommand(DeleteSelected);
             RowsView = new ListCollectionView(Rows);
             RowsView.Filter = FilterRow;
 
@@ -81,6 +102,43 @@ namespace SDRCrew.Desktop.Controls
         public ObservableCollection<MemoryRow> Rows { get; } = new();
         public ListCollectionView RowsView { get; }
         public ICommand AddCommand { get; }
+        public ICommand ToggleSelectCommand { get; }
+        public ICommand SelectAllCommand { get; }
+        public ICommand DeleteSelectedCommand { get; }
+
+        public bool SelectMode
+        {
+            get => _selectMode;
+            private set
+            {
+                if (!Set(ref _selectMode, value)) return;
+                if (!value) foreach (var r in Rows) r.IsSelected = false;
+                OnPropertyChanged(nameof(SelectButtonText));
+            }
+        }
+        public string SelectButtonText => _selectMode ? SDRCrew.Desktop.Resources.Strings.Common_MemoriesDone : SDRCrew.Desktop.Resources.Strings.Common_MemoriesSelect;
+        public int SelectedCount => Rows.Count(r => r.IsSelected);
+        public string DeleteSelectedText => string.Format(CultureInfo.CurrentCulture, SDRCrew.Desktop.Resources.Strings.Common_MemoriesDeleteSelected, SelectedCount);
+        public bool HasSelection => SelectedCount > 0;
+
+        internal void SelectionChanged()
+        {
+            OnPropertyChanged(nameof(SelectedCount)); OnPropertyChanged(nameof(DeleteSelectedText)); OnPropertyChanged(nameof(HasSelection));
+        }
+
+        private void DeleteSelected()
+        {
+            var chosen = Rows.Where(r => r.IsSelected).ToList();
+            if (chosen.Count == 0) return;
+            var ask = System.Windows.MessageBox.Show(string.Format(CultureInfo.CurrentCulture, SDRCrew.Desktop.Resources.Strings.Common_MemoriesDeleteConfirm, chosen.Count),
+                SDRCrew.Desktop.Resources.Strings.Common_MemoriesSection, System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question);
+            if (ask != System.Windows.MessageBoxResult.Yes) return;
+            foreach (var r in chosen) Rows.Remove(r);
+            Save();
+            OnPropertyChanged(nameof(IsEmpty));
+            SelectMode = false;
+            SelectionChanged();
+        }
 
         public string Search
         {
@@ -107,6 +165,9 @@ namespace SDRCrew.Desktop.Controls
                 // whatever mode is already selected at that point.
                 _setMode(dto.Mode);
                 _setFrequencyHz((long)Math.Round(dto.FrequencyMHz * 1e6));
+                // a host with digital voice follows the memory: DIG on for a DIG memory, off for a plain one
+                // (last, so the digital decoder starts on the final frequency)
+                _setDigital?.Invoke(dto.Group == MemoryRow.DigitalTag);
             });
             Rows.Add(new MemoryRow(this, dto, recall));
         }
@@ -124,7 +185,7 @@ namespace SDRCrew.Desktop.Controls
                 Name = _suggestName?.Invoke() is { Length: > 0 } suggested ? suggested : string.Format(CultureInfo.InvariantCulture, "{0:0.0000} MHz", freqMHz),
                 FrequencyMHz = freqMHz,
                 Mode = _getMode(),
-                Group = _tag ?? "",
+                Group = _tag ?? (_getDigital?.Invoke() == true ? MemoryRow.DigitalTag : ""),
             };
             AddRow(dto);
             Save();

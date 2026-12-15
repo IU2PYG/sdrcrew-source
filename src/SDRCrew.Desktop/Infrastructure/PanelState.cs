@@ -78,16 +78,15 @@ namespace SDRCrew.Desktop.Infrastructure
             for (DependencyObject? d = VisualTreeHelper.GetParent(root) ?? LogicalTreeHelper.GetParent(root); d != null; d = VisualTreeHelper.GetParent(d) ?? LogicalTreeHelper.GetParent(d))
                 if (d is UserControl) return;
             root.SetValue(RestoredProperty, true);
+            CardReorder.Apply(root);      // the right-hand cards the user can move (their open/closed state keeps following their original place)
             var index = 0;
             Restore(root, root.GetType().FullName!, ref index, root is Window);
         }
 
         private static void Restore(DependencyObject parent, string rootName, ref int index, bool stopAtViews)
         {
-            var n = VisualTreeHelper.GetChildrenCount(parent);
-            for (var i = 0; i < n; i++)
+            foreach (var child in CardReorder.OrderedChildren(parent))
             {
-                var child = VisualTreeHelper.GetChild(parent, i);
                 if (child is Expander ex)
                 {
                     var key = rootName + "#" + index++;
@@ -125,10 +124,8 @@ namespace SDRCrew.Desktop.Infrastructure
 
         private static bool Find(DependencyObject parent, Expander target, ref int index, bool stopAtViews)
         {
-            var n = VisualTreeHelper.GetChildrenCount(parent);
-            for (var i = 0; i < n; i++)
+            foreach (var child in CardReorder.OrderedChildren(parent))
             {
-                var child = VisualTreeHelper.GetChild(parent, i);
                 if (child is Expander e)
                 {
                     if (ReferenceEquals(e, target)) return true;

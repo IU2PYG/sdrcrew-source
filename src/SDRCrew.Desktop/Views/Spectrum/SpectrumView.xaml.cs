@@ -61,7 +61,8 @@ namespace SDRCrew.Desktop.Views.Spectrum
                 };
 
             Vfo.LoadSlots(_vm.Settings.SlotAHz, _vm.Settings.SlotBHz, _vm.Settings.ActiveSlot);
-            MemCard.Attach(() => _vm.FrequencyHz, hz => Vfo.TuneTo(hz), () => _vm.Mode, m => _vm.Mode = m);
+            MemCard.Attach(() => _vm.FrequencyHz, hz => Vfo.TuneTo(hz), () => _vm.Mode, m => _vm.Mode = m,
+                getDigital: () => _vm.DigitalVoiceOn, setDigital: on => _vm.DigitalVoiceOn = on);
 
             _vm.RowReady += Pan.PushRow;
             _vm.Cleared += Pan.Reset;

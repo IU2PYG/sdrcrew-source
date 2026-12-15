@@ -52,7 +52,13 @@ namespace SDRCrew.Web.Services.Modes
         private long _lastPulse = -1; private int _pulses; private long _lowSince;
         private long _nextLineEnd, _imageStart;
         private int _lines;
-        private int _stopRun;
+        private int _stopRun, _blackRun;
+        // stop tone (450 Hz), looked for directly in the audio: the FM demodulator cannot see it (it lies below the black level)
+        private const double StopHz = 450;
+        private readonly double _stopCoeff = 2 * Math.Cos(2 * Math.PI * StopHz / Fs);
+        private double _g1, _g2, _gSumSq; private int _gCount;
+        private int _stopToneRun;
+        private long _freeBlockUntil;                        // after a stop tone: no picture is guessed from the audio until a new start tone
         private string _lastInfo = "";
 
         // picture caught in mid-transmission (no start tone): the line rate is measured from the picture itself
@@ -80,11 +86,28 @@ namespace SDRCrew.Web.Services.Modes
         {
             foreach (var s in pcm)
             {
+                StopToneStep(s);
                 Demod(s);
                 _ring[(int)(_t % _ring.Length)] = (float)_lum;
                 _t++;
                 Analyse();
             }
+        }
+
+        // Goertzel at 450 Hz over windows of 0.25 s: a pure tone gives a ratio near 1, a picture or noise stays far below
+        private void StopToneStep(short s)
+        {
+            var g = s + _stopCoeff * _g1 - _g2; _g2 = _g1; _g1 = g; _gSumSq += (double)s * s;
+            if (++_gCount < Fs / 4) return;
+            var n = _gCount;
+            var power = _g1 * _g1 + _g2 * _g2 - _stopCoeff * _g1 * _g2;
+            var ratio = _gSumSq > 1e3 ? power / (_gSumSq * n / 2.0) : 0;
+            _g1 = _g2 = _gSumSq = 0; _gCount = 0;
+            if (_state == State.Image && ratio > 0.5)
+            {
+                if (++_stopToneRun >= 3) { _stopToneRun = 0; _freeBlockUntil = _t + 150L * Fs; End(); }   // the picture is saved; wait for the next start tone
+            }
+            else _stopToneRun = 0;
         }
 
         private void Demod(short s)
@@ -127,13 +150,14 @@ namespace SDRCrew.Web.Services.Modes
                 ImageStarted?.Invoke(_width);
                 SetInfo(Loc.T("Ricezione immagine", "Receiving picture") + $" ({(_ioc288 ? "IOC 288" : "IOC 576")}, 120 LPM)");
             }
-            if (_state == State.Idle) FreeRun();
+            if (_state == State.Idle && _t >= _freeBlockUntil) FreeRun();
             if (_state == State.Image && _t >= _nextLineEnd) EmitLine();
         }
 
         private void OnWindow()
         {
-            if (_state == State.Image && _toneRate < 4 && _lum < 0.05) { _stopRun += 1; if (_stopRun >= 40) { End(); return; } }
+            if (_state == State.Image && _toneRate < 4 && _lum < 0.05) { _blackRun++; if (_blackRun >= 80) { End(); return; } }
+            else _blackRun = 0;
 
             var startRate = _ioc288 ? 1350 : 600;
             var isStart = Math.Abs(_toneRate - startRate) < startRate * 0.12;
@@ -142,7 +166,7 @@ namespace SDRCrew.Web.Services.Modes
             {
                 case State.Idle:
                     _toneRun = isStart ? _toneRun + 1 : 0;
-                    if (_toneRun >= 8) { _state = State.StartTone; _pulses = 0; _lastPulse = -1; SetInfo(Loc.T("Tono di avvio ricevuto", "Start tone received")); }
+                    if (_toneRun >= 8) { _freeBlockUntil = 0; _state = State.StartTone; _pulses = 0; _lastPulse = -1; SetInfo(Loc.T("Tono di avvio ricevuto", "Start tone received")); }
                     break;
                 case State.StartTone:
                     if (!isStart && _toneRate < 60) { _state = State.Phasing; SetInfo(Loc.T("Fasatura…", "Phasing…")); }
@@ -256,7 +280,7 @@ namespace SDRCrew.Web.Services.Modes
         private void End()
         {
             if (_state != State.Image) return;
-            _state = State.Idle; _toneRun = 0;
+            _state = State.Idle; _toneRun = 0; _freeCount = 0; _freeNext = _t + Fs * 12;
             ImageEnded?.Invoke();
             SetInfo(Loc.T("Immagine completata: ", "Picture complete: ") + _lines + Loc.T(" righe", " lines"));
         }
