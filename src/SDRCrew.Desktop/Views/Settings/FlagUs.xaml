@@ -1,0 +1,25 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Settings.FlagUs"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Simplified Stars and Stripes, same 60x40 canvas convention as FlagUk.xaml/FlagItaly.xaml -
+         7 stripes instead of 13 and a handful of stand-in stars instead of 50: a literal 50-star
+         grid is illegible at this size, and this control is only ever shown clipped to half a
+         diagonal split anyway (see FlagUkUs.xaml). -->
+    <Canvas Width="60" Height="40" ClipToBounds="True">
+        <Rectangle Canvas.Left="0" Canvas.Top="0" Width="60" Height="40" Fill="White" />
+        <Rectangle Canvas.Left="0" Canvas.Top="0" Width="60" Height="5.71" Fill="#B22234" />
+        <Rectangle Canvas.Left="0" Canvas.Top="11.43" Width="60" Height="5.71" Fill="#B22234" />
+        <Rectangle Canvas.Left="0" Canvas.Top="22.86" Width="60" Height="5.71" Fill="#B22234" />
+        <Rectangle Canvas.Left="0" Canvas.Top="34.29" Width="60" Height="5.71" Fill="#B22234" />
+        <Rectangle Canvas.Left="0" Canvas.Top="0" Width="24" Height="17.14" Fill="#3C3B6E" />
+        <!-- a few stand-in stars, not a literal 50-star grid -->
+        <Ellipse Canvas.Left="4" Canvas.Top="3" Width="3" Height="3" Fill="White" />
+        <Ellipse Canvas.Left="11" Canvas.Top="3" Width="3" Height="3" Fill="White" />
+        <Ellipse Canvas.Left="18" Canvas.Top="3" Width="3" Height="3" Fill="White" />
+        <Ellipse Canvas.Left="7" Canvas.Top="8" Width="3" Height="3" Fill="White" />
+        <Ellipse Canvas.Left="14" Canvas.Top="8" Width="3" Height="3" Fill="White" />
+        <Ellipse Canvas.Left="4" Canvas.Top="13" Width="3" Height="3" Fill="White" />
+        <Ellipse Canvas.Left="11" Canvas.Top="13" Width="3" Height="3" Fill="White" />
+        <Ellipse Canvas.Left="18" Canvas.Top="13" Width="3" Height="3" Fill="White" />
+    </Canvas>
+</UserControl>

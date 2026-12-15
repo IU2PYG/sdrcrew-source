@@ -1,0 +1,147 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Info.InfoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:SDRCrew.Desktop.Infrastructure"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+             Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <Style x:Key="ModuleTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="BodyText" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="21" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        </Style>
+        <Style x:Key="ModuleCard" TargetType="Border" BasedOn="{StaticResource Card}">
+            <Setter Property="Margin" Value="0,0,0,14" />
+        </Style>
+        <Style x:Key="LinkRow" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,6,0,0" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <Border Grid.Row="0" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                BorderThickness="0,0,0,1" Padding="20,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="ℹ️" FontSize="28" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{x:Static res:Strings.Info_Title}" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static res:Strings.Info_Subtitle}" Style="{StaticResource SmallMutedText}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ================= content ================= -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,20,24,28" MaxWidth="880" HorizontalAlignment="Left">
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Info_AboutTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Text="{x:Static res:Strings.Info_AboutBody}" Style="{StaticResource BodyText}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Info_SuggestTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Text="{x:Static res:Strings.Info_SuggestBody}" Style="{StaticResource BodyText}" />
+                        <TextBlock Style="{StaticResource LinkRow}">
+                            <Run Text="✉ " />
+                            <Hyperlink NavigateUri="{x:Static infra:ContactInfo.EmailMailtoUri}" RequestNavigate="OnRequestNavigate">
+                                <Run Text="{x:Static infra:ContactInfo.Email}" />
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource LinkRow}">
+                            <Run Text="📻 " />
+                            <Hyperlink NavigateUri="{x:Static infra:ContactInfo.QrzUri}" RequestNavigate="OnRequestNavigate">
+                                <Run Text="{x:Static infra:ContactInfo.QrzUrl}" />
+                            </Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Report_Title}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Text="{x:Static res:Strings.Report_Body}" Style="{StaticResource BodyText}" />
+                        <Button Style="{StaticResource PrimaryButton}" Content="{x:Static res:Strings.Report_Button}" Click="OnReportProblem"
+                                HorizontalAlignment="Left" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Info_FeedbackTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Text="{x:Static res:Strings.Info_FeedbackBody}" Style="{StaticResource BodyText}" Margin="0,0,0,10" />
+                        <ComboBox x:Name="FeedbackKindCombo" SelectedIndex="0" HorizontalAlignment="Left" MinWidth="220">
+                            <ComboBoxItem Content="{x:Static res:Strings.Info_FeedbackKindBug}" />
+                            <ComboBoxItem Content="{x:Static res:Strings.Info_FeedbackKindRequest}" />
+                        </ComboBox>
+                        <TextBox x:Name="FeedbackText" AcceptsReturn="True" TextWrapping="Wrap" Height="90"
+                                 VerticalScrollBarVisibility="Auto" Margin="0,8,0,0"
+                                 ui:ControlHelper.PlaceholderText="{x:Static res:Strings.Info_FeedbackPlaceholder}" />
+                        <Button x:Name="FeedbackSendButton" Style="{StaticResource PrimaryButton}" Content="{x:Static res:Strings.Info_FeedbackSend}"
+                                Click="OnSendFeedback" HorizontalAlignment="Left" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock x:Name="RxTitle" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock x:Name="RxIntro" Style="{StaticResource BodyText}" />
+                        <Button x:Name="RxCheckButton" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="OnCheckReceivers" />
+                        <TextBox x:Name="RxResult" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" MaxHeight="300" VerticalScrollBarVisibility="Auto"
+                                 Margin="0,10,0,0" Visibility="Collapsed" Background="Transparent" BorderThickness="0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Info_CreditsTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Text="{x:Static res:Strings.Info_CreditsBody}" Style="{StaticResource BodyText}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}" Margin="0">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Info_CoffeeTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Text="{x:Static res:Strings.Info_CoffeeBody}" Style="{StaticResource BodyText}" />
+                        <TextBlock Style="{StaticResource LinkRow}">
+                            <Run Text="• Ko-fi: " />
+                            <Hyperlink NavigateUri="{x:Static infra:ContactInfo.KofiUri}" RequestNavigate="OnRequestNavigate">
+                                <Run Text="{x:Static infra:ContactInfo.KofiUrl}" />
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource LinkRow}">
+                            <Run Text="• PayPal: " />
+                            <Hyperlink NavigateUri="{x:Static infra:ContactInfo.PaypalUri}" RequestNavigate="OnRequestNavigate">
+                                <Run Text="{x:Static infra:ContactInfo.PaypalUrl}" />
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource LinkRow}">
+                            <Run Text="• Buy Me a Coffee: " />
+                            <Hyperlink NavigateUri="{x:Static infra:ContactInfo.BuyMeACoffeeUri}" RequestNavigate="OnRequestNavigate">
+                                <Run Text="{x:Static infra:ContactInfo.BuyMeACoffeeUrl}" />
+                            </Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

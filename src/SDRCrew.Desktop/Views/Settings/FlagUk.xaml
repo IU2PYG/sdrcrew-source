@@ -1,0 +1,22 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Settings.FlagUk"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Simplified Union Jack, same 60x40 canvas/rationale as FlagItaly.xaml (diagonals are
+         centred rather than the real flag's per-quadrant offset fimbriation - close enough at
+         icon size, not aiming for vexillological accuracy). -->
+    <Canvas Width="60" Height="40" ClipToBounds="True">
+        <Rectangle Canvas.Left="0" Canvas.Top="0" Width="60" Height="40" Fill="#012169" />
+        <!-- white diagonals (St Andrew's cross) -->
+        <Polygon Points="0,0 10,0 60,30 60,40 50,40 0,10" Fill="White" />
+        <Polygon Points="60,0 50,0 0,30 0,40 10,40 60,10" Fill="White" />
+        <!-- red diagonals (St Patrick's cross) -->
+        <Polygon Points="0,0 6,0 60,34 60,40 54,40 0,6" Fill="#C8102E" />
+        <Polygon Points="60,0 54,0 0,34 0,40 6,40 60,6" Fill="#C8102E" />
+        <!-- white cross (Cross of St George, base) -->
+        <Rectangle Canvas.Left="0" Canvas.Top="13" Width="60" Height="14" Fill="White" />
+        <Rectangle Canvas.Left="23" Canvas.Top="0" Width="14" Height="40" Fill="White" />
+        <!-- red cross, narrower, on top -->
+        <Rectangle Canvas.Left="0" Canvas.Top="16" Width="60" Height="8" Fill="#C8102E" />
+        <Rectangle Canvas.Left="26" Canvas.Top="0" Width="8" Height="40" Fill="#C8102E" />
+    </Canvas>
+</UserControl>

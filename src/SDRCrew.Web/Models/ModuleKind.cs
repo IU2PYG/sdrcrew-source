@@ -1,0 +1,29 @@
+namespace SDRCrew.Web.Models
+{
+    public enum ModuleKind
+    {
+        Spectrum,
+        Adsb,
+        Rtl433,
+        Radio,
+        Dab,
+        DigitalVoice,
+        Scanner,
+        Shortwave,
+        Ais,
+        Acars,
+        Aprs,
+        Vdl2,
+        Pager,
+        Satellite,
+        Sonde,
+        Lora,
+        Hfdl,
+        Drm,
+        CitizenBand,
+        Milsat,
+        Ham,
+        Vor,
+        Meteor,
+    }
+}

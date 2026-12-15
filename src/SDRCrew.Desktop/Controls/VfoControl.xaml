@@ -1,0 +1,35 @@
+<UserControl x:Class="SDRCrew.Desktop.Controls.VfoControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             Foreground="{DynamicResource TextBrush}">
+    <StackPanel>
+        <Border Background="#000000" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1" CornerRadius="8" Padding="12,4"
+                Margin="0,0,0,8" MouseWheel="Display_MouseWheel">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="MHz" Style="{StaticResource MutedText}" FontSize="12"
+                           VerticalAlignment="Bottom" Margin="8,0,0,9" />
+                <TextBox x:Name="FreqBox" Style="{StaticResource FrequencyDisplayBox}" FontSize="28"
+                         TextAlignment="Right" HorizontalContentAlignment="Right" VerticalContentAlignment="Center"
+                         PreviewKeyDown="FreqBox_PreviewKeyDown" LostKeyboardFocus="FreqBox_LostKeyboardFocus"
+                         GotKeyboardFocus="FreqBox_GotKeyboardFocus"
+                         ToolTip="{x:Static res:Strings.Vfo_FreqBoxTooltip}" />
+            </DockPanel>
+        </Border>
+
+        <UniformGrid Columns="2" Margin="0,0,0,8">
+            <Button x:Name="AbButton" Style="{StaticResource GhostButton}" Padding="10,6" Margin="0,0,4,0" Click="Ab_Click"
+                    HorizontalAlignment="Stretch" ToolTip="{x:Static res:Strings.Vfo_AbSwapTooltip}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="A/B " />
+                    <TextBlock x:Name="SlotText" Text="A" Foreground="{DynamicResource Accent2Brush}" FontWeight="Bold" />
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource GhostButton}" Content="A=B" Padding="10,6" Margin="4,0,0,0" Click="AeqB_Click"
+                    HorizontalAlignment="Stretch" ToolTip="{x:Static res:Strings.Vfo_AeqBTooltip}" />
+        </UniformGrid>
+
+        <UniformGrid x:Name="StepGrid" Columns="7" Margin="0,0,0,8" />
+        <WrapPanel x:Name="ModePanel" />
+    </StackPanel>
+</UserControl>

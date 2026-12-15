@@ -1,0 +1,35 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Settings.FlagUkUs"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:settings="clr-namespace:SDRCrew.Desktop.Views.Settings">
+    <!-- "English" icon for the language picker: Union Jack + Stars and Stripes, split along the
+         top-left/bottom-right diagonal (Juri's call - English isn't just one country's language,
+         and a single national flag always picks a side). Same 60x40 canvas convention as the other
+         Flag*.xaml controls. Each full flag is drawn once and clipped to its diagonal half rather
+         than redrawn shape-by-shape, so it always matches FlagUk.xaml/FlagUs.xaml exactly. -->
+    <Canvas Width="60" Height="40" ClipToBounds="True">
+        <Canvas Width="60" Height="40">
+            <Canvas.Clip>
+                <PathGeometry>
+                    <PathFigure StartPoint="0,0" IsClosed="True">
+                        <LineSegment Point="60,0" />
+                        <LineSegment Point="60,40" />
+                    </PathFigure>
+                </PathGeometry>
+            </Canvas.Clip>
+            <settings:FlagUk />
+        </Canvas>
+        <Canvas Width="60" Height="40">
+            <Canvas.Clip>
+                <PathGeometry>
+                    <PathFigure StartPoint="0,0" IsClosed="True">
+                        <LineSegment Point="0,40" />
+                        <LineSegment Point="60,40" />
+                    </PathFigure>
+                </PathGeometry>
+            </Canvas.Clip>
+            <settings:FlagUs />
+        </Canvas>
+        <Line X1="0" Y1="0" X2="60" Y2="40" Stroke="#04121f" StrokeThickness="1" />
+    </Canvas>
+</UserControl>

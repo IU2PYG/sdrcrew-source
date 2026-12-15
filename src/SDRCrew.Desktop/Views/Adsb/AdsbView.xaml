@@ -1,0 +1,429 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Adsb.AdsbView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:SDRCrew.Desktop.Infrastructure"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+             xmlns:local="clr-namespace:SDRCrew.Desktop.Views.Adsb"
+             xmlns:radio="clr-namespace:SDRCrew.Desktop.Views.Radio"
+             xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             x:Name="Root" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <radio:InverseBoolConverter x:Key="InverseBool" />
+
+        <Style x:Key="KvLabel" TargetType="TextBlock" BasedOn="{StaticResource MutedText}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,3,12,3" />
+        </Style>
+        <Style x:Key="KvValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,3,0,3" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="StatChip" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush2}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+        <Style x:Key="RightCell" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <Border Grid.Row="0" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                BorderThickness="0,0,0,1" Padding="20,10">
+            <controls:ResponsiveHeaderPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <TextBlock Text="✈" FontSize="28" VerticalAlignment="Center" Margin="0,0,12,0" Foreground="{DynamicResource Accent2Brush}" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static res:Strings.Adsb_HeaderTitle}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Static res:Strings.Adsb_HeaderSubtitle}" Style="{StaticResource SmallMutedText}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <controls:ReceiverReadout Module="Adsb" WholePassband="True" />
+                    <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}" MinWidth="150" MaxWidth="190" Margin="0,0,8,0"
+                              VerticalAlignment="Center" IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Label, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <ToggleButton x:Name="HackrfToggle" Content="HackRF" Margin="0,0,10,0" VerticalAlignment="Center"
+                                  Visibility="{Binding ElementName=HackrfPanel, Path=Visibility}" />
+                    <Popup IsOpen="{Binding IsChecked, ElementName=HackrfToggle, Mode=TwoWay}" StaysOpen="False" PlacementTarget="{Binding ElementName=HackrfToggle}" Placement="Bottom" AllowsTransparency="True">
+                        <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1" CornerRadius="8" Padding="16" Width="300">
+                            <controls:HackrfGainCard x:Name="HackrfPanel" Device="{Binding SelectedDevice}" />
+                        </Border>
+                    </Popup>
+                    <ToggleButton x:Name="SdrplayToggle" Content="SDRplay" Margin="0,0,10,0" VerticalAlignment="Center"
+                                  Visibility="{Binding ElementName=SdrplayPanel, Path=Visibility}" />
+                    <Popup IsOpen="{Binding IsChecked, ElementName=SdrplayToggle, Mode=TwoWay}" StaysOpen="False" PlacementTarget="{Binding ElementName=SdrplayToggle}" Placement="Bottom" AllowsTransparency="True">
+                        <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1" CornerRadius="8" Padding="16" Width="300">
+                            <controls:SdrplayGainCard x:Name="SdrplayPanel" Device="{Binding SelectedDevice}" />
+                        </Border>
+                    </Popup>
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource MutedBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding StatusLabel}" FontSize="13" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <TextBlock Text="{Binding SbsLabel}" FontSize="13" ToolTip="{x:Static res:Strings.Adsb_SbsPortTooltip}" />
+                    </Border>
+                    <CheckBox Content="{x:Static res:Strings.Adsb_Trails}" IsChecked="{Binding ShowTrails, Mode=TwoWay}" Margin="0,0,14,0" MinWidth="0" />
+                    <Button Style="{StaticResource PlayButton}" Content="▶" ToolTip="{x:Static res:Strings.Common_Start}" Command="{Binding StartCommand}" Margin="0,0,10,0" />
+                    <Button Style="{StaticResource IconButton}" Content="■" ToolTip="{x:Static res:Strings.Common_Stop}" Command="{Binding StopCommand}" Margin="0,0,10,0" />
+                    <Button Style="{StaticResource IconButton}" Content="⚙" ToolTip="{x:Static res:Strings.Settings_Title}" Command="{Binding SettingsCommand}" />
+                </StackPanel>
+            </controls:ResponsiveHeaderPanel>
+        </Border>
+
+        <!-- ================= plot + table ================= -->
+        <Grid Grid.Row="1" Margin="20,16,20,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="660" />
+            </Grid.ColumnDefinitions>
+
+            <!-- left: stat chips + plot -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Border Style="{StaticResource StatChip}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static res:Strings.Adsb_AircraftChip}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding AircraftCount}" FontWeight="Bold" FontSize="15" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource StatChip}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static res:Strings.Adsb_WithPositionChip}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding PositionedCount}" FontWeight="Bold" FontSize="15" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource StatChip}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static res:Strings.Adsb_MessagesPerSecondChip}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding MessagesPerSecondText}" FontWeight="Bold" FontSize="15" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource StatChip}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static res:Strings.Adsb_TotalChip}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding TotalMessages}" FontWeight="Bold" FontSize="15" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource StatChip}" Visibility="{Binding HasReceiver, Converter={StaticResource B2V}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static res:Strings.Adsb_MaxRangeChip}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding MaxRangeNm, StringFormat={}{0:0} nm, TargetNullValue=–}" FontWeight="Bold" FontSize="15" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <TextBlock Grid.Row="3" Text="{Binding DfSummaryText}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" VerticalAlignment="Top" Margin="2,6,0,0" TextWrapping="Wrap"
+                           ToolTip="{loc:T It='Messaggi ricevuti per tipo: DF17 = ADS-B, DF18 = ADS-B non transponder / TIS-B / ADS-R, DF11 = chiamata generale, DF4 e DF5 = risposte ai radar (quota, squawk), DF20 e DF21 = Comm-B, DF0 e DF16 = ACAS', En='Messages heard by type: DF17 = ADS-B, DF18 = non-transponder ADS-B / TIS-B / ADS-R, DF11 = all-call, DF4 and DF5 = replies to radar (altitude, squawk), DF20 and DF21 = Comm-B, DF0 and DF16 = ACAS'}" />
+
+                <Border Grid.Row="1" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                    <Grid>
+                        <local:AdsbMap x:Name="Map" Items="{Binding Aircraft}" Selected="{Binding Selected}"
+                                       ReceiverLat="{Binding ReceiverLat}" ReceiverLon="{Binding ReceiverLon}"
+                                       ShowTrails="{Binding ShowTrails}" Version="{Binding PlotVersion}"
+                                       AircraftPicked="Map_AircraftPicked" />
+                        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,12,0">
+                            <Button Style="{StaticResource IconButton}" Content="+" ToolTip="{x:Static res:Strings.Adsb_ZoomIn}" Click="ZoomIn_Click" Margin="0,0,0,6" />
+                            <Button Style="{StaticResource IconButton}" Content="−" ToolTip="{x:Static res:Strings.Adsb_ZoomOut}" Click="ZoomOut_Click" Margin="0,0,0,6" />
+                            <Button Style="{StaticResource IconButton}" Content="⤢" ToolTip="{x:Static res:Strings.Adsb_FitToTraffic}" Click="Fit_Click" Margin="0,0,0,6" />
+                            <Button Style="{StaticResource IconButton}" Content="◎" ToolTip="{x:Static res:Strings.Adsb_CenterOnMe}" Click="Home_Click"
+                                    Visibility="{Binding HasReceiver, Converter={StaticResource B2V}}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- secondary radar replies (Mode A / Mode C): identity codes and altitudes of aircraft without ADS-B too -->
+                <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0" Margin="0,12,0,0">
+                    <Expander x:Name="AcExpander" IsExpanded="False" Style="{StaticResource CardExpander}">
+                        <Expander.Header>
+                            <TextBlock Text="{Binding ModeAcTitle}" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+                        </Expander.Header>
+                        <StackPanel Margin="12,0,12,12">
+                            <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,0,0,8"
+                                       Text="{loc:T It='Risposte dei transponder ai radar secondari, anche di aerei che non trasmettono ADS-B. Il segnale non dice se è un\'identità (squawk) o una quota: a destra la quota che il codice darebbe se fosse Mode C. Si vedono solo le risposte forti, quindi gli aerei vicini. 7500, 7600 e 7700 sono i codici di emergenza.', En='Transponder replies to secondary radars, including from aircraft that do not transmit ADS-B. The signal does not say whether it is an identity (squawk) or an altitude: on the right, the altitude the code would give if it were Mode C. Only strong replies are seen, so nearby aircraft. 7500, 7600 and 7700 are the emergency codes.'}" />
+                            <Grid Margin="8,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64" /><ColumnDefinition Width="*" /><ColumnDefinition Width="120" /><ColumnDefinition Width="64" /><ColumnDefinition Width="56" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{loc:T It='Codice', En='Code'}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Grid.Column="1" Text="{loc:T It='Significato', En='Meaning'}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Grid.Column="2" Text="{loc:T It='Se fosse una quota', En='If it were an altitude'}" Style="{StaticResource SmallMutedText}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="3" Text="{loc:T It='Risposte', En='Replies'}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Grid.Column="4" Text="{loc:T It='Visto', En='Seen'}" Style="{StaticResource SmallMutedText}" />
+                            </Grid>
+                            <ListBox ItemsSource="{Binding ModeAc}" Height="150" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="64" /><ColumnDefinition Width="*" /><ColumnDefinition Width="120" /><ColumnDefinition Width="64" /><ColumnDefinition Width="56" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Resources>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsEmergency}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+                                                            <Setter Property="FontWeight" Value="Bold" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Grid.Resources>
+                                            <TextBlock Grid.Column="0" Text="{Binding SquawkText}" FontFamily="Consolas" />
+                                            <TextBlock Grid.Column="1" Text="{Binding MeaningText}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="2" Text="{Binding AltitudeText}" />
+                                            <TextBlock Grid.Column="3" Text="{Binding CountText}" />
+                                            <TextBlock Grid.Column="4" Text="{Binding SeenText}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Expander>
+                </Border>
+            </Grid>
+
+            <!-- right: filter + table + detail -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Margin="0,0,0,12">
+                    <CheckBox DockPanel.Dock="Right" Content="{x:Static res:Strings.Adsb_OnlyWithPosition}" IsChecked="{Binding OnlyWithPosition, Mode=TwoWay}" Margin="12,0,0,0" MinWidth="0" />
+                    <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
+                             ui:ControlHelper.PlaceholderText="{x:Static res:Strings.Adsb_SearchPlaceholder}" />
+                </DockPanel>
+
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+                    <Grid>
+                        <DataGrid x:Name="Grid" ItemsSource="{Binding AircraftView}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+                                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserResizeRows="False"
+                                  SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="{DynamicResource BorderBrush2}" RowHeight="28" FontSize="13"
+                                  Background="Transparent" RowBackground="Transparent" AlternatingRowBackground="Transparent"
+                                  Foreground="{DynamicResource TextBrush}" BorderThickness="0" HorizontalScrollBarVisibility="Auto">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+                                    <Setter Property="FontSize" Value="12" />
+                                    <Setter Property="Padding" Value="8,6" />
+                                    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush2}" />
+                                    <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow">
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="#263b59" />
+                                        </Trigger>
+                                        <DataTrigger Binding="{Binding IsStale}" Value="True">
+                                            <Setter Property="Opacity" Value="0.5" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.RowStyle>
+                            <DataGrid.CellStyle>
+                                <Style TargetType="DataGridCell">
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="DataGridCell">
+                                                <Border Background="Transparent" Padding="8,0" VerticalAlignment="Center">
+                                                    <ContentPresenter VerticalAlignment="Center" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGrid.CellStyle>
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Width="24" CanUserSort="False">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Ellipse Width="9" Height="9" Fill="{Binding AltitudeBrush}" HorizontalAlignment="Center" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="ICAO" Binding="{Binding Icao}" Width="84" />
+                                <DataGridTextColumn Header="Callsign" Binding="{Binding Callsign}" Width="94" />
+                                <DataGridTextColumn Header="Squawk" Binding="{Binding Squawk}" Width="68">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SquawkIsEmergency}" Value="True">
+                                                    <Setter Property="Foreground" Value="#ff5d5d" />
+                                                    <Setter Property="FontWeight" Value="Bold" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="Alt (ft)" Binding="{Binding AltitudeFt, TargetNullValue=–}" Width="80" ElementStyle="{StaticResource RightCell}" />
+                                <DataGridTextColumn Header="GS" Binding="{Binding GroundSpeedKt, StringFormat={}{0:0}, TargetNullValue=–}" Width="56" ElementStyle="{StaticResource RightCell}" />
+                                <DataGridTextColumn Header="{x:Static res:Strings.Adsb_ColTrack}" Binding="{Binding TrackDeg, StringFormat={}{0:0}°, TargetNullValue=–}" Width="62" ElementStyle="{StaticResource RightCell}" />
+                                <DataGridTextColumn Header="V/S" Binding="{Binding VerticalRateFpm, TargetNullValue=–}" Width="66" ElementStyle="{StaticResource RightCell}" />
+                                <DataGridTextColumn Header="Dist" Binding="{Binding DistanceNm, StringFormat={}{0:0} nm, TargetNullValue=–}" Width="76" ElementStyle="{StaticResource RightCell}" />
+                                <DataGridTextColumn Header="Msg" Binding="{Binding MessageCount}" Width="*" ElementStyle="{StaticResource RightCell}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding NoAircraft, Converter={StaticResource B2V}}">
+                            <TextBlock Text="✈" FontSize="36" Opacity="0.4" HorizontalAlignment="Center" />
+                            <TextBlock Style="{StaticResource MutedText}" TextAlignment="Center" Margin="0,8,0,0" LineHeight="22"
+                                       Text="{x:Static res:Strings.Adsb_NoAircraft}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- selected aircraft -->
+                <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0"
+                        Visibility="{Binding HasSelection, Converter={StaticResource B2V}}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="480">
+                    <StackPanel Margin="0,0,14,0">
+                    <StackPanel DataContext="{Binding Selected}">
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding Country}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="10" Height="10" Fill="{Binding AltitudeBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="15" />
+                                <TextBlock Text="{Binding Icao, StringFormat=  ·  {0}}" Style="{StaticResource MutedText}" VerticalAlignment="Bottom" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="24" />
+                                <ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="{x:Static res:Strings.Adsb_Altitude}" Style="{StaticResource KvLabel}" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource KvValue}" Text="{Binding AltitudeFt, StringFormat={}{0:N0} ft, TargetNullValue=–}" />
+                            <TextBlock Grid.Row="1" Text="{x:Static res:Strings.Adsb_Speed}" Style="{StaticResource KvLabel}" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource KvValue}" Text="{Binding GroundSpeedKt, StringFormat={}{0:0} kt, TargetNullValue=–}" />
+                            <TextBlock Grid.Row="2" Text="{x:Static res:Strings.Adsb_ColTrack}" Style="{StaticResource KvLabel}" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource KvValue}" Text="{Binding TrackDeg, StringFormat={}{0:0}°, TargetNullValue=–}" />
+                            <TextBlock Grid.Row="3" Text="{x:Static res:Strings.Adsb_VerticalRate}" Style="{StaticResource KvLabel}" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource KvValue}" Text="{Binding VerticalRateFpm, StringFormat={}{0} ft/min, TargetNullValue=–}" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="3" Text="{x:Static res:Strings.Adsb_Position}" Style="{StaticResource KvLabel}" />
+                            <TextBlock Grid.Row="0" Grid.Column="4" Style="{StaticResource KvValue}" Text="{Binding PositionText}" />
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="{x:Static res:Strings.Adsb_Distance}" Style="{StaticResource KvLabel}" />
+                            <TextBlock Grid.Row="1" Grid.Column="4" Style="{StaticResource KvValue}" Text="{Binding DistanceNm, StringFormat={}{0:0.0} nm, TargetNullValue=–}" />
+                            <TextBlock Grid.Row="2" Grid.Column="3" Text="{x:Static res:Strings.Adsb_Messages}" Style="{StaticResource KvLabel}" />
+                            <TextBlock Grid.Row="2" Grid.Column="4" Style="{StaticResource KvValue}" Text="{Binding MessageCount}" />
+                            <TextBlock Grid.Row="3" Grid.Column="3" Text="{x:Static res:Strings.Adsb_LastMessage}" Style="{StaticResource KvLabel}" />
+                            <TextBlock Grid.Row="3" Grid.Column="4" Style="{StaticResource KvValue}">
+                                <TextBlock.Text>
+                                    <Binding Path="SeenText" StringFormat="{x:Static res:Strings.Adsb_SeenTimeFormat}" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- what the transponder itself says: source, squawk, category, speeds, autopilot settings, emergency, messages by type -->
+                    <TextBlock Text="{Binding Selected.TransponderText}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" FontFamily="Consolas" LineHeight="18" Margin="0,10,0,0"
+                               Visibility="{Binding Selected.HasTransponderText, Converter={StaticResource B2V}}" />
+
+                    <!-- online details: registration, operator, type, route, photos -->
+                    <Border BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,10,0,0"
+                            DataContext="{Binding DataContext.Details, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Status}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap"
+                                       Visibility="{Binding HasStatus, Converter={StaticResource B2V}}" />
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding TypeCode}" FontFamily="Consolas" FontWeight="Bold" VerticalAlignment="Top"
+                                           Foreground="{DynamicResource Accent2Brush}" />
+                                <TextBlock Text="{Binding Headline}" FontFamily="Consolas" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Accent2Brush}" />
+                            </DockPanel>
+                            <TextBlock Text="{Binding Operator}" FontWeight="SemiBold" FontSize="14" />
+                            <TextBlock Text="{Binding Model}" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,8" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Text="{x:Static res:Strings.Adsb_WakeTurbulence}" Style="{StaticResource KvLabel}" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource KvValue}" Text="{Binding Wake, TargetNullValue=–}" />
+                                <TextBlock Grid.Row="1" Text="{x:Static res:Strings.Adsb_Engines}" Style="{StaticResource KvLabel}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource KvValue}" Text="{Binding Engines}" />
+                                <TextBlock Grid.Row="2" Text="{x:Static res:Strings.Adsb_Category}" Style="{StaticResource KvLabel}" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource KvValue}" Text="{Binding Species}" />
+                                <TextBlock Grid.Row="3" Text="{x:Static res:Strings.Adsb_Route}" Style="{StaticResource KvLabel}" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource KvValue}" Text="{Binding Route}" TextWrapping="Wrap" />
+                            </Grid>
+                            <StackPanel Visibility="{Binding HasNotes, Converter={StaticResource B2V}}" Margin="0,10,0,0">
+    <TextBlock Text="{Binding TypeNotes}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="{Binding HasTypeNotes, Converter={StaticResource B2V}}" />
+    <TextBlock Text="{Binding MakerNotes}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="{Binding HasMakerNotes, Converter={StaticResource B2V}}" />
+    <TextBlock Text="{Binding AirlineNotes}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="{Binding HasAirlineNotes, Converter={StaticResource B2V}}" />
+    <TextBlock Text="{Binding NotesCredit}" Style="{StaticResource SmallMutedText}" />
+</StackPanel>
+                            <ItemsControl ItemsSource="{Binding Photos}" Margin="0,10,0,0" Visibility="{Binding HasPhotos, Converter={StaticResource B2V}}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Padding="0" Margin="0,0,8,8" BorderThickness="0" Background="Transparent" Cursor="Hand" ToolTip="{Binding Tooltip}"
+                                                Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding PageUrl}">
+                                            <Image Source="{Binding Image}" Height="120" Stretch="Uniform" />
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="{Binding HasLinks, Converter={StaticResource B2V}}">
+                                <Hyperlink Command="{Binding OpenCommand}" CommandParameter="{Binding AirportDataUrl}">airport-data.com</Hyperlink>
+                                <Run Text=" · " />
+                                <Hyperlink Command="{Binding OpenCommand}" CommandParameter="{Binding AirlinersUrl}">airliners.net</Hyperlink>
+                                <Run Text=" · " />
+                                <Hyperlink Command="{Binding OpenCommand}" CommandParameter="{Binding AirframesUrl}">airframes.org</Hyperlink>
+                                <Run Text=" · " />
+                                <Hyperlink Command="{Binding OpenCommand}" CommandParameter="{Binding PlanespottersUrl}">planespotters.net</Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="{Binding SbsNote}" Style="{StaticResource SmallMutedText}" Margin="20,10,20,14" />
+    </Grid>
+</UserControl>

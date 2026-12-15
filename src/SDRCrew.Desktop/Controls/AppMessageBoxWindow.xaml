@@ -1,0 +1,27 @@
+<Window x:Class="SDRCrew.Desktop.Controls.AppMessageBoxWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" SizeToContent="Height" Width="440"
+        ShowInTaskbar="False" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="14" WindowStyle="SingleBorderWindow">
+    <Grid Margin="22,20,22,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Top">
+            <Border x:Name="IconBadge" Width="38" Height="38" CornerRadius="19" Margin="0,0,16,0" VerticalAlignment="Top">
+                <TextBlock x:Name="IconGlyph" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" VerticalAlignment="Center" MaxWidth="320" LineHeight="20" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+            <Button x:Name="CancelButton" Style="{StaticResource GhostButton}" Padding="18,7" Margin="0,0,8,0" Click="Cancel_Click" />
+            <Button x:Name="NoButton" Style="{StaticResource GhostButton}" Padding="18,7" Margin="0,0,8,0" Click="No_Click" />
+            <Button x:Name="YesButton" Style="{StaticResource PrimaryButton}" Padding="18,7" Margin="0,0,8,0" Click="Yes_Click" />
+            <Button x:Name="OkButton" Style="{StaticResource PrimaryButton}" Padding="24,7" Click="Ok_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

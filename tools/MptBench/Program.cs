@@ -1,0 +1,10 @@
+using SDRCrew.Web.Services.Modes;
+var mode = args[0].StartsWith("--") ? args[0] : ""; if (mode != "") args = args.Skip(1).ToArray();
+var data = File.ReadAllBytes(args[0]);
+var pcm = new short[(data.Length - 44) / 2];
+Buffer.BlockCopy(data, 44, pcm, 0, pcm.Length * 2);
+IStreamDecoder dec = mode == "--mdc" ? new MdcDecoder() : mode == "--snet" ? new SmartNetDecoder() : new MptDecoder();
+dec.Text += t => Console.Write(t);
+if (args.Length > 1) dec.Info += t => Console.WriteLine("  [info] " + t);
+for (var p = 0; p < pcm.Length; p += 800) dec.Feed(pcm.AsSpan(p, Math.Min(800, pcm.Length - p)));
+Console.WriteLine();

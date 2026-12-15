@@ -1,0 +1,292 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Meteor.MeteorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:SDRCrew.Desktop.Infrastructure"
+             xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+             xmlns:radio="clr-namespace:SDRCrew.Desktop.Views.Radio"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <radio:InverseBoolConverter x:Key="InverseBool" />
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+            <Setter Property="Margin" Value="0,10,0,4" />
+        </Style>
+        <Style x:Key="BigNumber" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontFamily" Value="Consolas" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="0,0,0,1" Padding="20,10">
+            <controls:ResponsiveHeaderPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <TextBlock Text="☄" FontSize="28" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Meteor scatter" FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock Text="{loc:T It='Echi delle meteore sul radar francese GRAVES (143,050 MHz): quante ne cadono all\'ora', En='Meteor echoes on the French GRAVES radar (143.050 MHz): how many fall per hour'}" Style="{StaticResource SmallMutedText}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource MutedBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding StatusLabel}" FontSize="13" />
+                        </StackPanel>
+                    </Border>
+                    <Button Style="{StaticResource PlayButton}" Content="▶" ToolTip="{x:Static res:Strings.Common_Start}" Command="{Binding StartCommand}" Margin="0,0,10,0" />
+                    <Button Style="{StaticResource IconButton}" Content="■" ToolTip="{x:Static res:Strings.Common_Stop}" Command="{Binding StopCommand}" />
+                </StackPanel>
+            </controls:ResponsiveHeaderPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="16">
+                    <Border Style="{StaticResource Card}" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="{Binding HeadlineText}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                            <controls:MeteorWaterfall x:Name="Waterfall" Height="230" />
+                            <Grid Margin="0,4,0,0">
+                                <TextBlock Text="-500 Hz" Style="{StaticResource SmallMutedText}" HorizontalAlignment="Left" />
+                                <TextBlock Text="{loc:T It='portante', En='carrier'}" Style="{StaticResource SmallMutedText}" HorizontalAlignment="Center" />
+                                <TextBlock Text="+500 Hz" Style="{StaticResource SmallMutedText}" HorizontalAlignment="Right" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <UniformGrid Rows="1" Margin="0,14,0,0">
+                        <Border Style="{StaticResource Card}" Padding="16" Margin="0,0,7,0">
+                            <StackPanel><TextBlock Text="{loc:T It='ULTIMA ORA', En='LAST HOUR'}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" /><TextBlock Text="{Binding LastHourText}" Style="{StaticResource BigNumber}" /></StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Padding="16" Margin="7,0">
+                            <StackPanel><TextBlock Text="{loc:T It='OGGI (UTC)', En='TODAY (UTC)'}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" /><TextBlock Text="{Binding TodayText}" Style="{StaticResource BigNumber}" /></StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Padding="16" Margin="7,0,0,0">
+                            <StackPanel><TextBlock Text="{loc:T It='RITMO', En='RATE'}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" /><TextBlock Text="{Binding RateText}" Style="{StaticResource BigNumber}" /></StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <Border Style="{StaticResource Card}" Padding="16" Margin="0,14,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{loc:T It='ECHI PER ORA, ULTIME 24 ORE', En='ECHOES PER HOUR, LAST 24 HOURS'}" Style="{StaticResource SectionTitle}" />
+                            <controls:HourBars Values="{Binding Hourly}" Height="110" />
+                            <TextBlock Text="{Binding ShowerText}" Style="{StaticResource SmallMutedText}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Padding="16" Margin="0,14,0,0">
+                        <DockPanel>
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <Button DockPanel.Dock="Right" Content="{loc:T It='Svuota', En='Clear'}" Command="{Binding ClearCommand}" Style="{StaticResource GhostButton}" Padding="12,4" />
+                                <TextBlock Text="{loc:T It='ULTIMI ECHI', En='LATEST ECHOES'}" Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <ListView ItemsSource="{Binding Pings}" Height="220" BorderThickness="0" Background="Transparent">
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Header="{loc:T It='Ora', En='Time'}" Width="130" DisplayMemberBinding="{Binding TimeText}" />
+                                        <GridViewColumn Header="{loc:T It='Durata', En='Duration'}" Width="70" DisplayMemberBinding="{Binding DurationText}" />
+                                        <GridViewColumn Header="{loc:T It='Forza', En='Strength'}" Width="70" DisplayMemberBinding="{Binding StrengthText}" />
+                                        <GridViewColumn Header="{loc:T It='Frequenza', En='Frequency'}" Width="90" DisplayMemberBinding="{Binding OffsetText}" />
+                                        <GridViewColumn Header="{loc:T It='Tipo', En='Type'}" Width="120" DisplayMemberBinding="{Binding TypeText}" />
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="{DynamicResource BgAltBrush}">
+                <StackPanel Margin="16,16,16,20">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{loc:T It='CANALE', En='CHANNEL'}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="{loc:T It='Frequenza del trasmettitore (MHz)', En='Transmitter frequency (MHz)'}" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding FrequencyText, UpdateSourceTrigger=LostFocus}" FontSize="18" FontFamily="Consolas" />
+                            <DockPanel Margin="0,12,0,4">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding ThresholdLabel}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{loc:T It='Soglia di rilevamento', En='Detection threshold'}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="6" Maximum="20" Value="{Binding ThresholdDb, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                            <TextBlock Text="{loc:T It='Più bassa = si contano anche gli echi deboli, ma salgono i falsi allarmi.', En='Lower = weak echoes are counted too, but false alarms go up.'}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_SourceSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="Dongle" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Label, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <controls:HackrfGainCard Device="{Binding SelectedDevice}" />
+                            <controls:SdrplayGainCard Device="{Binding SelectedDevice}" />
+                            <StackPanel Visibility="{Binding SelectedDevice, Converter={x:Static controls:NotHackrfVisibility.Instance}}">
+                            <CheckBox Content="{x:Static res:Strings.Common_TunerAgc}" IsChecked="{Binding TunerAgc, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_RtlAgc}" IsChecked="{Binding RtlAgc, Mode=TwoWay}" MinWidth="0" />
+                            <DockPanel Margin="0,10,0,4">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GainLabel}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_RfGain}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="{Binding GainMax}" Value="{Binding GainIndex, Mode=TwoWay}"
+                                    TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding GainEnabled}" />
+                            </StackPanel>
+                            <TextBlock Text="{x:Static res:Strings.Common_FreqCorrectionPpm}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding PpmText, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="False">
+                        <Expander.Header>
+                            <TextBlock Text="{loc:T It='REGISTRAZIONE', En='RECORDING'}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <CheckBox Content="{loc:T It='IQ grezzo (WAV, 240 kS/s, per analisi)', En='Raw IQ (WAV, 240 kS/s, for analysis)'}" IsChecked="{Binding RecordIq, Mode=TwoWay}" IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}" MinWidth="0" />
+                            <CheckBox Content="{loc:T It='Audio WAV (portante a 1 kHz: gli echi si sentono come ping)', En='Audio WAV (carrier at 1 kHz: echoes sound as pings)'}" IsChecked="{Binding RecordAudio, Mode=TwoWay}" IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}" MinWidth="0" Margin="0,4,0,0" />
+                            <TextBlock Text="{Binding RecordingText}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                            <Button Content="{loc:T It='Apri cartella', En='Open folder'}" Command="{Binding OpenRecordingsCommand}" Style="{StaticResource GhostButton}" Padding="12,4" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                            <TextBlock Text="{loc:T It='Il file IQ occupa circa 0,5 MB al secondo. Le caselle valgono dalla prossima pressione di ▶.', En='IQ takes about 0.5 MB per second. The boxes apply from the next press of ▶.'}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="False">
+                        <Expander.Header>
+                            <TextBlock Text="{loc:T It='Come funziona', En='How it works'}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                        <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap"
+                                   Text="{loc:T It='Come funziona: GRAVES è un radar francese (zona di Digione) che trasmette sempre una portante a 143,050 MHz puntata verso l\'alto, quindi in condizioni normali dall\'Italia non si sente. Quando una meteora entra nell\'atmosfera lascia una scia di aria ionizzata che per un attimo riflette quel segnale verso di te: compare una striscia luminosa vicino alla portante, di solito lunga da una frazione di secondo a qualche secondo. Un\'eco molto lunga (decine di secondi) è di solito un aereo. Il programma impara il rumore di ogni frequenza e segnala solo ciò che compare. La frequenza dell\'eco include l\'effetto Doppler e l\'errore del dongle: con un ppm ben tarato la portante sta a zero. Serve un\'antenna per i 144 MHz (anche un semplice dipolo va bene). Gli echi vengono salvati in un file CSV in AppData\\SDRCrew\\meteor.', En='How it works: GRAVES is a French radar (near Dijon) that always transmits a carrier at 143.050 MHz pointed upwards, so in normal conditions it cannot be heard from Italy. When a meteor enters the atmosphere it leaves a trail of ionised air that for a moment reflects that signal towards you: a bright streak appears near the carrier, usually lasting from a fraction of a second to a few seconds. A very long echo (tens of seconds) is usually an aircraft. The program learns the noise of every frequency and reports only what stands out. The echo frequency includes the Doppler effect and the dongle\'s error: with a well-calibrated ppm the carrier sits at zero. You need an antenna for 144 MHz (even a simple dipole will do). Echoes are saved in a CSV file in AppData\\SDRCrew\\meteor.'}" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Padding="0" Margin="0,14,0,0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="False">
+                        <Expander.Header>
+                            <TextBlock Text="{loc:T It='Il radar GRAVES', En='The GRAVES radar'}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap"
+                                       Text="{loc:T It='GRAVES (Grand Réseau Adapté à la VEille Spatiale) è il radar militare francese che sorveglia i satelliti in orbita bassa. È stato sviluppato dall\'ONERA per la Direzione generale degli armamenti (DGA) ed è operativo dal dicembre 2005. Il suo segnale a 143,050 MHz è quello che questo programma usa come faro per gli echi delle meteore.', En='GRAVES (Grand Réseau Adapté à la VEille Spatiale) is the French military radar that watches satellites in low orbit. It was developed by ONERA for the French defence procurement agency (DGA) and has been operational since December 2005. Its 143.050 MHz signal is the beacon this program uses for meteor echoes.'}" />
+
+                            <Viewbox Stretch="Uniform" MaxHeight="190" Margin="0,12,0,4">
+                                <Canvas Width="320" Height="190">
+                                    <Line X1="10" Y1="160" X2="310" Y2="160" Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.5" />
+                                    <Polygon Points="30,160 250,112 150,40" Fill="{DynamicResource AccentBrush}" Opacity="0.25" />
+                                    <Line X1="30" Y1="160" X2="250" Y2="112" Stroke="{DynamicResource AccentBrush}" StrokeThickness="1" />
+                                    <Line X1="30" Y1="160" X2="150" Y2="40" Stroke="{DynamicResource AccentBrush}" StrokeThickness="1" />
+                                    <Polygon Points="190,70 198,80 190,90 182,80" Fill="{DynamicResource OrangeBrush}" />
+                                    <Line X1="190" Y1="82" X2="290" Y2="154" Stroke="{DynamicResource OrangeBrush}" StrokeThickness="1.5" StrokeDashArray="4 3" />
+                                    <Line X1="30" Y1="160" X2="30" Y2="144" Stroke="{DynamicResource TextBrush}" StrokeThickness="3" />
+                                    <Ellipse Canvas.Left="274" Canvas.Top="152" Width="32" Height="8" Fill="{DynamicResource TextBrush}" />
+                                    <Line X1="40" Y1="176" X2="280" Y2="176" Stroke="{DynamicResource MutedBrush}" StrokeThickness="1" />
+                                    <TextBlock Canvas.Left="128" Canvas.Top="170" Text="~365 km" FontSize="11" Foreground="{DynamicResource MutedBrush}" Background="{DynamicResource BgAltBrush}" />
+                                    <TextBlock Canvas.Left="4" Canvas.Top="124" Text="{loc:T It='Trasmettitore', En='Transmitter'}" FontSize="10" Foreground="{DynamicResource TextBrush}" />
+                                    <TextBlock Canvas.Left="252" Canvas.Top="124" Text="{loc:T It='Ricevitore', En='Receiver'}" FontSize="10" Foreground="{DynamicResource TextBrush}" />
+                                    <TextBlock Canvas.Left="150" Canvas.Top="14" Text="{loc:T It='fascio in azimut (8° × 20°)', En='beam swept in azimuth (8° × 20°)'}" FontSize="10" Foreground="{DynamicResource AccentBrush}" />
+                                    <TextBlock Canvas.Left="206" Canvas.Top="64" Text="{loc:T It='satellite', En='satellite'}" FontSize="10" Foreground="{DynamicResource OrangeBrush}" />
+                                    <TextBlock Canvas.Left="226" Canvas.Top="108" Text="{loc:T It='eco', En='echo'}" FontSize="10" Foreground="{DynamicResource OrangeBrush}" />
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="{loc:T It='Schema non in scala: il radar è bistatico, trasmette e riceve da due siti lontani.', En='Not to scale: the radar is bistatic, it transmits and receives at two distant sites.'}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" />
+
+                            <TextBlock Text="{loc:T It='COME FUNZIONA', En='HOW IT WORKS'}" Style="{StaticResource SectionTitle}" Margin="0,14,0,6" />
+                            <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap"
+                                       Text="{loc:T It='Il trasmettitore emette una sola frequenza pura e continua: non misura la distanza, ma la velocità radiale, cioè lo spostamento Doppler dell\'eco. Quattro pannelli di antenne, ciascuno su 45° di azimut, fanno scorrere un fascio stretto in azimut e largo in elevazione (circa 20 secondi per pannello) su un settore di 180° rivolto a sud. Tutto ciò che attraversa il fascio, satelliti compresi, riflette un poco di segnale. Il ricevitore, circa 365 km più a sud, ha un centinaio di antenne su un disco metallico di 60 m: ognuna ha il suo ricevitore, i segnali vengono digitalizzati e sommati con fasi diverse (formazione del fascio digitale), così il ricevitore guarda in tutte le direzioni illuminate contemporaneamente. Un\'analisi di Fourier separa gli echi per frequenza Doppler: da velocità e angoli si calcola l\'orbita.', En='The transmitter sends a single pure, continuous frequency: it does not measure range, but radial velocity, that is the Doppler shift of the echo. Four antenna panels, each covering 45° of azimuth, sweep a beam that is narrow in azimuth and wide in elevation (about 20 seconds per panel) over a 180° sector facing south. Everything crossing the beam, satellites included, reflects a little signal. The receiver, about 365 km further south, has around a hundred antennas on a 60 m metal disc: each has its own receiver, the signals are digitised and added with different phases (digital beam forming), so the receiver looks in all the illuminated directions at the same time. A Fourier analysis separates the echoes by Doppler frequency: orbits are computed from velocities and angles.'}" />
+
+                            <TextBlock Text="{loc:T It='DATI TECNICI', En='TECHNICAL DATA'}" Style="{StaticResource SectionTitle}" Margin="0,14,0,6" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="130" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                                </Grid.RowDefinitions>
+                                <Grid.Resources>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}"><Setter Property="Margin" Value="0,2,8,2" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+                                </Grid.Resources>
+                                <TextBlock Grid.Row="0" Text="{loc:T It='Frequenza', En='Frequency'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:T It='143,050 MHz (VHF, banda dei 2 m)', En='143.050 MHz (VHF, 2 m band)'}" />
+                                <TextBlock Grid.Row="1" Text="{loc:T It='Tipo', En='Type'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{loc:T It='Radar bistatico a onda continua (CW), scansione elettronica, rilevazione Doppler', En='Bistatic continuous-wave (CW) radar, electronic scanning, Doppler detection'}" />
+                                <TextBlock Grid.Row="2" Text="{loc:T It='Trasmettitore', En='Transmitter'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{loc:T It='Ex base aerea di Broye-lès-Pesmes, presso Montseugny (Alta Saona), 47,348° N 5,515° E', En='Former airfield of Broye-lès-Pesmes, near Montseugny (Haute-Saône), 47.348° N 5.515° E'}" />
+                                <TextBlock Grid.Row="3" Text="{loc:T It='Antenne di emissione', En='Transmit antennas'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{loc:T It='4 pannelli, 45° di azimut ciascuno; fascio 8° in azimut × 20° in elevazione; copertura 180° verso sud', En='4 panels, 45° of azimuth each; beam 8° in azimuth × 20° in elevation; 180° coverage facing south'}" />
+                                <TextBlock Grid.Row="4" Text="{loc:T It='Potenza', En='Power'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="4" Grid.Column="1" Text="{loc:T It='Non pubblicata ufficialmente (trasmettitori derivati da quelli per la radiodiffusione)', En='Not officially published (transmitters derived from broadcasting ones)'}" />
+                                <TextBlock Grid.Row="5" Text="{loc:T It='Ricevitore', En='Receiver'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="{loc:T It='Ex sito missilistico di Revest-du-Bion, altopiano di Albion (Provenza), 44,072° N 5,535° E', En='Former missile site of Revest-du-Bion, Plateau d\'Albion (Provence), 44.072° N 5.535° E'}" />
+                                <TextBlock Grid.Row="6" Text="{loc:T It='Antenne di ricezione', En='Receive antennas'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="6" Grid.Column="1" Text="{loc:T It='Circa 100, su un disco metallico di 60 m di diametro, ciascuna con il suo ricevitore; fascio verticale di circa 2°', En='About 100, on a 60 m diameter metal disc, each with its own receiver; vertical beam of about 2°'}" />
+                                <TextBlock Grid.Row="7" Text="{loc:T It='Distanza fra i siti', En='Distance between sites'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="7" Grid.Column="1" Text="{loc:T It='Circa 365 km (calcolata dalle coordinate)', En='About 365 km (computed from the coordinates)'}" />
+                                <TextBlock Grid.Row="8" Text="{loc:T It='Portata', En='Coverage'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="8" Grid.Column="1" Text="{loc:T It='Satelliti fino a 1000 km di quota; oltre 9000 oggetti più grandi di 10 cm nel catalogo', En='Satellites up to 1000 km altitude; over 9000 objects larger than 10 cm in the catalogue'}" />
+                                <TextBlock Grid.Row="9" Text="{loc:T It='Storia', En='History'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="9" Grid.Column="1" Text="{loc:T It='Prototipo a 2 pannelli 1997-2001; esteso dal 2002; in servizio dal 15 dicembre 2005; costo circa 30 milioni di euro', En='2-panel prototype 1997-2001; extended from 2002; in service since 15 December 2005; cost about 30 million euros'}" />
+                                <TextBlock Grid.Row="10" Text="{loc:T It='Successore', En='Successor'}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Row="10" Grid.Column="1" Text="{loc:T It='Radar Aurore (UHF) di Thales, ordinato a ottobre 2025, previsto verso il 2030', En='Aurore radar (UHF) by Thales, ordered in October 2025, expected around 2030'}" />
+                            </Grid>
+
+                            <TextBlock Text="{loc:T It='PERCHÉ SERVE AI RADIOAMATORI', En='WHY RADIO AMATEURS CARE'}" Style="{StaticResource SectionTitle}" Margin="0,14,0,6" />
+                            <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap"
+                                       Text="{loc:T It='Il fascio non è fatto per le meteore, ma illumina anche l\'alta atmosfera: quando una meteora a circa 100 km di quota lascia una scia ionizzata, questa riflette il segnale di GRAVES verso chi ascolta a centinaia di chilometri di distanza. Un segnale continuo, a frequenza fissa e noto, è un faro ideale per contare le meteore con una semplice radio da 144 MHz.', En='The beam is not made for meteors, but it also lights up the upper atmosphere: when a meteor at about 100 km altitude leaves an ionised trail, the trail reflects the GRAVES signal towards listeners hundreds of kilometres away. A continuous signal on a known fixed frequency is an ideal beacon for counting meteors with a simple 144 MHz radio.'}" />
+                            <TextBlock Text="{loc:T It='FOTO E APPROFONDIMENTI', En='PHOTOS AND FURTHER READING'}" Style="{StaticResource SectionTitle}" Margin="0,14,0,6" />
+                            <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap"
+                                       Text="{loc:T It='Le foto ufficiali di GRAVES sono protette da copyright, quindi qui trovi i collegamenti invece delle immagini. Le viste satellitari mostrano i due siti dall\'alto.', En='The official photos of GRAVES are copyrighted, so here are links instead of images. The satellite views show the two sites from above.'}" />
+                            <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,6,0,0">
+                                <Hyperlink NavigateUri="https://onera.fr/en/news/graves-space-surveillance-system" RequestNavigate="OnLink"><Run Text="{loc:T It='ONERA: scheda e foto del radar GRAVES', En='ONERA: GRAVES radar page and photos'}" /></Hyperlink>
+                                <LineBreak />
+                                <Hyperlink NavigateUri="https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/122/SDC4-paper122.pdf" RequestNavigate="OnLink"><Run Text="{loc:T It='Articolo ONERA/ESA del 2005 (con foto di antenne e sito)', En='ONERA/ESA paper from 2005 (with photos of antennas and site)'}" /></Hyperlink>
+                                <LineBreak />
+                                <Hyperlink NavigateUri="https://www.google.com/maps/@47.3480,5.5151,800m/data=!3m1!1e3" RequestNavigate="OnLink"><Run Text="{loc:T It='Vista satellitare del trasmettitore (Broye-lès-Pesmes)', En='Satellite view of the transmitter (Broye-lès-Pesmes)'}" /></Hyperlink>
+                                <LineBreak />
+                                <Hyperlink NavigateUri="https://www.google.com/maps/@44.0715,5.5346,800m/data=!3m1!1e3" RequestNavigate="OnLink"><Run Text="{loc:T It='Vista satellitare del ricevitore (altopiano di Albion)', En='Satellite view of the receiver (Plateau d\'Albion)'}" /></Hyperlink>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                       Text="{loc:T It='Fonti dei dati: ONERA, «GRAVES: the new French system for space surveillance» (Michal, Eglizeaud, Bouchard, 4ª conferenza europea sui detriti spaziali, ESA SP-587, 2005); Wikipedia (voci inglese e francese su GRAVES). Lo schema è disegnato per questo programma.', En='Data sources: ONERA, \'GRAVES: the new French system for space surveillance\' (Michal, Eglizeaud, Bouchard, 4th European Conference on Space Debris, ESA SP-587, 2005); Wikipedia (English and French articles on GRAVES). The diagram is drawn for this program.'}" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,19 @@
+<Window x:Class="SDRCrew.Desktop.Views.Settings.LanguagePickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:settings="clr-namespace:SDRCrew.Desktop.Views.Settings"
+        Title="SDRCrew" Width="420" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="True"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}" FontSize="13">
+    <!-- Shown only once, on a brand new install/profile, before any language preference has been
+         saved - so both languages get equal billing here (bilingual static text) rather than
+         picking one to phrase it in. See LanguageSettings.HasChosen(). -->
+    <StackPanel Margin="26">
+        <TextBlock Text="Scegli la lingua / Choose your language / Choisissez la langue" FontSize="17" FontWeight="SemiBold"
+                   TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,0,0,20" />
+        <!-- one button per language of AppLanguages.All, built in the code-behind -->
+        <WrapPanel x:Name="LangPanel" HorizontalAlignment="Center" />
+        <TextBlock Text="Potrai cambiarla in qualsiasi momento dalle impostazioni. / You can change this anytime from settings. / Vous pourrez la changer à tout moment dans les paramètres."
+                   Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,20,0,0" />
+    </StackPanel>
+</Window>

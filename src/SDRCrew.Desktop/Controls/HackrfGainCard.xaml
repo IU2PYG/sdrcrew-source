@@ -1,0 +1,21 @@
+<UserControl x:Class="SDRCrew.Desktop.Controls.HackrfGainCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- HackRF One: the three gain stages and the antenna supply, the same in every tab (the values live in HackrfStages) -->
+    <StackPanel x:Name="Panel">
+        <TextBlock Text="{Binding Title}" Style="{DynamicResource FieldLabel}" />
+        <CheckBox Content="{Binding AmpText}" ToolTip="{Binding AmpTip}" IsChecked="{Binding Amp, Mode=TwoWay}" Margin="0,6,0,0" MinWidth="0" />
+        <DockPanel Margin="0,10,0,4">
+            <TextBlock DockPanel.Dock="Right" Text="{Binding LnaLabel}" Style="{DynamicResource SmallMutedText}" />
+            <TextBlock Text="{Binding LnaText}" Style="{DynamicResource SmallMutedText}" />
+        </DockPanel>
+        <Slider Minimum="0" Maximum="5" Value="{Binding LnaStep, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True" />
+        <DockPanel Margin="0,10,0,4">
+            <TextBlock DockPanel.Dock="Right" Text="{Binding VgaLabel}" Style="{DynamicResource SmallMutedText}" />
+            <TextBlock Text="{Binding VgaText}" Style="{DynamicResource SmallMutedText}" />
+        </DockPanel>
+        <Slider Minimum="0" Maximum="31" Value="{Binding VgaStep, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True" />
+        <CheckBox Content="{Binding PowerText}" ToolTip="{Binding PowerTip}" IsChecked="{Binding AntennaPower, Mode=TwoWay}" Margin="0,12,0,0" MinWidth="0" />
+        <TextBlock Text="{Binding Hint}" Style="{DynamicResource SmallMutedText}" TextWrapping="Wrap" Margin="0,10,0,0" />
+    </StackPanel>
+</UserControl>

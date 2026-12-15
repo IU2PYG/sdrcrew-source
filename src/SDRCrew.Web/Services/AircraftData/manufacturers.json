@@ -1,0 +1,873 @@
+{
+  "Airbus": {
+    "country": "NL",
+    "founded": "1970-12-18",
+    "text_it": "Costruttore europeo di aerei di linea ed elicotteri, nato come consorzio nel 1970. Ha sede legale nei Paesi Bassi e attività principali in Francia.",
+    "text_en": "European maker of airliners and helicopters, born as a consortium in 1970. Its legal seat is in the Netherlands and main operations are in France.",
+    "approx": [
+      "country"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Airbus",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Airbus",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Boeing": {
+    "country": "US",
+    "founded": "1916-07-15",
+    "text_it": "Costruttore statunitense di aerei commerciali, militari e spaziali, fondato nel 1916.",
+    "text_en": "US maker of commercial, military and space aircraft, founded in 1916.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Boeing",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Boeing",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Embraer": {
+    "country": "BR",
+    "founded": "1969-08-19",
+    "text_it": "Costruttore brasiliano noto per i jet regionali E-Jet e per i business jet, fondato nel 1969.",
+    "text_en": "Brazilian maker known for the E-Jet regional jets and for business jets, founded in 1969.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Embraer",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Embraer",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ATR": {
+    "country": "FR",
+    "founded": "1981",
+    "text_it": "Consorzio franco-italiano che costruisce turboelica regionali, nato nel 1981.",
+    "text_en": "Franco-Italian consortium that builds regional turboprops, formed in 1981.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/ATR_(aircraft_manufacturer)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/ATR_(aircraft_manufacturer)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "De Havilland Canada": {
+    "country": "CA",
+    "founded": "2019",
+    "text_it": "Costruttore canadese di turboelica come la serie Dash 8. L'azienda attuale risale al 2019, ma la storia dell'originale parte dal 1928.",
+    "text_en": "Canadian maker of turboprops such as the Dash 8 series. The current company dates to 2019, but the original's history begins in 1928.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/De_Havilland_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/De_Havilland_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Bombardier": {
+    "country": "CA",
+    "founded": "1989",
+    "text_it": "Costruttore canadese di business jet e, in passato, di jet regionali CRJ.",
+    "text_en": "Canadian maker of business jets and, formerly, CRJ regional jets.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Bombardier_Aviation",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Bombardier_Aviation",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Cessna": {
+    "country": "US",
+    "founded": "1927-09-07",
+    "text_it": "Storico costruttore statunitense di aerei leggeri e business jet, oggi parte di Textron.",
+    "text_en": "Long-established US maker of light aircraft and business jets, now part of Textron.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Cessna",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Cessna",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Piper": {
+    "country": "US",
+    "founded": "1927",
+    "text_it": "Costruttore statunitense di aerei leggeri, noto per la famiglia PA-28.",
+    "text_en": "US maker of light aircraft, known for the PA-28 family.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Piper_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Piper_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Cirrus": {
+    "country": "US",
+    "founded": "1984",
+    "text_it": "Costruttore statunitense di monomotori in composito, noto per il paracadute dell'intero velivolo.",
+    "text_en": "US maker of composite single-engine aircraft, known for the whole-aircraft parachute.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Cirrus_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Cirrus_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Diamond": {
+    "country": "AT",
+    "founded": "1981",
+    "text_it": "Costruttore austriaco di aerei leggeri in composito, usati nelle scuole di volo.",
+    "text_en": "Austrian maker of light composite aircraft used by flight schools.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Diamond_Aircraft_Industries",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Diamond_Aircraft_Industries",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Pilatus": {
+    "country": "CH",
+    "founded": "1939-12-16",
+    "text_it": "Costruttore svizzero di turboelica e addestratori, fondato nel 1939.",
+    "text_en": "Swiss maker of turboprops and trainers, founded in 1939.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Pilatus_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Pilatus_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Daher": {
+    "country": "FR",
+    "founded": "1863",
+    "text_it": "Gruppo industriale francese che produce, tra l'altro, i turboelica TBM.",
+    "text_en": "French industrial group that builds, among other things, the TBM turboprops.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Daher",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Daher",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Robinson": {
+    "country": "US",
+    "founded": "1973",
+    "text_it": "Costruttore statunitense di elicotteri leggeri, tra cui R22, R44 e R66.",
+    "text_en": "US maker of light helicopters, including the R22, R44 and R66.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Robinson_Helicopter_Company",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Robinson_Helicopter_Company",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Leonardo": {
+    "country": "IT",
+    "founded": "1948",
+    "text_it": "Gruppo italiano di difesa e aerospazio, proprietario del marchio ex AgustaWestland per gli elicotteri.",
+    "text_en": "Italian defence and aerospace group, owner of the former AgustaWestland helicopter brand.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Leonardo_S.p.A.",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Leonardo_S.p.A.",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Bell": {
+    "country": "US",
+    "founded": "1960",
+    "text_it": "Costruttore statunitense di elicotteri e convertiplani, parte di Textron.",
+    "text_en": "US maker of helicopters and tiltrotors, part of Textron.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Bell_Textron",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Bell_Textron",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Gulfstream": {
+    "country": "US",
+    "founded": "1958",
+    "text_it": "Costruttore statunitense di business jet di grandi dimensioni.",
+    "text_en": "US maker of large business jets.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Gulfstream_Aerospace",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Gulfstream_Aerospace",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Beechcraft": {
+    "country": "US",
+    "founded": "1932",
+    "text_it": "Costruttore statunitense di aerei leggeri e turboelica, noto per la serie King Air.",
+    "text_en": "US maker of light aircraft and turboprops, known for the King Air series.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Beechcraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Beechcraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Textron Aviation": {
+    "country": "US",
+    "founded": "2014",
+    "text_it": "Divisione di Textron che riunisce i marchi Cessna e Beechcraft.",
+    "text_en": "Textron division that groups the Cessna and Beechcraft brands.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Textron_Aviation",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Textron_Aviation",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Airbus Helicopters": {
+    "country": "FR",
+    "founded": "1992",
+    "text_it": "Divisione elicotteristica di Airbus, erede di Aerospatiale ed Eurocopter.",
+    "text_en": "Airbus helicopter division, successor to Aerospatiale and Eurocopter.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Airbus_Helicopters",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Airbus_Helicopters",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "McDonnell Douglas": {
+    "country": "US",
+    "founded": "1967",
+    "text_it": "Ex costruttore statunitense di MD-80, MD-11 e DC-9, assorbito da Boeing nel 1997.",
+    "text_en": "Former US maker of the MD-80, MD-11 and DC-9, absorbed by Boeing in 1997.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Saab": {
+    "country": "SE",
+    "founded": "1937",
+    "text_it": "Gruppo svedese di difesa e aerospazio, già costruttore dei turboelica regionali 340 e 2000.",
+    "text_en": "Swedish defence and aerospace group, formerly maker of the 340 and 2000 regional turboprops.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Saab_AB",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Saab_AB",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Fokker": {
+    "country": "NL",
+    "founded": "1912",
+    "text_it": "Storico costruttore olandese di aerei regionali, fallito nel 1996.",
+    "text_en": "Historic Dutch maker of regional aircraft, bankrupt in 1996.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Fokker",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Fokker",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "BAE Systems": {
+    "country": "GB",
+    "founded": "1999",
+    "text_it": "Gruppo britannico di difesa, erede di molti costruttori storici come British Aerospace.",
+    "text_en": "British defence group, heir to many historic makers such as British Aerospace.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/BAE_Systems",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/BAE_Systems",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Dornier": {
+    "country": "DE",
+    "founded": "1914",
+    "text_it": "Storico costruttore tedesco di aerei, noto per il turboelica Do 328.",
+    "text_en": "Historic German aircraft maker, known for the Do 328 turboprop.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Dornier_Flugzeugwerke",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Dornier_Flugzeugwerke",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Sukhoi": {
+    "country": "RU",
+    "founded": "1939",
+    "text_it": "Costruttore russo di caccia e, con il Superjet, di aerei di linea regionali.",
+    "text_en": "Russian maker of fighters and, with the Superjet, of regional airliners.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Sukhoi",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Sukhoi",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "COMAC": {
+    "country": "CN",
+    "founded": "2008",
+    "text_it": "Costruttore statale cinese di aerei di linea come il C919.",
+    "text_en": "Chinese state-owned maker of airliners such as the C919.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Commercial_Aircraft_Corporation_of_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Commercial_Aircraft_Corporation_of_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Antonov": {
+    "country": "UA",
+    "founded": "1946",
+    "text_it": "Costruttore ucraino noto per i grandi aerei da trasporto An-124 e An-225.",
+    "text_en": "Ukrainian maker known for the large An-124 and An-225 transports.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Antonov_(company)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Antonov_(company)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Ilyushin": {
+    "country": "RU",
+    "founded": "1933",
+    "text_it": "Costruttore russo di aerei da trasporto e di linea, come Il-76 e Il-96.",
+    "text_en": "Russian maker of transport and passenger aircraft such as the Il-76 and Il-96.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Ilyushin",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Ilyushin",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Tupolev": {
+    "country": "RU",
+    "founded": "1922",
+    "text_it": "Costruttore russo di bombardieri e aerei di linea, come il Tu-204.",
+    "text_en": "Russian maker of bombers and airliners, such as the Tu-204.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Tupolev",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Tupolev",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Let": {
+    "country": "CZ",
+    "founded": "1936",
+    "text_it": "Costruttore ceco di aerei regionali, noto per la serie L-410.",
+    "text_en": "Czech maker of regional aircraft, known for the L-410 series.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Let_Kunovice",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Let_Kunovice",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Fairchild": {
+    "country": "US",
+    "founded": "1925",
+    "text_it": "Storico costruttore statunitense di aerei, tra cui il turboelica Metro.",
+    "text_en": "Historic US aircraft maker, including the Metro turboprop.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Fairchild_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Fairchild_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Lockheed Martin": {
+    "country": "US",
+    "founded": "1995",
+    "text_it": "Gruppo statunitense di difesa e aerospazio, costruttore del C-130 Hercules.",
+    "text_en": "US defence and aerospace group, maker of the C-130 Hercules.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Lockheed_Martin",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Lockheed_Martin",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Piaggio": {
+    "country": "IT",
+    "founded": "1884",
+    "text_it": "Costruttore italiano di aeromobili, noto per il turboelica P.180 Avanti.",
+    "text_en": "Italian aircraft maker, known for the P.180 Avanti turboprop.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Piaggio_Aerospace",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Piaggio_Aerospace",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Dassault": {
+    "country": "FR",
+    "founded": "1929",
+    "text_it": "Costruttore francese di caccia e di business jet Falcon.",
+    "text_en": "French maker of fighters and of Falcon business jets.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Dassault_Aviation",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Dassault_Aviation",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Hawker": {
+    "country": "GB",
+    "founded": "1920",
+    "text_it": "Marchio storico britannico di aerei, poi legato ai business jet della serie 800.",
+    "text_en": "Historic British aircraft brand, later tied to the 800-series business jets.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Hawker_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Hawker_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Honda Aircraft": {
+    "country": "US",
+    "founded": "2006",
+    "text_it": "Costruttore statunitense di business jet, filiale del gruppo giapponese Honda.",
+    "text_en": "US business jet maker, a subsidiary of Japan's Honda.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Honda_Aircraft_Company",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Honda_Aircraft_Company",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Socata": {
+    "country": "FR",
+    "founded": "1966",
+    "text_it": "Costruttore francese di aerei leggeri, oggi parte di Daher.",
+    "text_en": "French maker of light aircraft, now part of Daher.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Socata",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Socata",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "Sikorsky": {
+    "country": "US",
+    "founded": "1923",
+    "text_it": "Costruttore statunitense di elicotteri, oggi parte di Lockheed Martin.",
+    "text_en": "US helicopter maker, now part of Lockheed Martin.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Sikorsky_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Sikorsky_Aircraft",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "NHIndustries": {
+    "country": "FR",
+    "founded": "1992",
+    "text_it": "Consorzio europeo costruttore dell'elicottero NH90.",
+    "text_en": "European consortium that builds the NH90 helicopter.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/NHIndustries",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/NHIndustries",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  }
+}

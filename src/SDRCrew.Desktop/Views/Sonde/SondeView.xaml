@@ -1,0 +1,355 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Sonde.SondeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:radio="clr-namespace:SDRCrew.Desktop.Views.Radio"
+             xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <radio:InverseBoolConverter x:Key="InverseBool" />
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+            <Setter Property="Margin" Value="0,10,0,4" />
+        </Style>
+        <Style x:Key="MsgRow" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,0,0,1" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd" CornerRadius="6" Padding="10,6" BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PanelBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <Border Grid.Row="0" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                BorderThickness="0,0,0,1" Padding="20,10">
+            <controls:ResponsiveHeaderPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <TextBlock Text="🎈" FontSize="28" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static res:Strings.Sonde_Header}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Static res:Strings.Sonde_Subtitle}" Style="{StaticResource SmallMutedText}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <controls:ReceiverReadout Module="Sonde" FrequencyOffsetHz="100000" />
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource MutedBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding StatusLabel}" FontSize="13" />
+                        </StackPanel>
+                    </Border>
+                    <Button Style="{StaticResource PlayButton}" Content="▶" ToolTip="{x:Static res:Strings.Common_Start}" Command="{Binding StartCommand}" Margin="0,0,10,0" />
+                    <Button Style="{StaticResource IconButton}" Content="■" ToolTip="{x:Static res:Strings.Common_Stop}" Command="{Binding StopCommand}" />
+                </StackPanel>
+            </controls:ResponsiveHeaderPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ============ receiver settings (same side as KiwiSDR's) ============ -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="{DynamicResource BgAltBrush}">
+                <StackPanel Margin="16,16,16,20">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_SourceSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="Dongle" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Label, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock Text="{x:Static res:Strings.Sonde_FrequencyLabel}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding FrequencyText, UpdateSourceTrigger=LostFocus}" ToolTip="{x:Static res:Strings.Sonde_FrequencyTip}"
+                                     IsEnabled="{Binding FrequencyEnabled}" />
+                            <CheckBox Content="{x:Static res:Strings.Sonde_AutoScan}" ToolTip="{x:Static res:Strings.Sonde_AutoScanTip}" IsChecked="{Binding AutoScan, Mode=TwoWay}"
+                                      IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}" Margin="0,10,0,0" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Sonde_AlertOpt}" ToolTip="{x:Static res:Strings.Sonde_AlertOptTip}" IsChecked="{Binding DescentAlert, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Sonde_Online}" ToolTip="{x:Static res:Strings.Sonde_OnlineTip}" IsChecked="{Binding UseSondeHub, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <TextBlock Text="{Binding ScanText}" Foreground="{DynamicResource OrangeBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,0"
+                                       Visibility="{Binding HasScanText, Converter={StaticResource B2V}}" />
+                            <controls:HackrfGainCard Device="{Binding SelectedDevice}" />
+                            <controls:SdrplayGainCard Device="{Binding SelectedDevice}" />
+                            <StackPanel Visibility="{Binding SelectedDevice, Converter={x:Static controls:NotHackrfVisibility.Instance}}">
+                            <CheckBox Content="{x:Static res:Strings.Common_TunerAgc}" IsChecked="{Binding TunerAgc, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_RtlAgc}" IsChecked="{Binding RtlAgc, Mode=TwoWay}" MinWidth="0" />
+                            <DockPanel Margin="0,10,0,4">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GainLabel}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_RfGain}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="{Binding GainMax}" Value="{Binding GainIndex, Mode=TwoWay}"
+                                    TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding GainEnabled}" />
+                            </StackPanel>
+                            <TextBlock Text="{x:Static res:Strings.Common_FreqCorrectionPpm}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding PpmText, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Ais_Summary}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding SondeCount}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}" /><TextBlock Text="{x:Static res:Strings.Sonde_Messages}" Foreground="{DynamicResource Accent2Brush}" Style="{StaticResource SmallMutedText}" /></DockPanel>
+                            <DockPanel Margin="0,4,0,0"><TextBlock DockPanel.Dock="Right" Text="{Binding FrameCount}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}" /><TextBlock Text="{x:Static res:Strings.Sonde_Capcodes}" Foreground="{DynamicResource Accent2Brush}" Style="{StaticResource SmallMutedText}" /></DockPanel>
+                            <Button Content="{x:Static res:Strings.Ais_Clear}" Command="{Binding ClearCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,12,0,0" />
+                            <TextBlock Text="{x:Static res:Strings.Sonde_Hint}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,12,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="False">
+                        <Expander.Header>
+                            <TextBlock Text="{Binding Txt.FilesTitle}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <CheckBox Content="{Binding Txt.SaveRaw}" ToolTip="{Binding Txt.SaveRawTip}" IsChecked="{Binding SaveRaw, Mode=TwoWay}" MinWidth="0" />
+                            <Button Content="{Binding Txt.OpenRecording}" Command="{Binding OpenRecordingCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
+                            <Button Content="{Binding Txt.OpenFolder}" Command="{Binding OpenRecordingsFolderCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,6,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="False">
+                        <Expander.Header>
+                            <TextBlock Text="{Binding Txt.UploadTitle}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <CheckBox Content="{Binding Txt.Upload}" IsChecked="{Binding UploadToSondeHub, Mode=TwoWay}" MinWidth="0" />
+                            <TextBlock Text="{Binding Txt.Callsign}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding UploadCallsign, UpdateSourceTrigger=LostFocus}" CharacterCasing="Upper" />
+                            <TextBlock Text="{Binding Txt.Antenna}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding UploadAntenna, UpdateSourceTrigger=LostFocus}" />
+                            <TextBlock Text="{Binding UploadStatus}" Foreground="{DynamicResource OrangeBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="{Binding HasUploadStatus, Converter={StaticResource B2V}}" />
+                            <TextBlock Text="{Binding Txt.UploadHint}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="False">
+                        <Expander.Header>
+                            <TextBlock Text="{Binding Txt.OutputsTitle}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <CheckBox Content="{Binding Txt.Rotator}" IsChecked="{Binding RotatorEnabled, Mode=TwoWay}" MinWidth="0" />
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="80" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding RotatorHost, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding Txt.Host}" />
+                                <TextBox Grid.Column="2" Text="{Binding RotatorPortText, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding Txt.Port}" />
+                            </Grid>
+                            <TextBlock Text="{Binding RotatorStatus}" Style="{StaticResource SmallMutedText}" Margin="0,4,0,0" Visibility="{Binding HasRotatorStatus, Converter={StaticResource B2V}}" />
+                            <CheckBox Content="{Binding Txt.Nmea}" IsChecked="{Binding NmeaEnabled, Mode=TwoWay}" MinWidth="0" Margin="0,14,0,0" />
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="80" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding NmeaHost, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding Txt.Host}" />
+                                <TextBox Grid.Column="2" Text="{Binding NmeaPortText, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding Txt.Port}" />
+                            </Grid>
+                            <TextBlock Text="{Binding Txt.GpsTitle}" Style="{StaticResource FieldLabel}" Margin="0,14,0,0" />
+                            <TextBlock Text="{Binding Txt.GpsHint}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,0,0,6" />
+                            <ComboBox ItemsSource="{Binding GpsModes}" SelectedItem="{Binding SelectedGpsMode, Mode=TwoWay}" DisplayMemberPath="Label" />
+                            <Grid Margin="0,6,0,0" Visibility="{Binding IsGpsSerial, Converter={StaticResource B2V}}">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="80" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding GpsPortName, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding Txt.GpsPort}" />
+                                <TextBox Grid.Column="2" Text="{Binding GpsBaudText, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding Txt.GpsBaud}" />
+                            </Grid>
+                            <TextBox Margin="0,6,0,0" Text="{Binding GpsUdpPortText, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding Txt.Port}" Width="80" HorizontalAlignment="Left" Visibility="{Binding IsGpsUdp, Converter={StaticResource B2V}}" />
+                            <TextBlock Text="{Binding GpsStatus}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="{Binding HasGpsStatus, Converter={StaticResource B2V}}" />
+                            <CheckBox Content="{Binding Txt.Schedule}" ToolTip="{Binding Txt.ScheduleTip}" IsChecked="{Binding ScheduledListen, Mode=TwoWay}" MinWidth="0" Margin="0,14,0,0" />
+                            <TextBlock Text="{Binding Txt.ScheduleTip}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ============ messages ============ -->
+            <Grid Grid.Column="0" Margin="20,16,20,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="360" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" MinWidth="280" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" MinHeight="170" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,8" Padding="12,8" BorderBrush="{DynamicResource OrangeBrush}"
+                        Visibility="{Binding HasAlert, Converter={StaticResource B2V}}">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="✕" Command="{Binding DismissAlertCommand}" Style="{StaticResource GhostButton}" VerticalAlignment="Top" />
+                        <TextBlock Text="{Binding AlertText}" Foreground="{DynamicResource OrangeBrush}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+                <Grid Grid.Row="1" Grid.RowSpan="3" Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" MinHeight="140" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                <Border Grid.Row="0" Style="{StaticResource Card}" Padding="0" ClipToBounds="True">
+                    <Grid>
+                        <controls:TrackMap x:Name="Map" Items="{Binding MapItems}" Selected="{Binding Selected, Mode=OneWay}"
+                                           ReceiverLat="{Binding ReceiverLat}" ReceiverLon="{Binding ReceiverLon}" ShowTrails="True" ShowInfoCard="True" Version="{Binding PlotVersion}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10">
+                            <Button Content="{x:Static res:Strings.Ais_Fit}" Click="Fit_Click" Style="{StaticResource GhostButton}" Padding="10,3" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="10,6" Height="230">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                            <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding GraphChoices}" SelectedItem="{Binding SelectedGraph, Mode=TwoWay}" DisplayMemberPath="Label" MinWidth="150" />
+                            <TextBlock Text="{Binding Txt.Graphs}" Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <controls:SondeGraph Frames="{Binding SelectedFrames}" Mode="{Binding GraphMode}" Version="{Binding GraphVersion}" />
+                    </DockPanel>
+                </Border>
+                </Grid>
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Padding="6">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="{x:Static res:Strings.Sonde_ListTitle}" Style="{StaticResource SectionTitle}" Margin="4,4,4,8" VerticalAlignment="Center" />
+                        <ListBox Grid.Row="1" ItemsSource="{Binding Sondes}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+                                 Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource MsgRow}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock FontSize="13">
+                                                <Run Text="{Binding Type, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="   " /><Run Text="{Binding Id, Mode=OneWay}" FontFamily="Consolas" />
+                                            </TextBlock>
+                                            <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}">
+                                                <Run Text="{Binding AltitudeText, Mode=OneWay}" /><Run Text="   " /><Run Text="{Binding SpeedText, Mode=OneWay}" /><Run Text="   " /><Run Text="{Binding ClimbText, Mode=OneWay}" Foreground="{DynamicResource AccentBrush}" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding TimeText}" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="1" Text="{x:Static res:Strings.Sonde_EmptyHint}" TextWrapping="Wrap" TextAlignment="Center"
+                                   Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="340"
+                                   IsHitTestVisible="False" Visibility="{Binding NoSondes, Converter={StaticResource B2V}}" />
+                    </Grid>
+                </Border>
+                <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="12,8" MaxHeight="150"
+                        Visibility="{Binding OnlineVisible, Converter={StaticResource B2V}}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <DockPanel Grid.Row="0">
+                            <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Sonde_OnlineRefresh}" Command="{Binding RefreshOnlineCommand}" Style="{StaticResource GhostButton}" />
+                            <TextBlock Text="{x:Static res:Strings.Sonde_OnlineTitle}" Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <TextBlock Grid.Row="1" Text="{Binding OnlineStatus}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,4,0,6"
+                                   Visibility="{Binding HasOnlineStatus, Converter={StaticResource B2V}}" />
+                        <ListBox Grid.Row="2" ItemsSource="{Binding Online}" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource MsgRow}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock FontSize="13">
+                                                <Run Text="{Binding Type, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="   " /><Run Text="{Binding Id, Mode=OneWay}" FontFamily="Consolas" /><Run Text="   " /><Run Text="{Binding DistanceText, Mode=OneWay}" Foreground="{DynamicResource OrangeBrush}" />
+                                            </TextBlock>
+                                            <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}">
+                                                <Run Text="{Binding AltitudeText, Mode=OneWay}" /><Run Text="   " /><Run Text="{Binding ClimbText, Mode=OneWay}" Foreground="{DynamicResource AccentBrush}" /><Run Text="   " /><Run Text="{Binding FrequencyText, Mode=OneWay}" /><Run Text="  " /><Run Text="{Binding HeardText, Mode=OneWay}" Foreground="{DynamicResource OrangeBrush}" /><Run Text="  " /><Run Text="{Binding LandingText, Mode=OneWay}" Foreground="#EF4444" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="{x:Static res:Strings.Sonde_OnlineListen}" Style="{StaticResource GhostButton}" IsEnabled="{Binding CanListen}" VerticalAlignment="Center"
+                                                Command="{Binding DataContext.ListenCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+                <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="12,8" MaxHeight="230"
+                        Visibility="{Binding HasSelection, Converter={StaticResource B2V}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{Binding SelectionTitle}" FontSize="15" FontWeight="SemiBold" />
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="180" Margin="0,4,0,0">
+                                <TextBox Text="{Binding SelectionText, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                                         TextWrapping="Wrap" FontSize="12" FontFamily="Consolas" />
+                            </ScrollViewer>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" Width="132" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding Txt.Finder}" Style="{StaticResource SmallMutedText}" HorizontalAlignment="Center" />
+                            <controls:BearingArrow Bearing="{Binding ArrowBearing}" Margin="0,2,0,0" />
+                            <TextBlock Text="{Binding SelectedFinderText}" FontSize="11" Foreground="{DynamicResource Accent2Brush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,2,0,6" />
+                            <UniformGrid Rows="1" ToolTip="{Binding Txt.ExportTip}">
+                                <Button Content="{Binding Txt.ExportKml}" Command="{Binding ExportCommand}" CommandParameter="kml" Style="{StaticResource GhostButton}" Padding="6,2" Margin="0,0,3,0" />
+                                <Button Content="{Binding Txt.ExportGpx}" Command="{Binding ExportCommand}" CommandParameter="gpx" Style="{StaticResource GhostButton}" Padding="6,2" Margin="0,0,3,0" />
+                                <Button Content="{Binding Txt.ExportCsv}" Command="{Binding ExportCommand}" CommandParameter="csv" Style="{StaticResource GhostButton}" Padding="6,2" />
+                            </UniformGrid>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

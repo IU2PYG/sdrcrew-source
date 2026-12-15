@@ -1,0 +1,16 @@
+0 0 fft 576 guard 64 car 101 msc/frame 1259 sdc 167 maxmsc 94  pilot 212.7645 457.0938 map 208926 pow 111.6000 2.3077
+0 1 fft 576 guard 64 car 113 msc/frame 1422 sdc 190 maxmsc 106  pilot 189.0096 527.6651 map 226906 pow 124.2000 2.2759
+0 2 fft 576 guard 64 car 205 msc/frame 2632 sdc 359 maxmsc 189  pilot 254.8770 253.1284 map 351732 pow 217.8000 2.1538
+0 3 fft 576 guard 64 car 229 msc/frame 2959 sdc 405 maxmsc 213  pilot 77.7455 419.5206 map 387785 pow 243.0000 2.1379
+0 4 fft 576 guard 64 car 413 msc/frame 5464 sdc 754 maxmsc 388  pilot -54.5282 358.2480 map 644324 pow 436.2000 2.0769
+0 5 fft 576 guard 64 car 461 msc/frame 6118 sdc 846 maxmsc 433  pilot 0.7702 527.8411 map 712552 pow 486.6000 2.0690
+1 0 fft 512 guard 128 car 91 msc/frame 966 sdc 130 maxmsc 73  pilot -322.8674 19.4791 map 388526 pow 113.0000 2.1739
+1 1 fft 512 guard 128 car 103 msc/frame 1110 sdc 150 maxmsc 83  pilot -288.6802 -67.0647 map 428880 pow 127.0000 2.1538
+1 2 fft 512 guard 128 car 183 msc/frame 2051 sdc 282 maxmsc 149  pilot 258.0926 -0.0902 map 695100 pow 219.3333 2.0870
+1 3 fft 512 guard 128 car 207 msc/frame 2337 sdc 322 maxmsc 169  pilot 59.4342 -35.2068 map 774783 pow 247.3333 2.0769
+1 4 fft 512 guard 128 car 367 msc/frame 4249 sdc 588 maxmsc 302  pilot 652.3527 261.9428 map 1315827 pow 434.0000 2.0435
+1 5 fft 512 guard 128 car 411 msc/frame 4774 sdc 662 maxmsc 338  pilot 321.9256 241.8476 map 1461749 pow 485.3333 2.0388
+2 3 fft 352 guard 128 car 139 msc/frame 1844 sdc 288 maxmsc 101  pilot 366.6439 1048.8149 map 1021196 pow 179.7500 2.1143
+2 5 fft 352 guard 128 car 281 msc/frame 3867 sdc 607 maxmsc 208  pilot 552.6235 1009.9563 map 1918188 pow 357.2500 2.0567
+3 3 fft 224 guard 176 car 89 msc/frame 1226 sdc 152 maxmsc 58  pilot 8.1166 -471.1721 map 988197 pow 122.7500 2.0909
+3 5 fft 224 guard 176 car 179 msc/frame 2606 sdc 332 maxmsc 117  pilot 631.0375 -1034.3284 map 1872902 pow 242.7500 2.0449

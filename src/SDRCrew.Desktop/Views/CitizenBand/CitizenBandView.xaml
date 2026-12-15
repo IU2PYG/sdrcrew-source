@@ -1,0 +1,275 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.CitizenBand.CitizenBandView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+             xmlns:local="clr-namespace:SDRCrew.Desktop.Views.CitizenBand"
+                          xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             x:Name="Root" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+            <Setter Property="Margin" Value="0,10,0,4" />
+        </Style>
+        <Style x:Key="LitButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource OrangeBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource OrangeBrush}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <Border Grid.Row="0" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                BorderThickness="0,0,0,1" Padding="20,10">
+            <controls:ResponsiveHeaderPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <TextBlock Text="🚛" FontSize="28" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static res:Strings.Tab_CitizenBand}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Static res:Strings.CitizenBand_Subtitle}" Style="{StaticResource SmallMutedText}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource MutedBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding StatusLabel}" FontSize="13" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <TextBlock Text="{Binding FrequencyLabel}" FontSize="13" FontFamily="Consolas" />
+                    </Border>
+                    <Button Style="{StaticResource GhostButton}" Padding="12,6" Margin="0,0,10,0" Content="{Binding IdentifyText}" ToolTip="{Binding IdentifyTip}" Command="{Binding IdentifyCommand}" />
+                    <Button Style="{StaticResource PlayButton}" Content="▶" ToolTip="{x:Static res:Strings.Common_Start}" Command="{Binding StartCommand}" Margin="0,0,10,0" />
+                    <Button Style="{StaticResource IconButton}" Content="■" ToolTip="{x:Static res:Strings.Common_Stop}" Command="{Binding StopCommand}" />
+                </StackPanel>
+            </controls:ResponsiveHeaderPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ============ receiver settings (same side as KiwiSDR's) ============ -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="{DynamicResource BgAltBrush}">
+                <StackPanel Margin="16,16,16,20">
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_SourceSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="Dongle" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" IsEnabled="{Binding IsRunning, Converter={StaticResource InverseBool}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Label, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <TextBlock Text="{x:Static res:Strings.Common_SamplingMode}" Style="{StaticResource FieldLabel}" />
+                            <ComboBox ItemsSource="{Binding SamplingModes}" SelectedIndex="{Binding DirectSamplingIndex, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" FontSize="13" />
+
+                            <CheckBox Content="{x:Static res:Strings.Common_OffsetTuning}" IsChecked="{Binding OffsetTuning, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_RtlAgc}" IsChecked="{Binding RtlAgc, Mode=TwoWay}" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_TunerAgc}" IsChecked="{Binding TunerAgc, Mode=TwoWay}" MinWidth="0" />
+
+                            <controls:HackrfGainCard Device="{Binding SelectedDevice}" />
+                            <controls:SdrplayGainCard Device="{Binding SelectedDevice}" />
+                            <StackPanel Visibility="{Binding SelectedDevice, Converter={x:Static controls:NotHackrfVisibility.Instance}}">
+                            <DockPanel Margin="0,10,0,4">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GainLabel}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_RfGain}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="{Binding GainMax}" Value="{Binding GainIndex, Mode=TwoWay}"
+                                    TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding GainEnabled}" />
+                            </StackPanel>
+
+                            <TextBlock Text="{x:Static res:Strings.Common_FreqCorrectionPpm}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding PpmText, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Style="{StaticResource SmallMutedText}" Margin="0,12,0,0"
+                                       Text="{x:Static res:Strings.CitizenBand_DirectSamplingNote}" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <controls:SMeterCard Dbm="{Binding SignalDbm}" S9Dbm="{Binding SMeterS9Dbm}" Active="{Binding SMeterActive}" />
+
+                    <Border Style="{StaticResource Card}" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_AudioSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Volume, StringFormat={}{0} %}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_Volume}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" Margin="0,4,0,8" />
+                            <CheckBox Content="{x:Static res:Strings.Common_Mute}" IsChecked="{Binding Muted, Mode=TwoWay}" MinWidth="0" />
+                            <controls:ParametricEqPanel />
+                            <TextBlock Text="{Binding AudioInfo}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="0,8,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <controls:TranscriptBox DataContext="{Binding Transcript}" Margin="0,14,0,0" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ============ main: station search ============ -->
+            <!-- the main column scrolls when the window is too short for it (it used to be cut off, with no way to reach the rest) -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <Border Padding="20,16,20,16" MinHeight="880" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
+                <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- frequency + S-meter, same family as KiwiSDR's tuning card -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12" VerticalAlignment="Top">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <controls:VfoControl x:Name="Vfo" MinFrequencyHz="25000000" MaxFrequencyHz="28500000"
+                                                 FrequencyHz="{Binding FrequencyHz, Mode=TwoWay}" Mode="{Binding Mode, Mode=TwoWay}"
+                                                 BigStepHz="{Binding VfoBigStepHz}" MedStepHz="{Binding VfoMedStepHz}" SmallStepHz="{Binding VfoSmallStepHz}"
+                                                 UserChanged="Vfo_UserChanged" />
+                            <DockPanel Margin="0,10,0,6" LastChildFill="False">
+                                <Ellipse x:Name="SquelchLed" Width="9" Height="9" Margin="0,0,10,0" Fill="{DynamicResource MutedBrush}" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static res:Strings.Common_Squelch}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding SquelchLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="100" Value="{Binding SquelchPercent, Mode=TwoWay}" />
+                            <DockPanel Margin="0,10,0,0" Visibility="{Binding NeuralAvailable, Converter={StaticResource B2V}}" ToolTip="{Binding NeuralTip}">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding NeuralLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" />
+                                <TextBlock Text="AI" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" Value="{Binding NeuralLevel, Mode=TwoWay}" Visibility="{Binding NeuralAvailable, Converter={StaticResource B2V}}" ToolTip="{Binding NeuralTip}" />
+                        </StackPanel>
+                        <!-- channel display: same look as the VFO's frequency display (black, orange bold 28) -->
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Top">
+                        <Border HorizontalAlignment="Left" MinWidth="130" Background="#000000"
+                                BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1" CornerRadius="8" Padding="12,4">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Left" Text="CH" Style="{StaticResource MutedText}" FontSize="12"
+                                           VerticalAlignment="Bottom" Margin="0,0,8,9" />
+                                <TextBlock Text="{Binding ChannelNumberText}" FontFamily="Segoe UI" FontSize="28" FontWeight="Bold"
+                                           Foreground="{DynamicResource OrangeBrush}" TextAlignment="Right" VerticalAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <StackPanel Margin="0,16,0,0">
+                            <DockPanel Margin="0,0,0,6" Width="320" HorizontalAlignment="Left">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Visibility="{Binding SMeterActive, Converter={StaticResource B2V}}">
+                                    <TextBlock Text="{Binding SMeterReadingText}" FontFamily="Consolas" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource OrangeBrush}" Margin="0,0,8,0" />
+                                    <TextBlock Text="{Binding SMeterDbmText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock Text="S-METER" Style="{StaticResource SectionTitle}" Margin="0" />
+                            </DockPanel>
+                            <controls:SMeterBar Dbm="{Binding SignalDbm}" S9Dbm="{Binding SMeterS9Dbm}" Active="{Binding SMeterActive}" Width="320" HorizontalAlignment="Left"
+                                                 ToolTip="{x:Static res:Strings.Common_SMeterTooltip}" />
+                            <StackPanel Orientation="Horizontal" Margin="2,8,2,0" HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding SMeterCalText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <Button Style="{StaticResource GhostButton}" Content="−" Padding="9,1" Margin="0,0,4,0" Command="{Binding SMeterCalDownCommand}" ToolTip="{x:Static res:Strings.Common_SMeterCalDown}" />
+                                <Button Style="{StaticResource GhostButton}" Content="+" Padding="9,1" Command="{Binding SMeterCalUpCommand}" ToolTip="{x:Static res:Strings.Common_SMeterCalUp}" />
+                            </StackPanel>
+                        </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding ChannelText}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource OrangeBrush}" />
+                        <TextBlock Text="{Binding BandText}" FontSize="17" FontWeight="SemiBold" Margin="0,2,0,0" />
+                        <TextBlock Text="{Binding ChannelNote}" Foreground="{DynamicResource OrangeBrush}" FontSize="15" Margin="0,4,0,0" />
+
+                        <DockPanel Margin="0,12,0,0">
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static res:Strings.CitizenBand_BandsSection}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <ItemsControl ItemsSource="{Binding BandChoices}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource LitButton}" Content="{Binding Value}" Padding="12,4" Margin="0,0,6,0"
+                                                Command="{Binding DataContext.SetBandCommand, ElementName=Root}" CommandParameter="{Binding Value}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DockPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBlock Text="{Binding StepText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="86" />
+                            <ItemsControl ItemsSource="{Binding StepChoices}" Margin="0,0,10,0">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource LitButton}" Padding="10,4" Margin="0,0,6,0"
+                                                Command="{Binding DataContext.SetStepCommand, ElementName=Root}" CommandParameter="{Binding Value}">
+                                            <TextBlock><Run Text="{Binding Value, Mode=OneWay}" /><Run Text=" kHz" /></TextBlock>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Style="{StaticResource GhostButton}" Content="−" Padding="14,4" Margin="0,0,6,0" Command="{Binding StepDownCommand}" />
+                            <Button Style="{StaticResource GhostButton}" Content="+" Padding="14,4" Command="{Binding StepUpCommand}" />
+                        </StackPanel>
+
+                        <Rectangle Height="1" Fill="{DynamicResource BorderBrush2}" Margin="0,14,0,12" />
+                        <DockPanel Margin="0,0,0,10">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button Style="{StaticResource GhostButton}" Content="◀" Padding="12,4" Margin="0,0,6,0" Command="{Binding PrevChannelCommand}" />
+                                <Button Style="{StaticResource GhostButton}" Content="▶" Padding="12,4" Margin="0,0,10,0" Command="{Binding NextChannelCommand}" />
+                                <Button Style="{StaticResource GhostButton}" Content="{Binding ScanButtonText}" Padding="12,4" Command="{Binding ToggleScanCommand}" />
+                            </StackPanel>
+                            <TextBlock Text="{x:Static res:Strings.CitizenBand_ChannelsSection}" Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding ChannelChoices}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><UniformGrid Columns="10" /></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource LitButton}" Content="{Binding Value}" Padding="0,6" Margin="0,0,6,6" HorizontalAlignment="Stretch"
+                                            Command="{Binding DataContext.GoToChannelCommand, ElementName=Root}" CommandParameter="{Binding Value}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                </Grid>
+            </Border>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

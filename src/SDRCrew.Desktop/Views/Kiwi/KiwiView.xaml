@@ -1,0 +1,319 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Kiwi.KiwiView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+             xmlns:local="clr-namespace:SDRCrew.Desktop.Views.Kiwi"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+             x:Name="Root" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <controls:EqualsMultiConverter x:Key="EqualsConv" />
+        <controls:ApproxEqualsMultiConverter x:Key="ApproxEqualsConv" />
+        <Style x:Key="TrimCell" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+        </Style>
+        <!-- mode/band preset buttons: orange when they're the active one -->
+        <Style x:Key="ModeToggleButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Style.Triggers>
+                <DataTrigger Value="True">
+                    <DataTrigger.Binding>
+                        <MultiBinding Converter="{StaticResource EqualsConv}">
+                            <Binding Path="DataContext.Mode" ElementName="Root" />
+                            <Binding />
+                        </MultiBinding>
+                    </DataTrigger.Binding>
+                    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                    <Setter Property="Foreground" Value="#04121f" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="BandPresetButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+            <Setter Property="Padding" Value="9,4" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Style.Triggers>
+                <DataTrigger Value="True">
+                    <DataTrigger.Binding>
+                        <MultiBinding Converter="{StaticResource ApproxEqualsConv}">
+                            <Binding Path="DataContext.FrequencyKHz" ElementName="Root" />
+                            <Binding Path="FrequencyKHz" />
+                        </MultiBinding>
+                    </DataTrigger.Binding>
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <!-- public-receiver card: green border when this is the one we're connected to -->
+        <Style x:Key="StationCard" TargetType="Border">
+            <Setter Property="Margin" Value="14,0,14,8" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush2}" />
+            <Style.Triggers>
+                <DataTrigger Value="True">
+                    <DataTrigger.Binding>
+                        <MultiBinding Converter="{StaticResource EqualsConv}">
+                            <Binding Path="Url" />
+                            <Binding Path="DataContext.ConnectedUrl" ElementName="Root" />
+                        </MultiBinding>
+                    </DataTrigger.Binding>
+                    <Setter Property="BorderBrush" Value="{DynamicResource GreenBrush}" />
+                    <Setter Property="BorderThickness" Value="1.5" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="PlainListBoxItem" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <controls:PageHeader Grid.Row="0" x:Name="Header" Icon="📡" Title="KiwiSDR / Web-888"
+                              Subtitle="{Binding Subtitle, Mode=OneWay}" StatusText="{Binding StatusLabel, Mode=OneWay}">
+            <controls:PageHeader.Actions>
+                <Button Style="{StaticResource GhostButton}" Content="{Binding DisconnectTooltip, Mode=OneWay}" Padding="14,5" Command="{Binding DisconnectCommand}" />
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="380" MinWidth="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ============ left: tuning + spectrum (the mockup's main event) ============ -->
+            <Grid Grid.Column="0" Margin="20,16,20,16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding StepLabel, Mode=OneWay}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <ComboBox ItemsSource="{Binding Steps}" SelectedItem="{Binding StepKHz, Mode=TwoWay}" Width="80" />
+                            </StackPanel>
+                            <ItemsControl ItemsSource="{x:Static local:KiwiViewModel.Modes}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding Label}" Style="{StaticResource ModeToggleButton}"
+                                                Command="{Binding DataContext.SetModeCommand, ElementName=Root}" CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DockPanel>
+                        <!-- the frequency is the page's main event: its own full-width row, not squeezed next to the mode/step pickers -->
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Style="{StaticResource GhostButton}" Content="◀" Padding="12,6" Command="{Binding StepDownCommand}" />
+                            <TextBox x:Name="FrequencyBox" Style="{StaticResource FrequencyDisplayBox}"
+                                     Text="{Binding FrequencyText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                     MinWidth="320" Margin="8,0" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" KeyDown="FrequencyBox_KeyDown" />
+                            <TextBlock Text="MHz" FontSize="18" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Bottom" Margin="0,0,14,10" />
+                            <Button Style="{StaticResource GhostButton}" Content="▶" Padding="12,6" Command="{Binding StepUpCommand}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding BandsSectionTitle, Mode=OneWay}" Style="{StaticResource SectionTitle}" Margin="0,14,0,8" />
+                        <ItemsControl ItemsSource="{x:Static local:KiwiViewModel.Bands}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Content="{Binding Label}" Style="{StaticResource BandPresetButton}"
+                                            Command="{Binding DataContext.GoToBandCommand, ElementName=Root}" CommandParameter="{Binding Label}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0" Background="Black">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <DockPanel Grid.Row="0" Margin="14,10,14,6">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Text="{Binding ZoomLabel, Mode=OneWay}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <Button Style="{StaticResource GhostButton}" Content="−" Padding="10,2" Command="{Binding ZoomOutCommand}" />
+                                <TextBlock Text="{Binding ZoomText}" Width="70" TextAlignment="Center" VerticalAlignment="Center" FontFamily="Consolas" FontSize="12" />
+                                <Button Style="{StaticResource GhostButton}" Content="+" Padding="10,2" Command="{Binding ZoomInCommand}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding SpectrumInfoText, Mode=OneWay}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <Grid Grid.Row="1">
+                            <controls:Panadapter x:Name="Pan" PassbandLowHz="{Binding PassbandLowHz}" PassbandHighHz="{Binding PassbandHighHz}"
+                                                  StepHz="{Binding StepHz}" TunedLabel="{Binding SpectrumLabel, Mode=OneWay}" />
+                            <TextBlock Text="{Binding WaterfallHint, Mode=OneWay}" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       TextWrapping="Wrap" TextAlignment="Center" Margin="30" Visibility="{Binding IsDisconnected, Converter={StaticResource B2V}}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,6">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Visibility="{Binding SMeterActive, Converter={StaticResource B2V}}">
+                                <TextBlock Text="{Binding SMeterReadingText}" FontFamily="Consolas" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource OrangeBrush}" Margin="0,0,8,0" />
+                                <TextBlock Text="{Binding SMeterDbmText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding SMeterSectionTitle, Mode=OneWay}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </DockPanel>
+                        <controls:SMeterBar Dbm="{Binding SignalDbm}" S9Dbm="-73" Active="{Binding SMeterActive}" Width="320" HorizontalAlignment="Left" />
+                        <TextBlock Text="{Binding AudioInfo}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ============ right: manual connection + public receivers (or the decoder) ============ -->
+            <ScrollViewer Grid.Column="1" Margin="0,12,0,16" VerticalScrollBarVisibility="Auto">
+              <StackPanel Margin="0,0,16,0">
+
+                <controls:SMeterCard Dbm="{Binding SignalDbm}" S9Dbm="-73" Active="{Binding SMeterActive}" />
+
+                <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Style="{StaticResource PrimaryButton}" Content="{Binding OpenDigitalLabel, Mode=OneWay}" ToolTip="{Binding OpenDigitalTooltip, Mode=OneWay}"
+                                Padding="14,5" Click="OpenDigital_Click" />
+                    </StackPanel>
+                    <Border Style="{StaticResource Card}" Padding="0">
+                        <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                            <Expander.Header>
+                                <TextBlock Text="{x:Static res:Strings.Common_AudioSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                            </Expander.Header>
+                            <StackPanel Margin="16,0,16,16">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Volume, StringFormat={}{0} %}" Style="{StaticResource SmallMutedText}" />
+                                    <TextBlock Text="{Binding VolumeLabel, Mode=OneWay}" Style="{StaticResource SmallMutedText}" />
+                                </DockPanel>
+                                <Slider Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" Margin="0,4,0,8" />
+                                <ToggleButton Style="{StaticResource RangeButton}" IsChecked="{Binding Muted, Mode=TwoWay}" Content="{Binding MuteLabel, Mode=OneWay}"
+                                              HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="0,8" />
+                                <controls:ParametricEqPanel />
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+                </StackPanel>
+
+                <!-- ===== receivers ===== -->
+                <Grid Grid.Row="1" Visibility="{Binding ShowReceivers, Converter={StaticResource B2V}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,10" Padding="0">
+                  <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                    <Expander.Header>
+                        <TextBlock Text="{Binding ConnectSectionTitle, Mode=OneWay}" Style="{StaticResource SectionTitle}" Margin="0" />
+                    </Expander.Header>
+                    <StackPanel Margin="16,0,16,16">
+                        <TextBlock Text="{Binding AddressLabel, Mode=OneWay}" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="AddressBox" Grid.Column="0" Margin="0,0,8,0" Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"
+                                     ui:ControlHelper.PlaceholderText="host:8073" KeyDown="AddressBox_KeyDown"
+                                     IsEnabled="{Binding IsDisconnected}" />
+                            <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="{Binding ConnectLabel, Mode=OneWay}" Padding="14,5"
+                                    Command="{Binding ConnectCommand}" />
+                        </Grid>
+                        <TextBlock Text="{Binding PasswordPlaceholder, Mode=OneWay}" Style="{StaticResource SmallMutedText}" Margin="0,10,0,4" />
+                        <PasswordBox x:Name="PasswordBox" PasswordChanged="PasswordBox_PasswordChanged" IsEnabled="{Binding IsDisconnected}" />
+                        <TextBlock Text="{Binding StatusText}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                    </StackPanel>
+                  </Expander>
+                </Border>
+
+                <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,10" Padding="0">
+                  <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                    <Expander.Header>
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding ListCountText}" Style="{StaticResource SmallMutedText}" Margin="12,0,0,0" />
+                            <TextBlock Text="{Binding ListSectionTitle, Mode=OneWay}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </DockPanel>
+                    </Expander.Header>
+                    <StackPanel>
+                        <StackPanel Margin="14,0,14,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" Margin="0,0,8,0" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
+                                         ui:ControlHelper.PlaceholderText="{Binding SearchPlaceholder, Mode=OneWay}" />
+                                <Button Grid.Column="1" Style="{StaticResource GhostButton}" Content="⟳" Padding="10,4" Command="{Binding RefreshCommand}"
+                                        ToolTip="{Binding RefreshTooltip, Mode=OneWay}" />
+                            </Grid>
+                            <CheckBox Content="{Binding OnlyFreeLabel, Mode=OneWay}" IsChecked="{Binding OnlyFreeSlots, Mode=TwoWay}" MinWidth="0" Margin="0,8,0,0" />
+                        </StackPanel>
+                        <ListBox x:Name="StationsList" MaxHeight="440" ItemsSource="{Binding Stations}" Background="Transparent" BorderThickness="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource PlainListBoxItem}"
+                                 MouseDoubleClick="Stations_MouseDoubleClick">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource StationCard}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                                <TextBlock Text="{Binding Location}" Style="{StaticResource TrimCell}" FontWeight="SemiBold" FontSize="13.5" />
+                                                <TextBlock Text="{Binding SubtitleText}" Style="{StaticResource SmallMutedText}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                                <ProgressBar Value="{Binding OccupancyFraction, Mode=OneWay}" Maximum="1" Height="4" Margin="0,8,0,0"
+                                                             Background="{DynamicResource PanelAltBrush}" Foreground="{DynamicResource GreenBrush}" BorderThickness="0" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding UsersText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Top" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                  </Expander>
+                </Border>
+
+                <TextBlock Grid.Row="2" Text="{Binding DoubleClickNote, Mode=OneWay}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="2,0,2,0" />
+                </Grid>
+
+                <controls:MemoriesCard x:Name="MemCard" Margin="0,12,0,0" />
+              </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

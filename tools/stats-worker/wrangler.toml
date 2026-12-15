@@ -1,0 +1,18 @@
+name = "sdrcrew-stats"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+# Create the KV namespace once (npx wrangler kv namespace create STATS) and paste its id below.
+[[kv_namespaces]]
+binding = "STATS"
+id = "7c1f02c9af5a47c98e73cbf3ce6a8e24"
+
+# Route the worker on stats.sdrcrew.com (Cloudflare dashboard > Workers > Triggers), then:
+#   npx wrangler secret put STATS_TOKEN      (any long random string, to read /stats)
+#   npx wrangler deploy
+
+# D1 database for the text logs (see schema.sql). Without this binding the worker keeps using KV only.
+[[d1_databases]]
+binding = "DB"
+database_name = "sdrcrew-diag"
+database_id = "967f357d-c463-476e-a349-1e87b67f1a25"

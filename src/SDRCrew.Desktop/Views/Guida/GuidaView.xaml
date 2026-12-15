@@ -1,0 +1,256 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Guida.GuidaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <Style x:Key="ModuleTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="BodyText" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="21" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        </Style>
+        <Style x:Key="TipText" TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+            <Setter Property="Margin" Value="0,8,0,0" />
+        </Style>
+        <Style x:Key="ModuleCard" TargetType="Border" BasedOn="{StaticResource Card}">
+            <Setter Property="Margin" Value="0,0,0,14" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <Border Grid.Row="0" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                BorderThickness="0,0,0,1" Padding="20,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="📖" FontSize="28" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{x:Static res:Strings.Tab_Guida}" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static res:Strings.Guida_Subtitle}" Style="{StaticResource SmallMutedText}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ================= content ================= -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,20,24,28" MaxWidth="880" HorizontalAlignment="Left">
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_BeforeStart}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}">
+                            <Run Text="{x:Static res:Strings.Guida_BeforeStart_P1a}" />
+                            <Run FontWeight="SemiBold" Text="{x:Static res:Strings.Guida_BeforeStart_P1b}" />
+                            <Run Text="{x:Static res:Strings.Guida_BeforeStart_P1c}" />
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,10,0,0">
+                            <Run FontWeight="SemiBold" Text="{x:Static res:Strings.Guida_WinUsb_Bold}" />
+                            <Run Text="{x:Static res:Strings.Guida_WinUsb_P2a}" />
+                            <Run FontStyle="Italic" Text="{x:Static res:Strings.Guida_WinUsb_Italic}" />
+                            <Run Text="{x:Static res:Strings.Guida_WinUsb_P2b}" />
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,10,0,0">
+                            <Run FontWeight="SemiBold" Text="{x:Static res:Strings.Guida_UsbTrouble_Bold}" />
+                            <Run Text="{x:Static res:Strings.Guida_UsbTrouble_P}" />
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,10,0,0">
+                            <Run FontWeight="SemiBold" Text="{x:Static res:Strings.Guida_Settings_Bold}" />
+                            <Run Text="{x:Static res:Strings.Guida_Settings_P}" />
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource TipText}"
+                                   Text="{x:Static res:Strings.Guida_BandsTip}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_SdrTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_SdrPara1}" />
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,10,0,0" Text="{x:Static res:Strings.Guida_SdrPara2}" />
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,10,0,0" Text="{x:Static res:Strings.Guida_SdrIq}" />
+                        <TextBlock Style="{StaticResource BodyText}" Margin="12,4,0,0">
+                            • <Run FontWeight="SemiBold" Text="{x:Static res:Strings.Guida_SdrBulletSpettro}" /><Run Text="{x:Static res:Strings.Guida_SdrBulletSpettroText}" /><LineBreak/>
+                            • <Run FontWeight="SemiBold" Text="{x:Static res:Strings.Guida_SdrBulletDigitale}" /><Run Text="{x:Static res:Strings.Guida_SdrBulletDigitaleText}" /><LineBreak/>
+                            • <Run FontWeight="SemiBold" Text="{x:Static res:Strings.Guida_SdrBulletSstv}" /><Run Text="{x:Static res:Strings.Guida_SdrBulletSstvText}" />
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource TipText}"
+                                   Text="{x:Static res:Strings.Guida_SdrTip}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="Scanner" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_ScannerPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Adsb_HeaderTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_AdsbPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_AisTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_AisPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="ACARS" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_AcarsPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_AprsTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_AprsPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_VdlTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_VdlPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_PagerTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_PagerPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_MapTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_MapPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_SatTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_SatPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_SondeTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_SondePara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_LoraTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_LoraPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_HfdlTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_HfdlPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_KiwiTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_KiwiPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_TetraTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_TetraPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_ModiTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_ModiPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="433/868 MHz" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_Rtl433Para}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Radio_Title}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_RadioPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Shortwave_Title}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_ShortwavePara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Dab_Title}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_DabPara}" />
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,10,0,0" Text="{x:Static res:Strings.Guida_DabPara2}" />
+                        <TextBlock Style="{StaticResource TipText}" Text="{x:Static res:Strings.Guida_DabTip}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_HifiTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_HifiPara1}" />
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,10,0,0">
+                            <Run FontWeight="SemiBold" Text="{x:Static res:Strings.Hifi_Format}" /><Run Text="{x:Static res:Strings.Guida_HifiPara2a}" />
+                            <Run FontWeight="SemiBold">WAV</Run><Run Text="{x:Static res:Strings.Guida_HifiPara2b}" />
+                            <Run FontWeight="SemiBold">MP3</Run><Run Text="{x:Static res:Strings.Guida_HifiPara2c}" />
+                            <Run FontWeight="SemiBold">FLAC</Run><Run Text="{x:Static res:Strings.Guida_HifiPara2d}" />
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Dv_Title}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_DvPara}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ModuleCard}" Margin="0">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static res:Strings.Guida_UpdatesTitle}" Style="{StaticResource ModuleTitle}" />
+                        <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Guida_UpdatesPara}" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

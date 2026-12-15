@@ -1,0 +1,6061 @@
+{
+  "RYR": {
+    "name": "Ryanair",
+    "iata": "FR",
+    "callsign_telephony": "RYANAIR",
+    "country": "IE",
+    "founded": "1984-11-28",
+    "active": true,
+    "text_it": "Compagnia low cost irlandese, tra le più grandi d'Europa per passeggeri.",
+    "text_en": "Irish low-cost airline, among the largest in Europe by passengers.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Ryanair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Ryanair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Ryanair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Ryanair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Ryanair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Ryanair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "EZY": {
+    "name": "easyJet",
+    "iata": "U2",
+    "callsign_telephony": "EASY",
+    "country": "GB",
+    "founded": "1995",
+    "active": true,
+    "text_it": "Compagnia low cost britannica con basi in tutta Europa.",
+    "text_en": "British low-cost airline with bases across Europe.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/EasyJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/EasyJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/EasyJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/EasyJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/EasyJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/EasyJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "DLH": {
+    "name": "Lufthansa",
+    "iata": "LH",
+    "callsign_telephony": "LUFTHANSA",
+    "country": "DE",
+    "founded": "1953",
+    "hub_icao": [
+      "EDDF",
+      "EDDM"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera tedesca, con hub a Francoforte e Monaco. La data indicata è quella della rifondazione.",
+    "text_en": "German flag carrier with hubs at Frankfurt and Munich. The date given is that of the re-founding.",
+    "approx": [
+      "founded"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AFR": {
+    "name": "Air France",
+    "iata": "AF",
+    "callsign_telephony": "AIRFRANS",
+    "country": "FR",
+    "founded": "1933-08-30",
+    "hub_icao": [
+      "LFPG"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia di bandiera francese, con hub a Parigi-Charles de Gaulle.",
+    "text_en": "French flag carrier with its hub at Paris Charles de Gaulle.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Air_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Air_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "KLM": {
+    "name": "KLM",
+    "iata": "KL",
+    "callsign_telephony": "KLM",
+    "country": "NL",
+    "founded": "1919-10-07",
+    "hub_icao": [
+      "EHAM"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia di bandiera olandese, tra le più antiche ancora attive, con hub ad Amsterdam.",
+    "text_en": "Dutch flag carrier, among the oldest still operating, with its hub at Amsterdam.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/KLM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/KLM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/KLM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/KLM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/KLM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/KLM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/KLM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/KLM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "BAW": {
+    "name": "British Airways",
+    "iata": "BA",
+    "callsign_telephony": "SPEEDBIRD",
+    "country": "GB",
+    "founded": "1974-03-31",
+    "hub_icao": [
+      "EGLL",
+      "EGKK"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di bandiera britannica con basi a Londra Heathrow e Gatwick.",
+    "text_en": "British flag carrier based at London Heathrow and Gatwick.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/British_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/British_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/British_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/British_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/British_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/British_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/British_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/British_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ITY": {
+    "name": "ITA Airways",
+    "iata": "AZ",
+    "callsign_telephony": "ITARROW",
+    "country": "IT",
+    "founded": "2020-11-11",
+    "hub_icao": [
+      "LIRF"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera italiana nata nel 2020, con hub a Roma Fiumicino. Il suo ingresso in Star Alliance risulta riportato in modo non univoco.",
+    "text_en": "Italian flag carrier created in 2020, with its hub at Rome Fiumicino. Its Star Alliance membership is reported inconsistently.",
+    "approx": [
+      "alliance"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/ITA_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/ITA_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/ITA_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/ITA_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/ITA_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/ITA_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/ITA_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/ITA_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "WZZ": {
+    "name": "Wizz Air",
+    "iata": "W6",
+    "callsign_telephony": "WIZZ AIR",
+    "country": "HU",
+    "founded": "2003-09",
+    "active": true,
+    "text_it": "Compagnia low cost ungherese con grande presenza nell'Europa centro-orientale.",
+    "text_en": "Hungarian low-cost airline with a large presence in central and eastern Europe.",
+    "approx": [
+      "country"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Wizz_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Wizz_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Wizz_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Wizz_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Wizz_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Wizz_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "VLG": {
+    "name": "Vueling",
+    "iata": "VY",
+    "callsign_telephony": "VUELING",
+    "country": "ES",
+    "founded": "2004-02-10",
+    "active": true,
+    "text_it": "Compagnia low cost spagnola con base a Barcellona.",
+    "text_en": "Spanish low-cost airline based in Barcelona.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Vueling",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Vueling",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Vueling",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Vueling",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Vueling",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Vueling",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "IBE": {
+    "name": "Iberia",
+    "iata": "IB",
+    "callsign_telephony": "IBERIA",
+    "country": "ES",
+    "founded": "1927-06-28",
+    "hub_icao": [
+      "LEMD"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di bandiera spagnola, con hub a Madrid-Barajas.",
+    "text_en": "Spanish flag carrier with its hub at Madrid-Barajas.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Iberia_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Iberia_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Iberia_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Iberia_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Iberia_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Iberia_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Iberia_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Iberia_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "THY": {
+    "name": "Turkish Airlines",
+    "iata": "TK",
+    "callsign_telephony": "TURKISH",
+    "country": "TR",
+    "founded": "1933-05-20",
+    "hub_icao": [
+      "LTFM"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera turca, con hub all'aeroporto di Istanbul.",
+    "text_en": "Turkish flag carrier with its hub at Istanbul Airport.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Turkish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Turkish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Turkish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Turkish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Turkish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Turkish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Turkish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Turkish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "SAS": {
+    "name": "SAS Scandinavian Airlines",
+    "iata": "SK",
+    "callsign_telephony": "SCANDINAVIAN",
+    "country": "SE",
+    "founded": "1946-08-01",
+    "hub_icao": [
+      "EKCH",
+      "ENGM",
+      "ESSA"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia scandinava con hub a Copenaghen, Oslo e Stoccolma.",
+    "text_en": "Scandinavian carrier with hubs at Copenhagen, Oslo and Stockholm.",
+    "approx": [
+      "country"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Scandinavian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Scandinavian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Scandinavian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Scandinavian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Scandinavian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Scandinavian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Scandinavian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Scandinavian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "EWG": {
+    "name": "Eurowings",
+    "iata": "EW",
+    "callsign_telephony": "EUROWINGS",
+    "country": "DE",
+    "founded": "1993-02-01",
+    "active": true,
+    "text_it": "Compagnia a basso costo del gruppo Lufthansa, senza un vero hub.",
+    "text_en": "Low-cost airline of the Lufthansa group, without a true hub.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Eurowings",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Eurowings",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Eurowings",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Eurowings",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Eurowings",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Eurowings",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "EIN": {
+    "name": "Aer Lingus",
+    "iata": "EI",
+    "callsign_telephony": "SHAMROCK",
+    "country": "IE",
+    "founded": "1936-04-15",
+    "hub_icao": [
+      "EIDW"
+    ],
+    "active": true,
+    "text_it": "Compagnia di bandiera irlandese, con base a Dublino.",
+    "text_en": "Irish flag carrier based in Dublin.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Aer_Lingus",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Aer_Lingus",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Aer_Lingus",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Aer_Lingus",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Aer_Lingus",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Aer_Lingus",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Aer_Lingus",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "TAP": {
+    "name": "TAP Air Portugal",
+    "iata": "TP",
+    "callsign_telephony": "AIR PORTUGAL",
+    "country": "PT",
+    "founded": "1945-03-14",
+    "hub_icao": [
+      "LPPT"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera portoghese, con hub a Lisbona.",
+    "text_en": "Portuguese flag carrier with its hub in Lisbon.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/TAP_Air_Portugal",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/TAP_Air_Portugal",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/TAP_Air_Portugal",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/TAP_Air_Portugal",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/TAP_Air_Portugal",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/TAP_Air_Portugal",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/TAP_Air_Portugal",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/TAP_Air_Portugal",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "SWR": {
+    "name": "Swiss International Air Lines",
+    "iata": "LX",
+    "callsign_telephony": "SWISS",
+    "country": "CH",
+    "founded": "2002-03-31",
+    "hub_icao": [
+      "LSZH"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera svizzera, con hub a Zurigo.",
+    "text_en": "Swiss flag carrier with its hub in Zurich.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Swiss_International_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Swiss_International_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Swiss_International_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Swiss_International_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Swiss_International_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Swiss_International_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Swiss_International_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Swiss_International_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AUA": {
+    "name": "Austrian Airlines",
+    "iata": "OS",
+    "callsign_telephony": "AUSTRIAN",
+    "country": "AT",
+    "founded": "1923-05-03",
+    "hub_icao": [
+      "LOWW"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera austriaca, con hub a Vienna.",
+    "text_en": "Austrian flag carrier with its hub in Vienna.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Austrian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Austrian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Austrian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Austrian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Austrian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Austrian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Austrian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Austrian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "BEL": {
+    "name": "Brussels Airlines",
+    "iata": "SN",
+    "callsign_telephony": "BEE-LINE",
+    "country": "BE",
+    "founded": "2006-11-07",
+    "hub_icao": [
+      "EBBR"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia belga con hub a Bruxelles.",
+    "text_en": "Belgian airline with its hub in Brussels.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Brussels_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Brussels_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Brussels_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Brussels_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Brussels_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Brussels_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Brussels_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Brussels_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "VOE": {
+    "name": "Volotea",
+    "iata": "V7",
+    "callsign_telephony": "VOLOTEA",
+    "country": "ES",
+    "founded": "2011",
+    "active": true,
+    "text_it": "Compagnia a basso costo spagnola che serve molte città medio-piccole europee.",
+    "text_en": "Spanish low-cost airline serving many small and mid-sized European cities.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Volotea",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Volotea",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Volotea",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Volotea",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Volotea",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Volotea",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AEE": {
+    "name": "Aegean Airlines",
+    "iata": "A3",
+    "callsign_telephony": "AEGEAN",
+    "country": "GR",
+    "founded": "1995-01-02",
+    "hub_icao": [
+      "LGAV",
+      "LGTS"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Maggiore compagnia greca, con hub ad Atene e Salonicco.",
+    "text_en": "Greece's largest airline, with hubs in Athens and Thessaloniki.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Aegean_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Aegean_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Aegean_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Aegean_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Aegean_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Aegean_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Aegean_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Aegean_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "NOZ": {
+    "name": "Norwegian Air Shuttle",
+    "iata": "DY",
+    "callsign_telephony": "NORDIC",
+    "country": "NO",
+    "founded": "1993-01-22",
+    "active": true,
+    "text_it": "Compagnia low cost norvegese attiva in tutta la Scandinavia.",
+    "text_en": "Norwegian low-cost airline active across Scandinavia.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "FIN": {
+    "name": "Finnair",
+    "iata": "AY",
+    "callsign_telephony": "FINNAIR",
+    "country": "FI",
+    "founded": "1923-11-01",
+    "hub_icao": [
+      "EFHK"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di bandiera finlandese, con hub a Helsinki.",
+    "text_en": "Finnish flag carrier with its hub in Helsinki.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Finnair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Finnair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Finnair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Finnair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Finnair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Finnair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Finnair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Finnair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "EXS": {
+    "name": "Jet2.com",
+    "iata": "LS",
+    "callsign_telephony": "CHANNEX",
+    "country": "GB",
+    "active": true,
+    "text_it": "Compagnia britannica di voli turistici a basso costo, con base principale a Leeds Bradford.",
+    "text_en": "British low-cost leisure airline with its main base at Leeds Bradford.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Jet2.com",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Jet2.com",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Jet2.com",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Jet2.com",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Jet2.com",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "NOS": {
+    "name": "Neos",
+    "iata": "NO",
+    "callsign_telephony": "MOONFLOWER",
+    "country": "IT",
+    "founded": "2001-06-22",
+    "active": true,
+    "text_it": "Compagnia italiana specializzata in voli charter e turistici.",
+    "text_en": "Italian airline specialising in charter and leisure flights.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Neos_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Neos_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Neos_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Neos_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Neos_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Neos_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AZA": {
+    "name": "Alitalia",
+    "iata": "AZ",
+    "callsign_telephony": "ALITALIA",
+    "country": "IT",
+    "founded": "1946-09-16",
+    "hub_icao": [
+      "LIRF",
+      "LIML",
+      "LIMC"
+    ],
+    "alliance": "SkyTeam",
+    "active": false,
+    "text_it": "Storica compagnia di bandiera italiana, cessata nel 2021 e sostituita da ITA Airways.",
+    "text_en": "Historic Italian flag carrier, ceased in 2021 and replaced by ITA Airways.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Alitalia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Alitalia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Alitalia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Alitalia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Alitalia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Alitalia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Alitalia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Alitalia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "UAE": {
+    "name": "Emirates",
+    "iata": "EK",
+    "callsign_telephony": "EMIRATES",
+    "country": "AE",
+    "founded": "1985-03-15",
+    "hub_icao": [
+      "OMDB"
+    ],
+    "active": true,
+    "text_it": "Compagnia di Dubai, tra le maggiori operatrici di aerei a lungo raggio.",
+    "text_en": "Dubai-based airline, one of the biggest operators of long-haul aircraft.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Emirates_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Emirates_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Emirates_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Emirates_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Emirates_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Emirates_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Emirates_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "QTR": {
+    "name": "Qatar Airways",
+    "iata": "QR",
+    "callsign_telephony": "QATARI",
+    "country": "QA",
+    "founded": "1993-11-22",
+    "hub_icao": [
+      "OTHH"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di bandiera del Qatar, con hub a Doha.",
+    "text_en": "Flag carrier of Qatar with its hub in Doha.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Qatar_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Qatar_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Qatar_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Qatar_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Qatar_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Qatar_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Qatar_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Qatar_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "DAL": {
+    "name": "Delta Air Lines",
+    "iata": "DL",
+    "callsign_telephony": "DELTA",
+    "country": "US",
+    "founded": "1925-03-02",
+    "hub_icao": [
+      "KATL",
+      "KBOS",
+      "KDTW",
+      "KLAX",
+      "KMSP",
+      "KJFK",
+      "KLGA",
+      "KSLC",
+      "KSEA"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia statunitense con hub ad Atlanta e in altre grandi città.",
+    "text_en": "US airline with hubs in Atlanta and other major cities.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "TRA": {
+    "name": "Transavia",
+    "iata": "HV",
+    "callsign_telephony": "TRANSAVIA",
+    "country": "NL",
+    "founded": "1966-11-17",
+    "active": true,
+    "text_it": "Compagnia low cost olandese del gruppo Air France-KLM, con base ad Amsterdam.",
+    "text_en": "Dutch low-cost airline of the Air France-KLM group, based in Amsterdam.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Transavia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Transavia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Transavia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Transavia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Transavia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Transavia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "TVF": {
+    "name": "Transavia France",
+    "iata": "TO",
+    "callsign_telephony": "FRANCE SOLEIL",
+    "country": "FR",
+    "founded": "2006-11-14",
+    "active": true,
+    "text_it": "Filiale francese di Transavia, con basi a Parigi-Orly e in altre città francesi.",
+    "text_en": "French arm of Transavia, based at Paris-Orly and other French cities.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Transavia_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Transavia_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Transavia_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Transavia_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Transavia_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Transavia_France",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "EZS": {
+    "name": "EasyJet Switzerland",
+    "iata": "DS",
+    "callsign_telephony": "TOPSWISS",
+    "country": "CH",
+    "founded": "1988-05-18",
+    "active": true,
+    "text_it": "Filiale svizzera di easyJet, con base a Ginevra e Basilea.",
+    "text_en": "Swiss arm of easyJet, based in Geneva and Basel.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/EasyJet_Switzerland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/EasyJet_Switzerland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/EasyJet_Switzerland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/EasyJet_Switzerland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/EasyJet_Switzerland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/EasyJet_Switzerland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "IBS": {
+    "name": "Iberia Express",
+    "iata": "I2",
+    "callsign_telephony": "IBEREXPRES",
+    "country": "ES",
+    "founded": "2011-10",
+    "hub_icao": [
+      "LEMD"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia regionale e a medio raggio del gruppo Iberia, con base a Madrid.",
+    "text_en": "Short and medium-haul airline of the Iberia group, based in Madrid.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Iberia_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Iberia_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Iberia_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Iberia_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Iberia_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Iberia_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Iberia_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Iberia_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ANE": {
+    "name": "Air Nostrum",
+    "iata": "YW",
+    "callsign_telephony": "AIR NOSTRUM",
+    "country": "ES",
+    "founded": "1994-05-23",
+    "hub_icao": [
+      "LEMD",
+      "LEBL"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia regionale spagnola che opera voli per conto di Iberia.",
+    "text_en": "Spanish regional airline that flies on behalf of Iberia.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_Nostrum",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_Nostrum",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_Nostrum",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_Nostrum",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_Nostrum",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Air_Nostrum",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Air_Nostrum",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_Nostrum",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "LGL": {
+    "name": "Luxair",
+    "iata": "LG",
+    "callsign_telephony": "LUXAIR",
+    "country": "LU",
+    "founded": "1948",
+    "hub_icao": [
+      "ELLX"
+    ],
+    "active": true,
+    "text_it": "Compagnia di bandiera del Lussemburgo, con base all'aeroporto di Findel.",
+    "text_en": "Flag carrier of Luxembourg, based at Findel airport.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Luxair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Luxair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Luxair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Luxair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Luxair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Luxair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Luxair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "CFG": {
+    "name": "Condor",
+    "iata": "DE",
+    "callsign_telephony": "CONDOR",
+    "country": "DE",
+    "founded": "1955-12-21",
+    "active": true,
+    "text_it": "Compagnia tedesca di voli turistici con base a Francoforte.",
+    "text_en": "German leisure airline based in Frankfurt.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Condor_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Condor_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Condor_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Condor_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Condor_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Condor_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "TUI": {
+    "name": "TUI fly Deutschland",
+    "iata": "X3",
+    "callsign_telephony": "TUI JET",
+    "country": "DE",
+    "founded": "2007-01-15",
+    "active": true,
+    "text_it": "Compagnia tedesca di voli turistici del gruppo TUI.",
+    "text_en": "German leisure airline of the TUI group.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/TUI_fly_Deutschland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/TUI_fly_Deutschland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/TUI_fly_Deutschland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/TUI_fly_Deutschland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/TUI_fly_Deutschland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/TUI_fly_Deutschland",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "TOM": {
+    "name": "TUI Airways",
+    "iata": "BY",
+    "callsign_telephony": "TOMJET",
+    "country": "GB",
+    "founded": "1962-01",
+    "active": true,
+    "text_it": "Compagnia britannica di voli turistici del gruppo TUI.",
+    "text_en": "British leisure airline of the TUI group.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/TUI_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/TUI_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/TUI_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/TUI_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/TUI_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/TUI_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "SXS": {
+    "name": "SunExpress",
+    "iata": "XQ",
+    "callsign_telephony": "SUNEXPRESS",
+    "country": "TR",
+    "founded": "1989-10",
+    "active": true,
+    "text_it": "Compagnia turca e tedesca di voli turistici, con base ad Antalya.",
+    "text_en": "Turkish-German leisure airline based in Antalya.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/SunExpress",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/SunExpress",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/SunExpress",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/SunExpress",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/SunExpress",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/SunExpress",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "PGT": {
+    "name": "Pegasus Airlines",
+    "iata": "PC",
+    "callsign_telephony": "SUNTURK",
+    "country": "TR",
+    "founded": "1991-01-12",
+    "active": true,
+    "text_it": "Compagnia low cost turca con base a Istanbul Sabiha Gökçen.",
+    "text_en": "Turkish low-cost airline based at Istanbul Sabiha Gökçen.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Pegasus_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Pegasus_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Pegasus_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Pegasus_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Pegasus_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Pegasus_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "BTI": {
+    "name": "AirBaltic",
+    "iata": "BT",
+    "callsign_telephony": "AIR BALTIC",
+    "country": "LV",
+    "founded": "1995-08-28",
+    "hub_icao": [
+      "EVRA"
+    ],
+    "active": true,
+    "text_it": "Compagnia di bandiera lettone con base a Riga, che usa quasi solo l'Airbus A220.",
+    "text_en": "Latvian flag carrier based in Riga, flying almost only the Airbus A220.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/AirBaltic",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/AirBaltic",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/AirBaltic",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/AirBaltic",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/AirBaltic",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/AirBaltic",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/AirBaltic",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "LOT": {
+    "name": "LOT Polish Airlines",
+    "iata": "LO",
+    "callsign_telephony": "LOT",
+    "country": "PL",
+    "founded": "1928-12-29",
+    "hub_icao": [
+      "EPWA"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera polacca, con hub a Varsavia.",
+    "text_en": "Polish flag carrier with its hub in Warsaw.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/LOT_Polish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/LOT_Polish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/LOT_Polish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/LOT_Polish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/LOT_Polish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/LOT_Polish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/LOT_Polish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/LOT_Polish_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "CSA": {
+    "name": "Czech Airlines",
+    "iata": "OK",
+    "callsign_telephony": "CSA",
+    "country": "CZ",
+    "founded": "1923-10-06",
+    "hub_icao": [
+      "LKPR"
+    ],
+    "alliance": "SkyTeam",
+    "active": false,
+    "text_it": "Compagnia di bandiera ceca con base a Praga.",
+    "text_en": "Czech flag carrier based in Prague.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Czech_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Czech_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Czech_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Czech_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Czech_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Czech_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Czech_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Czech_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ROT": {
+    "name": "TAROM",
+    "iata": "RO",
+    "callsign_telephony": "TAROM",
+    "country": "RO",
+    "founded": "1920-01-01",
+    "hub_icao": [
+      "LROP"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia di bandiera rumena con base a Bucarest.",
+    "text_en": "Romanian flag carrier based in Bucharest.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/TAROM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/TAROM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/TAROM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/TAROM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/TAROM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/TAROM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/TAROM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/TAROM",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "LZB": {
+    "name": "Bulgaria Air",
+    "iata": "FB",
+    "callsign_telephony": "FLYING BULGARIA",
+    "country": "BG",
+    "founded": "2002-11",
+    "hub_icao": [
+      "LBSF"
+    ],
+    "active": true,
+    "text_it": "Compagnia di bandiera bulgara con base a Sofia.",
+    "text_en": "Bulgarian flag carrier based in Sofia.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Bulgaria_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Bulgaria_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Bulgaria_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Bulgaria_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Bulgaria_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Bulgaria_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Bulgaria_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ASL": {
+    "name": "Air Serbia",
+    "iata": "JU",
+    "callsign_telephony": "AIR SERBIA",
+    "country": "RS",
+    "founded": "1927-06-17",
+    "hub_icao": [
+      "LYBE"
+    ],
+    "active": true,
+    "text_it": "Compagnia di bandiera serba, con hub a Belgrado.",
+    "text_en": "Serbian flag carrier with its hub in Belgrade.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_Serbia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_Serbia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_Serbia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_Serbia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_Serbia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Air_Serbia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_Serbia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "CTN": {
+    "name": "Croatia Airlines",
+    "iata": "OU",
+    "callsign_telephony": "CROATIA",
+    "country": "HR",
+    "founded": "1989-08-07",
+    "hub_icao": [
+      "LDZA"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera croata, con base a Zagabria.",
+    "text_en": "Croatian flag carrier based in Zagreb.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Croatia_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Croatia_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Croatia_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Croatia_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Croatia_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Croatia_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Croatia_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Croatia_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AFL": {
+    "name": "Aeroflot",
+    "iata": "SU",
+    "callsign_telephony": "AEROFLOT",
+    "country": "RU",
+    "founded": "1932-02-25",
+    "hub_icao": [
+      "UUEE"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia di bandiera russa, con hub a Mosca Sheremetyevo.",
+    "text_en": "Russian flag carrier with its hub at Moscow Sheremetyevo.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Aeroflot",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Aeroflot",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Aeroflot",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Aeroflot",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Aeroflot",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Aeroflot",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Aeroflot",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Aeroflot",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "SBI": {
+    "name": "S7 Airlines",
+    "iata": "S7",
+    "callsign_telephony": "SIBERIAN AIRLINES",
+    "country": "RU",
+    "founded": "1957-05",
+    "hub_icao": [
+      "UUDD",
+      "UNNT"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia russa con hub a Mosca Domodedovo e a Novosibirsk.",
+    "text_en": "Russian airline with hubs at Moscow Domodedovo and Novosibirsk.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/S7_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/S7_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/S7_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/S7_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/S7_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/S7_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/S7_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/S7_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "KZR": {
+    "name": "Air Astana",
+    "iata": "KC",
+    "callsign_telephony": "ASTANALINE",
+    "country": "KZ",
+    "founded": "2001-08-29",
+    "hub_icao": [
+      "UAAA",
+      "UACC"
+    ],
+    "active": true,
+    "text_it": "Compagnia di bandiera kazaka, con basi ad Almaty e Astana.",
+    "text_en": "Kazakh flag carrier based in Almaty and Astana.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_Astana",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_Astana",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_Astana",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_Astana",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_Astana",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Air_Astana",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_Astana",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "LDM": {
+    "name": "Laudamotion",
+    "iata": "OE",
+    "callsign_telephony": "LAUDA MOTION",
+    "country": "AT",
+    "founded": "2004",
+    "active": false,
+    "text_it": "Compagnia austriaca del gruppo Ryanair, nata come marchio di Niki Lauda.",
+    "text_en": "Austrian airline of the Ryanair group, founded as a Niki Lauda brand.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Lauda_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Lauda_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Lauda_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Lauda_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Lauda_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Lauda_(airline)",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "RUK": {
+    "name": "Ryanair UK",
+    "iata": "RK",
+    "callsign_telephony": "BLUE MAX",
+    "country": "IE",
+    "founded": "1985-05-30",
+    "active": true,
+    "text_it": "Filiale britannica di Ryanair, creata per operare dal Regno Unito dopo la Brexit.",
+    "text_en": "British arm of Ryanair, set up to operate from the UK after Brexit.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Ryanair_UK",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Ryanair_UK",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Ryanair_UK",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Ryanair_UK",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Ryanair_UK",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Ryanair_UK",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "DLA": {
+    "name": "Air Dolomiti",
+    "iata": "EN",
+    "callsign_telephony": "DOLOMITI",
+    "country": "IT",
+    "founded": "1989-12-30",
+    "active": true,
+    "text_it": "Compagnia regionale italiana del gruppo Lufthansa, con base a Verona.",
+    "text_en": "Italian regional airline of the Lufthansa group, based in Verona.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_Dolomiti",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_Dolomiti",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_Dolomiti",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_Dolomiti",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_Dolomiti",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_Dolomiti",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "EDW": {
+    "name": "Edelweiss Air",
+    "iata": "WK",
+    "callsign_telephony": "EDELWEISS",
+    "country": "CH",
+    "founded": "1995-10-19",
+    "active": true,
+    "text_it": "Compagnia svizzera di voli turistici del gruppo Lufthansa.",
+    "text_en": "Swiss leisure airline of the Lufthansa group.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Edelweiss_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Edelweiss_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Edelweiss_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Edelweiss_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Edelweiss_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Edelweiss_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ICE": {
+    "name": "Icelandair",
+    "iata": "FI",
+    "callsign_telephony": "ICEAIR",
+    "country": "IS",
+    "founded": "1937",
+    "hub_icao": [
+      "BIKF"
+    ],
+    "active": true,
+    "text_it": "Compagnia di bandiera islandese, con hub a Keflavik.",
+    "text_en": "Icelandic flag carrier with its hub at Keflavik.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Icelandair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Icelandair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Icelandair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Icelandair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Icelandair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Icelandair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Icelandair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "WIF": {
+    "name": "Widerøe",
+    "iata": "WF",
+    "callsign_telephony": "WIDEROE",
+    "country": "NO",
+    "founded": "1934-02-19",
+    "active": true,
+    "text_it": "Compagnia regionale norvegese che usa aerei a decollo corto.",
+    "text_en": "Norwegian regional airline that uses short-takeoff aircraft.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Widerøe",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Widerøe",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Widerøe",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Widerøe",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Widerøe",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Widerøe",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "LOG": {
+    "name": "Loganair",
+    "iata": "LM",
+    "callsign_telephony": "LOGAN",
+    "country": "GB",
+    "founded": "1962-02-01",
+    "active": true,
+    "text_it": "Compagnia regionale scozzese con voli verso le isole.",
+    "text_en": "Scottish regional airline with island services.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Loganair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Loganair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Loganair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Loganair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Loganair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Loganair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "BPA": {
+    "name": "Blue Panorama Airlines",
+    "iata": "BV",
+    "callsign_telephony": "BLUE PANORAMA",
+    "country": "IT",
+    "founded": "1998-09",
+    "active": false,
+    "text_it": "Compagnia italiana di voli charter e di linea con base a Roma.",
+    "text_en": "Italian charter and scheduled airline based in Rome.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Blue_Panorama_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Blue_Panorama_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Blue_Panorama_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Blue_Panorama_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Blue_Panorama_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Blue_Panorama_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ENT": {
+    "name": "Enter Air",
+    "iata": "E4",
+    "callsign_telephony": "ENTERAIR",
+    "country": "PL",
+    "founded": "2009-10-15",
+    "active": true,
+    "text_it": "Compagnia polacca di voli charter.",
+    "text_en": "Polish charter airline.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Enter_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Enter_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Enter_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Enter_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Enter_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Enter_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "GEC": {
+    "name": "Lufthansa Cargo",
+    "iata": "LH",
+    "callsign_telephony": "LUFTHANSA CARGO",
+    "country": "DE",
+    "founded": "1977",
+    "hub_icao": [
+      "EDDF"
+    ],
+    "active": true,
+    "text_it": "Compagnia cargo del gruppo Lufthansa, con hub a Francoforte.",
+    "text_en": "Cargo airline of the Lufthansa group, with its hub in Frankfurt.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa_Cargo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa_Cargo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa_Cargo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa_Cargo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa_Cargo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa_Cargo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Lufthansa_Cargo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "CLX": {
+    "name": "Cargolux",
+    "iata": "CV",
+    "callsign_telephony": "CARGOLUX",
+    "country": "LU",
+    "founded": "1970-03-04",
+    "hub_icao": [
+      "ELLX"
+    ],
+    "active": true,
+    "text_it": "Compagnia cargo lussemburghese, con una flotta di Boeing 747.",
+    "text_en": "Luxembourg cargo airline operating a Boeing 747 fleet.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Cargolux",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Cargolux",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Cargolux",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Cargolux",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Cargolux",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Cargolux",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Cargolux",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "UPS": {
+    "name": "UPS Airlines",
+    "iata": "5X",
+    "callsign_telephony": "UPS",
+    "country": "US",
+    "founded": "1988-07-13",
+    "hub_icao": [
+      "VHHH",
+      "ZSPD",
+      "KDFW",
+      "KORD"
+    ],
+    "active": true,
+    "text_it": "Compagnia cargo di UPS, con hub a Louisville.",
+    "text_en": "Cargo airline of UPS, with its hub in Louisville.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/UPS_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/UPS_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/UPS_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/UPS_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/UPS_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/UPS_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/UPS_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "FDX": {
+    "name": "FedEx Express",
+    "iata": "FX",
+    "callsign_telephony": "FEDEX",
+    "country": "US",
+    "founded": "1971-06-18",
+    "hub_icao": [
+      "LFPG",
+      "OMDB",
+      "VHHH",
+      "RJAA"
+    ],
+    "active": true,
+    "text_it": "Compagnia cargo di FedEx, con hub a Memphis.",
+    "text_en": "Cargo airline of FedEx, with its hub in Memphis.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/FedEx_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/FedEx_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/FedEx_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/FedEx_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/FedEx_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/FedEx_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/FedEx_Express",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "BCS": {
+    "name": "European Air Transport Leipzig",
+    "iata": "QY",
+    "callsign_telephony": "POSTMAN",
+    "country": "DE",
+    "founded": "2005-11",
+    "hub_icao": [
+      "EBBR",
+      "EDDP"
+    ],
+    "active": true,
+    "text_it": "Compagnia cargo del gruppo DHL con base a Lipsia.",
+    "text_en": "Cargo airline of the DHL group based in Leipzig.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ETD": {
+    "name": "Etihad Airways",
+    "iata": "EY",
+    "callsign_telephony": "ETIHAD",
+    "country": "AE",
+    "founded": "2003-07-11",
+    "active": true,
+    "text_it": "Compagnia di bandiera degli Emirati Arabi, con hub ad Abu Dhabi.",
+    "text_en": "Flag carrier of the United Arab Emirates with its hub in Abu Dhabi.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Etihad_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Etihad_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Etihad_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Etihad_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Etihad_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Etihad_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "SVA": {
+    "name": "Saudia",
+    "iata": "SV",
+    "callsign_telephony": "SAUDIA",
+    "country": "SA",
+    "founded": "1945-09-27",
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia di bandiera saudita, con hub a Gedda.",
+    "text_en": "Saudi flag carrier with its hub in Jeddah.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Saudia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Saudia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Saudia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Saudia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Saudia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Saudia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Saudia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "MSR": {
+    "name": "EgyptAir",
+    "iata": "MS",
+    "callsign_telephony": "EGYPTAIR",
+    "country": "EG",
+    "founded": "1932-06-07",
+    "hub_icao": [
+      "HECA"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera egiziana, con hub al Cairo.",
+    "text_en": "Egyptian flag carrier with its hub in Cairo.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/EgyptAir",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/EgyptAir",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/EgyptAir",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/EgyptAir",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/EgyptAir",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/EgyptAir",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/EgyptAir",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/EgyptAir",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ETH": {
+    "name": "Ethiopian Airlines",
+    "iata": "ET",
+    "callsign_telephony": "ETHIOPIAN",
+    "country": "ET",
+    "founded": "1945-12-21",
+    "hub_icao": [
+      "HAAB"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera etiope, tra le maggiori d'Africa, con hub ad Addis Abeba.",
+    "text_en": "Ethiopian flag carrier, among Africa's largest, with its hub in Addis Ababa.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "RAM": {
+    "name": "Royal Air Maroc",
+    "iata": "AT",
+    "callsign_telephony": "ROYAL AIR MAROC",
+    "country": "MA",
+    "founded": "1953-07",
+    "hub_icao": [
+      "GMMN"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di bandiera marocchina, con hub a Casablanca.",
+    "text_en": "Moroccan flag carrier with its hub in Casablanca.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Royal_Air_Maroc",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Royal_Air_Maroc",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Royal_Air_Maroc",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Royal_Air_Maroc",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Royal_Air_Maroc",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Royal_Air_Maroc",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Royal_Air_Maroc",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Royal_Air_Maroc",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "SIA": {
+    "name": "Singapore Airlines",
+    "iata": "SQ",
+    "callsign_telephony": "SINGAPORE",
+    "country": "SG",
+    "founded": "1947-05-01",
+    "hub_icao": [
+      "WSSS"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera di Singapore, con hub a Changi.",
+    "text_en": "Flag carrier of Singapore with its hub at Changi.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "CPA": {
+    "name": "Cathay Pacific",
+    "iata": "CX",
+    "callsign_telephony": "CATHAY",
+    "country": "HK",
+    "founded": "1946-09-24",
+    "hub_icao": [
+      "VHHH"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di Hong Kong, con hub all'aeroporto internazionale di Hong Kong.",
+    "text_en": "Hong Kong airline with its hub at Hong Kong International Airport.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Cathay_Pacific",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Cathay_Pacific",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Cathay_Pacific",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Cathay_Pacific",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Cathay_Pacific",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Cathay_Pacific",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Cathay_Pacific",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Cathay_Pacific",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ANA": {
+    "name": "All Nippon Airways",
+    "iata": "NH",
+    "callsign_telephony": "ALL NIPPON",
+    "country": "JP",
+    "founded": "1952-12-27",
+    "hub_icao": [
+      "RJTT",
+      "RJAA"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Una delle due maggiori compagnie giapponesi, con hub a Tokyo.",
+    "text_en": "One of Japan's two largest airlines, with hubs in Tokyo.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/All_Nippon_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/All_Nippon_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/All_Nippon_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/All_Nippon_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/All_Nippon_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/All_Nippon_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/All_Nippon_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/All_Nippon_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "JAL": {
+    "name": "Japan Airlines",
+    "iata": "JL",
+    "callsign_telephony": "JAPAN AIR",
+    "country": "JP",
+    "founded": "1951-08-01",
+    "hub_icao": [
+      "RJTT",
+      "RJAA"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di bandiera giapponese, con hub a Tokyo.",
+    "text_en": "Japanese flag carrier with hubs in Tokyo.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Japan_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Japan_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Japan_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Japan_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Japan_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Japan_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Japan_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Japan_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "KAL": {
+    "name": "Korean Air",
+    "iata": "KE",
+    "callsign_telephony": "KOREAN AIR",
+    "country": "KR",
+    "founded": "1962-06",
+    "hub_icao": [
+      "RKSI"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia di bandiera sudcoreana, con hub a Seul Incheon.",
+    "text_en": "South Korean flag carrier with its hub at Seoul Incheon.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Korean_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Korean_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Korean_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Korean_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Korean_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Korean_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Korean_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Korean_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "QFA": {
+    "name": "Qantas",
+    "iata": "QF",
+    "callsign_telephony": "QANTAS",
+    "country": "AU",
+    "founded": "1920-11-16",
+    "hub_icao": [
+      "YSSY"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di bandiera australiana, tra le più antiche del mondo.",
+    "text_en": "Australian flag carrier, among the oldest in the world.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Qantas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Qantas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Qantas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Qantas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Qantas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Qantas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Qantas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Qantas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ANZ": {
+    "name": "Air New Zealand",
+    "iata": "NZ",
+    "callsign_telephony": "NEW ZEALAND",
+    "country": "NZ",
+    "founded": "1940-04-26",
+    "hub_icao": [
+      "NZAA"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera neozelandese, con hub ad Auckland.",
+    "text_en": "New Zealand flag carrier with its hub in Auckland.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_New_Zealand",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_New_Zealand",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_New_Zealand",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_New_Zealand",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_New_Zealand",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Air_New_Zealand",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Air_New_Zealand",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_New_Zealand",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AIC": {
+    "name": "Air India",
+    "iata": "AI",
+    "callsign_telephony": "AIRINDIA",
+    "country": "IN",
+    "founded": "1932-10-15",
+    "hub_icao": [
+      "VIDP"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera indiana, ora parte del gruppo Tata.",
+    "text_en": "Indian flag carrier, now part of the Tata group.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_India",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_India",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_India",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_India",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_India",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Air_India",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Air_India",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_India",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "IGO": {
+    "name": "IndiGo",
+    "iata": "6E",
+    "callsign_telephony": "IFLY",
+    "country": "IN",
+    "founded": "2005",
+    "hub_icao": [
+      "VIDP"
+    ],
+    "active": true,
+    "text_it": "La maggiore compagnia low cost indiana, con base a Delhi.",
+    "text_en": "India's largest low-cost airline, based in Delhi.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/IndiGo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/IndiGo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/IndiGo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/IndiGo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/IndiGo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/IndiGo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/IndiGo",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "CCA": {
+    "name": "Air China",
+    "iata": "CA",
+    "callsign_telephony": "AIR CHINA",
+    "country": "CN",
+    "founded": "1988-07-01",
+    "hub_icao": [
+      "ZBAA"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera cinese, con hub a Pechino.",
+    "text_en": "Chinese flag carrier with its hub in Beijing.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Air_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Air_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_China",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "CES": {
+    "name": "China Eastern Airlines",
+    "iata": "MU",
+    "callsign_telephony": "CHINA EASTERN",
+    "country": "CN",
+    "founded": "1988-06-25",
+    "hub_icao": [
+      "ZSPD"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia cinese con hub a Shanghai.",
+    "text_en": "Chinese airline with its hub in Shanghai.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/China_Eastern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/China_Eastern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/China_Eastern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/China_Eastern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/China_Eastern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/China_Eastern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/China_Eastern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/China_Eastern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "CSN": {
+    "name": "China Southern Airlines",
+    "iata": "CZ",
+    "country": "CN",
+    "founded": "1988-07-01",
+    "hub_icao": [
+      "ZBAA",
+      "ZGGG"
+    ],
+    "active": true,
+    "text_it": "Compagnia cinese con hub a Guangzhou, tra le maggiori del mondo per flotta.",
+    "text_en": "Chinese airline with its hub in Guangzhou, among the world's largest by fleet.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/China_Southern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/China_Southern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/China_Southern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/China_Southern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/China_Southern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/China_Southern_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AAL": {
+    "name": "American Airlines",
+    "iata": "AA",
+    "callsign_telephony": "AMERICAN",
+    "country": "US",
+    "founded": "1930",
+    "hub_icao": [
+      "KDFW",
+      "KCLT",
+      "KORD"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia statunitense tra le maggiori al mondo, con hub a Dallas e Charlotte.",
+    "text_en": "US airline among the world's largest, with hubs in Dallas and Charlotte.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/American_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/American_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/American_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/American_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/American_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/American_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/American_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/American_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "UAL": {
+    "name": "United Airlines",
+    "iata": "UA",
+    "callsign_telephony": "UNITED",
+    "country": "US",
+    "founded": "1931-03-28",
+    "hub_icao": [
+      "KORD",
+      "KDEN",
+      "KEWR"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia statunitense con hub a Chicago, Denver e Newark.",
+    "text_en": "US airline with hubs in Chicago, Denver and Newark.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/United_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/United_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/United_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/United_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/United_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/United_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/United_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/United_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ACA": {
+    "name": "Air Canada",
+    "iata": "AC",
+    "callsign_telephony": "AIR CANADA",
+    "country": "CA",
+    "founded": "1937-04-10",
+    "hub_icao": [
+      "CYYZ",
+      "CYUL",
+      "CYVR"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera canadese, con hub a Toronto, Montréal e Vancouver.",
+    "text_en": "Canadian flag carrier with hubs in Toronto, Montréal and Vancouver.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Air_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Air_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_Canada",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "WJA": {
+    "name": "WestJet",
+    "iata": "WS",
+    "callsign_telephony": "WESTJET",
+    "country": "CA",
+    "founded": "1994-06-27",
+    "hub_icao": [
+      "CYYZ",
+      "CYVR",
+      "CYYC"
+    ],
+    "active": true,
+    "text_it": "Compagnia canadese con hub a Calgary e Toronto.",
+    "text_en": "Canadian airline with hubs in Calgary and Toronto.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/WestJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/WestJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/WestJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/WestJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/WestJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/WestJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/WestJet",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "SWA": {
+    "name": "Southwest Airlines",
+    "iata": "WN",
+    "callsign_telephony": "SOUTHWEST",
+    "country": "US",
+    "founded": "1967-03-09",
+    "active": true,
+    "text_it": "Compagnia statunitense low cost che usa solo Boeing 737.",
+    "text_en": "US low-cost airline that flies only Boeing 737s.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Southwest_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Southwest_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Southwest_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Southwest_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Southwest_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Southwest_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "JBU": {
+    "name": "JetBlue",
+    "iata": "B6",
+    "callsign_telephony": "JETBLUE",
+    "country": "US",
+    "founded": "1998-08",
+    "active": true,
+    "text_it": "Compagnia statunitense con base a New York JFK.",
+    "text_en": "US airline based at New York JFK.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/JetBlue",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/JetBlue",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/JetBlue",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/JetBlue",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/JetBlue",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/JetBlue",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ELY": {
+    "name": "El Al",
+    "iata": "LY",
+    "callsign_telephony": "ELAL",
+    "country": "IL",
+    "founded": "1948",
+    "hub_icao": [
+      "LLBG"
+    ],
+    "active": true,
+    "text_it": "Compagnia di bandiera israeliana, con base a Tel Aviv.",
+    "text_en": "Israeli flag carrier based in Tel Aviv.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/El_Al",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/El_Al",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/El_Al",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/El_Al",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/El_Al",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/El_Al",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/El_Al",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "MEA": {
+    "name": "Middle East Airlines",
+    "iata": "ME",
+    "callsign_telephony": "CEDAR JET",
+    "country": "LB",
+    "founded": "1945-05-31",
+    "hub_icao": [
+      "OLBA"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia di bandiera libanese, con base a Beirut.",
+    "text_en": "Lebanese flag carrier based in Beirut.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Middle_East_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Middle_East_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Middle_East_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Middle_East_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Middle_East_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Middle_East_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Middle_East_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Middle_East_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "RJA": {
+    "name": "Royal Jordanian",
+    "iata": "RJ",
+    "callsign_telephony": "JORDANIAN",
+    "country": "JO",
+    "founded": "1963-12-09",
+    "hub_icao": [
+      "OJAI"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di bandiera giordana, con hub ad Amman.",
+    "text_en": "Jordanian flag carrier with its hub in Amman.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Royal_Jordanian",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Royal_Jordanian",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Royal_Jordanian",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Royal_Jordanian",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Royal_Jordanian",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Royal_Jordanian",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Royal_Jordanian",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Royal_Jordanian",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "GFA": {
+    "name": "Gulf Air",
+    "iata": "GF",
+    "callsign_telephony": "GULF AIR",
+    "country": "BH",
+    "founded": "1974-01-10",
+    "active": true,
+    "text_it": "Compagnia di bandiera del Bahrein.",
+    "text_en": "Flag carrier of Bahrain.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Gulf_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Gulf_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Gulf_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Gulf_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Gulf_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Gulf_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "KAC": {
+    "name": "Kuwait Airways",
+    "iata": "KU",
+    "callsign_telephony": "KUWAITI",
+    "country": "KW",
+    "founded": "1953",
+    "active": true,
+    "text_it": "Compagnia di bandiera del Kuwait.",
+    "text_en": "Flag carrier of Kuwait.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Kuwait_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Kuwait_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Kuwait_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Kuwait_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Kuwait_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Kuwait_Airways",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ABY": {
+    "name": "Air Arabia",
+    "iata": "G9",
+    "callsign_telephony": "ARABIA",
+    "country": "AE",
+    "founded": "2003-02-03",
+    "active": true,
+    "text_it": "Compagnia low cost degli Emirati con base a Sharjah.",
+    "text_en": "Low-cost airline of the Emirates based in Sharjah.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_Arabia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_Arabia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_Arabia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_Arabia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_Arabia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_Arabia",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "FDB": {
+    "name": "Flydubai",
+    "iata": "FZ",
+    "callsign_telephony": "SKYDUBAI",
+    "country": "AE",
+    "founded": "2008-03-19",
+    "hub_icao": [
+      "OMDB"
+    ],
+    "active": true,
+    "text_it": "Compagnia low cost di Dubai.",
+    "text_en": "Dubai-based low-cost airline.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Flydubai",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Flydubai",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Flydubai",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Flydubai",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Flydubai",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Flydubai",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Flydubai",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "OMA": {
+    "name": "Oman Air",
+    "iata": "WY",
+    "callsign_telephony": "OMAN AIR",
+    "country": "OM",
+    "founded": "1949",
+    "hub_icao": [
+      "OOMS"
+    ],
+    "alliance": "Oneworld",
+    "active": true,
+    "text_it": "Compagnia di bandiera dell'Oman, con hub a Mascate.",
+    "text_en": "Flag carrier of Oman with its hub in Muscat.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Oman_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Oman_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Oman_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Oman_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Oman_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Oman_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Oman_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Oman_Air",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "TAR": {
+    "name": "Tunisair",
+    "iata": "TU",
+    "callsign_telephony": "TUNAIR",
+    "country": "TN",
+    "founded": "1948",
+    "active": true,
+    "text_it": "Compagnia di bandiera tunisina.",
+    "text_en": "Flag carrier of Tunisia.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Tunisair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Tunisair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Tunisair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Tunisair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Tunisair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Tunisair",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "DAH": {
+    "name": "Air Algérie",
+    "iata": "AH",
+    "callsign_telephony": "AIR ALGERIE",
+    "country": "DZ",
+    "founded": "1947-03-15",
+    "active": true,
+    "text_it": "Compagnia di bandiera algerina, con hub ad Algeri.",
+    "text_en": "Algerian flag carrier with its hub in Algiers.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Air_Algérie",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Air_Algérie",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Air_Algérie",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Air_Algérie",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Air_Algérie",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Air_Algérie",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AVA": {
+    "name": "Avianca",
+    "iata": "AV",
+    "callsign_telephony": "AVIANCA",
+    "country": "CO",
+    "founded": "1919-12-05",
+    "hub_icao": [
+      "SKBO"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera colombiana, con hub a Bogotà.",
+    "text_en": "Colombian flag carrier with its hub in Bogotá.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Avianca",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Avianca",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Avianca",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Avianca",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Avianca",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Avianca",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Avianca",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Avianca",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "CMP": {
+    "name": "Copa Airlines",
+    "iata": "CM",
+    "callsign_telephony": "COPA",
+    "country": "PA",
+    "founded": "1944-06-21",
+    "hub_icao": [
+      "MPTO"
+    ],
+    "alliance": "Star Alliance",
+    "active": true,
+    "text_it": "Compagnia di bandiera panamense, con hub a Panama City.",
+    "text_en": "Panamanian flag carrier with its hub in Panama City.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Copa_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Copa_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Copa_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Copa_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Copa_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Copa_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Copa_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Copa_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "GLO": {
+    "name": "Gol Linhas Aéreas",
+    "iata": "G3",
+    "callsign_telephony": "GOL",
+    "country": "BR",
+    "founded": "2000",
+    "active": true,
+    "text_it": "Compagnia brasiliana low cost.",
+    "text_en": "Brazilian low-cost airline.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Gol_Linhas_Aéreas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Gol_Linhas_Aéreas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Gol_Linhas_Aéreas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Gol_Linhas_Aéreas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Gol_Linhas_Aéreas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Gol_Linhas_Aéreas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AZU": {
+    "name": "Azul Brazilian Airlines",
+    "iata": "AD",
+    "callsign_telephony": "AZUL",
+    "country": "BR",
+    "founded": "2008-05-05",
+    "active": true,
+    "text_it": "Compagnia brasiliana con una flotta mista di jet e turboelica.",
+    "text_en": "Brazilian airline with a mixed fleet of jets and turboprops.",
+    "approx": [],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Azul_Brazilian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Azul_Brazilian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Azul_Brazilian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Azul_Brazilian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Azul_Brazilian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Azul_Brazilian_Airlines",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "ARG": {
+    "name": "Aerolíneas Argentinas",
+    "iata": "AR",
+    "callsign_telephony": "ARGENTINA",
+    "country": "AR",
+    "founded": "1949-05-14",
+    "hub_icao": [
+      "SAEZ"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia di bandiera argentina, con base a Buenos Aires.",
+    "text_en": "Argentine flag carrier based in Buenos Aires.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Aerolíneas_Argentinas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Aerolíneas_Argentinas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Aerolíneas_Argentinas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Aerolíneas_Argentinas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Aerolíneas_Argentinas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Aerolíneas_Argentinas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Aerolíneas_Argentinas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Aerolíneas_Argentinas",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  },
+  "AMX": {
+    "name": "Aeroméxico",
+    "iata": "AM",
+    "callsign_telephony": "AEROMEXICO",
+    "country": "MX",
+    "founded": "1934-09-14",
+    "hub_icao": [
+      "MMMX"
+    ],
+    "alliance": "SkyTeam",
+    "active": true,
+    "text_it": "Compagnia di bandiera messicana, con hub a Città del Messico.",
+    "text_en": "Mexican flag carrier with its hub in Mexico City.",
+    "approx": [
+      "hub_icao"
+    ],
+    "sources": [
+      {
+        "field": "name",
+        "url": "https://en.wikipedia.org/wiki/Aeroméxico",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "iata",
+        "url": "https://en.wikipedia.org/wiki/Aeroméxico",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "callsign_telephony",
+        "url": "https://en.wikipedia.org/wiki/Aeroméxico",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "country",
+        "url": "https://en.wikipedia.org/wiki/Aeroméxico",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "founded",
+        "url": "https://en.wikipedia.org/wiki/Aeroméxico",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "hub_icao",
+        "url": "https://en.wikipedia.org/wiki/Aeroméxico",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "alliance",
+        "url": "https://en.wikipedia.org/wiki/Aeroméxico",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "field": "active",
+        "url": "https://en.wikipedia.org/wiki/Aeroméxico",
+        "date": "2026-12-08",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  }
+}

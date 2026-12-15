@@ -1,0 +1,63 @@
+<UserControl x:Class="SDRCrew.Desktop.Controls.MemoriesCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             x:Name="Root">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <Border Style="{StaticResource Card}" Padding="0">
+      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+        <Expander.Header>
+            <TextBlock Text="{x:Static res:Strings.Common_MemoriesSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+        </Expander.Header>
+        <StackPanel Margin="16,0,16,16">
+            <DockPanel Margin="0,0,0,10">
+                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="{x:Static res:Strings.Common_MemoriesAdd}"
+                        ToolTip="{x:Static res:Strings.Common_MemoriesAddTooltip}" Padding="10,4" Margin="8,0,0,0" Click="AddButton_Click" />
+                <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
+                         ui:ControlHelper.PlaceholderText="{x:Static res:Strings.Common_MemoriesSearchPlaceholder}" />
+            </DockPanel>
+
+            <ItemsControl ItemsSource="{Binding RowsView}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource PanelAltBrush}" CornerRadius="6" Padding="8,6" Margin="0,0,0,6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Right" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource OrangeBrush}" BorderThickness="1"
+                                                CornerRadius="4" Padding="5,0" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                Visibility="{Binding IsDigital, Converter={StaticResource B2V}}">
+                                            <TextBlock Text="DIG" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource OrangeBrush}" />
+                                        </Border>
+                                        <TextBox Text="{Binding Name, UpdateSourceTrigger=LostFocus}" Background="Transparent" BorderThickness="0"
+                                                 Padding="0" FontWeight="SemiBold" FontSize="13" />
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding Detail}" Style="{StaticResource SmallMutedText}" FontSize="11" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource IconButton}" Content="▶" FontSize="12" Padding="8,4"
+                                        ToolTip="{x:Static res:Strings.Common_MemoriesRecallTooltip}" Command="{Binding RecallCommand}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="{x:Static res:Strings.Common_MemoriesEmptyHint}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap"
+                       Visibility="{Binding IsEmpty, Converter={StaticResource B2V}}" />
+        </StackPanel>
+      </Expander>
+    </Border>
+</UserControl>

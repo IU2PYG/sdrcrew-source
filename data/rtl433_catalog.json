@@ -1,0 +1,7155 @@
+[
+  {
+    "model": "AOK-5056",
+    "displayName": "AOK 5056",
+    "manufacturer": "AOK",
+    "category": "temp-humidity",
+    "description": "AOK Weather Station rebrand Holman Industries iWeather WS5029, Conrad AOK-5056, Optex 990018",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità",
+      "Stato batteria",
+      "Pioggia",
+      "Vento (media)",
+      "Direzione vento",
+      "Indice UV",
+      "Luminosità",
+      "Contatore"
+    ]
+  },
+  {
+    "model": "AVE",
+    "displayName": "AVE",
+    "manufacturer": "AVE",
+    "category": "tpms",
+    "description": "AVE TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Stato batteria",
+      "Battery pct",
+      "Mode",
+      "Pressione",
+      "Temperatura",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Abarth-124Spider",
+    "displayName": "Abarth 124Spider",
+    "manufacturer": "Abarth",
+    "category": "tpms",
+    "description": "Abarth 124 Spider and Shenzhen EGQ Q85 TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura",
+      "Stato",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Acurite-00275rm",
+    "displayName": "Acurite 00275rm",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "Acurite 00275rm,00276rm Temp/Humidity with optional probe",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Water",
+      "Temperatura 1",
+      "Umidità 1"
+    ]
+  },
+  {
+    "model": "Acurite-00276rm",
+    "displayName": "Acurite 00276rm",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "Acurite 00275rm,00276rm Temp/Humidity with optional probe",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Water",
+      "Temperatura 1",
+      "Umidità 1"
+    ]
+  },
+  {
+    "model": "Acurite-01185M",
+    "displayName": "Acurite 01185M",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "Acurite Grill/Meat Thermometer 01185M",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperature 1 f",
+      "Temperature 2 f"
+    ]
+  },
+  {
+    "model": "Acurite-3n1",
+    "displayName": "Acurite 3n1",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "AcuRite 3-in-1: sensore esterno con anemometro, temperatura e umidità (famiglia di protocollo 592TXR, condivisa con il 5-in-1).",
+    "descriptionEn": "AcuRite 3-in-1: outdoor sensor with anemometer, temperature and humidity (592TXR protocol family, shared with the 5-in-1).",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Acurite-515",
+    "displayName": "Acurite 515",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "AcuRite 00515M: termometro wireless con sonda per frigorifero/congelatore (famiglia di protocollo 592TXR).",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Acurite-590TX",
+    "displayName": "Acurite 590TX",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "Acurite 590TX Temperature with optional Humidity",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Acurite-5n1",
+    "displayName": "Acurite 5n1",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "AcuRite 5-in-1 (es. 06004M \"Iris\"): sensore esterno all-in-one con vento, pioggia, temperatura e umidità - uno dei sensori AcuRite più diffusi.",
+    "descriptionEn": "AcuRite 5-in-1 (e.g. 06004M \"Iris\"): all-in-one outdoor sensor with wind, rain, temperature and humidity - one of the most widespread AcuRite sensors.",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Acurite-6045M",
+    "displayName": "Acurite 6045M",
+    "manufacturer": "Acurite",
+    "category": "generic",
+    "description": "AcuRite 06045M: sensore per il rilevamento di fulmini, distanza e intensità (famiglia di protocollo 592TXR).",
+    "descriptionEn": "AcuRite 06045M: lightning detection sensor with distance and intensity (592TXR protocol family).",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Acurite-606TX",
+    "displayName": "Acurite 606TX",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "Acurite 606TX / Technoline TX960 Temperature Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Acurite-609TXC",
+    "displayName": "Acurite 609TXC",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "Acurite 609TXC Temperature and Humidity Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Stato"
+    ]
+  },
+  {
+    "model": "Acurite-985",
+    "displayName": "Acurite 985",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "Acurite/Chaney 985 Refrigerator / Freezer Thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Stato"
+    ]
+  },
+  {
+    "model": "Acurite-986",
+    "displayName": "Acurite 986",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "Acurite 986 Refrigerator / Freezer Thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Stato"
+    ]
+  },
+  {
+    "model": "Acurite-Atlas",
+    "displayName": "Acurite Atlas",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "AcuRite Atlas: sensore esterno top di gamma AcuRite con vento, pioggia, temperatura, umidità e luce/UV (famiglia di protocollo 592TXR).",
+    "descriptionEn": "AcuRite Atlas: top-of-the-range AcuRite outdoor sensor with wind, rain, temperature, humidity and light/UV (592TXR protocol family).",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Acurite-Leak",
+    "displayName": "Acurite Leak",
+    "manufacturer": "Acurite",
+    "category": "leak",
+    "description": "AcuRite (es. 00119W/01199): rilevatore wireless di perdite d'acqua (famiglia di protocollo 592TXR).",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Acurite-Optimus",
+    "displayName": "Acurite Optimus",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "AcuRite Optimus: sensore esterno AcuRite con temperatura, umidità (e a seconda del modello pioggia/vento), della stessa famiglia dei display AcuRite serie Atlas/Iris.",
+    "descriptionEn": "AcuRite Optimus: AcuRite outdoor sensor with temperature, humidity (and rain/wind depending on the model), in the same family as the AcuRite Atlas/Iris series displays.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Acurite-Rain",
+    "displayName": "Acurite Rain",
+    "manufacturer": "Acurite",
+    "category": "rain",
+    "description": "Acurite 896 Rain Gauge",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Acurite-Rain899",
+    "displayName": "Acurite Rain899",
+    "manufacturer": "Acurite",
+    "category": "rain",
+    "description": "AcuRite 00899: pluviometro wireless (famiglia di protocollo 592TXR).",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Acurite-Tower",
+    "displayName": "Acurite Tower",
+    "manufacturer": "Acurite",
+    "category": "temp-humidity",
+    "description": "AcuRite Tower Sensor (es. 00592TXR/06002RM): sensore remoto base per temperatura e umidità, si abbina ai display AcuRite - uno dei primi modelli AcuRite supportati da rtl_433 (2015).",
+    "descriptionEn": "AcuRite Tower Sensor (e.g. 00592TXR/06002RM): basic remote temperature and humidity sensor that pairs with AcuRite displays - one of the first AcuRite models supported by rtl_433 (2015).",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Airpuxem-TYH11EU6ZQ",
+    "displayName": "Airpuxem TYH11EU6ZQ",
+    "manufacturer": "Airpuxem",
+    "category": "tpms",
+    "description": "Airpuxem TPMS TYH11_EU6_ZQ",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Position",
+      "Flags",
+      "Pressione",
+      "Temperatura",
+      "Tensione batteria",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Akhan-100F14",
+    "displayName": "Akhan 100F14",
+    "manufacturer": "Akhan",
+    "category": "remote",
+    "description": "Akhan 100F14 remote keyless entry",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Data"
+    ]
+  },
+  {
+    "model": "Alecto-WS1200v1",
+    "displayName": "Alecto WS1200v1",
+    "manufacturer": "Alecto",
+    "category": "temp-humidity",
+    "description": "Alecto WS-1200: stazione meteo wireless (temperatura, umidità), decodificata con lo stesso protocollo Fine Offset per compatibilità (v1 = prima revisione firmware).",
+    "descriptionEn": "Alecto WS-1200: wireless weather station (temperature, humidity), decoded with the same Fine Offset protocol for compatibility (v1 = first firmware revision).",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Alecto-WS1200v2",
+    "displayName": "Alecto WS1200v2",
+    "manufacturer": "Alecto",
+    "category": "temp-humidity",
+    "description": "Alecto WS-1200: stazione meteo wireless (temperatura, umidità), decodificata con lo stesso protocollo Fine Offset per compatibilità (v2 = seconda revisione firmware).",
+    "descriptionEn": "Alecto WS-1200: wireless weather station (temperature, humidity), decoded with the same Fine Offset protocol for compatibility (v2 = second firmware revision).",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "AlectoV1-Rain",
+    "displayName": "AlectoV1 Rain",
+    "manufacturer": "AlectoV1",
+    "category": "temp-humidity",
+    "description": "AlectoV1 Weather Sensor (Alecto WS3500 WS4500 Ventus W155/W044 Oregon)",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento"
+    ]
+  },
+  {
+    "model": "AlectoV1-Temperature",
+    "displayName": "AlectoV1 Temperature",
+    "manufacturer": "AlectoV1",
+    "category": "temp-humidity",
+    "description": "AlectoV1 Weather Sensor (Alecto WS3500 WS4500 Ventus W155/W044 Oregon)",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento"
+    ]
+  },
+  {
+    "model": "AlectoV1-Wind",
+    "displayName": "AlectoV1 Wind",
+    "manufacturer": "AlectoV1",
+    "category": "temp-humidity",
+    "description": "AlectoV1 Weather Sensor (Alecto WS3500 WS4500 Ventus W155/W044 Oregon)",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento"
+    ]
+  },
+  {
+    "model": "Alps-FWB1U545",
+    "displayName": "Alps FWB1U545",
+    "manufacturer": "Alps",
+    "category": "remote",
+    "description": "Alps FWB1U545 Car Remote",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Button code",
+      "Button str",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Altronics-X7064",
+    "displayName": "Altronics X7064",
+    "manufacturer": "Altronics",
+    "category": "temp-humidity",
+    "description": "Emax W6, rebrand Altronics x7063/4/x7064A, Optex 990040/50/51, Orium 13093/13123, Infactory FWS-1200, Newentor Q9, Otio 810025, Protmex PT3390A, Jula Marquant 014331/32, TechniSat IMETEO X6 76-4924-00, Weather Station or temperature/humidity sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Direzione vento",
+      "Indice UV",
+      "Luminosità",
+      "Pairing"
+    ]
+  },
+  {
+    "model": "Altronics-X7064A",
+    "displayName": "Altronics X7064A",
+    "manufacturer": "Altronics",
+    "category": "temp-humidity",
+    "description": "Emax W6, rebrand Altronics x7063/4/x7064A, Optex 990040/50/51, Orium 13093/13123, Infactory FWS-1200, Newentor Q9, Otio 810025, Protmex PT3390A, Jula Marquant 014331/32, TechniSat IMETEO X6 76-4924-00, Weather Station or temperature/humidity sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Direzione vento",
+      "Indice UV",
+      "Luminosità",
+      "Pairing"
+    ]
+  },
+  {
+    "model": "AmbientWeather-TX8300",
+    "displayName": "AmbientWeather TX8300",
+    "manufacturer": "AmbientWeather",
+    "category": "temp-humidity",
+    "description": "Ambient Weather TX-8300 Temperature/Humidity Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Battery",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "AmbientWeather-WH31B",
+    "displayName": "AmbientWeather WH31B",
+    "manufacturer": "AmbientWeather",
+    "category": "temp-humidity",
+    "description": "Ambient Weather WH31E Thermo-Hygrometer Sensor, EcoWitt WH40/WN20 rain gauge, WS68 weather station",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Battery pct",
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Indice UV",
+      "Luminosità",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento",
+      "Data",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "AmbientWeather-WH31E",
+    "displayName": "AmbientWeather WH31E",
+    "manufacturer": "AmbientWeather",
+    "category": "temp-humidity",
+    "description": "Ambient Weather WH31E Thermo-Hygrometer Sensor, EcoWitt WH40/WN20 rain gauge, WS68 weather station",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Battery pct",
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Indice UV",
+      "Luminosità",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento",
+      "Data",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "Ambientweather-F007TH",
+    "displayName": "Ambientweather F007TH",
+    "manufacturer": "Ambientweather",
+    "category": "temp-humidity",
+    "description": "Ambient Weather F007TH, TFA 30.3208.02, SwitchDocLabs F016TH temperature sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "ApatorMetra-EITN30",
+    "displayName": "ApatorMetra EITN30",
+    "manufacturer": "ApatorMetra",
+    "category": "generic",
+    "description": "Apator Metra E-ITN 30 heat cost allocator",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Len",
+      "Current heating",
+      "Last yr heating",
+      "Date"
+    ]
+  },
+  {
+    "model": "ApatorMetra-ERM30",
+    "displayName": "ApatorMetra ERM30",
+    "manufacturer": "ApatorMetra",
+    "category": "water",
+    "description": "Apator Metra E-RM 30 water meter",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Len",
+      "Volume m3",
+      "Date"
+    ]
+  },
+  {
+    "model": "AradMsMeter-Dialog3G",
+    "displayName": "AradMsMeter Dialog3G",
+    "manufacturer": "AradMsMeter",
+    "category": "water",
+    "description": "Arad/Master Meter Dialog3G water utility meter",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Uid",
+      "Leaking",
+      "Flags1",
+      "Gear",
+      "Volume",
+      "Unità",
+      "Flags2",
+      "Corrections"
+    ]
+  },
+  {
+    "model": "Archos-TBH",
+    "displayName": "Archos TBH",
+    "manufacturer": "Archos",
+    "category": "temp-humidity",
+    "description": "TBH weather sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Power idx",
+      "Power max",
+      "Timestamp"
+    ]
+  },
+  {
+    "model": "Arexx-ML",
+    "displayName": "Arexx ML",
+    "manufacturer": "Arexx",
+    "category": "generic",
+    "description": "Arexx Multilogger IP-HA90, IP-TH78EXT, TSN-70E",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Temperatura",
+      "Temperature alert",
+      "Umidità",
+      "Sensor raw"
+    ]
+  },
+  {
+    "model": "Astrostart-2000",
+    "displayName": "Astrostart 2000",
+    "manufacturer": "Astrostart",
+    "category": "remote",
+    "description": "Astrostart 2000 Car Remote (-f 372.4M)",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Button code",
+      "Button str"
+    ]
+  },
+  {
+    "model": "Atech-WS308",
+    "displayName": "Atech WS308",
+    "manufacturer": "Atech",
+    "category": "temp-humidity",
+    "description": "Atech-WS308 temperature sensor",
+    "modulation": "OOK (ampiezza) - Return-to-Zero",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Audi-PressureAlert",
+    "displayName": "Audi PressureAlert",
+    "manufacturer": "Audi",
+    "category": "tpms",
+    "description": "BMW Gen4-Gen5 TPMS and Audi TPMS Pressure Alert, multi-brand HUF/Beru, Continental, Schrader/Sensata, Audi",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Alert",
+      "Stato batteria",
+      "Pressione",
+      "Flags1",
+      "Flags2",
+      "Flags3",
+      "Msg"
+    ]
+  },
+  {
+    "model": "Audiovox-PROOE3B",
+    "displayName": "Audiovox PROOE3B",
+    "manufacturer": "Audiovox",
+    "category": "remote",
+    "description": "Audiovox PRO-OE3B Car Remote (-f 303.4M)",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Button str"
+    ]
+  },
+  {
+    "model": "Auriol-4LD5661",
+    "displayName": "Auriol 4LD5661",
+    "manufacturer": "Auriol",
+    "category": "temp-humidity",
+    "description": "Auriol 4-LD5661/4-LD5972/4-LD6313, Sempre 4-AH0423-4 temperature/rain sensors",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Pioggia",
+      "Rain"
+    ]
+  },
+  {
+    "model": "Auriol-AFT77B2",
+    "displayName": "Auriol AFT77B2",
+    "manufacturer": "Auriol",
+    "category": "temp-humidity",
+    "description": "Auriol AFT 77 B2 temperature sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Auriol-AFW2A1",
+    "displayName": "Auriol AFW2A1",
+    "manufacturer": "Auriol",
+    "category": "temp-humidity",
+    "description": "Auriol AFW2A1 temperature/humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Auriol-AHFL",
+    "displayName": "Auriol AHFL",
+    "manufacturer": "Auriol",
+    "category": "temp-humidity",
+    "description": "Auriol AHFL temperature/humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Auriol-HG02832",
+    "displayName": "Auriol HG02832",
+    "manufacturer": "Auriol",
+    "category": "temp-humidity",
+    "description": "Auriol HG02832, HG05124A-DCF, Rubicson 48957 temperature/humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "Auriol-HG04641A",
+    "displayName": "Auriol HG04641A",
+    "manufacturer": "Auriol",
+    "category": "temp-humidity",
+    "description": "Auriol HG04641A temperature station",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "BM5-v2",
+    "displayName": "BM5 v2",
+    "manufacturer": "BM5",
+    "category": "generic",
+    "description": "bm5-v2 12V Battery Monitor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Health pct",
+      "Cranking error",
+      "Charge pct",
+      "Charging error",
+      "Temperatura",
+      "Tensione batteria",
+      "Starting v"
+    ]
+  },
+  {
+    "model": "BMW-GEN2",
+    "displayName": "BMW GEN2",
+    "manufacturer": "BMW",
+    "category": "tpms",
+    "description": "BMW Gen2 and Gen3 TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Uid",
+      "Stato batteria",
+      "Pressione",
+      "Flags1",
+      "Flags2",
+      "Flags3",
+      "Msg"
+    ]
+  },
+  {
+    "model": "BMW-GEN3",
+    "displayName": "BMW GEN3",
+    "manufacturer": "BMW",
+    "category": "tpms",
+    "description": "BMW Gen2 and Gen3 TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Uid",
+      "Stato batteria",
+      "Pressione",
+      "Flags1",
+      "Flags2",
+      "Flags3",
+      "Msg"
+    ]
+  },
+  {
+    "model": "BMW-GEN5",
+    "displayName": "BMW GEN5",
+    "manufacturer": "BMW",
+    "category": "tpms",
+    "description": "BMW Gen4-Gen5 TPMS and Audi TPMS Pressure Alert, multi-brand HUF/Beru, Continental, Schrader/Sensata, Audi",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Alert",
+      "Stato batteria",
+      "Pressione",
+      "Flags1",
+      "Flags2",
+      "Flags3",
+      "Msg"
+    ]
+  },
+  {
+    "model": "Badger-ORION",
+    "displayName": "Badger ORION",
+    "manufacturer": "Badger",
+    "category": "water",
+    "description": "Badger ORION water meter, 100kbps (-f 916.45M -s 1200k)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Flags 1",
+      "Volume gal",
+      "Flags 2"
+    ]
+  },
+  {
+    "model": "Baldr-E0666TH",
+    "displayName": "Baldr E0666TH",
+    "manufacturer": "Baldr",
+    "category": "temp-humidity",
+    "description": "Baldr E0666TH Thermo-Hygrometer",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Startup"
+    ]
+  },
+  {
+    "model": "Baldr-HCS528ARF",
+    "displayName": "Baldr HCS528ARF",
+    "manufacturer": "Baldr",
+    "category": "temp-humidity",
+    "description": "Baldr HCS528ARF Pool Thermometer sensor",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Baldr-Rain",
+    "displayName": "Baldr Rain",
+    "manufacturer": "Baldr",
+    "category": "rain",
+    "description": "Baldr / RainPoint rain gauge.",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Flags",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Basics-Meat",
+    "displayName": "Basics Meat",
+    "manufacturer": "Basics",
+    "category": "temp-humidity",
+    "description": "Amazon Basics Meat Thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Biltema-Rain",
+    "displayName": "Biltema Rain",
+    "manufacturer": "Biltema",
+    "category": "rain",
+    "description": "Biltema rain gauge",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Transmit",
+      "Temperatura",
+      "Intensità pioggia",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "Blueline-PowerCost",
+    "displayName": "Blueline PowerCost",
+    "manufacturer": "Blueline",
+    "category": "energy",
+    "description": "BlueLine Innovations Power Cost Monitor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Flags",
+      "Gap",
+      "Impulses",
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Blyss-DC5ukwh",
+    "displayName": "Blyss DC5ukwh",
+    "manufacturer": "Blyss",
+    "category": "generic",
+    "description": "Blyss DC5-UK-WH",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Brennenstuhl-RCS2044",
+    "displayName": "Brennenstuhl RCS2044",
+    "manufacturer": "Brennenstuhl",
+    "category": "remote",
+    "description": "Brennenstuhl RCS 2044",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Key",
+      "Stato"
+    ]
+  },
+  {
+    "model": "Bresser-3CH",
+    "displayName": "Bresser 3CH",
+    "manufacturer": "Bresser",
+    "category": "temp-humidity",
+    "description": "Bresser Thermo-/Hygro-Sensor 3CH",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Bresser-5in1",
+    "displayName": "Bresser 5in1",
+    "manufacturer": "Bresser",
+    "category": "temp-humidity",
+    "description": "Bresser Weather Center 5-in-1",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Bresser-6in1",
+    "displayName": "Bresser 6in1",
+    "manufacturer": "Bresser",
+    "category": "temp-humidity",
+    "description": "Bresser Weather Center 6-in-1, 7-in-1 indoor, soil, new 5-in-1, 3-in-1 wind gauge, Froggit WH6000, Ventus C8488A",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Sensor type",
+      "Umidità terreno",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pioggia",
+      "Indice UV",
+      "Startup",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Bresser-7in1",
+    "displayName": "Bresser 7in1",
+    "manufacturer": "Bresser",
+    "category": "temp-humidity",
+    "description": "Bresser Weather Center 7-in-1, Air Quality PM2.5/PM10 7009970, CO2 7009977, HCHO/VOC 7009978 sensors",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Startup",
+      "Temperatura",
+      "Umidità",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pioggia",
+      "Light klx",
+      "Luminosità",
+      "Indice UV",
+      "Temperatura 1",
+      "PM2.5",
+      "Pm10 0 ug m3",
+      "Stato batteria",
+      "Co2 ppm",
+      "Hcho ppb",
+      "Voc level"
+    ]
+  },
+  {
+    "model": "Bresser-CO2",
+    "displayName": "Bresser CO2",
+    "manufacturer": "Bresser",
+    "category": "temp-humidity",
+    "description": "Bresser Weather Center 7-in-1, Air Quality PM2.5/PM10 7009970, CO2 7009977, HCHO/VOC 7009978 sensors",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Startup",
+      "Temperatura",
+      "Umidità",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pioggia",
+      "Light klx",
+      "Luminosità",
+      "Indice UV",
+      "Temperatura 1",
+      "PM2.5",
+      "Pm10 0 ug m3",
+      "Stato batteria",
+      "Co2 ppm",
+      "Hcho ppb",
+      "Voc level"
+    ]
+  },
+  {
+    "model": "Bresser-HCHOVOC",
+    "displayName": "Bresser HCHOVOC",
+    "manufacturer": "Bresser",
+    "category": "temp-humidity",
+    "description": "Bresser Weather Center 7-in-1, Air Quality PM2.5/PM10 7009970, CO2 7009977, HCHO/VOC 7009978 sensors",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Startup",
+      "Temperatura",
+      "Umidità",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pioggia",
+      "Light klx",
+      "Luminosità",
+      "Indice UV",
+      "Temperatura 1",
+      "PM2.5",
+      "Pm10 0 ug m3",
+      "Stato batteria",
+      "Co2 ppm",
+      "Hcho ppb",
+      "Voc level"
+    ]
+  },
+  {
+    "model": "Bresser-Leakage",
+    "displayName": "Bresser Leakage",
+    "manufacturer": "Bresser",
+    "category": "leak",
+    "description": "Bresser water leakage",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Allarme",
+      "Startup"
+    ]
+  },
+  {
+    "model": "Bresser-Lightning",
+    "displayName": "Bresser Lightning",
+    "manufacturer": "Bresser",
+    "category": "generic",
+    "description": "Bresser lightning",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Startup",
+      "Stato batteria",
+      "Distanza temporale",
+      "Fulmini rilevati",
+      "Unknown1",
+      "Unknown2"
+    ]
+  },
+  {
+    "model": "Bresser-ProRainGauge",
+    "displayName": "Bresser ProRainGauge",
+    "manufacturer": "Bresser",
+    "category": "temp-humidity",
+    "description": "Bresser Weather Center 5-in-1",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Bresser-ST1005H",
+    "displayName": "Bresser ST1005H",
+    "manufacturer": "Bresser",
+    "category": "temp-humidity",
+    "description": "Bresser Thermo-/Hygro-Sensor Explore Scientific ST1005H",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "BurnhardBBQ",
+    "displayName": "BurnhardBBQ",
+    "manufacturer": "BurnhardBBQ",
+    "category": "temp-humidity",
+    "description": "Burnhard BBQ thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Setpoint c",
+      "Temperature alarm",
+      "Timer",
+      "Timer active",
+      "Timer alarm",
+      "Meat",
+      "Taste"
+    ]
+  },
+  {
+    "model": "CED7000",
+    "displayName": "CED7000",
+    "manufacturer": "CED7000",
+    "category": "generic",
+    "description": "CED7000 Shot Timer",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Count",
+      "Final",
+      "Split"
+    ]
+  },
+  {
+    "model": "CTT-Tag",
+    "displayName": "CTT Tag",
+    "manufacturer": "CTT",
+    "category": "generic",
+    "description": "Cellular Tracking Technologies LifeTag/PowerTag/HybridTag",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Valid motus"
+    ]
+  },
+  {
+    "model": "Calibeur-RF104",
+    "displayName": "Calibeur RF104",
+    "manufacturer": "Calibeur",
+    "category": "generic",
+    "description": "Calibeur RF-104 Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Cardin-S466",
+    "displayName": "Cardin S466",
+    "manufacturer": "Cardin",
+    "category": "generic",
+    "description": "Cardin S466-TX2",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Dipswitch",
+      "Rbutton"
+    ]
+  },
+  {
+    "model": "Cavius-Door",
+    "displayName": "Cavius Door",
+    "manufacturer": "Cavius",
+    "category": "temp-humidity",
+    "description": "Cavius Door/Window sensor (-f 868.7M)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato",
+      "Contatore"
+    ]
+  },
+  {
+    "model": "Cavius-Security",
+    "displayName": "Cavius Security",
+    "manufacturer": "Cavius",
+    "category": "safety",
+    "description": "Cavius smoke, heat and water detector",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Net id",
+      "Message",
+      "Text"
+    ]
+  },
+  {
+    "model": "Celsia-CZC1",
+    "displayName": "Celsia CZC1",
+    "manufacturer": "Celsia",
+    "category": "generic",
+    "description": "Celsia CZC1 Thermostat",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Heat"
+    ]
+  },
+  {
+    "model": "Chamberlain-CWPIRC",
+    "displayName": "Chamberlain CWPIRC",
+    "manufacturer": "Chamberlain",
+    "category": "motion",
+    "description": "Chamberlain CWPIRC PIR Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Rolling"
+    ]
+  },
+  {
+    "model": "Chrysler-CarRemote",
+    "displayName": "Chrysler CarRemote",
+    "manufacturer": "Chrysler",
+    "category": "remote",
+    "description": "Chrysler Car Remote (-f 315.1M -s 920k)",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Button code",
+      "Button str"
+    ]
+  },
+  {
+    "model": "Chuango-Security",
+    "displayName": "Chuango Security",
+    "manufacturer": "Chuango",
+    "category": "generic",
+    "description": "Chuango Security Technology",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Comando",
+      "Cmd id"
+    ]
+  },
+  {
+    "model": "Citroen",
+    "displayName": "Citroen",
+    "manufacturer": "Citroen",
+    "category": "tpms",
+    "description": "Citroen TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Stato",
+      "Flags",
+      "Repeat",
+      "Pressione",
+      "Temperatura",
+      "Maybe battery",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Clipsal-CMR113",
+    "displayName": "Clipsal CMR113",
+    "manufacturer": "Clipsal",
+    "category": "energy",
+    "description": "Clipsal CMR113 Cent-a-meter power meter",
+    "modulation": "OOK (ampiezza) - PIWM a duty-cycle",
+    "dataFields": [
+      "Current 1 a",
+      "Current 2 a",
+      "Current 3 a"
+    ]
+  },
+  {
+    "model": "CodeAlarm-FRDPC2002",
+    "displayName": "CodeAlarm FRDPC2002",
+    "manufacturer": "CodeAlarm",
+    "category": "remote",
+    "description": "Code Alarm FRDPC2002 Car Remote",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Button code",
+      "Button str",
+      "Data"
+    ]
+  },
+  {
+    "model": "Companion-WTR001",
+    "displayName": "Companion WTR001",
+    "manufacturer": "Companion",
+    "category": "temp-humidity",
+    "description": "Companion WTR001 Temperature Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Compustar-1WG3R",
+    "displayName": "Compustar 1WG3R",
+    "manufacturer": "Compustar",
+    "category": "remote",
+    "description": "Compustar 1WG3R Car Remote",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Button code",
+      "Button str"
+    ]
+  },
+  {
+    "model": "Conrad-S3318P",
+    "displayName": "Conrad S3318P",
+    "manufacturer": "Conrad",
+    "category": "temp-humidity",
+    "description": "Conrad S3318P, FreeTec NC-5849-913 temperature humidity sensor, ORIA WA50 ST389 temperature sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Continental-KR5V2X",
+    "displayName": "Continental KR5V2X",
+    "manufacturer": "Continental",
+    "category": "remote",
+    "description": "Continental KR5V2X Car Remote (-f 313.8M -s 1024k)",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Encrypted",
+      "Sequenza",
+      "Button code",
+      "Button str"
+    ]
+  },
+  {
+    "model": "Cotech-367900",
+    "displayName": "Cotech 367900",
+    "manufacturer": "Cotech",
+    "category": "rain",
+    "description": "Cotech 36-7900 rain gauge",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Rain raw"
+    ]
+  },
+  {
+    "model": "Cotech-367959",
+    "displayName": "Cotech 367959",
+    "manufacturer": "Cotech",
+    "category": "temp-humidity",
+    "description": "Cotech 36-7959, SwitchDocLabs FT020T wireless weather station with USB",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica",
+      "Luminosità",
+      "Indice UV"
+    ]
+  },
+  {
+    "model": "Cotech-FT0203",
+    "displayName": "Cotech FT0203",
+    "manufacturer": "Cotech",
+    "category": "generic",
+    "description": "Cotech FT0203/18-3676 anemometer",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica"
+    ]
+  },
+  {
+    "model": "CurrentCost-Counter",
+    "displayName": "CurrentCost Counter",
+    "manufacturer": "CurrentCost",
+    "category": "energy",
+    "description": "CurrentCost Current Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Power0 w",
+      "Power1 w",
+      "Power2 w",
+      "Power0"
+    ]
+  },
+  {
+    "model": "CurrentCost-EnviR",
+    "displayName": "CurrentCost EnviR",
+    "manufacturer": "CurrentCost",
+    "category": "energy",
+    "description": "CurrentCost Current Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Power0 w",
+      "Power1 w",
+      "Power2 w",
+      "Power0"
+    ]
+  },
+  {
+    "model": "CurrentCost-EnviRCounter",
+    "displayName": "CurrentCost EnviRCounter",
+    "manufacturer": "CurrentCost",
+    "category": "energy",
+    "description": "CurrentCost Current Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Power0 w",
+      "Power1 w",
+      "Power2 w",
+      "Power0"
+    ]
+  },
+  {
+    "model": "CurrentCost-TX",
+    "displayName": "CurrentCost TX",
+    "manufacturer": "CurrentCost",
+    "category": "energy",
+    "description": "CurrentCost Current Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Power0 w",
+      "Power1 w",
+      "Power2 w",
+      "Power0"
+    ]
+  },
+  {
+    "model": "DSC-Security",
+    "displayName": "DSC Security",
+    "manufacturer": "DSC",
+    "category": "door",
+    "description": "DSC Security Contact",
+    "modulation": "OOK (ampiezza) - Return-to-Zero",
+    "dataFields": [
+      "Closed",
+      "Event",
+      "Manomissione",
+      "Stato",
+      "Stato batteria",
+      "Esn",
+      "Exception",
+      "Status hex",
+      "Xactivity",
+      "Xtamper1",
+      "Xtamper2"
+    ]
+  },
+  {
+    "model": "Danfoss-CFR",
+    "displayName": "Danfoss CFR",
+    "manufacturer": "Danfoss",
+    "category": "generic",
+    "description": "Danfoss CFR Thermostat",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Setpoint c",
+      "Switch"
+    ]
+  },
+  {
+    "model": "DeltaDore-X3D",
+    "displayName": "DeltaDore X3D",
+    "manufacturer": "DeltaDore",
+    "category": "generic",
+    "description": "DeltaDore X3D devices",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Dickert-MAHS433",
+    "displayName": "Dickert MAHS433",
+    "manufacturer": "Dickert",
+    "category": "door",
+    "description": "Dickert MAHS433-01 garage door remote control",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Dipswitch",
+      "Facswitch"
+    ]
+  },
+  {
+    "model": "Digitech-XC0324",
+    "displayName": "Digitech XC0324",
+    "manufacturer": "Digitech",
+    "category": "temp-humidity",
+    "description": "Digitech XC-0324 / AmbientWeather FT005TH temp/hum sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità",
+      "Message num"
+    ]
+  },
+  {
+    "model": "DirecTV-RC66RX",
+    "displayName": "DirecTV RC66RX",
+    "manufacturer": "DirecTV",
+    "category": "remote",
+    "description": "DirecTV RC66RX Remote Control",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Button id",
+      "Button name",
+      "Event"
+    ]
+  },
+  {
+    "model": "Dish-RC63",
+    "displayName": "Dish RC63",
+    "manufacturer": "Dish",
+    "category": "remote",
+    "description": "Dish remote 6.3",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "ELV-EM1000",
+    "displayName": "ELV EM1000",
+    "manufacturer": "ELV",
+    "category": "generic",
+    "description": "ELV EM 1000",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Seq",
+      "Total",
+      "Current",
+      "Peak"
+    ]
+  },
+  {
+    "model": "ELV-WS2000",
+    "displayName": "ELV WS2000",
+    "manufacturer": "ELV",
+    "category": "generic",
+    "description": "ELV WS 2000",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Vento (media)",
+      "Rain count",
+      "Pioggia",
+      "Is raining",
+      "Unknown"
+    ]
+  },
+  {
+    "model": "EMOS-E6016",
+    "displayName": "EMOS E6016",
+    "manufacturer": "EMOS",
+    "category": "temp-humidity",
+    "description": "EMOS E6016 weatherstation with DCF77, EMOS E6018 temperature/humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Direzione vento",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "EMOS-E6016R",
+    "displayName": "EMOS E6016R",
+    "manufacturer": "EMOS",
+    "category": "rain",
+    "description": "EMOS E6016 rain gauge",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "EMOS-E6018",
+    "displayName": "EMOS E6018",
+    "manufacturer": "EMOS",
+    "category": "temp-humidity",
+    "description": "EMOS E6016 weatherstation with DCF77, EMOS E6018 temperature/humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Direzione vento",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "EN2058",
+    "displayName": "EN2058",
+    "manufacturer": "EN2058",
+    "category": "temp-humidity",
+    "description": "EN2058 four probe temperature sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Temperature1 f",
+      "Temperature2 f",
+      "Temperature3 f",
+      "Temperature4 f",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "ERT-SCM",
+    "displayName": "ERT SCM",
+    "manufacturer": "ERT",
+    "category": "generic",
+    "description": "ERT Standard Consumption Message (SCM)",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Physical tamper",
+      "Ert type",
+      "Encoder tamper",
+      "Consumption data"
+    ]
+  },
+  {
+    "model": "ESA-unknown",
+    "displayName": "ESA unknown",
+    "manufacturer": "ESA",
+    "category": "energy",
+    "description": "ESA1000 / ESA2000 Energy Monitor, GIRA Wetterstation",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Impulses",
+      "Impulses total",
+      "Impulse constant",
+      "Total kwh",
+      "Impulse kwh",
+      "Sequence id",
+      "Is retry",
+      "Stato",
+      "Power"
+    ]
+  },
+  {
+    "model": "ESA1000Z",
+    "displayName": "ESA1000Z",
+    "manufacturer": "ESA1000Z",
+    "category": "energy",
+    "description": "ESA1000 / ESA2000 Energy Monitor, GIRA Wetterstation",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Impulses",
+      "Impulses total",
+      "Impulse constant",
+      "Total kwh",
+      "Impulse kwh",
+      "Sequence id",
+      "Is retry",
+      "Stato",
+      "Power"
+    ]
+  },
+  {
+    "model": "ESAx000WZ",
+    "displayName": "ESAx000WZ",
+    "manufacturer": "ESAx000WZ",
+    "category": "energy",
+    "description": "ESA1000 / ESA2000 Energy Monitor, GIRA Wetterstation",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Impulses",
+      "Impulses total",
+      "Impulse constant",
+      "Total kwh",
+      "Impulse kwh",
+      "Sequence id",
+      "Is retry",
+      "Stato",
+      "Power"
+    ]
+  },
+  {
+    "model": "ESIC-EMT7110",
+    "displayName": "ESIC EMT7110",
+    "manufacturer": "ESIC",
+    "category": "energy",
+    "description": "ESIC EMT7110 power meter",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Potenza",
+      "Corrente",
+      "Tensione",
+      "Energia",
+      "Pairing",
+      "Connected"
+    ]
+  },
+  {
+    "model": "Eberle-Instat868r1",
+    "displayName": "Eberle Instat868r1",
+    "manufacturer": "Eberle",
+    "category": "remote",
+    "description": "Eberle Instat 868r1 floor heating thermostat remote",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Command",
+      "Action code",
+      "Data"
+    ]
+  },
+  {
+    "model": "EcoDHOME-SmartSocket",
+    "displayName": "EcoDHOME SmartSocket",
+    "manufacturer": "EcoDHOME",
+    "category": "energy",
+    "description": "EcoDHOME Smart Socket and MCEE Solar monitor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Message type",
+      "Message subtype",
+      "Potenza",
+      "Raw"
+    ]
+  },
+  {
+    "model": "EcoDHOME-Transmitter",
+    "displayName": "EcoDHOME Transmitter",
+    "manufacturer": "EcoDHOME",
+    "category": "energy",
+    "description": "EcoDHOME Smart Socket and MCEE Solar monitor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Message type",
+      "Message subtype",
+      "Potenza",
+      "Raw"
+    ]
+  },
+  {
+    "model": "EcoEye",
+    "displayName": "EcoEye",
+    "manufacturer": "EcoEye",
+    "category": "generic",
+    "description": "Eco-Eye solar PV/grid current monitor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Current used a",
+      "Current pv a"
+    ]
+  },
+  {
+    "model": "EcoWitt-WH40",
+    "displayName": "EcoWitt WH40",
+    "manufacturer": "EcoWitt",
+    "category": "temp-humidity",
+    "description": "Ambient Weather WH31E Thermo-Hygrometer Sensor, EcoWitt WH40/WN20 rain gauge, WS68 weather station",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Battery pct",
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Indice UV",
+      "Luminosità",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento",
+      "Data",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "EcoWitt-WN20",
+    "displayName": "EcoWitt WN20",
+    "manufacturer": "EcoWitt",
+    "category": "temp-humidity",
+    "description": "Ambient Weather WH31E Thermo-Hygrometer Sensor, EcoWitt WH40/WN20 rain gauge, WS68 weather station",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Battery pct",
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Indice UV",
+      "Luminosità",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento",
+      "Data",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "EcoWitt-WS68",
+    "displayName": "EcoWitt WS68",
+    "manufacturer": "EcoWitt",
+    "category": "temp-humidity",
+    "description": "Ambient Weather WH31E Thermo-Hygrometer Sensor, EcoWitt WH40/WN20 rain gauge, WS68 weather station",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Battery pct",
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Indice UV",
+      "Luminosità",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento",
+      "Data",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "Ecowitt-WH53",
+    "displayName": "Ecowitt WH53",
+    "manufacturer": "Ecowitt",
+    "category": "temp-humidity",
+    "description": "Ecowitt Wireless Outdoor Thermometer WH53/WH0280/WH0281A",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "EezTire-E618",
+    "displayName": "EezTire E618",
+    "manufacturer": "EezTire",
+    "category": "tpms",
+    "description": "EezTire E618, Carchet TPMS, TST-507 TPMS",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Stato batteria",
+      "Pressione",
+      "Temperatura",
+      "Flags",
+      "Fast leak",
+      "Inflate"
+    ]
+  },
+  {
+    "model": "Efergy-Optical",
+    "displayName": "Efergy Optical",
+    "manufacturer": "Efergy",
+    "category": "energy",
+    "description": "Efergy Optical",
+    "modulation": "FSK (frequenza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pulses",
+      "Pulsecount",
+      "Energia"
+    ]
+  },
+  {
+    "model": "Efergy-e2CT",
+    "displayName": "Efergy e2CT",
+    "manufacturer": "Efergy",
+    "category": "energy",
+    "description": "Efergy e2 classic",
+    "modulation": "FSK (frequenza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Current",
+      "Interval",
+      "Learn"
+    ]
+  },
+  {
+    "model": "Elantra2012",
+    "displayName": "Elantra2012",
+    "manufacturer": "Elantra2012",
+    "category": "tpms",
+    "description": "Elantra2012 TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Pressione",
+      "Temperatura",
+      "Stato batteria",
+      "Triggered",
+      "Storage",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Elero",
+    "displayName": "Elero",
+    "manufacturer": "Elero",
+    "category": "remote",
+    "description": "Elero bidirectional blinds/awning remote (Silent Gliss and others)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Command",
+      "Contatore"
+    ]
+  },
+  {
+    "model": "Elro-DB286A",
+    "displayName": "Elro DB286A",
+    "manufacturer": "Elro",
+    "category": "door",
+    "description": "Elro DB286A Doorbell",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Elsner-Solexa",
+    "displayName": "Elsner Solexa",
+    "manufacturer": "Elsner",
+    "category": "generic",
+    "description": "Elsner Solexa 230V",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Rolling",
+      "Contatore",
+      "Command",
+      "Data"
+    ]
+  },
+  {
+    "model": "Elster-PowerMeter",
+    "displayName": "Elster PowerMeter",
+    "manufacturer": "Elster",
+    "category": "energy",
+    "description": "Elster/Honeywell R2S/REXU power meter",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Dst",
+      "Flags",
+      "Frame type",
+      "Ctr",
+      "Cur hour",
+      "Last hour",
+      "Hourly kwh",
+      "Reading kwh",
+      "Data raw"
+    ]
+  },
+  {
+    "model": "Elster-PowerMeter2",
+    "displayName": "Elster PowerMeter2",
+    "manufacturer": "Elster",
+    "category": "energy",
+    "description": "Elster/Honeywell R2S/REXU power meter, type-2 frames",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Dst",
+      "Mesh",
+      "Msg",
+      "Nbr ids",
+      "Data raw"
+    ]
+  },
+  {
+    "model": "Emax-EM3551H",
+    "displayName": "Emax EM3551H",
+    "manufacturer": "Emax",
+    "category": "temp-humidity",
+    "description": "Emax W6, rebrand Altronics x7063/4/x7064A, Optex 990040/50/51, Orium 13093/13123, Infactory FWS-1200, Newentor Q9, Otio 810025, Protmex PT3390A, Jula Marquant 014331/32, TechniSat IMETEO X6 76-4924-00, Weather Station or temperature/humidity sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Direzione vento",
+      "Indice UV",
+      "Luminosità",
+      "Pairing"
+    ]
+  },
+  {
+    "model": "Emax-W6",
+    "displayName": "Emax W6",
+    "manufacturer": "Emax",
+    "category": "temp-humidity",
+    "description": "Emax W6, rebrand Altronics x7063/4/x7064A, Optex 990040/50/51, Orium 13093/13123, Infactory FWS-1200, Newentor Q9, Otio 810025, Protmex PT3390A, Jula Marquant 014331/32, TechniSat IMETEO X6 76-4924-00, Weather Station or temperature/humidity sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Direzione vento",
+      "Indice UV",
+      "Luminosità",
+      "Pairing"
+    ]
+  },
+  {
+    "model": "Emos-TTX201",
+    "displayName": "Emos TTX201",
+    "manufacturer": "Emos",
+    "category": "temp-humidity",
+    "description": "Emos TTX201 Temperature Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "EnOcean-ERP1",
+    "displayName": "EnOcean ERP1",
+    "manufacturer": "EnOcean",
+    "category": "generic",
+    "description": "EnOcean ERP1",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Telegram"
+    ]
+  },
+  {
+    "model": "Esperanza-EWS",
+    "displayName": "Esperanza EWS",
+    "manufacturer": "Esperanza",
+    "category": "generic",
+    "description": "Esperanza EWS",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Esun-EN2053",
+    "displayName": "Esun EN2053",
+    "manufacturer": "Esun",
+    "category": "temp-humidity",
+    "description": "Esun EN2053 two-channel BBQ thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperature 1 f",
+      "Temperature 2 f"
+    ]
+  },
+  {
+    "model": "Eurochron-EFTH800",
+    "displayName": "Eurochron EFTH800",
+    "manufacturer": "Eurochron",
+    "category": "temp-humidity",
+    "description": "Eurochron EFTH-800 temperature and humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "Eurochron-TH",
+    "displayName": "Eurochron TH",
+    "manufacturer": "Eurochron",
+    "category": "temp-humidity",
+    "description": "Eurochron temperature and humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "FHT",
+    "displayName": "FHT",
+    "manufacturer": "FHT",
+    "category": "generic",
+    "description": "FS20 / FHT",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Housecode",
+      "Address",
+      "Command",
+      "Flags",
+      "Ext"
+    ]
+  },
+  {
+    "model": "FS20",
+    "displayName": "FS20",
+    "manufacturer": "FS20",
+    "category": "generic",
+    "description": "FS20 / FHT",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Housecode",
+      "Address",
+      "Command",
+      "Flags",
+      "Ext"
+    ]
+  },
+  {
+    "model": "FSL-Scoreboard",
+    "displayName": "FSL Scoreboard",
+    "manufacturer": "FSL",
+    "category": "generic",
+    "description": "FSL Cricket Scoreboard Controller",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Value"
+    ]
+  },
+  {
+    "model": "FT-004B",
+    "displayName": "FT 004B",
+    "manufacturer": "FT",
+    "category": "temp-humidity",
+    "description": "FT-004-B Temperature Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "FineOffset-WH31L",
+    "displayName": "FineOffset WH31L",
+    "manufacturer": "FineOffset",
+    "category": "temp-humidity",
+    "description": "Ambient Weather WH31L (FineOffset WH57) Lightning-Strike sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Stato",
+      "Flags",
+      "Distanza temporale",
+      "Fulmini rilevati"
+    ]
+  },
+  {
+    "model": "Fineoffset-TelldusProove",
+    "displayName": "Fineoffset TelldusProove",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics, WH2, WH5, Telldus Temperature/Humidity/Rain Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH0290",
+    "displayName": "Fineoffset WH0290",
+    "manufacturer": "Fineoffset",
+    "category": "air",
+    "description": "Fine Offset WH0290 (rivenduto anche come Ambient Weather PM25): sensore di qualità dell'aria, misura il particolato PM2.5/PM10.",
+    "descriptionEn": "Fine Offset WH0290 (also resold as Ambient Weather PM25): air quality sensor, measures PM2.5/PM10 particulate.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Fineoffset-WH0530",
+    "displayName": "Fineoffset WH0530",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics, WH0530 Temperature/Rain Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Pioggia",
+      "Radio clock"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH1050",
+    "displayName": "Fineoffset WH1050",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset WH1050: stazione meteo wireless con anemometro, pluviometro, temperatura e umidità; trasmette ogni ~48 secondi a 433.92 MHz.",
+    "descriptionEn": "Fine Offset WH1050: wireless weather station with anemometer, rain gauge, temperature and humidity; transmits every ~48 seconds at 433.92 MHz.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Fineoffset-WH2",
+    "displayName": "Fineoffset WH2",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics, WH2, WH5, Telldus Temperature/Humidity/Rain Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH24",
+    "displayName": "Fineoffset WH24",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset WH24: centralina meteo esterna all-in-one (temperatura, umidità, vento, pioggia, UV), della stessa famiglia WH25/WH32/WH65/WS69.",
+    "descriptionEn": "Fine Offset WH24: all-in-one outdoor weather unit (temperature, humidity, wind, rain, UV), in the same family as WH25/WH32/WH65/WS69.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Fineoffset-WH25",
+    "displayName": "Fineoffset WH25",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics, WH25, WH32, WH32B, WN32B, WH24, WH65, WS69, HP1000, Misol WS2320 Temperature/Humidity/Pressure Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Indice UV",
+      "Luminosità",
+      "PM2.5",
+      "Estimated pm10 0 ug m3"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH2A",
+    "displayName": "Fineoffset WH2A",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics, WH2, WH5, Telldus Temperature/Humidity/Rain Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH32",
+    "displayName": "Fineoffset WH32",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics, WH25, WH32, WH32B, WN32B, WH24, WH65, WS69, HP1000, Misol WS2320 Temperature/Humidity/Pressure Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Indice UV",
+      "Luminosità",
+      "PM2.5",
+      "Estimated pm10 0 ug m3"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH32B",
+    "displayName": "Fineoffset WH32B",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics, WH25, WH32, WH32B, WN32B, WH24, WH65, WS69, HP1000, Misol WS2320 Temperature/Humidity/Pressure Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Indice UV",
+      "Luminosità",
+      "PM2.5",
+      "Estimated pm10 0 ug m3"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH43",
+    "displayName": "Fineoffset WH43",
+    "manufacturer": "Fineoffset",
+    "category": "air",
+    "description": "Fine Offset Electronics WH43 air quality sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Battery pct",
+      "Ext power",
+      "PM2.5",
+      "Estimated pm10 0 ug m3"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH45",
+    "displayName": "Fineoffset WH45",
+    "manufacturer": "Fineoffset",
+    "category": "air",
+    "description": "Fine Offset Electronics WH45 air quality sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "PM2.5",
+      "Pm10 0 ug m3",
+      "Co2 ppm",
+      "Ext power"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH46",
+    "displayName": "Fineoffset WH46",
+    "manufacturer": "Fineoffset",
+    "category": "air",
+    "description": "Fine Offset Electronics WH46 air quality sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Battery pct",
+      "Temperatura",
+      "Umidità",
+      "Pm1 ug m3",
+      "PM2.5",
+      "Pm4 ug m3",
+      "PM10",
+      "Co2 ppm",
+      "Unknown",
+      "Ext power"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH5",
+    "displayName": "Fineoffset WH5",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics, WH2, WH5, Telldus Temperature/Humidity/Rain Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH51",
+    "displayName": "Fineoffset WH51",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics/Ecowitt WH51, WN31, SwitchDoc Labs SM23 Soil Moisture Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Umidità terreno",
+      "Boost",
+      "Ad raw"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH52",
+    "displayName": "Fineoffset WH52",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics / Ecowitt WH52 Soil Moisture/Temperature/EC Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità terreno",
+      "Conductivity us cm",
+      "Stato batteria",
+      "Tensione batteria",
+      "Boost"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH55",
+    "displayName": "Fineoffset WH55",
+    "manufacturer": "Fineoffset",
+    "category": "leak",
+    "description": "Fine Offset / Ecowitt WH55 water leak sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Raw value",
+      "Sensitivity",
+      "Allarme"
+    ]
+  },
+  {
+    "model": "Fineoffset-WH65B",
+    "displayName": "Fineoffset WH65B",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset WH65B: centralina meteo esterna all-in-one (temperatura, umidità, vento, pioggia, UV), della stessa famiglia WH24/WH25/WH32/WS69.",
+    "descriptionEn": "Fine Offset WH65B: all-in-one outdoor weather unit (temperature, humidity, wind, rain, UV), in the same family as WH24/WH25/WH32/WS69.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Fineoffset-WHx080",
+    "displayName": "Fineoffset WHx080",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset WH1080/WH3080: stazione meteo wireless con anemometro, pluviometro, temperatura e umidità (il WH3080 aggiunge un sensore UV/luce rispetto al WH1080, protocollo radio identico).",
+    "descriptionEn": "Fine Offset WH1080/WH3080: wireless weather station with anemometer, rain gauge, temperature and humidity (the WH3080 adds a UV/light sensor compared to the WH1080, identical radio protocol).",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Fineoffset-WN34",
+    "displayName": "Fineoffset WN34",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics WN34S/L/D, WN38 and Froggit DP150/D35 temperature sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Fineoffset-WN34D",
+    "displayName": "Fineoffset WN34D",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics WN34S/L/D, WN38 and Froggit DP150/D35 temperature sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Fineoffset-WN38",
+    "displayName": "Fineoffset WN38",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics WN34S/L/D, WN38 and Froggit DP150/D35 temperature sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Fineoffset-WS69",
+    "displayName": "Fineoffset WS69",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset WS69: centralina meteo esterna all-in-one (temperatura, umidità, vento, pioggia, UV), della stessa famiglia WH24/WH25/WH32/WH65.",
+    "descriptionEn": "Fine Offset WS69: all-in-one outdoor weather unit (temperature, humidity, wind, rain, UV), in the same family as WH24/WH25/WH32/WH65.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Fineoffset-WS80",
+    "displayName": "Fineoffset WS80",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics WS80 weather station",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Temperatura",
+      "Umidità",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica",
+      "Indice UV",
+      "Luminosità",
+      "Flags",
+      "Unknown"
+    ]
+  },
+  {
+    "model": "Fineoffset-WS85",
+    "displayName": "Fineoffset WS85",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics WS85 weather station",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Battery pct",
+      "Tensione batteria",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica",
+      "Flags",
+      "Unknown",
+      "Pioggia",
+      "Rain start",
+      "Supercap v",
+      "Firmware",
+      "Data"
+    ]
+  },
+  {
+    "model": "Fineoffset-WS90",
+    "displayName": "Fineoffset WS90",
+    "manufacturer": "Fineoffset",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics WS90 weather station",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica",
+      "Indice UV",
+      "Luminosità",
+      "Flags",
+      "Unknown",
+      "Pioggia",
+      "Rain start",
+      "Supercap v",
+      "Firmware",
+      "Data"
+    ]
+  },
+  {
+    "model": "Florabest-FBTH1",
+    "displayName": "Florabest FBTH1",
+    "manufacturer": "Florabest",
+    "category": "temp-humidity",
+    "description": "Florabest FB-TH-1 BBQ Thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Flowis",
+    "displayName": "Flowis",
+    "manufacturer": "Flowis",
+    "category": "water",
+    "description": "Flowis flow meters",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Msg type",
+      "Volume m3",
+      "Device time",
+      "Allarme",
+      "Backflow"
+    ]
+  },
+  {
+    "model": "Ford",
+    "displayName": "Ford",
+    "manufacturer": "Ford",
+    "category": "tpms",
+    "description": "Ford TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura",
+      "Moving",
+      "Learn",
+      "Codice",
+      "Unknown",
+      "Unknown 3"
+    ]
+  },
+  {
+    "model": "Ford-CarRemote",
+    "displayName": "Ford CarRemote",
+    "manufacturer": "Ford",
+    "category": "remote",
+    "description": "Ford Car Key",
+    "modulation": "OOK (ampiezza) - Differential Manchester",
+    "dataFields": [
+      "Codice"
+    ]
+  },
+  {
+    "model": "Funkbus-Remote",
+    "displayName": "Funkbus Remote",
+    "manufacturer": "Funkbus",
+    "category": "generic",
+    "description": "Funkbus / Instafunk (Berker, Gira, Jung)",
+    "modulation": "OOK (ampiezza) - Differential Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Command",
+      "Group",
+      "Action",
+      "Repeat",
+      "Longpress"
+    ]
+  },
+  {
+    "model": "GE-ColorEffects",
+    "displayName": "GE ColorEffects",
+    "manufacturer": "GE",
+    "category": "generic",
+    "description": "GE Color Effects",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Command"
+    ]
+  },
+  {
+    "model": "GEO-minimCT",
+    "displayName": "GEO minimCT",
+    "manufacturer": "GEO",
+    "category": "energy",
+    "description": "GEO minim+ energy monitor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Power va",
+      "Flags4",
+      "Uptime s",
+      "Potenza",
+      "Energia",
+      "Clock",
+      "Flags5",
+      "Flags15"
+    ]
+  },
+  {
+    "model": "GEO-minimDP",
+    "displayName": "GEO minimDP",
+    "manufacturer": "GEO",
+    "category": "energy",
+    "description": "GEO minim+ energy monitor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Power va",
+      "Flags4",
+      "Uptime s",
+      "Potenza",
+      "Energia",
+      "Clock",
+      "Flags5",
+      "Flags15"
+    ]
+  },
+  {
+    "model": "GM-ABO1502T",
+    "displayName": "GM ABO1502T",
+    "manufacturer": "GM",
+    "category": "remote",
+    "description": "GM ABO1502T Car Remote (-f 314.9M)",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Encrypted",
+      "Button code",
+      "Button str",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "GM-Aftermarket",
+    "displayName": "GM Aftermarket",
+    "manufacturer": "GM",
+    "category": "tpms",
+    "description": "GM-Aftermarket TPMS",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Learn mode",
+      "Stato batteria",
+      "Pressione",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "GT-TMBBQ05",
+    "displayName": "GT TMBBQ05",
+    "manufacturer": "GT",
+    "category": "generic",
+    "description": "Globaltronics QUIGG GT-TMBBQ-05",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "GT-WT02",
+    "displayName": "GT WT02",
+    "manufacturer": "GT",
+    "category": "generic",
+    "description": "Globaltronics GT-WT-02 Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "GT-WT03",
+    "displayName": "GT WT03",
+    "manufacturer": "GT",
+    "category": "generic",
+    "description": "Globaltronics GT-WT-03 Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "Garmin-ANT",
+    "displayName": "Garmin ANT",
+    "manufacturer": "Garmin",
+    "category": "generic",
+    "description": "ANT and ANT+ devices",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Network",
+      "Device type",
+      "Tx type",
+      "Payload"
+    ]
+  },
+  {
+    "model": "Gasmate-BA1008",
+    "displayName": "Gasmate BA1008",
+    "manufacturer": "Gasmate",
+    "category": "temp-humidity",
+    "description": "Gasmate BA1008 meat thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Unknown 1"
+    ]
+  },
+  {
+    "model": "Gear-Hive",
+    "displayName": "Gear Hive",
+    "manufacturer": "Gear",
+    "category": "tpms",
+    "description": "Gear Hive TPMS sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Contatore",
+      "Pressione",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Geevon-TX163",
+    "displayName": "Geevon TX163",
+    "manufacturer": "Geevon",
+    "category": "door",
+    "description": "Geevon TX16-3 outdoor sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Battery",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Geevon-TX191",
+    "displayName": "Geevon TX191",
+    "manufacturer": "Geevon",
+    "category": "door",
+    "description": "Geevon TX19-1 outdoor sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Battery",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Generic-Motion",
+    "displayName": "Generic Motion",
+    "manufacturer": "Generic",
+    "category": "motion",
+    "description": "Generic wireless motion sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Codice"
+    ]
+  },
+  {
+    "model": "Generic-Remote",
+    "displayName": "Generic Remote",
+    "manufacturer": "Generic",
+    "category": "remote",
+    "description": "Generic Remote SC226x EV1527",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Comando",
+      "Tristate"
+    ]
+  },
+  {
+    "model": "Generic-Temperature",
+    "displayName": "Generic Temperature",
+    "manufacturer": "Generic",
+    "category": "temp-humidity",
+    "description": "Generic temperature sensor 1",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Gira-EHZ",
+    "displayName": "Gira EHZ",
+    "manufacturer": "Gira",
+    "category": "energy",
+    "description": "ESA1000 / ESA2000 Energy Monitor, GIRA Wetterstation",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Impulses",
+      "Impulses total",
+      "Impulse constant",
+      "Total kwh",
+      "Impulse kwh",
+      "Sequence id",
+      "Is retry",
+      "Stato",
+      "Power"
+    ]
+  },
+  {
+    "model": "Govee-Contact",
+    "displayName": "Govee Contact",
+    "manufacturer": "Govee",
+    "category": "leak",
+    "description": "Govee Water Leak Detector H5054, Door Contact Sensor B5023",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Detect wet",
+      "Event",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Govee-H5059",
+    "displayName": "Govee H5059",
+    "manufacturer": "Govee",
+    "category": "leak",
+    "description": "Govee Water Leak Detector H5059",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Id wire",
+      "Event",
+      "Msg class",
+      "Detect wet",
+      "Leak top",
+      "Leak bottom"
+    ]
+  },
+  {
+    "model": "Govee-H5112",
+    "displayName": "Govee H5112",
+    "manufacturer": "Govee",
+    "category": "temp-humidity",
+    "description": "Govee H5112 Dual-Probe Thermometer",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Id wire",
+      "Stato batteria",
+      "Battery pct",
+      "Temperatura",
+      "Temperatura 2",
+      "Umidità",
+      "Temperature c history",
+      "Temperature 2 c history",
+      "Humidity history"
+    ]
+  },
+  {
+    "model": "Govee-H5310",
+    "displayName": "Govee H5310",
+    "manufacturer": "Govee",
+    "category": "temp-humidity",
+    "description": "Govee Pool/Spa Thermometer H5310",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Id wire",
+      "Event",
+      "Stato batteria",
+      "Battery pct",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Govee-Water",
+    "displayName": "Govee Water",
+    "manufacturer": "Govee",
+    "category": "leak",
+    "description": "Govee Water Leak Detector H5054, Door Contact Sensor B5023",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Detect wet",
+      "Event",
+      "Codice"
+    ]
+  },
+  {
+    "model": "HT680-Remote",
+    "displayName": "HT680 Remote",
+    "manufacturer": "HT680",
+    "category": "remote",
+    "description": "HT680 Remote control",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Button1",
+      "Button2",
+      "Button3",
+      "Button4",
+      "Tristate"
+    ]
+  },
+  {
+    "model": "Hanwell-ML4000",
+    "displayName": "Hanwell ML4000",
+    "manufacturer": "Hanwell",
+    "category": "temp-humidity",
+    "description": "Hanwell ML/RL4000-series Radiologger temperature/humidity sensor",
+    "modulation": "FSK (frequenza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperature raw",
+      "Humidity raw"
+    ]
+  },
+  {
+    "model": "Hideki-Rain",
+    "displayName": "Hideki Rain",
+    "manufacturer": "Hideki",
+    "category": "temp-humidity",
+    "description": "HIDEKI TS04 Temperature, Humidity, Wind and Rain Sensor",
+    "modulation": "OOK (ampiezza) - Differential Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Wind max mi h",
+      "Wind approach",
+      "Direzione vento",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Hideki-TS04",
+    "displayName": "Hideki TS04",
+    "manufacturer": "Hideki",
+    "category": "temp-humidity",
+    "description": "HIDEKI TS04 Temperature, Humidity, Wind and Rain Sensor",
+    "modulation": "OOK (ampiezza) - Differential Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Wind max mi h",
+      "Wind approach",
+      "Direzione vento",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Hideki-Temperature",
+    "displayName": "Hideki Temperature",
+    "manufacturer": "Hideki",
+    "category": "temp-humidity",
+    "description": "HIDEKI TS04 Temperature, Humidity, Wind and Rain Sensor",
+    "modulation": "OOK (ampiezza) - Differential Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Wind max mi h",
+      "Wind approach",
+      "Direzione vento",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Hideki-Wind",
+    "displayName": "Hideki Wind",
+    "manufacturer": "Hideki",
+    "category": "temp-humidity",
+    "description": "HIDEKI TS04 Temperature, Humidity, Wind and Rain Sensor",
+    "modulation": "OOK (ampiezza) - Differential Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Wind max mi h",
+      "Wind approach",
+      "Direzione vento",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Holman-WS5029",
+    "displayName": "Holman WS5029",
+    "manufacturer": "Holman",
+    "category": "temp-humidity",
+    "description": "AOK Weather Station rebrand Holman Industries iWeather WS5029, Conrad AOK-5056, Optex 990018",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità",
+      "Stato batteria",
+      "Pioggia",
+      "Vento (media)",
+      "Direzione vento",
+      "Indice UV",
+      "Luminosità",
+      "Contatore"
+    ]
+  },
+  {
+    "model": "Homelead-HG9901",
+    "displayName": "Homelead HG9901",
+    "manufacturer": "Homelead",
+    "category": "temp-humidity",
+    "description": "Homelead HG9901 (Geevon, Dr.Meter, Royal Gardineer) soil moisture/temp/light level sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Battery pct",
+      "Temperatura",
+      "Umidità terreno",
+      "Light lvl",
+      "Luminosità",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Honda-CarRemote",
+    "displayName": "Honda CarRemote",
+    "manufacturer": "Honda",
+    "category": "remote",
+    "description": "Honda Car Key",
+    "modulation": "FSK (frequenza) - Pulse Width Modulation",
+    "dataFields": [
+      "Codice"
+    ]
+  },
+  {
+    "model": "Honda-KR5V2X1X",
+    "displayName": "Honda KR5V2X1X",
+    "manufacturer": "Honda",
+    "category": "remote",
+    "description": "Honda Keyfob KR5V2X/1X (-f 433.6M -s 1024k)",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Event",
+      "Contatore",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Honda-TRW",
+    "displayName": "Honda TRW",
+    "manufacturer": "Honda",
+    "category": "tpms",
+    "description": "Honda (TRW PPA-GF33) TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Pressione",
+      "Temperatura",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Honeywell-ActivLink",
+    "displayName": "Honeywell ActivLink",
+    "manufacturer": "Honeywell",
+    "category": "door",
+    "description": "Honeywell ActivLink, Wireless Doorbell",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Alert",
+      "Secret knock",
+      "Open",
+      "Tampered",
+      "Relay"
+    ]
+  },
+  {
+    "model": "Honeywell-Security",
+    "displayName": "Honeywell Security",
+    "manufacturer": "Honeywell",
+    "category": "temp-humidity",
+    "description": "Honeywell Door/Window Sensor, 2Gig DW10/DW11, RE208 repeater",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Event",
+      "Stato",
+      "Contact open",
+      "Reed open",
+      "Allarme",
+      "Manomissione",
+      "Stato batteria",
+      "Heartbeat"
+    ]
+  },
+  {
+    "model": "Hyundai-VDO",
+    "displayName": "Hyundai VDO",
+    "manufacturer": "Hyundai",
+    "category": "tpms",
+    "description": "Hyundai TPMS (VDO)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Stato",
+      "Flags",
+      "Repeat",
+      "Pressione",
+      "Temperatura",
+      "Maybe battery"
+    ]
+  },
+  {
+    "model": "Hyundai-WS",
+    "displayName": "Hyundai WS",
+    "manufacturer": "Hyundai",
+    "category": "temp-humidity",
+    "description": "Hyundai WS SENZOR Remote Temperature Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "IBIS-Beacon",
+    "displayName": "IBIS Beacon",
+    "manufacturer": "IBIS",
+    "category": "generic",
+    "description": "IBIS beacon",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Contatore",
+      "Codice"
+    ]
+  },
+  {
+    "model": "IDM",
+    "displayName": "IDM",
+    "manufacturer": "IDM",
+    "category": "generic",
+    "description": "ERT Interval Data Message (IDM)",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Packettypeid",
+      "Packetlength",
+      "Hammingcode",
+      "Applicationversion",
+      "Erttype",
+      "Ertserialnumber",
+      "Consumptionintervalcount",
+      "Moduleprogrammingstate",
+      "Unknown field 1",
+      "Lastgenerationcount",
+      "Unknown field 2",
+      "Tampercounters",
+      "Asynchronouscounters",
+      "Poweroutageflags",
+      "Lastconsumptioncount",
+      "Differentialconsumptionintervals",
+      "Transmittimeoffset",
+      "Meteridcrc",
+      "Packetcrc",
+      "Metertype"
+    ]
+  },
+  {
+    "model": "IMETEO-X6",
+    "displayName": "IMETEO X6",
+    "manufacturer": "IMETEO",
+    "category": "temp-humidity",
+    "description": "Emax W6, rebrand Altronics x7063/4/x7064A, Optex 990040/50/51, Orium 13093/13123, Infactory FWS-1200, Newentor Q9, Otio 810025, Protmex PT3390A, Jula Marquant 014331/32, TechniSat IMETEO X6 76-4924-00, Weather Station or temperature/humidity sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Direzione vento",
+      "Indice UV",
+      "Luminosità",
+      "Pairing"
+    ]
+  },
+  {
+    "model": "Ikea-Sparsnas",
+    "displayName": "Ikea Sparsnas",
+    "manufacturer": "Ikea",
+    "category": "energy",
+    "description": "IKEA Sparsnas Energy Meter Monitor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Sequenza",
+      "Stato batteria",
+      "Pulses per kwh",
+      "Cumulative kwh",
+      "Effect",
+      "Pulses",
+      "Mode"
+    ]
+  },
+  {
+    "model": "Inkbird-ITH20R",
+    "displayName": "Inkbird ITH20R",
+    "manufacturer": "Inkbird",
+    "category": "temp-humidity",
+    "description": "Inkbird ITH-20R temperature humidity sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Sensor num",
+      "Temperatura",
+      "Temperatura 2",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Inovalley-kw9015b",
+    "displayName": "Inovalley kw9015b",
+    "manufacturer": "Inovalley",
+    "category": "temp-humidity",
+    "description": "Inovalley kw9015b, TFA Dostmann 30.3161 (Rain and temperature sensor)",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Rain",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Insteon",
+    "displayName": "Insteon",
+    "manufacturer": "Insteon",
+    "category": "generic",
+    "description": "Insteon",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Data",
+      "From id",
+      "To id",
+      "Msg type",
+      "Msg type str",
+      "Command",
+      "Extended",
+      "Hops max",
+      "Hops left",
+      "Formatted",
+      "Payload",
+      "Cmd dat",
+      "Msg str",
+      "Hopsmax",
+      "Hopsleft",
+      "Raw",
+      "Raw message"
+    ]
+  },
+  {
+    "model": "Interlogix-Security",
+    "displayName": "Interlogix Security",
+    "manufacturer": "Interlogix",
+    "category": "door",
+    "description": "Interlogix GE UTC Security Devices",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Raw message",
+      "Stato batteria",
+      "Switch1",
+      "Switch2",
+      "Switch3",
+      "Switch4",
+      "Switch5"
+    ]
+  },
+  {
+    "model": "Intertechno-Remote",
+    "displayName": "Intertechno Remote",
+    "manufacturer": "Intertechno",
+    "category": "remote",
+    "description": "Intertechno 433",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Slave",
+      "Master",
+      "Command"
+    ]
+  },
+  {
+    "model": "Jansite",
+    "displayName": "Jansite",
+    "manufacturer": "Jansite",
+    "category": "tpms",
+    "description": "Jansite TPMS Model TY02S",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Jansite-Solar",
+    "displayName": "Jansite Solar",
+    "manufacturer": "Jansite",
+    "category": "tpms",
+    "description": "Jansite TPMS Model Solar",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Jansite-TY468",
+    "displayName": "Jansite TY468",
+    "manufacturer": "Jansite",
+    "category": "tpms",
+    "description": "Jansite TPMS TY-468-eu2 / KKMOON TPMS",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Temperatura",
+      "Pressione",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Jansite-TY588",
+    "displayName": "Jansite TY588",
+    "manufacturer": "Jansite",
+    "category": "tpms",
+    "description": "Jansite TPMS TY588-EU2",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Pressione",
+      "Temperatura",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Jasco-Security",
+    "displayName": "Jasco Security",
+    "manufacturer": "Jasco",
+    "category": "door",
+    "description": "Jasco/GE Choice Alert Security Devices",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato"
+    ]
+  },
+  {
+    "model": "Jeep",
+    "displayName": "Jeep",
+    "manufacturer": "Jeep",
+    "category": "tpms",
+    "description": "Jeep TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Stato",
+      "Flags",
+      "Repeat",
+      "Pressione",
+      "Temperatura",
+      "Maybe battery",
+      "Codice"
+    ]
+  },
+  {
+    "model": "KNX-RF",
+    "displayName": "KNX RF",
+    "manufacturer": "KNX",
+    "category": "generic",
+    "description": "KNX-RF: variante radio dello standard KNX per l'automazione degli edifici (illuminazione, tapparelle, riscaldamento) - protocollo europeo standard (ISO/IEC 14543), non un singolo prodotto.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Kedsum-TH",
+    "displayName": "Kedsum TH",
+    "manufacturer": "Kedsum",
+    "category": "temp-humidity",
+    "description": "Kedsum Temperature & Humidity Sensor, Pearl NC-7415",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Flags",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Kerui-Security",
+    "displayName": "Kerui Security",
+    "manufacturer": "Kerui",
+    "category": "motion",
+    "description": "Kerui PIR / Contact Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Comando",
+      "Motion",
+      "Opened",
+      "Manomissione",
+      "Water",
+      "Stato batteria",
+      "Stato"
+    ]
+  },
+  {
+    "model": "Kia",
+    "displayName": "Kia",
+    "manufacturer": "Kia",
+    "category": "tpms",
+    "description": "Kia TPMS (-s 1000k)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Unknown1",
+      "Unknown2",
+      "Pressione",
+      "Temperatura",
+      "Raw"
+    ]
+  },
+  {
+    "model": "Kidde-Smoke",
+    "displayName": "Kidde Smoke",
+    "manufacturer": "Kidde",
+    "category": "safety",
+    "description": "Kidde RF-SM-DC wireless-interconnect smoke alarm",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "KlikAanKlikUit-Switch",
+    "displayName": "KlikAanKlikUit Switch",
+    "manufacturer": "KlikAanKlikUit",
+    "category": "remote",
+    "description": "KlikAanKlikUit Wireless Switch",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Unità",
+      "Group call",
+      "Command",
+      "Dim",
+      "Dim value"
+    ]
+  },
+  {
+    "model": "Klimalogg-Pro",
+    "displayName": "Klimalogg Pro",
+    "manufacturer": "Klimalogg",
+    "category": "generic",
+    "description": "Klimalogg",
+    "modulation": "OOK (ampiezza) - NRZ-S",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Sequence nr"
+    ]
+  },
+  {
+    "model": "LaCrosse-BreezePro",
+    "displayName": "LaCrosse BreezePro",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse Technology View LTV-WSDTH01 Breeze Pro Wind Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Seq",
+      "Flags",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Direzione vento"
+    ]
+  },
+  {
+    "model": "LaCrosse-R1",
+    "displayName": "LaCrosse R1",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse Technology View LTV-R1, LTV-R3 Rainfall Gauge, LTV-W1/W2 Wind Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Startup",
+      "Seq",
+      "Flags",
+      "Pioggia",
+      "Rain2 mm",
+      "Vento (media)"
+    ]
+  },
+  {
+    "model": "LaCrosse-R3",
+    "displayName": "LaCrosse R3",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse Technology View LTV-R1, LTV-R3 Rainfall Gauge, LTV-W1/W2 Wind Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Startup",
+      "Seq",
+      "Flags",
+      "Pioggia",
+      "Rain2 mm",
+      "Vento (media)"
+    ]
+  },
+  {
+    "model": "LaCrosse-TH2",
+    "displayName": "LaCrosse TH2",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse Technology View LTV-TH Thermo/Hygro Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Retransmit",
+      "Seq",
+      "Flags",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "LaCrosse-TH3",
+    "displayName": "LaCrosse TH3",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse Technology View LTV-TH Thermo/Hygro Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Retransmit",
+      "Seq",
+      "Flags",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX",
+    "displayName": "LaCrosse TX",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse TX Temperature / Humidity Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX141B",
+    "displayName": "LaCrosse TX141B",
+    "manufacturer": "LaCrosse",
+    "category": "generic",
+    "description": "LaCrosse TX141-Bv2, TX141TH-Bv2, TX141-Bv3, TX141W, TX145wsdth, (TFA, ORIA) sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Direzione vento",
+      "Test"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX141Bv2",
+    "displayName": "LaCrosse TX141Bv2",
+    "manufacturer": "LaCrosse",
+    "category": "generic",
+    "description": "LaCrosse TX141-Bv2, TX141TH-Bv2, TX141-Bv3, TX141W, TX145wsdth, (TFA, ORIA) sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Direzione vento",
+      "Test"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX141Bv3",
+    "displayName": "LaCrosse TX141Bv3",
+    "manufacturer": "LaCrosse",
+    "category": "generic",
+    "description": "LaCrosse TX141-Bv2, TX141TH-Bv2, TX141-Bv3, TX141W, TX145wsdth, (TFA, ORIA) sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Direzione vento",
+      "Test"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX141THBv2",
+    "displayName": "LaCrosse TX141THBv2",
+    "manufacturer": "LaCrosse",
+    "category": "generic",
+    "description": "LaCrosse TX141-Bv2, TX141TH-Bv2, TX141-Bv3, TX141W, TX145wsdth, (TFA, ORIA) sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Direzione vento",
+      "Test"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX141W",
+    "displayName": "LaCrosse TX141W",
+    "manufacturer": "LaCrosse",
+    "category": "generic",
+    "description": "LaCrosse TX141-Bv2, TX141TH-Bv2, TX141-Bv3, TX141W, TX145wsdth, (TFA, ORIA) sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Direzione vento",
+      "Test"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX22UIT",
+    "displayName": "LaCrosse TX22UIT",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse Technology TX22U-IT: sensore esterno wireless per temperatura e umidità.",
+    "descriptionEn": "LaCrosse Technology TX22U-IT: wireless outdoor temperature and humidity sensor.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "LaCrosse-TX231RW",
+    "displayName": "LaCrosse TX231RW",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse WS6868 TX231RW wind/rain sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Test",
+      "Contatore",
+      "Data raw"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX232TH",
+    "displayName": "LaCrosse TX232TH",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse WS6868 TX232TH-LCD temperature/humidity sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Test",
+      "Contatore",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX29IT",
+    "displayName": "LaCrosse TX29IT",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse TX29IT, TFA Dostmann 30.3159.IT: sensore esterno wireless di temperatura.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "LaCrosse-TX31UIT",
+    "displayName": "LaCrosse TX31UIT",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse TX31U-IT, The Weather Channel WS-1910TWC-IT",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX34IT",
+    "displayName": "LaCrosse TX34IT",
+    "manufacturer": "LaCrosse",
+    "category": "rain",
+    "description": "LaCrosse TX34-IT rain gauge",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Newbattery",
+      "Pioggia",
+      "Rain raw"
+    ]
+  },
+  {
+    "model": "LaCrosse-TX35DTHIT",
+    "displayName": "LaCrosse TX35DTHIT",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse TX35DTH-IT, TFA Dostmann 30.3155: sensore esterno wireless di temperatura e umidità.",
+    "descriptionEn": "LaCrosse TX35DTH-IT, TFA Dostmann 30.3155: wireless outdoor temperature and humidity sensor.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "LaCrosse-W1",
+    "displayName": "LaCrosse W1",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse Technology View LTV-R1, LTV-R3 Rainfall Gauge, LTV-W1/W2 Wind Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Startup",
+      "Seq",
+      "Flags",
+      "Pioggia",
+      "Rain2 mm",
+      "Vento (media)"
+    ]
+  },
+  {
+    "model": "LaCrosse-WR1",
+    "displayName": "LaCrosse WR1",
+    "manufacturer": "LaCrosse",
+    "category": "generic",
+    "description": "LaCrosse Technology View LTV-WR1 Multi Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Seq",
+      "Flags",
+      "Vento (media)",
+      "Direzione vento",
+      "Rain1",
+      "Rain2"
+    ]
+  },
+  {
+    "model": "LaCrosse-WS2310",
+    "displayName": "LaCrosse WS2310",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse WS-2310 / WS-3600 Weather Station",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento"
+    ]
+  },
+  {
+    "model": "LaCrosse-WS250019",
+    "displayName": "LaCrosse WS250019",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse/ELV/Conrad WS7000/WS2500 weather sensors",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pioggia",
+      "Vento (media)",
+      "Direzione vento",
+      "Wind dev deg",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Luminosità",
+      "Exposure mins"
+    ]
+  },
+  {
+    "model": "LaCrosse-WS3600",
+    "displayName": "LaCrosse WS3600",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse WS-2310 / WS-3600 Weather Station",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità",
+      "Pioggia",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento"
+    ]
+  },
+  {
+    "model": "LaCrosse-WS700015",
+    "displayName": "LaCrosse WS700015",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse/ELV/Conrad WS7000/WS2500 weather sensors",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pioggia",
+      "Vento (media)",
+      "Direzione vento",
+      "Wind dev deg",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Luminosità",
+      "Exposure mins"
+    ]
+  },
+  {
+    "model": "LaCrosse-WS700016",
+    "displayName": "LaCrosse WS700016",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse/ELV/Conrad WS7000/WS2500 weather sensors",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pioggia",
+      "Vento (media)",
+      "Direzione vento",
+      "Wind dev deg",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Luminosità",
+      "Exposure mins"
+    ]
+  },
+  {
+    "model": "LaCrosse-WS700020",
+    "displayName": "LaCrosse WS700020",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse/ELV/Conrad WS7000/WS2500 weather sensors",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pioggia",
+      "Vento (media)",
+      "Direzione vento",
+      "Wind dev deg",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Luminosità",
+      "Exposure mins"
+    ]
+  },
+  {
+    "model": "LaCrosse-WS700022",
+    "displayName": "LaCrosse WS700022",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse/ELV/Conrad WS7000/WS2500 weather sensors",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pioggia",
+      "Vento (media)",
+      "Direzione vento",
+      "Wind dev deg",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Luminosità",
+      "Exposure mins"
+    ]
+  },
+  {
+    "model": "LaCrosse-WS700027",
+    "displayName": "LaCrosse WS700027",
+    "manufacturer": "LaCrosse",
+    "category": "temp-humidity",
+    "description": "LaCrosse/ELV/Conrad WS7000/WS2500 weather sensors",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pioggia",
+      "Vento (media)",
+      "Direzione vento",
+      "Wind dev deg",
+      "Temperatura",
+      "Umidità",
+      "Pressione atmosferica",
+      "Luminosità",
+      "Exposure mins"
+    ]
+  },
+  {
+    "model": "Lacrosse-WS6262",
+    "displayName": "Lacrosse WS6262",
+    "manufacturer": "Lacrosse",
+    "category": "temp-humidity",
+    "description": "Emax W6, rebrand Altronics x7063/4/x7064A, Optex 990040/50/51, Orium 13093/13123, Infactory FWS-1200, Newentor Q9, Otio 810025, Protmex PT3390A, Jula Marquant 014331/32, TechniSat IMETEO X6 76-4924-00, Weather Station or temperature/humidity sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Direzione vento",
+      "Indice UV",
+      "Luminosità",
+      "Pairing"
+    ]
+  },
+  {
+    "model": "LandisGyr-GS",
+    "displayName": "LandisGyr GS",
+    "manufacturer": "LandisGyr",
+    "category": "energy",
+    "description": "Landis & Gyr Gridstream Power Meters 9.6k",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Networkid",
+      "Location",
+      "Provider",
+      "Ci",
+      "Encrypted",
+      "Wanaddress",
+      "Destaddress",
+      "Uptime",
+      "Srclocation",
+      "Destlocation",
+      "Timestamp",
+      "Protoversion",
+      "Framedata"
+    ]
+  },
+  {
+    "model": "Lightwave-RF",
+    "displayName": "Lightwave RF",
+    "manufacturer": "Lightwave",
+    "category": "generic",
+    "description": "LightwaveRF",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Subunit",
+      "Command",
+      "Parameter"
+    ]
+  },
+  {
+    "model": "MIC6SC2-CarRemote",
+    "displayName": "MIC6SC2 CarRemote",
+    "manufacturer": "MIC6SC2",
+    "category": "remote",
+    "description": "MIC 6SC2 Car Remote (-f 315.1M)",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Encrypted",
+      "Button code",
+      "Button str",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Markisol",
+    "displayName": "Markisol",
+    "manufacturer": "Markisol",
+    "category": "motion",
+    "description": "Markisol, E-Motion, BOFU, Rollerhouse, BF-30x, BF-415 curtain remote",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Control",
+      "Zone"
+    ]
+  },
+  {
+    "model": "Marlec-Solar",
+    "displayName": "Marlec Solar",
+    "manufacturer": "Marlec",
+    "category": "generic",
+    "description": "Marlec Solar iBoost+ sensors",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Boost time",
+      "Solar off",
+      "Tank hot",
+      "Battery low",
+      "Heating",
+      "Import val",
+      "Saved today",
+      "Saved yesterday",
+      "Saved last 7",
+      "Saved last 28",
+      "Saved total",
+      "Raw"
+    ]
+  },
+  {
+    "model": "Martec-MPLCD",
+    "displayName": "Martec MPLCD",
+    "manufacturer": "Martec",
+    "category": "remote",
+    "description": "Martec MPLCD Ceiling Fan Remote",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Dimmer",
+      "Speed"
+    ]
+  },
+  {
+    "model": "Maverick-ET73",
+    "displayName": "Maverick ET73",
+    "manufacturer": "Maverick",
+    "category": "generic",
+    "description": "Maverick ET73",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura 1",
+      "Temperatura 2"
+    ]
+  },
+  {
+    "model": "Maverick-ET73x",
+    "displayName": "Maverick ET73x",
+    "manufacturer": "Maverick",
+    "category": "generic",
+    "description": "Maverick ET-732/733 BBQ Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Stato",
+      "Temperatura 1",
+      "Temperatura 2"
+    ]
+  },
+  {
+    "model": "Maverick-XR30",
+    "displayName": "Maverick XR30",
+    "manufacturer": "Maverick",
+    "category": "generic",
+    "description": "Maverick XR-30 BBQ Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato",
+      "Temperatura 1",
+      "Temperatura 2"
+    ]
+  },
+  {
+    "model": "Maverick-XR50",
+    "displayName": "Maverick XR50",
+    "manufacturer": "Maverick",
+    "category": "generic",
+    "description": "Maverick XR-50 BBQ Sensor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Probe 1 flags",
+      "Temperatura 1",
+      "Setpoint high 1 c",
+      "Setpoint low 1 c",
+      "Probe 2 flags",
+      "Temperatura 2",
+      "Setpoint high 2 c",
+      "Setpoint low 2 c",
+      "Probe 3 flags",
+      "Temperature 3 c",
+      "Setpoint high 3 c",
+      "Setpoint low 3 c",
+      "Probe 4 flags",
+      "Temperature 4 c",
+      "Setpoint high 4 c",
+      "Setpoint low 4 c"
+    ]
+  },
+  {
+    "model": "McPower-Kinetic",
+    "displayName": "McPower Kinetic",
+    "manufacturer": "McPower",
+    "category": "generic",
+    "description": "McPower Kinetic battery-less wall switch",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Button left",
+      "Button right",
+      "Contatore",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Mebus-433",
+    "displayName": "Mebus 433",
+    "manufacturer": "Mebus",
+    "category": "generic",
+    "description": "Mebus 433",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Unknown1",
+      "Unknown2",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Megacode-Remote",
+    "displayName": "Megacode Remote",
+    "manufacturer": "Megacode",
+    "category": "remote",
+    "description": "Linear Megacode Garage/Gate Remotes",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Raw",
+      "Facility",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "MercedesBenz-Sprinter",
+    "displayName": "MercedesBenz Sprinter",
+    "manufacturer": "MercedesBenz",
+    "category": "tpms",
+    "description": "Mercedes Benz Sprinter 4500 TPMS sensor",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Pressione",
+      "Temperatura",
+      "Contatore",
+      "Flags1",
+      "Flags2"
+    ]
+  },
+  {
+    "model": "Microchip-HCS200",
+    "displayName": "Microchip HCS200",
+    "manufacturer": "Microchip",
+    "category": "remote",
+    "description": "Microchip HCS200/HCS300 KeeLoq Hopping Encoder based remotes",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Learn",
+      "Repeat",
+      "Encrypted"
+    ]
+  },
+  {
+    "model": "Microchip-HCS361",
+    "displayName": "Microchip HCS361",
+    "manufacturer": "Microchip",
+    "category": "remote",
+    "description": "Microchip HCS361 KeeLoq Hopping Encoder based remotes (-f 315.1M) (Sync, 833 bit/s)",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Encrypted"
+    ]
+  },
+  {
+    "model": "Microchip-HCS362",
+    "displayName": "Microchip HCS362",
+    "manufacturer": "Microchip",
+    "category": "remote",
+    "description": "Microchip HCS362 KeeLoq PWM",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Repeat",
+      "Encrypted"
+    ]
+  },
+  {
+    "model": "Missil-ML0757",
+    "displayName": "Missil ML0757",
+    "manufacturer": "Missil",
+    "category": "temp-humidity",
+    "description": "Missil ML0757 weather station",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Vento (media)",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "Moteino-RFM69",
+    "displayName": "Moteino RFM69",
+    "manufacturer": "Moteino",
+    "category": "generic",
+    "description": "RFM69 LowPowerLab Moteino board (-s 1000k)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Gateway id",
+      "Msg"
+    ]
+  },
+  {
+    "model": "Mueller-HotRod",
+    "displayName": "Mueller HotRod",
+    "manufacturer": "Mueller",
+    "category": "water",
+    "description": "Mueller Hot Rod water meter",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Volume gal",
+      "Flag"
+    ]
+  },
+  {
+    "model": "NETIDM",
+    "displayName": "NETIDM",
+    "manufacturer": "NETIDM",
+    "category": "generic",
+    "description": "ERT Interval Data Message (IDM) for Net Meters",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Packettypeid",
+      "Packetlength",
+      "Hammingcode",
+      "Applicationversion",
+      "Erttype",
+      "Ertserialnumber",
+      "Consumptionintervalcount",
+      "Moduleprogrammingstate",
+      "Unknown field 1",
+      "Lastgenerationcount",
+      "Unknown field 2",
+      "Tampercounters",
+      "Asynchronouscounters",
+      "Poweroutageflags",
+      "Lastconsumptioncount",
+      "Differentialconsumptionintervals",
+      "Transmittimeoffset",
+      "Meteridcrc",
+      "Packetcrc",
+      "Metertype"
+    ]
+  },
+  {
+    "model": "Neptune-R900",
+    "displayName": "Neptune R900",
+    "manufacturer": "Neptune",
+    "category": "water",
+    "description": "Neptune R900 flow meters",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Unkn1",
+      "Metertype",
+      "Unkn2",
+      "Nouse",
+      "Backflow",
+      "Consumption",
+      "Leak",
+      "Leaknow",
+      "Extra"
+    ]
+  },
+  {
+    "model": "NetAtmo-TH",
+    "displayName": "NetAtmo TH",
+    "manufacturer": "NetAtmo",
+    "category": "temp-humidity",
+    "description": "NetAtmo temp/hum and wind sensors",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Tensione batteria",
+      "Signal db",
+      "Temperatura",
+      "Umidità",
+      "Wind spd km h",
+      "Direzione vento",
+      "Raw a 315",
+      "Raw b 315",
+      "Raw c 045",
+      "Raw d 045"
+    ]
+  },
+  {
+    "model": "NetAtmo-THW",
+    "displayName": "NetAtmo THW",
+    "manufacturer": "NetAtmo",
+    "category": "temp-humidity",
+    "description": "NetAtmo temp/hum and wind sensors",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Tensione batteria",
+      "Signal db",
+      "Temperatura",
+      "Umidità",
+      "Wind spd km h",
+      "Direzione vento",
+      "Raw a 315",
+      "Raw b 315",
+      "Raw c 045",
+      "Raw d 045"
+    ]
+  },
+  {
+    "model": "NetAtmo-Wind",
+    "displayName": "NetAtmo Wind",
+    "manufacturer": "NetAtmo",
+    "category": "temp-humidity",
+    "description": "NetAtmo temp/hum and wind sensors",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Tensione batteria",
+      "Signal db",
+      "Temperatura",
+      "Umidità",
+      "Wind spd km h",
+      "Direzione vento",
+      "Raw a 315",
+      "Raw b 315",
+      "Raw c 045",
+      "Raw d 045"
+    ]
+  },
+  {
+    "model": "New-Template",
+    "displayName": "New Template",
+    "manufacturer": "New",
+    "category": "generic",
+    "description": "Template decoder",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Data"
+    ]
+  },
+  {
+    "model": "Nexa-Security",
+    "displayName": "Nexa Security",
+    "manufacturer": "Nexa",
+    "category": "remote",
+    "description": "Nexa",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato",
+      "Unità",
+      "Group"
+    ]
+  },
+  {
+    "model": "Nexus-Sauna",
+    "displayName": "Nexus Sauna",
+    "manufacturer": "Nexus",
+    "category": "temp-humidity",
+    "description": "Nexus, CRX, Prego sauna temperature sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Test"
+    ]
+  },
+  {
+    "model": "Nexus-T",
+    "displayName": "Nexus T",
+    "manufacturer": "Nexus",
+    "category": "temp-humidity",
+    "description": "Nexus, FreeTec NC-7345, NX-3980, Solight TE82S, TFA 30.3209 temperature/humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Test"
+    ]
+  },
+  {
+    "model": "Nexus-TH",
+    "displayName": "Nexus TH",
+    "manufacturer": "Nexus",
+    "category": "temp-humidity",
+    "description": "Nexus, FreeTec NC-7345, NX-3980, Solight TE82S, TFA 30.3209 temperature/humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Test"
+    ]
+  },
+  {
+    "model": "Nice-FlorS",
+    "displayName": "Nice FlorS",
+    "manufacturer": "Nice",
+    "category": "remote",
+    "description": "Nice Flor-s remote control for gates",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pulsante",
+      "Serial",
+      "Codice",
+      "Count"
+    ]
+  },
+  {
+    "model": "Nidec-OUCG8D",
+    "displayName": "Nidec OUCG8D",
+    "manufacturer": "Nidec",
+    "category": "remote",
+    "description": "Nidec Car Remote (-f 313.8M -s 1024k)",
+    "modulation": "FSK (frequenza) - Pulse Width Modulation",
+    "dataFields": [
+      "Security",
+      "Security bits",
+      "Sequenza",
+      "Button code",
+      "Button str"
+    ]
+  },
+  {
+    "model": "Nissan",
+    "displayName": "Nissan",
+    "manufacturer": "Nissan",
+    "category": "tpms",
+    "description": "Nissan TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Mode",
+      "Pressione",
+      "Unknown"
+    ]
+  },
+  {
+    "model": "Norgo-NGE101",
+    "displayName": "Norgo NGE101",
+    "manufacturer": "Norgo",
+    "category": "generic",
+    "description": "Norgo NGE101",
+    "modulation": "OOK (ampiezza) - Differential Manchester",
+    "dataFields": [
+      "Gap",
+      "Impulses",
+      "Stato batteria"
+    ]
+  },
+  {
+    "model": "Oil-SonicAdv",
+    "displayName": "Oil SonicAdv",
+    "manufacturer": "Oil",
+    "category": "tank",
+    "description": "Watchman Sonic Advanced/Plus, Tekelek: sensore ad ultrasuoni per il livello del gasolio in cisterna (versione Advanced/Plus del protocollo).",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Version",
+      "Temperatura",
+      "Livello"
+    ]
+  },
+  {
+    "model": "Oil-SonicSmart",
+    "displayName": "Oil SonicSmart",
+    "manufacturer": "Oil",
+    "category": "tank",
+    "description": "Watchman Sonic / Apollo Ultrasonic / Beckett Rocket oil tank monitor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Flags",
+      "Maybetemp",
+      "Temperatura",
+      "Binding countdown",
+      "Livello"
+    ]
+  },
+  {
+    "model": "Oil-SonicStd",
+    "displayName": "Oil SonicStd",
+    "manufacturer": "Oil",
+    "category": "tank",
+    "description": "Watchman Sonic / Apollo Ultrasonic / Beckett Rocket: sensore ad ultrasuoni per il livello del gasolio in cisterna (versione standard del protocollo).",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Oil-Ultrasonic",
+    "displayName": "Oil Ultrasonic",
+    "manufacturer": "Oil",
+    "category": "tank",
+    "description": "Oil Ultrasonic SMART FSK",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Livello",
+      "Txstatus",
+      "Temp ok",
+      "Stato batteria",
+      "Sensor",
+      "Contatore",
+      "Unknown"
+    ]
+  },
+  {
+    "model": "Omni-Multisensor",
+    "displayName": "Omni Multisensor",
+    "manufacturer": "Omni",
+    "category": "generic",
+    "description": "Omni Multisensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Temperatura 2",
+      "Umidità",
+      "Pressione atmosferica",
+      "Light pct",
+      "Tensione",
+      "Payload"
+    ]
+  },
+  {
+    "model": "Opel-Mokka",
+    "displayName": "Opel Mokka",
+    "manufacturer": "Opel",
+    "category": "remote",
+    "description": "Opel Mokka Car Key",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Event",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Opus-XT300",
+    "displayName": "Opus XT300",
+    "manufacturer": "Opus",
+    "category": "temp-humidity",
+    "description": "Opus/Imagintronix XT300 Soil Moisture",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità terreno"
+    ]
+  },
+  {
+    "model": "Oregon-AWR129",
+    "displayName": "Oregon AWR129",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-BHTR968",
+    "displayName": "Oregon BHTR968",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-BTHGN129",
+    "displayName": "Oregon BTHGN129",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-BTHR918",
+    "displayName": "Oregon BTHR918",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-CM130",
+    "displayName": "Oregon CM130",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-CM160",
+    "displayName": "Oregon CM160",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-CM180",
+    "displayName": "Oregon CM180",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-CM180i",
+    "displayName": "Oregon CM180i",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-PCR800",
+    "displayName": "Oregon PCR800",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-PCR800a",
+    "displayName": "Oregon PCR800a",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-RGR968",
+    "displayName": "Oregon RGR968",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-RTGN129",
+    "displayName": "Oregon RTGN129",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-RTGN318",
+    "displayName": "Oregon RTGN318",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-RTGR328N",
+    "displayName": "Oregon RTGR328N",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-RTHN129",
+    "displayName": "Oregon RTHN129",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-SL109H",
+    "displayName": "Oregon SL109H",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific SL109H Remote Thermal Hygro Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Oregon-THGR122N",
+    "displayName": "Oregon THGR122N",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-THGR228N",
+    "displayName": "Oregon THGR228N",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-THGR328N",
+    "displayName": "Oregon THGR328N",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-THGR810",
+    "displayName": "Oregon THGR810",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-THGR968",
+    "displayName": "Oregon THGR968",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-THN129",
+    "displayName": "Oregon THN129",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-THN132N",
+    "displayName": "Oregon THN132N",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-THN802",
+    "displayName": "Oregon THN802",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-THR228N",
+    "displayName": "Oregon THR228N",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-UV800",
+    "displayName": "Oregon UV800",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-UVR128",
+    "displayName": "Oregon UVR128",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-WGR800",
+    "displayName": "Oregon WGR800",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-WGR968",
+    "displayName": "Oregon WGR968",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific Weather Sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Pulsante",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Intensità pioggia",
+      "Rain rate in h",
+      "Pioggia",
+      "Raffica",
+      "Vento (media)",
+      "Direzione vento",
+      "Pressione atmosferica",
+      "Indice UV",
+      "Potenza",
+      "Energia",
+      "Radio clock",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "Oregon-WMR500",
+    "displayName": "Oregon WMR500",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "Oregon Scientific WMR500 weather station",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Oregon-v1",
+    "displayName": "Oregon v1",
+    "manufacturer": "Oregon",
+    "category": "temp-humidity",
+    "description": "OSv1 Temperature Sensor",
+    "modulation": "OOK (ampiezza) - PWM (variante Oregon Scientific v1)",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Oria-WA150KM",
+    "displayName": "Oria WA150KM",
+    "manufacturer": "Oria",
+    "category": "temp-humidity",
+    "description": "Oria WA150KM freezer and fridge thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Temperature"
+    ]
+  },
+  {
+    "model": "Orion-Endpoint",
+    "displayName": "Orion Endpoint",
+    "manufacturer": "Orion",
+    "category": "water",
+    "description": "Orion Endpoint from Badger Meter, GIF2014W-OSE, water meter, hopping from 904.4 Mhz to 924.6Mhz (-s 1600k)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Endpoint model",
+      "Leaking",
+      "Reading",
+      "Daily reading",
+      "Flags 1",
+      "Flags 2"
+    ]
+  },
+  {
+    "model": "PMV-107J",
+    "displayName": "PMV 107J",
+    "manufacturer": "PMV",
+    "category": "tpms",
+    "description": "PMV-107J (Toyota) TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Stato",
+      "Stato batteria",
+      "Contatore",
+      "Rapid change",
+      "Failed",
+      "Pressione",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Philips-AJ7010",
+    "displayName": "Philips AJ7010",
+    "manufacturer": "Philips",
+    "category": "temp-humidity",
+    "description": "Philips outdoor temperature sensor (type AJ7010)",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Time",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Philips-Temperature",
+    "displayName": "Philips Temperature",
+    "manufacturer": "Philips",
+    "category": "temp-humidity",
+    "description": "Philips outdoor temperature sensor (type AJ3650)",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Porsche",
+    "displayName": "Porsche",
+    "manufacturer": "Porsche",
+    "category": "tpms",
+    "description": "Porsche Boxster/Cayman TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Pressure",
+      "Temperatura",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Proflame2-Remote",
+    "displayName": "Proflame2 Remote",
+    "manufacturer": "Proflame2",
+    "category": "remote",
+    "description": "SmartFire Proflame 2 remote control",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Pilot",
+      "Light",
+      "Thermostat",
+      "Power",
+      "Front",
+      "Fan",
+      "Aux",
+      "Flame"
+    ]
+  },
+  {
+    "model": "Prologue-TH",
+    "displayName": "Prologue TH",
+    "manufacturer": "Prologue",
+    "category": "temp-humidity",
+    "description": "Prologue, FreeTec NC-7104, NC-7159-675 temperature sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "Proove-Security",
+    "displayName": "Proove Security",
+    "manufacturer": "Proove",
+    "category": "remote",
+    "description": "Proove / Nexa / KlikAanKlikUit Wireless Switch",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato",
+      "Unità",
+      "Group"
+    ]
+  },
+  {
+    "model": "Quhwa-Doorbell",
+    "displayName": "Quhwa Doorbell",
+    "manufacturer": "Quhwa",
+    "category": "door",
+    "description": "Quhwa",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": []
+  },
+  {
+    "model": "Quinetic",
+    "displayName": "Quinetic",
+    "manufacturer": "Quinetic",
+    "category": "generic",
+    "description": "Quinetic",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Channnel"
+    ]
+  },
+  {
+    "model": "RADIAN",
+    "displayName": "RADIAN",
+    "manufacturer": "RADIAN",
+    "category": "water",
+    "description": "RADIAN/RADIAN0: contatore utenza (acqua/gas) con trasmissione radio del consumo.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "RF-T0912",
+    "displayName": "RF T0912",
+    "manufacturer": "RF",
+    "category": "temp-humidity",
+    "description": "RF-T0912 Grill Thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Overload"
+    ]
+  },
+  {
+    "model": "RF-tech",
+    "displayName": "RF tech",
+    "manufacturer": "RF",
+    "category": "generic",
+    "description": "RF-tech",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "RadioHead-ASK",
+    "displayName": "RadioHead ASK",
+    "manufacturer": "RadioHead",
+    "category": "generic",
+    "description": "Radiohead ASK",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Len",
+      "To",
+      "From",
+      "Flags",
+      "Payload"
+    ]
+  },
+  {
+    "model": "RainPoint-HCS012ARF",
+    "displayName": "RainPoint HCS012ARF",
+    "manufacturer": "RainPoint",
+    "category": "rain",
+    "description": "RainPoint HCS012ARF Rain Gauge sensor",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Flags1",
+      "Flags2",
+      "Stato batteria",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "RainPoint-Soil",
+    "displayName": "RainPoint Soil",
+    "manufacturer": "RainPoint",
+    "category": "temp-humidity",
+    "description": "RainPoint soil temperature and moisture sensor",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Sync",
+      "Flags",
+      "Stato",
+      "Stato batteria",
+      "Temperatura",
+      "Umidità terreno"
+    ]
+  },
+  {
+    "model": "Regency-Remote",
+    "displayName": "Regency Remote",
+    "manufacturer": "Regency",
+    "category": "remote",
+    "description": "Regency Ceiling Fan Remote (-f 303.75M to 303.96M)",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Type",
+      "Command",
+      "Value"
+    ]
+  },
+  {
+    "model": "Renault",
+    "displayName": "Renault",
+    "manufacturer": "Renault",
+    "category": "tpms",
+    "description": "Renault TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Renault-0435R",
+    "displayName": "Renault 0435R",
+    "manufacturer": "Renault",
+    "category": "tpms",
+    "description": "Renault 0435R TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura",
+      "Centrifugal acc",
+      "Has tick",
+      "Tick"
+    ]
+  },
+  {
+    "model": "Revolt-NC5462",
+    "displayName": "Revolt NC5462",
+    "manufacturer": "Revolt",
+    "category": "energy",
+    "description": "Revolt NC-5642 Energy Meter",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Tensione",
+      "Corrente",
+      "Frequency hz",
+      "Potenza",
+      "Power factor va",
+      "Energia",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "Revolt-ZX7717",
+    "displayName": "Revolt ZX7717",
+    "manufacturer": "Revolt",
+    "category": "energy",
+    "description": "Revolt ZX-7717 power meter",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Version",
+      "Corrente",
+      "Tensione",
+      "Potenza",
+      "Energia",
+      "Apparentpower va",
+      "Powerfactor"
+    ]
+  },
+  {
+    "model": "RfxMeter",
+    "displayName": "RfxMeter",
+    "manufacturer": "RfxMeter",
+    "category": "generic",
+    "description": "RfxMeter, RFXPwr",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Msg type",
+      "Msg value"
+    ]
+  },
+  {
+    "model": "Risco-RWX95P",
+    "displayName": "Risco RWX95P",
+    "manufacturer": "Risco",
+    "category": "generic",
+    "description": "Risco 2 Way Agility protocol, Risco PIR/PET Sensor RWX95P",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Contatore",
+      "Manomissione",
+      "Motion",
+      "Stato batteria"
+    ]
+  },
+  {
+    "model": "RojaFlex-Bridge",
+    "displayName": "RojaFlex Bridge",
+    "manufacturer": "RojaFlex",
+    "category": "remote",
+    "description": "RojaFlex shutter and remote devices",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Token",
+      "Cmd id",
+      "Cmd name",
+      "Cmd value"
+    ]
+  },
+  {
+    "model": "RojaFlex-Other",
+    "displayName": "RojaFlex Other",
+    "manufacturer": "RojaFlex",
+    "category": "remote",
+    "description": "RojaFlex shutter and remote devices",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Token",
+      "Cmd id",
+      "Cmd name",
+      "Cmd value"
+    ]
+  },
+  {
+    "model": "RojaFlex-Remote",
+    "displayName": "RojaFlex Remote",
+    "manufacturer": "RojaFlex",
+    "category": "remote",
+    "description": "RojaFlex shutter and remote devices",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Token",
+      "Cmd id",
+      "Cmd name",
+      "Cmd value"
+    ]
+  },
+  {
+    "model": "RojaFlex-Shutter",
+    "displayName": "RojaFlex Shutter",
+    "manufacturer": "RojaFlex",
+    "category": "remote",
+    "description": "RojaFlex shutter and remote devices",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Token",
+      "Cmd id",
+      "Cmd name",
+      "Cmd value"
+    ]
+  },
+  {
+    "model": "Rosenborg-66796",
+    "displayName": "Rosenborg 66796",
+    "manufacturer": "Rosenborg",
+    "category": "temp-humidity",
+    "description": "Agimex Rosenborg 66796 (collides with Fine Offset Electronics WH5) Temperature/Humidity Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Rosstech-Spa",
+    "displayName": "Rosstech Spa",
+    "manufacturer": "Rosstech",
+    "category": "generic",
+    "description": "Rosstech Digital Control Unit DCU-706/Sundance/Jacuzzi",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Msg type",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Rubicson-48659",
+    "displayName": "Rubicson 48659",
+    "manufacturer": "Rubicson",
+    "category": "temp-humidity",
+    "description": "Rubicson 48659 Thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Rubicson-48942",
+    "displayName": "Rubicson 48942",
+    "manufacturer": "Rubicson",
+    "category": "temp-humidity",
+    "description": "Rubicson Pool Thermometer 48942",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Rubicson-Temperature",
+    "displayName": "Rubicson Temperature",
+    "manufacturer": "Rubicson",
+    "category": "temp-humidity",
+    "description": "Rubicson, TFA 30.3197 or InFactory PT-310 Temperature Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "SCMplus",
+    "displayName": "SCMplus",
+    "manufacturer": "SCMplus",
+    "category": "generic",
+    "description": "Standard Consumption Message Plus (SCMplus)",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Protocolid",
+      "Endpointtype",
+      "Endpointid",
+      "Consumption",
+      "Tamper",
+      "Packetcrc",
+      "Metertype"
+    ]
+  },
+  {
+    "model": "SRSmith-SRS2CTX",
+    "displayName": "SRSmith SRS2CTX",
+    "manufacturer": "SRSmith",
+    "category": "remote",
+    "description": "SRSmith Pool Light Remote Control SRS-2C-TX (-f 915M)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Button press",
+      "Button press name",
+      "Unknown"
+    ]
+  },
+  {
+    "model": "Sainlogic-SA8",
+    "displayName": "Sainlogic SA8",
+    "manufacturer": "Sainlogic",
+    "category": "temp-humidity",
+    "description": "Sainlogic SA8, Gevanti SA8 Weather Station",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Tensione batteria",
+      "Contatore",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Raffica",
+      "Direzione vento",
+      "Pioggia",
+      "Unknown",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Schou-72543",
+    "displayName": "Schou 72543",
+    "manufacturer": "Schou",
+    "category": "temp-humidity",
+    "description": "Schou 72543 Day Rain Gauge, Motonet MTX Rain, MarQuant Rain Gauge, TFA Dostmann 30.3252.01/47.3006.01 Rain Gauge and Thermometer, ADE WS1907",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Pioggia",
+      "Stato batteria",
+      "Msg counter",
+      "Msg repeat"
+    ]
+  },
+  {
+    "model": "Schrader",
+    "displayName": "Schrader",
+    "manufacturer": "Schrader",
+    "category": "tpms",
+    "description": "Schrader TPMS",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Schrader-EG53MA4",
+    "displayName": "Schrader EG53MA4",
+    "manufacturer": "Schrader",
+    "category": "tpms",
+    "description": "Schrader TPMS EG53MA4, Saab, Opel, Vauxhall, Chevrolet",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Schrader-MRXBC5A4",
+    "displayName": "Schrader MRXBC5A4",
+    "manufacturer": "Schrader",
+    "category": "tpms",
+    "description": "Schrader TPMS MRXBC5A4 (BMW)",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Sleep",
+      "Pressione",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Schrader-Motorcycle",
+    "displayName": "Schrader Motorcycle",
+    "manufacturer": "Schrader",
+    "category": "tpms",
+    "description": "Schrader Motorcycle TPMS sensor",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Pressione",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Schrader-NIS315G3",
+    "displayName": "Schrader NIS315G3",
+    "manufacturer": "Schrader",
+    "category": "tpms",
+    "description": "Schrader TPMS MRXNIS315G3, 3039 (Infiniti, Nissan, Renault), noto anche come Redi-Sensor SE10001HP/SE10001HPR.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Schrader-SMD3MA4",
+    "displayName": "Schrader SMD3MA4",
+    "manufacturer": "Schrader",
+    "category": "tpms",
+    "description": "Schrader TPMS SMD3MA4 (Subaru).",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "Secplus-v1",
+    "displayName": "Secplus v1",
+    "manufacturer": "Secplus",
+    "category": "remote",
+    "description": "Security+ (Keyfob)",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Id0",
+      "Id1",
+      "Switch id",
+      "Pad id",
+      "Pin",
+      "Remote id",
+      "Button id",
+      "Fixed",
+      "Rolling"
+    ]
+  },
+  {
+    "model": "Secplus-v2",
+    "displayName": "Secplus v2",
+    "manufacturer": "Secplus",
+    "category": "remote",
+    "description": "Security+ 2.0 (Keyfob)",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Rolling",
+      "Fixed",
+      "Button id",
+      "Remote id"
+    ]
+  },
+  {
+    "model": "Sefis-M3",
+    "displayName": "Sefis M3",
+    "manufacturer": "Sefis",
+    "category": "tpms",
+    "description": "Sefis M3 / Careud / Sykik SRTP300 TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Pressione",
+      "Temperatura",
+      "Codice"
+    ]
+  },
+  {
+    "model": "SensibleLiving-Moisture",
+    "displayName": "SensibleLiving Moisture",
+    "manufacturer": "SensibleLiving",
+    "category": "generic",
+    "description": "Sensible Living Mini-Plant Moisture Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "House id",
+      "Module id",
+      "Sensor type",
+      "Sensor count",
+      "Alarms",
+      "Sensor value",
+      "Tensione batteria"
+    ]
+  },
+  {
+    "model": "Sharp-SPC775",
+    "displayName": "Sharp SPC775",
+    "manufacturer": "Sharp",
+    "category": "temp-humidity",
+    "description": "Sharp SPC775 weather station",
+    "modulation": "FSK (frequenza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Shenzhen-EGQQ85",
+    "displayName": "Shenzhen EGQQ85",
+    "manufacturer": "Shenzhen",
+    "category": "tpms",
+    "description": "Abarth 124 Spider and Shenzhen EGQ Q85 TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura",
+      "Stato",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Siemens-5WY72XX",
+    "displayName": "Siemens 5WY72XX",
+    "manufacturer": "Siemens",
+    "category": "remote",
+    "description": "Siemens 5WY72XX Car Remote (-f 315.1M)",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Encrypted",
+      "Button code",
+      "Button str",
+      "Sequenza"
+    ]
+  },
+  {
+    "model": "SilverSpring-Mesh",
+    "displayName": "SilverSpring Mesh",
+    "manufacturer": "SilverSpring",
+    "category": "generic",
+    "description": "Silver Spring Networks mesh endpoint (-s 1600k)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Dst id",
+      "Src id",
+      "Seed",
+      "Len",
+      "Link",
+      "Seq num",
+      "Frag num",
+      "Frag more",
+      "Retry",
+      "Fet",
+      "Rssi",
+      "Cli tx pri",
+      "Cli tx time",
+      "Cli rx pri",
+      "Cli rx time",
+      "Sync channel",
+      "Routes",
+      "Ipv6",
+      "Tlvs",
+      "Data"
+    ]
+  },
+  {
+    "model": "Silvercrest-Remote",
+    "displayName": "Silvercrest Remote",
+    "manufacturer": "Silvercrest",
+    "category": "remote",
+    "description": "Silvercrest Remote Control",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "SimpliSafe-Gen3",
+    "displayName": "SimpliSafe Gen3",
+    "manufacturer": "SimpliSafe",
+    "category": "door",
+    "description": "SimpliSafe Gen 3 Home Security System",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Msg type",
+      "Ctr",
+      "Cmac",
+      "Encr"
+    ]
+  },
+  {
+    "model": "SimpliSafe-Keypad",
+    "displayName": "SimpliSafe Keypad",
+    "manufacturer": "SimpliSafe",
+    "category": "door",
+    "description": "SimpliSafe Home Security System (May require disabling automatic gain for KeyPad decodes)",
+    "modulation": "OOK (ampiezza) - PIWM a duty-cycle",
+    "dataFields": [
+      "Seq",
+      "Stato",
+      "Extradata"
+    ]
+  },
+  {
+    "model": "SimpliSafe-Sensor",
+    "displayName": "SimpliSafe Sensor",
+    "manufacturer": "SimpliSafe",
+    "category": "door",
+    "description": "SimpliSafe Home Security System (May require disabling automatic gain for KeyPad decodes)",
+    "modulation": "OOK (ampiezza) - PIWM a duty-cycle",
+    "dataFields": [
+      "Seq",
+      "Stato",
+      "Extradata"
+    ]
+  },
+  {
+    "model": "SmarTire-AM",
+    "displayName": "SmarTire AM",
+    "manufacturer": "SmarTire",
+    "category": "tpms",
+    "description": "SmarTire TPMS sensor, Aston Martin/Vantage DB9 protocol",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Pressione",
+      "Temperatura",
+      "Inflate",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Smoke-GS558",
+    "displayName": "Smoke GS558",
+    "manufacturer": "Smoke",
+    "category": "safety",
+    "description": "Wireless Smoke and Heat Detector GS 558",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Unità",
+      "Learn",
+      "Codice"
+    ]
+  },
+  {
+    "model": "Solight-TE44",
+    "displayName": "Solight TE44",
+    "manufacturer": "Solight",
+    "category": "generic",
+    "description": "Solight TE44/TE66, EMOS E0107T, NX-6876-917",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Somfy-IOHC",
+    "displayName": "Somfy IOHC",
+    "manufacturer": "Somfy",
+    "category": "remote",
+    "description": "Somfy io-homecontrol",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Dst id",
+      "Msg type",
+      "Msg",
+      "Mode",
+      "Version",
+      "Contatore",
+      "Mac",
+      "Flag end",
+      "Flag start",
+      "Flag mode",
+      "Flag beacon",
+      "Flag routed",
+      "Flag lpm"
+    ]
+  },
+  {
+    "model": "Somfy-RTS",
+    "displayName": "Somfy RTS",
+    "manufacturer": "Somfy",
+    "category": "remote",
+    "description": "Somfy RTS",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Control",
+      "Contatore",
+      "Retransmission"
+    ]
+  },
+  {
+    "model": "Springfield-Soil",
+    "displayName": "Springfield Soil",
+    "manufacturer": "Springfield",
+    "category": "temp-humidity",
+    "description": "Springfield Temperature and Soil Moisture",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Transmit",
+      "Temperatura",
+      "Umidità terreno",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "Steelmate",
+    "displayName": "Steelmate",
+    "manufacturer": "Steelmate",
+    "category": "tpms",
+    "description": "Steelmate TPMS",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Pressione",
+      "Temperatura",
+      "Tensione batteria",
+      "Allarme"
+    ]
+  },
+  {
+    "model": "TFA-141504v2",
+    "displayName": "TFA 141504v2",
+    "manufacturer": "TFA",
+    "category": "temp-humidity",
+    "description": "TFA Dostmann 14.1504.V2 Radio-controlled grill and meat thermometer",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Probe fail",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "TFA-303151",
+    "displayName": "TFA 303151",
+    "manufacturer": "TFA",
+    "category": "temp-humidity",
+    "description": "TFA Dostmann 30.3151: variante FSK dello stesso sensore di temperatura/umidità della famiglia Fine Offset WH1050.",
+    "descriptionEn": "TFA Dostmann 30.3151: FSK variant of the same temperature/humidity sensor of the Fine Offset WH1050 family.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "TFA-303196",
+    "displayName": "TFA 303196",
+    "manufacturer": "TFA",
+    "category": "door",
+    "description": "TFA Dostmann 30.3196 T/H outdoor sensor",
+    "modulation": "FSK (frequenza) - codifica Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "TFA-303221",
+    "displayName": "TFA 303221",
+    "manufacturer": "TFA",
+    "category": "door",
+    "description": "TFA Dostmann 30.3221.02 T/H Outdoor Sensor (also 30.3249.02)",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Sendmode"
+    ]
+  },
+  {
+    "model": "TFA-303225",
+    "displayName": "TFA 303225",
+    "manufacturer": "TFA",
+    "category": "temp-humidity",
+    "description": "Fine Offset Electronics, WH2, WH5, Telldus Temperature/Humidity/Rain Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "TFA-303307",
+    "displayName": "TFA 303307",
+    "manufacturer": "TFA",
+    "category": "temp-humidity",
+    "description": "TFA 30.3307.02 Wind sensor",
+    "modulation": null,
+    "dataFields": [
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica"
+    ]
+  },
+  {
+    "model": "TFA-303901",
+    "displayName": "TFA 303901",
+    "manufacturer": "TFA",
+    "category": "generic",
+    "description": "TFA Dostmann 30.390X T/H sensors series",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Manual transmit",
+      "Seq number",
+      "Temperatura",
+      "Temperature c last",
+      "Temperature c ext",
+      "Temperature c ext last",
+      "Umidità",
+      "Humidity last"
+    ]
+  },
+  {
+    "model": "TFA-303902",
+    "displayName": "TFA 303902",
+    "manufacturer": "TFA",
+    "category": "generic",
+    "description": "TFA Dostmann 30.390X T/H sensors series",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Manual transmit",
+      "Seq number",
+      "Temperatura",
+      "Temperature c last",
+      "Temperature c ext",
+      "Temperature c ext last",
+      "Umidità",
+      "Humidity last"
+    ]
+  },
+  {
+    "model": "TFA-303905",
+    "displayName": "TFA 303905",
+    "manufacturer": "TFA",
+    "category": "generic",
+    "description": "TFA Dostmann 30.390X T/H sensors series",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Manual transmit",
+      "Seq number",
+      "Temperatura",
+      "Temperature c last",
+      "Temperature c ext",
+      "Temperature c ext last",
+      "Umidità",
+      "Humidity last"
+    ]
+  },
+  {
+    "model": "TFA-303906",
+    "displayName": "TFA 303906",
+    "manufacturer": "TFA",
+    "category": "generic",
+    "description": "TFA Dostmann 30.390X T/H sensors series",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Manual transmit",
+      "Seq number",
+      "Temperatura",
+      "Temperature c last",
+      "Temperature c ext",
+      "Temperature c ext last",
+      "Umidità",
+      "Humidity last"
+    ]
+  },
+  {
+    "model": "TFA-303908",
+    "displayName": "TFA 303908",
+    "manufacturer": "TFA",
+    "category": "generic",
+    "description": "TFA Dostmann 30.390X T/H sensors series",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Manual transmit",
+      "Seq number",
+      "Temperatura",
+      "Temperature c last",
+      "Temperature c ext",
+      "Temperature c ext last",
+      "Umidità",
+      "Humidity last"
+    ]
+  },
+  {
+    "model": "TFA-Drop",
+    "displayName": "TFA Drop",
+    "manufacturer": "TFA",
+    "category": "rain",
+    "description": "TFA Drop Rain Gauge 30.3233.01",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pioggia"
+    ]
+  },
+  {
+    "model": "TFA-Marbella",
+    "displayName": "TFA Marbella",
+    "manufacturer": "TFA",
+    "category": "temp-humidity",
+    "description": "TFA Marbella Pool Thermometer",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Contatore",
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "TFA-Pool",
+    "displayName": "TFA Pool",
+    "manufacturer": "TFA",
+    "category": "temp-humidity",
+    "description": "TFA pool temperature sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "TFA-TwinPlus",
+    "displayName": "TFA TwinPlus",
+    "manufacturer": "TFA",
+    "category": "generic",
+    "description": "TFA-Twin-Plus-30.3049, Conrad KW9010, Ea2 BL999",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "TR-502MSV",
+    "displayName": "TR 502MSV",
+    "manufacturer": "TR",
+    "category": "energy",
+    "description": "TR-502MSV remote smart socket controller",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Socket id",
+      "Command"
+    ]
+  },
+  {
+    "model": "TRW",
+    "displayName": "TRW",
+    "manufacturer": "TRW",
+    "category": "tpms",
+    "description": "TRW TPMS: sensore pressione pneumatici del produttore TRW, usato come primo impianto (OEM) e in versioni clone da diversi costruttori auto.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "TS-FT002",
+    "displayName": "TS FT002",
+    "manufacturer": "TS",
+    "category": "temp-humidity",
+    "description": "TS-FT002 Wireless Ultrasonic Tank Liquid Level Meter With Temperature Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Livello",
+      "Temperatura",
+      "Transmit s",
+      "Stato batteria",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Telldus-FT0385R",
+    "displayName": "Telldus FT0385R",
+    "manufacturer": "Telldus",
+    "category": "temp-humidity",
+    "description": "Telldus weather station FT0385R sensors",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Temperature 2 f",
+      "Umidità 2",
+      "Pressione atmosferica",
+      "Intensità pioggia",
+      "Pioggia",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica"
+    ]
+  },
+  {
+    "model": "ThermoPro-TP211B",
+    "displayName": "ThermoPro TP211B",
+    "manufacturer": "ThermoPro",
+    "category": "temp-humidity",
+    "description": "ThermoPro TP211B Thermometer",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "ThermoPro-TP28b",
+    "displayName": "ThermoPro TP28b",
+    "manufacturer": "ThermoPro",
+    "category": "temp-humidity",
+    "description": "ThermoPro TP28b Super Long Range Wireless Meat Thermometer for Smoker BBQ Grill",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Temperatura 1",
+      "Alarm high 1 c",
+      "Alarm low 1 c",
+      "Temperatura 2",
+      "Alarm high 2 c",
+      "Alarm low 2 c",
+      "Flags"
+    ]
+  },
+  {
+    "model": "ThermoPro-TP828b",
+    "displayName": "ThermoPro TP828b",
+    "manufacturer": "ThermoPro",
+    "category": "temp-humidity",
+    "description": "ThermoPro Meat Thermometers, TP828B 2 probes with Temp, BBQ Target LO and HI",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Display u",
+      "Temperatura 1",
+      "Temperature 1 lo c",
+      "Temperature 1 hi c",
+      "Temperatura 2",
+      "Temperature 2 lo c",
+      "Temperature 2 hi c",
+      "Flags"
+    ]
+  },
+  {
+    "model": "ThermoPro-TP829b",
+    "displayName": "ThermoPro TP829b",
+    "manufacturer": "ThermoPro",
+    "category": "temp-humidity",
+    "description": "ThermoPro Meat Thermometers, TP829B 4 probes with temp only",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Display u",
+      "Temperatura 1",
+      "Temperatura 2",
+      "Temperature 3 c",
+      "Temperature 4 c",
+      "Flags"
+    ]
+  },
+  {
+    "model": "ThermoPro-TX7B",
+    "displayName": "ThermoPro TX7B",
+    "manufacturer": "ThermoPro",
+    "category": "temp-humidity",
+    "description": "ThermoPro TX-7B Outdoor Thermometer Hygrometer",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Flags",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "ThermoPro-TempSpikeXR",
+    "displayName": "ThermoPro TempSpikeXR",
+    "manufacturer": "ThermoPro",
+    "category": "temp-humidity",
+    "description": "ThermoPro TempSpike XR TP862b / TP863b Wireless Dual-Probe Meat Thermometer",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Color",
+      "Is docked",
+      "Temperature int c",
+      "Temperature amb c",
+      "Is probe",
+      "Is booster",
+      "Probe batery",
+      "Booster battery"
+    ]
+  },
+  {
+    "model": "Thermopro-TP11",
+    "displayName": "Thermopro TP11",
+    "manufacturer": "Thermopro",
+    "category": "temp-humidity",
+    "description": "Thermopro TP11 Thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Thermopro-TP12",
+    "displayName": "Thermopro TP12",
+    "manufacturer": "Thermopro",
+    "category": "temp-humidity",
+    "description": "ThermoPro TP08/TP12/TP20 thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura 1",
+      "Temperatura 2"
+    ]
+  },
+  {
+    "model": "Thermopro-TX2",
+    "displayName": "Thermopro TX2",
+    "manufacturer": "Thermopro",
+    "category": "temp-humidity",
+    "description": "ThermoPro-TX2 temperature sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "Thermopro-TX2C",
+    "displayName": "Thermopro TX2C",
+    "manufacturer": "Thermopro",
+    "category": "temp-humidity",
+    "description": "ThermoPro TX-2C, TX-2B Thermometer and Humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Pulsante"
+    ]
+  },
+  {
+    "model": "Thermor-A6N132TX",
+    "displayName": "Thermor A6N132TX",
+    "manufacturer": "Thermor",
+    "category": "temp-humidity",
+    "description": "Thermor A6N 132TX temperature sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Thermor-DG950",
+    "displayName": "Thermor DG950",
+    "manufacturer": "Thermor",
+    "category": "temp-humidity",
+    "description": "Thermor DG950 weather station",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura",
+      "Vento (media)",
+      "Intensità pioggia",
+      "Direzione vento",
+      "Wind ratio",
+      "Wind coef",
+      "Pairing"
+    ]
+  },
+  {
+    "model": "Toyota",
+    "displayName": "Toyota",
+    "manufacturer": "Toyota",
+    "category": "tpms",
+    "description": "Toyota TPMS",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Stato",
+      "Pressione",
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "Truck",
+    "displayName": "Truck",
+    "manufacturer": "Truck",
+    "category": "tpms",
+    "description": "Unbranded SolarTPMS for trucks",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Wheel",
+      "Pressione",
+      "Temperatura",
+      "Pressure alert",
+      "Stato batteria",
+      "Flags"
+    ]
+  },
+  {
+    "model": "TwoGig-KEY2E345",
+    "displayName": "TwoGig KEY2E345",
+    "manufacturer": "TwoGig",
+    "category": "remote",
+    "description": "2GIG-KEY2E-345 encrypted keyfob",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Encrypted id",
+      "Encrypted status"
+    ]
+  },
+  {
+    "model": "Typhur-SyncGold",
+    "displayName": "Typhur SyncGold",
+    "manufacturer": "Typhur",
+    "category": "temp-humidity",
+    "description": "Typhur Sync Gold meat thermometer probe",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "In base",
+      "Contatore",
+      "Tensione batteria",
+      "Temperatura 1",
+      "Temperatura 2",
+      "Temperature 3 c",
+      "Temperature 4 c",
+      "Temperature 5 c",
+      "Ambient c"
+    ]
+  },
+  {
+    "model": "TyreGuard400",
+    "displayName": "TyreGuard400",
+    "manufacturer": "TyreGuard400",
+    "category": "tpms",
+    "description": "TyreGuard 400 TPMS",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Type",
+      "Flags",
+      "Pressione",
+      "Temperatura",
+      "Peering request",
+      "Leaking",
+      "Ack leaking",
+      "Add256",
+      "Add512",
+      "Add1024",
+      "Stato batteria"
+    ]
+  },
+  {
+    "model": "UniFan-24V",
+    "displayName": "UniFan 24V",
+    "manufacturer": "UniFan",
+    "category": "generic",
+    "description": "Universal (Reverseable) 24V Fan Controller",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pulsante",
+      "Button code",
+      "Contatore"
+    ]
+  },
+  {
+    "model": "Vaillant-VRT340f",
+    "displayName": "Vaillant VRT340f",
+    "manufacturer": "Vaillant",
+    "category": "generic",
+    "description": "Vaillant calorMatic VRT340f Central Heating Control",
+    "modulation": "OOK (ampiezza) - Differential Manchester",
+    "dataFields": [
+      "Heating",
+      "Heating temp",
+      "Water",
+      "Stato batteria"
+    ]
+  },
+  {
+    "model": "Vauno-EN8822C",
+    "displayName": "Vauno EN8822C",
+    "manufacturer": "Vauno",
+    "category": "generic",
+    "description": "Vauno EN8822C",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità"
+    ]
+  },
+  {
+    "model": "Vevor-7in1",
+    "displayName": "Vevor 7in1",
+    "manufacturer": "Vevor",
+    "category": "temp-humidity",
+    "description": "Vevor Wireless Weather Station 7-in-1",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Vento (media)",
+      "Raffica",
+      "Pioggia",
+      "Direzione vento",
+      "Indice UV",
+      "Luminosità"
+    ]
+  },
+  {
+    "model": "Visonic-Powercode",
+    "displayName": "Visonic Powercode",
+    "manufacturer": "Visonic",
+    "category": "door",
+    "description": "Visonic powercode",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Manomissione",
+      "Allarme",
+      "Stato batteria",
+      "Else",
+      "Restore",
+      "Supervised",
+      "Spidernet",
+      "Repeater"
+    ]
+  },
+  {
+    "model": "Vivint-Security",
+    "displayName": "Vivint Security",
+    "manufacturer": "Vivint",
+    "category": "temp-humidity",
+    "description": "Vivint Door/Window Sensor, V-DW21R-345/V-DW11-345",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Contatore",
+      "Flags",
+      "Event type",
+      "Stato",
+      "Contact open",
+      "Manomissione",
+      "Reed",
+      "Allarme",
+      "Battery low",
+      "Heartbeat",
+      "Data"
+    ]
+  },
+  {
+    "model": "Voltcraft-EC3k",
+    "displayName": "Voltcraft EC3k",
+    "manufacturer": "Voltcraft",
+    "category": "energy",
+    "description": "Voltcraft EnergyCount 3000 (ec3k)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Power",
+      "Energy",
+      "Energy2",
+      "Time total",
+      "Time on",
+      "Power max",
+      "Reset counter",
+      "Flags"
+    ]
+  },
+  {
+    "model": "WEC-2103",
+    "displayName": "WEC 2103",
+    "manufacturer": "WEC",
+    "category": "temp-humidity",
+    "description": "WEC-2103 temperature/humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Temperatura",
+      "Umidità",
+      "Flags"
+    ]
+  },
+  {
+    "model": "WG-PB12V1",
+    "displayName": "WG PB12V1",
+    "manufacturer": "WG",
+    "category": "temp-humidity",
+    "description": "WG-PB12V1 Temperature Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "WL-TH6R",
+    "displayName": "WL TH6R",
+    "manufacturer": "WL",
+    "category": "temp-humidity",
+    "description": "Shenzhen Wale WL-TH6R Temperature & Humidity Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Battery pct",
+      "Temperatura",
+      "Umidità",
+      "Pairing",
+      "Cycle"
+    ]
+  },
+  {
+    "model": "WS2032",
+    "displayName": "WS2032",
+    "manufacturer": "WS2032",
+    "category": "temp-humidity",
+    "description": "WS2032 weather station",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Direzione vento",
+      "Vento (media)",
+      "Raffica",
+      "Rain",
+      "Flags"
+    ]
+  },
+  {
+    "model": "WT0124-Pool",
+    "displayName": "WT0124 Pool",
+    "manufacturer": "WT0124",
+    "category": "temp-humidity",
+    "description": "WT0124 Pool Thermometer",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Temperatura"
+    ]
+  },
+  {
+    "model": "WT450-TH",
+    "displayName": "WT450 TH",
+    "manufacturer": "vari (cloni WT450)",
+    "category": "generic",
+    "description": "WT450, WT260H, WT405H",
+    "modulation": "OOK (ampiezza) - Differential Manchester",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Umidità",
+      "Seq"
+    ]
+  },
+  {
+    "model": "WallarGe-CLTX001",
+    "displayName": "WallarGe CLTX001",
+    "manufacturer": "WallarGe",
+    "category": "temp-humidity",
+    "description": "WallarGe CLTX001 Outdoor Temperature Sensor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Temperatura",
+      "Test"
+    ]
+  },
+  {
+    "model": "Watchman-Plus",
+    "displayName": "Watchman Plus",
+    "manufacturer": "Watchman",
+    "category": "tank",
+    "description": "Kingspan/Watchman Plus (Niveau) oil tank monitor",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Level",
+      "Stato batteria"
+    ]
+  },
+  {
+    "model": "Watts-Vision",
+    "displayName": "Watts Vision",
+    "manufacturer": "Watts",
+    "category": "generic",
+    "description": "Watts Vision thermostat (-f 868.3M)",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Dest",
+      "Msg type",
+      "Association id",
+      "State raw",
+      "Flags raw",
+      "Temperatura",
+      "Temperature 2 f",
+      "Mode setpoint f",
+      "Setpoint mode",
+      "Setpoint min c",
+      "Setpoint max c",
+      "Sensor mode",
+      "Sensor flags raw",
+      "Floor limit 1 f",
+      "Floor limit 2 f",
+      "Diagnostic code",
+      "Diagnostic flags",
+      "Report flags 0",
+      "Report flags 1",
+      "Report flags 2"
+    ]
+  },
+  {
+    "model": "Watts-WFHTLCDRF",
+    "displayName": "Watts WFHTLCDRF",
+    "manufacturer": "Watts",
+    "category": "generic",
+    "description": "Watts WFHT-RF / WFHC-MASTERH&C-RF underfloor heating thermostat",
+    "modulation": "OOK (ampiezza) - codifica Manchester",
+    "dataFields": [
+      "Mode",
+      "Pairing",
+      "Temperatura",
+      "Setpoint c",
+      "Call for heat"
+    ]
+  },
+  {
+    "model": "Watts-WFHTRF",
+    "displayName": "Watts WFHTRF",
+    "manufacturer": "Watts",
+    "category": "generic",
+    "description": "Watts WFHT-RF Thermostat",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pairing",
+      "Temperatura",
+      "Setpoint c",
+      "Flags"
+    ]
+  },
+  {
+    "model": "Waveman-Switch",
+    "displayName": "Waveman Switch",
+    "manufacturer": "Waveman",
+    "category": "remote",
+    "description": "Waveman Switch Transmitter",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Pulsante",
+      "Stato"
+    ]
+  },
+  {
+    "model": "Wireless-MBus",
+    "displayName": "Wireless MBus",
+    "manufacturer": "Wireless",
+    "category": "water",
+    "description": "Wireless M-Bus (EN 13757-4): standard europeo per la lettura remota di contatori (acqua, gas, calore, elettricità) via radio - non un singolo prodotto, ma un protocollo usato da molti produttori di contatori.",
+    "descriptionEn": "Wireless M-Bus (EN 13757-4): European standard for remote meter reading (water, gas, heat, electricity) by radio - not a single product, but a protocol used by many meter manufacturers.",
+    "modulation": null,
+    "dataFields": []
+  },
+  {
+    "model": "X10-RF",
+    "displayName": "X10 RF",
+    "manufacturer": "X10",
+    "category": "generic",
+    "description": "X10 RF",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato",
+      "Data"
+    ]
+  },
+  {
+    "model": "X10-Security",
+    "displayName": "X10 Security",
+    "manufacturer": "X10",
+    "category": "generic",
+    "description": "X10 Security",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Codice",
+      "Event",
+      "Delay",
+      "Stato batteria",
+      "Manomissione"
+    ]
+  },
+  {
+    "model": "Yale-HSA",
+    "displayName": "Yale HSA",
+    "manufacturer": "Yale",
+    "category": "door",
+    "description": "Yale HSA (Home Security Alarm), YES-Alarmkit",
+    "modulation": "OOK (ampiezza) - Pulse Width Modulation",
+    "dataFields": [
+      "Stype",
+      "Stato",
+      "Event"
+    ]
+  },
+  {
+    "model": "emonTx-Energy",
+    "displayName": "emonTx Energy",
+    "manufacturer": "emonTx",
+    "category": "energy",
+    "description": "emonTx OpenEnergyMonitor",
+    "modulation": "FSK (frequenza) - Pulse Code Modulation",
+    "dataFields": [
+      "Node",
+      "Ct1",
+      "Ct2",
+      "Ct3",
+      "Ct4",
+      "Batt vrms",
+      "Temp1 c",
+      "Temp2 c",
+      "Temp3 c",
+      "Temp4 c",
+      "Temp5 c",
+      "Temp6 c",
+      "Pulse"
+    ]
+  },
+  {
+    "model": "iMars-T240",
+    "displayName": "iMars T240",
+    "manufacturer": "iMars",
+    "category": "tpms",
+    "description": "iMars T240 TPMS",
+    "modulation": "OOK (ampiezza) - Pulse Code Modulation",
+    "dataFields": [
+      "Type",
+      "Codice"
+    ]
+  },
+  {
+    "model": "inFactory-TH",
+    "displayName": "inFactory TH",
+    "manufacturer": "inFactory",
+    "category": "temp-humidity",
+    "description": "inFactory, nor-tec, FreeTec NC-3982-913 temperature humidity sensor",
+    "modulation": "OOK (ampiezza) - Pulse Position Modulation",
+    "dataFields": [
+      "Stato batteria",
+      "Pulsante",
+      "Temperatura",
+      "Umidità"
+    ]
+  }
+]

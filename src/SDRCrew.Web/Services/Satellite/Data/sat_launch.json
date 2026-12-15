@@ -1,0 +1,563 @@
+{
+"source": "CelesTrak SATCAT (celestrak.org/satcat)",
+"satellites": {
+"29522": {
+"id": "2006-050A",
+"name": "DMSP 5D-3 F17 (USA 191)",
+"owner": "US",
+"date": "2006-11-04",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"35951": {
+"id": "2009-057A",
+"name": "DMSP 5D-3 F18 (USA 210)",
+"owner": "US",
+"date": "2009-10-18",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"7530": {
+"id": "1974-089B",
+"name": "OSCAR 7 (AO-7)",
+"owner": "US",
+"date": "1974-11-15",
+"site": "AFWTR",
+"decay": "",
+"ops": "P"
+},
+"24278": {
+"id": "1996-046B",
+"name": "JAS-2 (FO-29)",
+"owner": "JPN",
+"date": "1996-08-17",
+"site": "TANSC",
+"decay": "",
+"ops": "P"
+},
+"25338": {
+"id": "1998-030A",
+"name": "NOAA 15",
+"owner": "US",
+"date": "1998-05-13",
+"site": "AFWTR",
+"decay": "",
+"ops": "-"
+},
+"25544": {
+"id": "1998-067A",
+"name": "ISS (ZARYA)",
+"owner": "ISS",
+"date": "1998-11-20",
+"site": "TYMSC",
+"decay": "",
+"ops": "+"
+},
+"25994": {
+"id": "1999-068A",
+"name": "TERRA",
+"owner": "US",
+"date": "1999-12-18",
+"site": "AFWTR",
+"decay": "",
+"ops": "-"
+},
+"26958": {
+"id": "2001-049B",
+"name": "PROBA-1",
+"owner": "ESA",
+"date": "2001-10-22",
+"site": "SRILR",
+"decay": "",
+"ops": "+"
+},
+"26998": {
+"id": "2001-055B",
+"name": "TIMED",
+"owner": "US",
+"date": "2001-12-07",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"27424": {
+"id": "2002-022A",
+"name": "AQUA",
+"owner": "US",
+"date": "2002-05-04",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"27607": {
+"id": "2002-058C",
+"name": "SAUDISAT 1C (SO-50)",
+"owner": "SAUD",
+"date": "2002-12-20",
+"site": "TYMSC",
+"decay": "",
+"ops": "+"
+},
+"27640": {
+"id": "2003-001A",
+"name": "CORIOLIS",
+"owner": "US",
+"date": "2003-01-06",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"28376": {
+"id": "2004-026A",
+"name": "AURA",
+"owner": "US",
+"date": "2004-07-15",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"28654": {
+"id": "2005-018A",
+"name": "NOAA 18",
+"owner": "US",
+"date": "2005-05-20",
+"site": "AFWTR",
+"decay": "",
+"ops": "-"
+},
+"29479": {
+"id": "2006-041A",
+"name": "HINODE (SOLAR-B)",
+"owner": "JPN",
+"date": "2006-09-22",
+"site": "KSCUT",
+"decay": "",
+"ops": "+"
+},
+"33591": {
+"id": "2009-005A",
+"name": "NOAA 19",
+"owner": "US",
+"date": "2009-02-06",
+"site": "AFWTR",
+"decay": "",
+"ops": "-"
+},
+"36037": {
+"id": "2009-059B",
+"name": "PROBA-2",
+"owner": "ESA",
+"date": "2009-11-02",
+"site": "PLMSC",
+"decay": "",
+"ops": "+"
+},
+"36508": {
+"id": "2010-013A",
+"name": "CRYOSAT 2",
+"owner": "ESA",
+"date": "2010-04-08",
+"site": "TYMSC",
+"decay": "",
+"ops": "+"
+},
+"37849": {
+"id": "2011-061A",
+"name": "SUOMI NPP",
+"owner": "US",
+"date": "2011-10-28",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"38337": {
+"id": "2012-025A",
+"name": "GCOM-W1 (SHIZUKU)",
+"owner": "JPN",
+"date": "2012-05-17",
+"site": "TANSC",
+"decay": "",
+"ops": "+"
+},
+"38771": {
+"id": "2012-049A",
+"name": "METOP-B",
+"owner": "EUME",
+"date": "2012-09-17",
+"site": "TYMSC",
+"decay": "",
+"ops": "+"
+},
+"39084": {
+"id": "2013-008A",
+"name": "LANDSAT 8",
+"owner": "US",
+"date": "2013-02-11",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"39086": {
+"id": "2013-009A",
+"name": "SARAL",
+"owner": "IND",
+"date": "2013-02-25",
+"site": "SRILR",
+"decay": "",
+"ops": "+"
+},
+"39159": {
+"id": "2013-021A",
+"name": "PROBA-V",
+"owner": "ESA",
+"date": "2013-05-07",
+"site": "FRGUI",
+"decay": "",
+"ops": "+"
+},
+"39260": {
+"id": "2013-052A",
+"name": "FENGYUN 3C",
+"owner": "PRC",
+"date": "2013-09-23",
+"site": "TAISC",
+"decay": "",
+"ops": "+"
+},
+"39444": {
+"id": "2013-066AE",
+"name": "FUNCUBE-1 (AO-73)",
+"owner": "UK",
+"date": "2013-11-21",
+"site": "DLS",
+"decay": "",
+"ops": "+"
+},
+"40091": {
+"id": "2014-040F",
+"name": "ORBCOMM FM103",
+"owner": "ORB",
+"date": "2014-07-14",
+"site": "AFETR",
+"decay": "",
+"ops": "-"
+},
+"40376": {
+"id": "2015-003A",
+"name": "SMAP",
+"owner": "US",
+"date": "2015-01-31",
+"site": "AFWTR",
+"decay": "",
+"ops": "P"
+},
+"40908": {
+"id": "2015-049K",
+"name": "LILACSAT-2",
+"owner": "PRC",
+"date": "2015-09-19",
+"site": "TAISC",
+"decay": "",
+"ops": "+"
+},
+"41240": {
+"id": "2016-002A",
+"name": "JASON-3",
+"owner": "US",
+"date": "2016-01-17",
+"site": "AFWTR",
+"decay": "",
+"ops": "P"
+},
+"41882": {
+"id": "2016-077A",
+"name": "FENGYUN 4A",
+"owner": "PRC",
+"date": "2016-12-10",
+"site": "XICLF",
+"decay": "",
+"ops": "+"
+},
+"42920": {
+"id": "2017-049A",
+"name": "FORMOSAT-5",
+"owner": "ROC",
+"date": "2017-08-24",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"43013": {
+"id": "2017-073A",
+"name": "NOAA 20 (JPSS-1)",
+"owner": "US",
+"date": "2017-11-18",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"43017": {
+"id": "2017-073E",
+"name": "RADFXSAT (FOX-1B)",
+"owner": "US",
+"date": "2017-11-18",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"43065": {
+"id": "2017-082A",
+"name": "GCOM-C (SHIKISAI)",
+"owner": "JPN",
+"date": "2017-12-23",
+"site": "TANSC",
+"decay": "",
+"ops": "+"
+},
+"43215": {
+"id": "2018-020A",
+"name": "PAZ",
+"owner": "SPN",
+"date": "2018-02-22",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"43641": {
+"id": "2018-076A",
+"name": "SAOCOM 1A",
+"owner": "ARGN",
+"date": "2018-10-08",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"43689": {
+"id": "2018-087A",
+"name": "METOP-C",
+"owner": "EUME",
+"date": "2018-11-07",
+"site": "FRGUI",
+"decay": "",
+"ops": "+"
+},
+"43803": {
+"id": "2018-099AX",
+"name": "JY1SAT (JO-97)",
+"owner": "JOR",
+"date": "2018-12-03",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"43823": {
+"id": "2018-100A",
+"name": "GEO-KOMPSAT-2A",
+"owner": "SKOR",
+"date": "2018-12-04",
+"site": "FRGUI",
+"decay": "",
+"ops": "+"
+},
+"44874": {
+"id": "2019-092B",
+"name": "CHEOPS",
+"owner": "ESA",
+"date": "2019-12-18",
+"site": "FRGUI",
+"decay": "",
+"ops": "+"
+},
+"44903": {
+"id": "2019-095A",
+"name": "ELEKTRO-L 3",
+"owner": "CIS",
+"date": "2019-12-24",
+"site": "TYMSC",
+"decay": "",
+"ops": "+"
+},
+"44909": {
+"id": "2019-096E",
+"name": "RS-44 & BREEZE-KM R/B",
+"owner": "CIS",
+"date": "2019-12-26",
+"site": "PLMSC",
+"decay": "",
+"ops": "+"
+},
+"46265": {
+"id": "2020-059A",
+"name": "SAOCOM 1B",
+"owner": "ARGN",
+"date": "2020-08-30",
+"site": "AFETR",
+"decay": "",
+"ops": "+"
+},
+"46984": {
+"id": "2020-086A",
+"name": "SENTINEL-6A",
+"owner": "ESA",
+"date": "2020-11-21",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"48808": {
+"id": "2021-047A",
+"name": "FENGYUN 4B",
+"owner": "PRC",
+"date": "2021-06-02",
+"site": "XICLF",
+"decay": "",
+"ops": "+"
+},
+"49260": {
+"id": "2021-088A",
+"name": "LANDSAT 9",
+"owner": "US",
+"date": "2021-09-27",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"51850": {
+"id": "2022-021A",
+"name": "GOES 18",
+"owner": "US",
+"date": "2022-03-01",
+"site": "AFETR",
+"decay": "",
+"ops": "+"
+},
+"53807": {
+"id": "2022-111AL",
+"name": "BLUEWALKER-3",
+"owner": "US",
+"date": "2022-09-11",
+"site": "AFETR",
+"decay": "",
+"ops": "P"
+},
+"54227": {
+"id": "2022-147A",
+"name": "MATS",
+"owner": "SWED",
+"date": "2022-11-04",
+"site": "RLLB",
+"decay": "",
+"ops": "+"
+},
+"54234": {
+"id": "2022-150A",
+"name": "NOAA 21 (JPSS-2)",
+"owner": "US",
+"date": "2022-11-10",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"54361": {
+"id": "2022-158A",
+"name": "EOS-6 (OCEANSAT-3)",
+"owner": "IND",
+"date": "2022-11-26",
+"site": "SRILR",
+"decay": "",
+"ops": "+"
+},
+"54754": {
+"id": "2022-173A",
+"name": "SWOT",
+"owner": "US",
+"date": "2022-12-16",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"57166": {
+"id": "2023-091A",
+"name": "METEOR-M2 3",
+"owner": "CIS",
+"date": "2023-06-27",
+"site": "VOSTO",
+"decay": "",
+"ops": "+"
+},
+"57172": {
+"id": "2023-091G",
+"name": "UMKA 1 (RS40S)",
+"owner": "CIS",
+"date": "2023-06-27",
+"site": "VOSTO",
+"decay": "",
+"ops": "+"
+},
+"59051": {
+"id": "2024-039A",
+"name": "METEOR-M2 4",
+"owner": "CIS",
+"date": "2024-02-29",
+"site": "VOSTO",
+"decay": "",
+"ops": "+"
+},
+"59481": {
+"id": "2024-070A",
+"name": "WSF-M",
+"owner": "US",
+"date": "2024-04-11",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"60133": {
+"id": "2024-119A",
+"name": "GOES 19",
+"owner": "US",
+"date": "2024-06-25",
+"site": "AFETR",
+"decay": "",
+"ops": "+"
+},
+"60209": {
+"id": "2024-125G",
+"name": "MESAT1",
+"owner": "US",
+"date": "2024-07-04",
+"site": "AFWTR",
+"decay": "2026-11-30",
+"ops": "D"
+},
+"61781": {
+"id": "2024-199AY",
+"name": "ASRTU-1 (AO-123)",
+"owner": "PRC",
+"date": "2024-11-04",
+"site": "VOSTO",
+"decay": "",
+"ops": "+"
+},
+"63217": {
+"id": "2025-052H",
+"name": "TEVEL2-1",
+"owner": "ISRA",
+"date": "2025-03-15",
+"site": "AFWTR",
+"decay": "",
+"ops": "+"
+},
+"67291": {
+"id": "2025-313AV",
+"name": "QMR-KWT-2 (RS95S)",
+"owner": "KWT",
+"date": "2025-12-28",
+"site": "VOSTO",
+"decay": "",
+"ops": "+"
+}
+}
+}

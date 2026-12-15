@@ -1,0 +1,130 @@
+﻿<Project>
+  <!-- Bundled third-party binaries and data copied next to the executable. Shared by the web host
+       (SDRCrew.Web) and the desktop shell (SDRCrew.Desktop), which both need the same layout:
+       AppPaths expects rtl_433\ and data\ beside the exe. -->
+  <ItemGroup>
+    <!-- rtl_433.exe is no longer shipped: the sensor decoder, pulse analyzer and raw recording are native (Services/Rtl433Native); tools/rtl_433 stays in the repo as a test oracle -->
+    <!-- rtl-sdr-blog build of librtlsdr (rtlsdr.dll and its
+         runtime deps) - see AppPaths.cs and tools/rtl-sdr/README-rtl-sdr.txt. Replaces resolving
+         these from a separately-installed PothosSDR: self-contained, and supports RTL-SDR Blog V4
+         dongles that PothosSDR's frozen 2021 build does not. -->
+    <None Include="$(MSBuildThisFileDirectory)..\tools\rtl-sdr\*.dll">
+      <Link>rtl-sdr\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\tools\rtl-sdr\README-rtl-sdr.txt">
+      <Link>rtl-sdr\README-rtl-sdr.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- SoapySDR runtime + the Airspy / HackRF / SDRplay modules (see Services/Soapy and tools/soapysdr/README-soapysdr.txt) -->
+    <None Include="$(MSBuildThisFileDirectory)..\tools\soapysdr\*.dll">
+      <Link>soapysdr\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\tools\soapysdr\modules\*.dll">
+      <Link>soapysdr\modules\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\tools\soapysdr\licenses\**\*.*">
+      <Link>soapysdr\licenses\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\tools\soapysdr\README-soapysdr.txt">
+      <Link>soapysdr\README-soapysdr.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Dream is no longer shipped: DRM is decoded natively since 2026-11-25 (Services/Drm, Services/Aac) -->
+    <!-- JS8 is decoded natively (Services/Js8). tools/js8 (js8cli + Qt6/ICU/FFTW DLLs) stays in the repository only as the reference decoder the tests compare against. -->
+    <!-- fldigi is no longer shipped: every mode it served is native since 2026-11-24 (tools/fldigi stays in the repo only as a test oracle) -->
+    <!-- perseus-host.exe: the 32-bit helper that runs the Perseus ExtIO plug-in for the (64-bit) app - see tools/perseus/perseus-host.cs and docs/PERSEUS-ISTRUZIONI.md -->
+    <None Include="$(MSBuildThisFileDirectory)..\tools\perseus\perseus-host.exe">
+      <Link>perseus\perseus-host.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- libperseus-sdr + libusb: the Perseus read straight over USB (WinUSB driver), no ExtIO plug-in needed - see tools/perseus-native/README.md -->
+    <None Include="$(MSBuildThisFileDirectory)..\tools\perseus-native\libperseus-sdr.dll">
+      <Link>perseus\libperseus-sdr.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\tools\perseus-native\libusb-1.0.dll">
+      <Link>perseus\libusb-1.0.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\tools\perseus-native\src\COPYING.LESSER">
+      <Link>perseus\licenses\libperseus-sdr-COPYING.LESSER.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- RNNoise: neural noise suppression for the AI slider of the Spectrum tab (BSD) - see tools/rnnoise/README.md -->
+    <None Include="$(MSBuildThisFileDirectory)..\tools\rnnoise\rnnoise.dll">
+      <Link>rnnoise\rnnoise.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\tools\rnnoise\COPYING.txt">
+      <Link>rnnoise\licenses\RNNoise-COPYING.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Italian DMR/D-STAR/Fusion repeater directory (see DigitalRepeaterTable.cs for provenance) -->
+    <None Include="$(MSBuildThisFileDirectory)..\data\digital_repeaters_italy.csv">
+      <Link>data\digital_repeaters_italy.csv</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- HFDL ground station table (data only), read by Services/Hfdl/Native/HfdlFrames.cs -->
+    <None Include="$(MSBuildThisFileDirectory)..\data\hfdl_systable.conf">
+      <Link>data\hfdl_systable.conf</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- FANS-1/A CPDLC message set (data only), read by Services/Vdl/Native/FansCpdlc.cs -->
+    <None Include="$(MSBuildThisFileDirectory)..\data\fans_cpdlc.json">
+      <Link>data\fans_cpdlc.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- ATN B1 upper layers (ULCS, ACSE, CM, CPDLC) type table, read by Services/Vdl/Native/FansCpdlc.cs -->
+    <None Include="$(MSBuildThisFileDirectory)..\data\atn_cpdlc.json">
+      <Link>data\atn_cpdlc.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- rtl_433 device catalog (~340 model strings with category/description/modulation), ported
+         from the earlier standalone RTL433Monitor project -->
+    <None Include="$(MSBuildThisFileDirectory)..\data\rtl433_catalog.json">
+      <Link>data\rtl433_catalog.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- EiBi shortwave broadcast schedule + code legends, for the "Onde corte" tab's station search
+         (see ShortwaveSchedule.cs for provenance/licence and refresh instructions) -->
+    <None Include="$(MSBuildThisFileDirectory)..\data\eibi_schedule.csv">
+      <Link>data\eibi_schedule.csv</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\data\eibi_season.txt">
+      <Link>data\eibi_season.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\data\eibi_language_codes.json">
+      <Link>data\eibi_language_codes.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\data\eibi_country_codes.json">
+      <Link>data\eibi_country_codes.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\data\eibi_target_codes.json">
+      <Link>data\eibi_target_codes.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- DXCC prefix->country table, for the Digitale decode table's "Paese" column (see
+         CallsignCountry.cs for provenance/licence and refresh instructions) -->
+    <None Include="$(MSBuildThisFileDirectory)..\data\cty_prefixes.csv">
+      <Link>data\cty_prefixes.csv</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- country name (as in cty_prefixes.csv) -> ISO code, and the flag images (flagcdn.com, 24 px high), for the flag in front of "Paese" -->
+    <None Include="$(MSBuildThisFileDirectory)..\data\country_flags.csv">
+      <Link>data\country_flags.csv</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)..\data\flags\*.png">
+      <Link>data\flags\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

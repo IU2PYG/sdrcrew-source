@@ -1,0 +1,455 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Spectrum.SpectrumView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+             xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+             xmlns:local="clr-namespace:SDRCrew.Desktop.Views.Spectrum"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             xmlns:infra="clr-namespace:SDRCrew.Desktop.Infrastructure"
+             x:Name="Root" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+            <Setter Property="Margin" Value="0,10,0,4" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <controls:PageHeader Grid.Row="0" x:Name="Header" Icon="📊" Title="{x:Static res:Strings.Spectrum_HeaderTitle}"
+                              Subtitle="{x:Static res:Strings.Spectrum_HeaderSubtitle}" StatusText="{Binding StatusLabel}">
+            <controls:PageHeader.Actions>
+                <StackPanel Orientation="Horizontal">
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <TextBlock Text="{Binding FrequencyLabel}" FontSize="13" FontFamily="Consolas" />
+                    </Border>
+                    <Button Style="{StaticResource PlayButton}" Content="▶" ToolTip="{x:Static res:Strings.Common_Start}" Command="{Binding StartCommand}" Margin="0,0,10,0" />
+                    <Button Style="{StaticResource IconButton}" Content="■" ToolTip="{x:Static res:Strings.Common_Stop}" Command="{Binding StopCommand}" Margin="0,0,18,0" />
+
+                    <Button Style="{StaticResource GhostButton}" Padding="14,6" Margin="0,0,10,0" Click="Identify_Click" Content="{Binding IdentifyText}" ToolTip="{Binding IdentifyTip}" />
+                    <Button Style="{StaticResource GhostButton}" Padding="14,6" Margin="0,0,10,0" Click="SaveSample_Click" Content="{Binding SampleText}" ToolTip="{Binding SampleTip}" />
+
+                    <!-- the decoders (FT8/FT4/FT2, WSPR..., SSTV, RTTY/fax..., statistics, map) live in their own window -->
+                    <Button Style="{StaticResource PrimaryButton}" Padding="14,6" Click="OpenDigital_Click"
+                            Content="{x:Static res:Strings.Spectrum_OpenDigitalWindow}" ToolTip="{x:Static res:Strings.Spectrum_OpenDigitalWindowTooltip}" />
+                </StackPanel>
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ============ receiver settings (same side as KiwiSDR's) ============ -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="{DynamicResource BgAltBrush}">
+                <StackPanel Margin="16,16,16,20">
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{Binding PassbandTitle}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <controls:PassbandView x:Name="PassView" Height="150" PassbandLowHz="{Binding PassbandLowHz}" PassbandHighHz="{Binding PassbandHighHz}" />
+                            <TextBlock Text="{Binding PassbandHint}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_SourceSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="Dongle" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" IsEnabled="{Binding IsRunning, Converter={StaticResource InverseBool}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Label, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <!-- HackRF One: its own three-stage gain and antenna supply in place of the RTL-SDR controls below -->
+                            <StackPanel Visibility="{Binding IsHackrf, Converter={StaticResource B2V}}">
+                                <TextBlock Text="{Binding HackrfRateText}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox ItemsSource="{Binding HackrfRates}" SelectedIndex="{Binding HackrfRateIndex, Mode=TwoWay}" ToolTip="{Binding HackrfRateTip}"
+                                          HorizontalAlignment="Stretch" FontSize="13" IsEnabled="{Binding IsRunning, Converter={StaticResource InverseBool}}" />
+                                <TextBlock Text="{Binding HackrfTitle}" Style="{StaticResource FieldLabel}" />
+                                <CheckBox Content="{Binding HackrfAmpText}" ToolTip="{Binding HackrfAmpTip}" IsChecked="{Binding HackrfAmp, Mode=TwoWay}" Margin="0,6,0,0" MinWidth="0" />
+                                <DockPanel Margin="0,10,0,4">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding HackrfLnaLabel}" Style="{StaticResource SmallMutedText}" />
+                                    <TextBlock Text="{Binding HackrfLnaText}" Style="{StaticResource SmallMutedText}" />
+                                </DockPanel>
+                                <Slider Minimum="0" Maximum="5" Value="{Binding HackrfLnaStep, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                                <DockPanel Margin="0,10,0,4">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding HackrfVgaLabel}" Style="{StaticResource SmallMutedText}" />
+                                    <TextBlock Text="{Binding HackrfVgaText}" Style="{StaticResource SmallMutedText}" />
+                                </DockPanel>
+                                <Slider Minimum="0" Maximum="31" Value="{Binding HackrfVgaStep, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                                <CheckBox Content="{Binding HackrfPowerText}" ToolTip="{Binding HackrfPowerTip}" IsChecked="{Binding HackrfAntennaPower, Mode=TwoWay}" Margin="0,12,0,0" MinWidth="0" />
+                                <TextBlock Text="{Binding HackrfHint}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                            </StackPanel>
+
+                            <StackPanel Visibility="{Binding IsNotHackrf, Converter={StaticResource B2V}}">
+                            <TextBlock Text="{x:Static res:Strings.Common_SamplingMode}" Style="{StaticResource FieldLabel}" />
+                            <ComboBox ItemsSource="{Binding SamplingModes}" SelectedIndex="{Binding DirectSamplingIndex, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" FontSize="13" />
+
+                            <CheckBox Content="{x:Static res:Strings.Common_OffsetTuning}" IsChecked="{Binding OffsetTuning, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_RtlAgc}" IsChecked="{Binding RtlAgc, Mode=TwoWay}" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_TunerAgc}" IsChecked="{Binding TunerAgc, Mode=TwoWay}" MinWidth="0" />
+
+                            <!-- the SDRplay RSP has its own gain card (LNA state, IF gain reduction, AGC): the rtl_tcp gain below does nothing to it -->
+                            <controls:SdrplayGainCard Device="{Binding SelectedDevice}" />
+                            <StackPanel Visibility="{Binding SelectedDevice, Converter={x:Static controls:NotHackrfVisibility.Instance}}">
+                            <DockPanel Margin="0,10,0,4">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GainLabel}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_RfGain}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="{Binding GainMax}" Value="{Binding GainIndex, Mode=TwoWay}"
+                                    TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding GainEnabled}" />
+                            </StackPanel>
+
+                            <TextBlock Text="{x:Static res:Strings.Common_FreqCorrectionPpm}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding PpmText, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Style="{StaticResource SmallMutedText}" Margin="0,12,0,0"
+                                       Text="{x:Static res:Strings.Spectrum_DirectSamplingHint}" />
+                            </StackPanel>
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_AudioSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <DockPanel Margin="0,0,0,10">
+                                <TextBlock DockPanel.Dock="Left" Text="S" FontWeight="Bold" Foreground="{DynamicResource MutedBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <ProgressBar Minimum="0" Maximum="1" Value="{Binding Meter, Mode=OneWay}" Height="8" VerticalAlignment="Center"
+                                             Foreground="{DynamicResource GreenBrush}" Background="{DynamicResource PanelAltBrush}" />
+                            </DockPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Volume, StringFormat={}{0} %}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_Volume}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" Margin="0,4,0,8" />
+                            <CheckBox Content="{x:Static res:Strings.Common_Mute}" IsChecked="{Binding Muted, Mode=TwoWay}" MinWidth="0" />
+                            <controls:ParametricEqPanel />
+                            <TextBlock Text="{Binding AudioInfo}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="0,8,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <controls:SMeterCard Dbm="{Binding SignalDbm}" S9Dbm="{Binding SMeterS9Dbm}" Active="{Binding SMeterActive}" Approximate="{Binding SMeterApprox}" />
+
+                    <controls:MemoriesCard x:Name="MemCard" Margin="0,0,0,14" />
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Iq_Section}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <Button Content="{Binding RecordButtonText}" Command="{Binding ToggleRecordCommand}" HorizontalAlignment="Stretch" Style="{StaticResource GhostButton}" />
+                            <CheckBox Content="{x:Static res:Strings.Iq_CompressWhile}" ToolTip="{x:Static res:Strings.Iq_CompressWhileTip}" IsChecked="{Binding CompressIqRecording, Mode=TwoWay}" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding RecordingText}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                            <DockPanel Margin="0,8,0,0" LastChildFill="True">
+                                <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Iq_OpenFolder}" Command="{Binding OpenIqFolderCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" />
+                                <Button Content="{x:Static res:Strings.Iq_OpenFile}" Command="{Binding OpenIqFileCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" />
+                            </DockPanel>
+                            <Button Content="{x:Static res:Strings.Iq_Compress}" Command="{Binding CompressIqCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,8,0,0" />
+                            <StackPanel Margin="0,10,0,0" Visibility="{Binding IsFilePlayback, Converter={StaticResource B2V}}">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Left" Content="{Binding PauseButtonText}" Command="{Binding TogglePauseCommand}" Style="{StaticResource GhostButton}"
+                                            Padding="12,2" Margin="0,0,10,0" ToolTip="{x:Static res:Strings.Iq_PauseTip}" />
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding PlaybackText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" FontFamily="Consolas" />
+                                    <CheckBox Content="{x:Static res:Strings.Iq_Loop}" IsChecked="{Binding FileLoop, Mode=TwoWay}" MinWidth="0" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <Slider x:Name="IqSeek" Minimum="0" Maximum="{Binding FileDurationSeconds, Mode=OneWay}" Value="{Binding FilePositionSeconds, Mode=OneWay}"
+                                        IsMoveToPointEnabled="True" Margin="0,6,0,0"
+                                        PreviewMouseLeftButtonDown="IqSeek_Down" PreviewMouseLeftButtonUp="IqSeek_Up" />
+                            </StackPanel>
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0" Visibility="{Binding RdsVisible, Converter={StaticResource B2V}}">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Radio_Rds}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="{Binding RdsStation}" FontFamily="Consolas" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Accent2Brush}" />
+                            <TextBlock Text="{Binding RdsPi}" Style="{StaticResource SmallMutedText}" Margin="0,2,0,0" />
+                            <TextBlock Text="{Binding RdsText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <controls:TranscriptBox DataContext="{Binding Transcript}" Margin="0,0,0,14" />
+
+                    <Border Style="{StaticResource Card}" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Spectrum_DisplaySection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding DbRange, StringFormat={}{0:0} dB}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Spectrum_RangeLabel}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="20" Maximum="100" Value="{Binding DbRange, Mode=TwoWay}" Margin="0,4,0,8" />
+                            <CheckBox Content="{Binding Display3DLabel}" IsChecked="{Binding Display3D, Mode=TwoWay}" MinWidth="0" Margin="0,0,0,8" />
+                            <TextBlock Text="{Binding PaletteLabel}" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding PaletteNames}" SelectedIndex="{Binding PaletteIndex, Mode=TwoWay}" HorizontalAlignment="Stretch" Margin="0,0,0,8" />
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Spectrum_ResetZoom}" Style="{StaticResource GhostButton}" Command="{Binding ResetZoomCommand}" />
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,8,0">
+                                    <Button Style="{StaticResource GhostButton}" Content="−" Padding="9,1" Margin="0,0,4,0" Command="{Binding ZoomOutCommand}" ToolTip="{x:Static res:Strings.Spectrum_ZoomOutTooltip}" />
+                                    <Button Style="{StaticResource GhostButton}" Content="+" Padding="9,1" Command="{Binding ZoomInCommand}" ToolTip="{x:Static res:Strings.Spectrum_ZoomInTooltip}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding ZoomLabel}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </DockPanel>
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ============ main: frequency + S-meter, then panadapter (same family as KiwiSDR) ============ -->
+            <!-- the main column scrolls when the window is too short for it (it used to be cut off, with no way to reach the rest) -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <Border Padding="20,16,20,16" MinHeight="780" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
+                <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- frequency + S-meter, same family as KiwiSDR's tuning card -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:VfoControl Grid.Column="0" x:Name="Vfo"
+                                             FrequencyHz="{Binding FrequencyHz, Mode=TwoWay}" Mode="{Binding Mode, Mode=TwoWay}"
+                                             BigStepHz="{Binding VfoBigStepHz}" MedStepHz="{Binding VfoMedStepHz}" SmallStepHz="{Binding VfoSmallStepHz}"
+                                             HasFsk="True" HasDigital="True" DigitalOn="{Binding DigitalVoiceOn, Mode=TwoWay}" DigitalTip="{Binding DvTip}" UserChanged="Vfo_UserChanged" />
+                        <StackPanel Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Center">
+                            <DockPanel Margin="0,0,0,6">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Visibility="{Binding SMeterActive, Converter={StaticResource B2V}}">
+                                    <TextBlock Text="{Binding SMeterReadingText}" FontFamily="Consolas" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource OrangeBrush}" Margin="0,0,8,0" />
+                                    <TextBlock Text="{Binding SMeterDbmText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock Text="S-METER" Style="{StaticResource SectionTitle}" Margin="0" />
+                            </DockPanel>
+                            <controls:SMeterBar Dbm="{Binding SignalDbm}" S9Dbm="{Binding SMeterS9Dbm}" Active="{Binding SMeterActive}" MaxWidth="320" HorizontalAlignment="Stretch"
+                                                 ToolTip="{x:Static res:Strings.Spectrum_SMeterTooltip}" />
+                            <StackPanel Orientation="Horizontal" Margin="2,8,2,0" HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding SMeterCalText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,10,0"
+                                           ToolTip="{x:Static res:Strings.Spectrum_SMeterCalTextTooltip}" />
+                                <Button Style="{StaticResource GhostButton}" Content="−" Padding="9,1" Margin="0,0,4,0" Command="{Binding SMeterCalDownCommand}" ToolTip="{x:Static res:Strings.Common_SMeterCalDown}" />
+                                <Button Style="{StaticResource GhostButton}" Content="+" Padding="9,1" Command="{Binding SMeterCalUpCommand}" ToolTip="{x:Static res:Strings.Common_SMeterCalUp}" />
+                            </StackPanel>
+                            <Border Margin="2,10,2,0" Padding="10,8" CornerRadius="8" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1"
+                                    Visibility="{Binding DvVisible, Converter={StaticResource B2V}}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding DvTitle}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" ToolTip="{Binding DvTip}" />
+                                    <TextBlock Text="{Binding DvStatus}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    <ToggleButton Content="{Binding AnalogWithDvText}" IsChecked="{Binding AnalogWithDv, Mode=TwoWay}" Style="{StaticResource RangeButton}" HorizontalAlignment="Left" Margin="0,8,0,0" Padding="10,4" />
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="{Binding ToneText}" FontFamily="Consolas" FontSize="13" Margin="2,8,2,0" ToolTip="{Binding ToneTooltip}"
+                                       Visibility="{Binding ToneVisible, Converter={StaticResource B2V}}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ToneFound}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource GreenBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                    <controls:Panadapter x:Name="Pan" DbRange="{Binding DbRange, Mode=OneWay}" PaletteIndex="{Binding PaletteIndex, Mode=OneWay}" View3D="{Binding Display3D, Mode=OneWay}" ZoomFactor="{Binding Zoom, Mode=TwoWay}"
+                                         MeterLevel="{Binding Meter, Mode=OneWayToSource}" Cursor="Cross"
+                                         PassbandLowHz="{Binding PassbandLowHz}" PassbandHighHz="{Binding PassbandHighHz}"
+                                         StepHz="{Binding VfoSmallStepHz, Mode=OneWay}" />
+                </Border>
+
+                <!-- ============ step / squelch / bandwidth ============ -->
+                <Border Grid.Row="2" Margin="0,10,0,0" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                        BorderThickness="1" CornerRadius="10" Padding="14,8">
+                    <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" MinWidth="90" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" MinWidth="90" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <ComboBox ItemsSource="{x:Static local:SpectrumViewModel.StepOptions}" SelectedItem="{Binding SelectedStep, Mode=TwoWay}"
+                                      DisplayMemberPath="Label" Width="88" ToolTip="{x:Static res:Strings.Spectrum_StepTooltip}" />
+                            <TextBlock Text="{x:Static res:Strings.Spectrum_StepLabel}" Style="{StaticResource SmallMutedText}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- the sliders share the free width, so they shrink with the window instead of covering their values -->
+                        <DockPanel Grid.Column="1" VerticalAlignment="Center" Margin="24,0,0,0" LastChildFill="True">
+                            <Ellipse x:Name="SquelchLed" DockPanel.Dock="Left" Width="9" Height="9" Margin="0,0,10,0" Fill="{DynamicResource MutedBrush}"
+                                     ToolTip="{x:Static res:Strings.Spectrum_SquelchLedTooltip}" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding SquelchLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="8,0,0,0" MinWidth="34" VerticalAlignment="Center" />
+                            <TextBlock DockPanel.Dock="Right" Text="{x:Static res:Strings.Common_Squelch}" Style="{StaticResource SmallMutedText}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                            <Slider Minimum="0" Maximum="100" LargeChange="5" SmallChange="1" IsMoveToPointEnabled="True" Value="{Binding SquelchPercent, Mode=TwoWay}" VerticalAlignment="Center"
+                                    ToolTip="{x:Static res:Strings.Spectrum_SquelchTooltip}" />
+                        </DockPanel>
+
+                        <!-- the SNR of the tuned channel: kept apart from the squelch and from the bandwidth slider, so it is not mistaken for either -->
+                        <TextBlock Grid.Column="2" Text="{Binding SnrText}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="14,0,14,0"
+                                   MinWidth="64" VerticalAlignment="Center" ToolTip="{x:Static res:Strings.Spectrum_SnrTooltip}" />
+
+                        <DockPanel Grid.Column="3" VerticalAlignment="Center" LastChildFill="True">
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static res:Strings.Spectrum_BandwidthLabel}" Style="{StaticResource SmallMutedText}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <Slider Minimum="0" Maximum="1" LargeChange="0.05" SmallChange="0.01" IsMoveToPointEnabled="True" Value="{Binding BandwidthSlider, Mode=TwoWay}" VerticalAlignment="Center"
+                                    Margin="0,0,10,0" ToolTip="{x:Static res:Strings.Spectrum_BandwidthTooltip}" />
+                        </DockPanel>
+                        <TextBlock Grid.Column="4" Text="{Binding BandwidthText}" FontFamily="Consolas" FontSize="18" Foreground="{DynamicResource ReadoutBrush}" MinWidth="112" TextAlignment="Right" VerticalAlignment="Center"
+                                   ToolTip="{x:Static res:Strings.Spectrum_BandwidthTooltip}" />
+                    </Grid>
+
+                    <!-- CW / FSK only: shift of the passband (offset) and CW tone pitch -->
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding ShiftVisibility}">
+                        <TextBlock Text="{Binding ShiftLabelText}" Style="{StaticResource SmallMutedText}" Margin="0,0,8,0" VerticalAlignment="Center"
+                                   ToolTip="{Binding ShiftTip}" />
+                        <Button Content="◂" Command="{Binding ShiftDownCommand}" Padding="8,2" Margin="0,0,4,0" ToolTip="−10 Hz" />
+                        <Slider Width="300" Minimum="{Binding ShiftMin}" Maximum="{Binding ShiftRange}" LargeChange="100" SmallChange="10" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                PreviewMouseWheel="ShiftSlider_Wheel"
+                                Value="{Binding ShiftSlider, Mode=TwoWay}" ToolTip="{Binding ShiftTip}" />
+                        <Button Content="▸" Command="{Binding ShiftUpCommand}" Padding="8,2" Margin="4,0,0,0" ToolTip="+10 Hz" />
+                        <TextBlock Text="{Binding ShiftText}" FontFamily="Consolas" FontSize="16" Foreground="{DynamicResource ReadoutBrush}" MinWidth="86" TextAlignment="Right" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        <Button Content="0" Command="{Binding ShiftZeroCommand}" Margin="8,0,0,0" Padding="10,2" ToolTip="{x:Static res:Strings.Spectrum_ShiftZeroTooltip}" />
+                        <Button Content="{Binding AutoCwText}" Command="{Binding AutoCwCommand}" Margin="6,0,0,0" Padding="10,2" ToolTip="{Binding AutoCwTip}" Visibility="{Binding AutoCwVisibility}" />
+                        <StackPanel Orientation="Horizontal" Margin="28,0,0,0" Visibility="{Binding PitchVisibility}">
+                            <TextBlock Text="{x:Static res:Strings.Spectrum_PitchLabel}" Style="{StaticResource SmallMutedText}" Margin="0,0,8,0" VerticalAlignment="Center"
+                                       ToolTip="{x:Static res:Strings.Spectrum_PitchTooltip}" />
+                            <Slider Width="140" Minimum="300" Maximum="1200" LargeChange="50" SmallChange="10" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                    Value="{Binding PitchSlider, Mode=TwoWay}" ToolTip="{x:Static res:Strings.Spectrum_PitchTooltip}" />
+                            <TextBlock Text="{Binding PitchText}" FontFamily="Consolas" FontSize="16" Foreground="{DynamicResource ReadoutBrush}" MinWidth="70" TextAlignment="Right" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ AF DSP: Notch / Contour / Noise Blanker / DNR (come su una vera radio HF) ============ -->
+                <Border Grid.Row="3" Margin="0,10,0,0" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                        BorderThickness="1" CornerRadius="10" Padding="14,8">
+                    <WrapPanel Orientation="Horizontal">
+                        <!-- Notch: elimina un fischio/portante fissa nel passband -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,28,4">
+                            <CheckBox Content="{x:Static res:Strings.Spectrum_Notch}" IsChecked="{Binding NotchEnabled, Mode=TwoWay}" MinWidth="0" VerticalAlignment="Center"
+                                      ToolTip="{x:Static res:Strings.Spectrum_NotchTooltip}" />
+                            <Slider Width="120" Margin="10,0,0,0" Minimum="100" Maximum="3000" TickFrequency="50" IsSnapToTickEnabled="True"
+                                    SmallChange="50" LargeChange="200" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                    IsEnabled="{Binding NotchEnabled}" Value="{Binding NotchFrequencyHz, Mode=TwoWay}"
+                                    ToolTip="{x:Static res:Strings.Spectrum_NotchFreqTooltip}" />
+                            <TextBlock Text="{Binding NotchFrequencyLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="8,0,0,0" MinWidth="52" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Contour: equalizzatore parametrico più largo del Notch, per tagliare/esaltare una zona del passband -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,28,4">
+                            <CheckBox Content="{x:Static res:Strings.Spectrum_Contour}" IsChecked="{Binding ContourEnabled, Mode=TwoWay}" MinWidth="0" VerticalAlignment="Center"
+                                      ToolTip="{x:Static res:Strings.Spectrum_ContourTooltip}" />
+                            <Slider Width="100" Margin="10,0,0,0" Minimum="300" Maximum="3000" TickFrequency="50" IsSnapToTickEnabled="True"
+                                    SmallChange="50" LargeChange="200" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                    IsEnabled="{Binding ContourEnabled}" Value="{Binding ContourFrequencyHz, Mode=TwoWay}"
+                                    ToolTip="{x:Static res:Strings.Spectrum_ContourFreqTooltip}" />
+                            <TextBlock Text="{Binding ContourFrequencyLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="8,0,0,0" MinWidth="52" VerticalAlignment="Center" />
+                            <Slider Width="90" Margin="10,0,0,0" Minimum="-20" Maximum="20" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                    IsEnabled="{Binding ContourEnabled}" Value="{Binding ContourGainDb, Mode=TwoWay}"
+                                    ToolTip="{x:Static res:Strings.Spectrum_ContourGainTooltip}" />
+                            <TextBlock Text="{Binding ContourGainLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="8,0,0,0" MinWidth="40" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Noise Blanker: elimina impulsi brevi (accensioni auto, click) -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,28,4">
+                            <TextBlock Text="NB" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" ToolTip="{x:Static res:Strings.Spectrum_NbTooltip}" />
+                            <Slider Width="110" Margin="10,0,0,0" Minimum="0" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                    Value="{Binding NoiseBlankerLevel, Mode=TwoWay}" ToolTip="{x:Static res:Strings.Spectrum_NbLevelTooltip}" />
+                            <TextBlock Text="{Binding NoiseBlankerLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="8,0,0,0" MinWidth="26" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- DNR: riduzione digitale del rumore di fondo a banda larga -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,28,4">
+                            <TextBlock Text="DNR" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" ToolTip="{x:Static res:Strings.Spectrum_DnrTooltip}" />
+                            <Slider Width="110" Margin="10,0,0,0" Minimum="0" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                    Value="{Binding DnrLevel, Mode=TwoWay}" ToolTip="{x:Static res:Strings.Spectrum_DnrLevelTooltip}" />
+                            <TextBlock Text="{Binding DnrLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="8,0,0,0" MinWidth="26" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- AGC audio: acceso = volume livellato; spento = guadagno fisso, si sente il guadagno RF -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,28,4">
+                            <CheckBox Content="{Binding AgcLabel}" IsChecked="{Binding AgcOn, Mode=TwoWay}" ToolTip="{Binding AgcTip}" MinWidth="0" />
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding ManualGainVisibility}">
+                                <Slider Width="110" Margin="10,0,0,0" Minimum="0" Maximum="80" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                        Value="{Binding ManualAfGain, Mode=TwoWay}" ToolTip="{Binding AgcTip}" />
+                                <TextBlock Text="{Binding ManualAfGainLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="8,0,0,0" MinWidth="40" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- AI: riduzione del rumore con rete neurale (RNNoise) -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,4" Visibility="{Binding NeuralAvailable, Converter={StaticResource B2V}}">
+                            <TextBlock Text="AI" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" ToolTip="{Binding NeuralTip}" />
+                            <Slider Width="110" Margin="10,0,0,0" Minimum="0" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                    Value="{Binding NeuralLevel, Mode=TwoWay}" ToolTip="{Binding NeuralTip}" />
+                            <TextBlock Text="{Binding NeuralLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" Margin="8,0,0,0" MinWidth="26" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- the command box moved to the main window's top bar (always reachable, also by voice) -->
+
+                        <!-- identificazione automatica dei segnali fermi (spenta di default) -->
+                        <StackPanel Orientation="Vertical" Margin="0,4,0,4" MinWidth="260">
+                            <CheckBox IsChecked="{Binding KnownMarkers, Mode=TwoWay}" Content="{Binding KnownMarkersText}" ToolTip="{Binding KnownMarkersTip}" MinWidth="0" Margin="0,0,0,4" />
+                            <CheckBox IsChecked="{Binding AutoIdentify, Mode=TwoWay}" Content="{Binding AutoIdentifyText}" ToolTip="{Binding AutoIdentifyTip}" MinWidth="0" />
+                            <TextBlock Text="{Binding AutoResult}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" MaxWidth="360" Margin="22,2,0,0"
+                                       Visibility="{Binding HasAutoResult, Converter={StaticResource B2V}}" />
+                        </StackPanel>
+                    </WrapPanel>
+                </Border>
+
+                <TextBlock Grid.Row="4" Style="{StaticResource SmallMutedText}" Margin="0,12,0,0" TextWrapping="Wrap"
+                           Text="{x:Static res:Strings.Spectrum_BottomHint}" />
+                </Grid>
+            </Border>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

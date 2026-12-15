@@ -1,0 +1,185 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Radio.RadioView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+             xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             x:Name="Root" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+            <Setter Property="Margin" Value="0,10,0,4" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <Border Grid.Row="0" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                BorderThickness="0,0,0,1" Padding="20,10">
+            <controls:ResponsiveHeaderPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <TextBlock Text="📻" FontSize="28" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static res:Strings.Radio_Title}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Static res:Strings.Radio_Subtitle}" Style="{StaticResource SmallMutedText}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <controls:ReceiverReadout Module="Radio" ShowFrequency="False" />
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource MutedBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding StatusLabel}" FontSize="13" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <TextBlock Text="{Binding FrequencyLabel}" FontSize="13" FontFamily="Consolas" />
+                    </Border>
+                    <Button Style="{StaticResource PlayButton}" Content="▶" ToolTip="{x:Static res:Strings.Common_Start}" Command="{Binding StartCommand}" Margin="0,0,10,0" />
+                    <Button Style="{StaticResource IconButton}" Content="■" ToolTip="{x:Static res:Strings.Common_Stop}" Command="{Binding StopCommand}" />
+                </StackPanel>
+            </controls:ResponsiveHeaderPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ============ receiver settings: source / VFO / audio (same side as KiwiSDR's) ============ -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="{DynamicResource BgAltBrush}">
+                <StackPanel Margin="16,16,16,20">
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_SourceSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="Dongle" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" IsEnabled="{Binding IsRunning, Converter={StaticResource InverseBool}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Label, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <CheckBox Content="{x:Static res:Strings.Common_OffsetTuning}" IsChecked="{Binding OffsetTuning, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_RtlAgc}" IsChecked="{Binding RtlAgc, Mode=TwoWay}" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_TunerAgc}" IsChecked="{Binding TunerAgc, Mode=TwoWay}" MinWidth="0" />
+
+                            <controls:HackrfGainCard Device="{Binding SelectedDevice}" />
+                            <controls:SdrplayGainCard Device="{Binding SelectedDevice}" />
+                            <StackPanel Visibility="{Binding SelectedDevice, Converter={x:Static controls:NotHackrfVisibility.Instance}}">
+                            <DockPanel Margin="0,10,0,4">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GainLabel}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_RfGain}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="{Binding GainMax}" Value="{Binding GainIndex, Mode=TwoWay}"
+                                    TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding GainEnabled}" />
+                            </StackPanel>
+
+                            <TextBlock Text="{x:Static res:Strings.Common_FreqCorrectionPpm}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding PpmText, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Style="{StaticResource SmallMutedText}" Margin="0,12,0,0"
+                                       Text="{x:Static res:Strings.Radio_LiveChangeNote}" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_AudioSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Volume, StringFormat={}{0} %}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_Volume}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" Margin="0,4,0,8" />
+                            <CheckBox Content="{x:Static res:Strings.Common_Mute}" IsChecked="{Binding Muted, Mode=TwoWay}" MinWidth="0" />
+                            <controls:ParametricEqPanel />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_VfoSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <controls:VfoControl x:Name="Vfo"
+                                                 FrequencyHz="{Binding FrequencyHz, Mode=TwoWay}" Mode="{Binding Mode, Mode=TwoWay}"
+                                                 HasModes="False" MinFrequencyHz="87500000" MaxFrequencyHz="108000000"
+                                                 BigStepHz="1000000" MedStepHz="100000" SmallStepHz="50000"
+                                                 UserChanged="Vfo_UserChanged" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ============ main: audio scope ============ -->
+            <Grid Grid.Column="0" Margin="20,16,20,16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- RDS: station name, programme id and RadioText broadcast by the station -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="16,0,0,0">
+                            <TextBlock Text="{Binding RdsPi}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" HorizontalAlignment="Right" />
+                            <TextBlock Text="{Binding RdsStatus}" Style="{StaticResource SmallMutedText}" HorizontalAlignment="Right" Margin="0,4,0,0" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{x:Static res:Strings.Radio_Rds}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                            <TextBlock Text="{Binding RdsStation}" FontFamily="Consolas" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource Accent2Brush}" />
+                            <TextBlock Text="{Binding RdsText}" TextWrapping="Wrap" Margin="0,4,0,0" MinHeight="20" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <DockPanel Grid.Row="1" Margin="0,0,0,10">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding AudioInfo}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" />
+                    <TextBlock Text="{x:Static res:Strings.Radio_DemodulatedAudio}" FontWeight="SemiBold" />
+                </DockPanel>
+
+                <Border Grid.Row="2" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                    <controls:AudioScope Player="{Binding Player}" />
+                </Border>
+
+                <StackPanel Grid.Row="3" Margin="0,12,0,0">
+                    <TextBlock Style="{StaticResource SmallMutedText}" Margin="0,0,0,6"
+                               Text="{x:Static res:Strings.Radio_ShareIqNote}" />
+                    <TextBlock Style="{StaticResource SmallMutedText}"
+                               Text="{x:Static res:Strings.Radio_BandLimitNote}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,263 @@
+<Window x:Class="SDRCrew.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+        xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+        Title="SDRCrew" Width="1400" Height="900" MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource BgBrush}"
+        Icon="Assets/app.ico" PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- slim top bar: app-wide chrome only (branding moved into the sidebar below) -->
+        <Border x:Name="TopBar" Grid.Row="0" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                BorderThickness="0,0,0,1" Padding="16,8">
+            <DockPanel LastChildFill="True">
+                <Button x:Name="SettingsButton" DockPanel.Dock="Right" Style="{StaticResource IconButton}" Margin="8,0,0,0"
+                        Click="SettingsButton_Click" ToolTip="{x:Static res:Strings.Settings_Tooltip}">
+                    <TextBlock Text="⚙" FontSize="16" />
+                </Button>
+                <Border DockPanel.Dock="Right" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                        BorderThickness="1" CornerRadius="10" Padding="16,8" Margin="16,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel>
+                            <TextBlock Text="{x:Static res:Strings.Clock_Local}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}" />
+                            <TextBlock x:Name="LocalTimeRun" FontFamily="Consolas" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource OrangeBrush}" />
+                        </StackPanel>
+                        <Border Width="1" Margin="16,0" Background="{DynamicResource BorderBrush2}" />
+                        <StackPanel>
+                            <TextBlock Text="UTC" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}" />
+                            <TextBlock x:Name="UtcTimeRun" FontFamily="Consolas" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource Accent2Brush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="UpdatePill" DockPanel.Dock="Right" VerticalAlignment="Center" CornerRadius="18" Padding="16,8" Margin="12,0,0,0" Cursor="Hand"
+                        Visibility="Collapsed" MouseLeftButtonUp="UpdatePill_Click" ToolTip="{x:Static res:Strings.MainWindow_UpdateTooltip}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#22c55e" Offset="0" />
+                            <GradientStop Color="#15803d" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.Effect>
+                        <DropShadowEffect x:Name="UpdateGlow" Color="#22c55e" BlurRadius="16" ShadowDepth="0" Opacity="0.6" />
+                    </Border.Effect>
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="Border.Loaded">
+                            <BeginStoryboard>
+                                <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                    <DoubleAnimation Storyboard.TargetName="UpdateGlow" Storyboard.TargetProperty="Opacity" From="0.2" To="0.95" Duration="0:0:1.2" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+                    <TextBlock x:Name="UpdateText" Text="{x:Static res:Strings.MainWindow_UpdateAvailable}" FontSize="14" FontWeight="Bold" Foreground="White" />
+                </Border>
+                <!-- command bar: type or speak a command («ascolta 118.1 am», «avvia», «identifica»), works from every tab -->
+                <Button x:Name="MicButton" DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource IconButton}" Margin="12,0,0,0" Click="Mic_Click">
+                    <Path Data="M9,1 A3,3 0 0 1 12,4 L12,10 A3,3 0 0 1 6,10 L6,4 A3,3 0 0 1 9,1 Z M3,9 A6,6 0 0 0 15,9 M9,15 L9,19 M5,19 L13,19"
+                          Stroke="{DynamicResource OrangeBrush}" StrokeThickness="1.8" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          Width="17" Height="21" Stretch="Uniform" />
+                </Button>
+
+                <!-- left: just the app brand now - the per-page icon/title live only in each page's own
+                     header (PageHeader), showing them here too just duplicated the same text twice. -->
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="SDRCrew" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextBrush}" />
+                    <TextBlock x:Name="TopBarVersionText" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource OrangeBrush}" />
+                </StackPanel>
+
+                <!-- Juri's own links - the real icon from each site (downloaded once, kept as Assets/Brand/*.png),
+                     except email which is just a plain envelope glyph since it has no site/logo of its own. -->
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="22,0,0,0">
+                    <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="QrzLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkQrz}">
+                        <Image Source="Assets/Brand/qrz.png" Width="18" Height="18" />
+                    </Button>
+                    <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="EmailLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkEmail}">
+                        <Path Data="M1,3 L19,3 L19,15 L1,15 Z M1,3 L10,10 L19,3" Stroke="{DynamicResource TextBrush}"
+                              StrokeThickness="1.6" StrokeLineJoin="Round" Width="19" Height="13" Stretch="Uniform" />
+                    </Button>
+                    <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="BloggerLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkBlogger}">
+                        <Image Source="Assets/Brand/blogger.png" Width="18" Height="18" />
+                    </Button>
+                    <!-- YouTube channel: the usual red rounded rectangle with the white play triangle, drawn here (no downloaded logo) -->
+                    <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="YoutubeLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkYoutube}">
+                        <Grid Width="22" Height="16">
+                            <Border CornerRadius="4" Background="#FF0000" />
+                            <Path Data="M9,4.5 L9,11.5 L15,8 Z" Fill="White" />
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="KofiLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkKofi}">
+                        <Image Source="Assets/Brand/kofi.png" Width="18" Height="18" />
+                    </Button>
+                    <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="PaypalLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkPaypal}">
+                        <Image Source="Assets/Brand/paypal.png" Width="18" Height="18" />
+                    </Button>
+                    <Button Style="{StaticResource IconButton}" Click="BmcLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkBmc}">
+                        <Image Source="Assets/Brand/bmc.png" Width="18" Height="18" />
+                    </Button>
+                </StackPanel>
+
+                <!-- what the program is doing right now, sliding right to left in the space between the links and the clock -->
+                <controls:StatusTicker x:Name="Ticker" Margin="24,0,8,0" Height="32" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarColumn" Width="232" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- sidebar: branding, search (Ctrl+K), modules grouped by category -->
+            <Grid x:Name="Sidebar" Grid.Column="0" Background="{DynamicResource BgAltBrush}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="1" Margin="16,16,12,12">
+                    <TextBlock Text="{x:Static res:Strings.MainWindow_SearchLabel}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}" Margin="4,0,0,6" />
+                    <Border BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource PanelBrush}">
+                    <DockPanel Margin="10,0">
+                        <TextBlock Text="🔎" DockPanel.Dock="Left" FontSize="12" Opacity="0.6" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBox x:Name="SearchBox" Background="Transparent" BorderThickness="0" Padding="0,8"
+                                 Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource TextBrush}"
+                                 TextChanged="SearchBox_TextChanged"
+                                 Tag="{x:Static res:Strings.MainWindow_SearchPlaceholder}">
+                            <TextBox.Style>
+                                <Style TargetType="TextBox">
+                                    <Style.Triggers>
+                                        <Trigger Property="Text" Value="">
+                                            <Setter Property="Background">
+                                                <Setter.Value>
+                                                    <VisualBrush Stretch="None" AlignmentX="Left">
+                                                        <VisualBrush.Visual>
+                                                            <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=TextBox}}" Style="{StaticResource SmallMutedText}" />
+                                                        </VisualBrush.Visual>
+                                                    </VisualBrush>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+                    </DockPanel>
+                    </Border>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <ListBox x:Name="TabStrip" Background="Transparent" BorderThickness="0" Margin="8,0,8,12"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False"
+                             SelectionChanged="TabStrip_SelectionChanged">
+                        <ListBox.GroupStyle>
+                            <GroupStyle>
+                                <!-- each category collapses with the same arrow as the cards (⌄, turned sideways when closed) -->
+                                <GroupStyle.ContainerStyle>
+                                    <Style TargetType="GroupItem">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="GroupItem">
+                                                    <StackPanel>
+                                                        <ToggleButton x:Name="GroupToggle" IsChecked="True" Cursor="Hand" Focusable="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                                            <ToggleButton.Template>
+                                                                <ControlTemplate TargetType="ToggleButton">
+                                                                    <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="8,14,8,6">
+                                                                        <DockPanel LastChildFill="True">
+                                                                            <TextBlock x:Name="Arrow" DockPanel.Dock="Right" Text="⌄" FontSize="14" FontWeight="Bold"
+                                                                                       Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="10,0,4,0"
+                                                                                       RenderTransformOrigin="0.5,0.5">
+                                                                                <TextBlock.RenderTransform><RotateTransform Angle="0" /></TextBlock.RenderTransform>
+                                                                            </TextBlock>
+                                                                            <TextBlock Text="{Binding Name}" Style="{StaticResource SmallMutedText}" FontWeight="SemiBold"
+                                                                                       Opacity="0.75" VerticalAlignment="Center" />
+                                                                        </DockPanel>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter TargetName="Arrow" Property="Foreground" Value="{DynamicResource TextBrush}" />
+                                                                        </Trigger>
+                                                                        <Trigger Property="IsChecked" Value="False">
+                                                                            <Setter TargetName="Arrow" Property="RenderTransform">
+                                                                                <Setter.Value><RotateTransform Angle="-90" /></Setter.Value>
+                                                                            </Setter>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </ToggleButton.Template>
+                                                        </ToggleButton>
+                                                        <ItemsPresenter x:Name="GroupItems" />
+                                                    </StackPanel>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger SourceName="GroupToggle" Property="IsChecked" Value="False">
+                                                            <Setter TargetName="GroupItems" Property="Visibility" Value="Collapsed" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </GroupStyle.ContainerStyle>
+                            </GroupStyle>
+                        </ListBox.GroupStyle>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Margin" Value="0,1" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Cursor" Value="Hand" />
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Bd" CornerRadius="7" Padding="12,9">
+                                                <ContentPresenter TextElement.FontSize="13.5" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBrush}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Title}" Foreground="{DynamicResource TextBrush}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
+            </Grid>
+
+            <ContentControl Grid.Column="1" x:Name="NativeHost" />
+        </Grid>
+
+        <!-- voice command: a full-window sheet like a phone's voice search (listening, working it out, what was understood) -->
+        <Grid x:Name="VoiceOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#C8000000" MouseLeftButtonDown="VoiceOverlay_Click" Focusable="True" KeyDown="VoiceOverlay_KeyDown">
+            <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="1" CornerRadius="28"
+                    Width="460" Padding="32,30" VerticalAlignment="Center" HorizontalAlignment="Center" MouseLeftButtonDown="VoiceCard_Click">
+                <StackPanel>
+                    <Grid Width="150" Height="150" HorizontalAlignment="Center" Cursor="Hand" MouseLeftButtonDown="VoiceMic_Click">
+                        <Ellipse x:Name="VoicePulse" Fill="{DynamicResource OrangeBrush}" Opacity="0.28" RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform><ScaleTransform x:Name="VoicePulseScale" ScaleX="0.62" ScaleY="0.62" /></Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Ellipse x:Name="VoiceDisc" Width="92" Height="92" Fill="{DynamicResource OrangeBrush}" />
+                        <TextBlock x:Name="VoiceGlyph" Text="🎤" FontSize="40" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <TextBlock x:Name="VoiceTitle" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,18,0,0" />
+                    <TextBlock x:Name="VoiceSub" FontSize="14" Foreground="{DynamicResource MutedBrush}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

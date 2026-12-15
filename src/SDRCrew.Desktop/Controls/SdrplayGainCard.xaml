@@ -1,0 +1,36 @@
+<UserControl x:Class="SDRCrew.Desktop.Controls.SdrplayGainCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- SDRplay RSP: automatic or manual gain, the same in every tab (the values live in SdrplayStages) -->
+    <StackPanel x:Name="Panel">
+        <TextBlock Text="{Binding Title}" Style="{DynamicResource FieldLabel}" />
+        <UniformGrid Columns="2" Margin="0,6,0,0">
+            <RadioButton GroupName="SdrplayGainMode" Content="{Binding AutoText}" IsChecked="{Binding IsAuto, Mode=TwoWay}" Margin="0,0,8,0" MinWidth="0" />
+            <RadioButton GroupName="SdrplayGainMode" Content="{Binding ManualText}" IsChecked="{Binding IsManual, Mode=TwoWay}" MinWidth="0" />
+        </UniformGrid>
+
+        <StackPanel Visibility="{Binding AutoVisibility}">
+            <DockPanel Margin="0,10,0,4">
+                <TextBlock DockPanel.Dock="Right" Text="{Binding SetPointLabel}" Style="{DynamicResource SmallMutedText}" />
+                <TextBlock Text="{Binding SetPointText}" Style="{DynamicResource SmallMutedText}" />
+            </DockPanel>
+            <Slider Minimum="-60" Maximum="-20" Value="{Binding SetPoint, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True" />
+        </StackPanel>
+
+        <StackPanel Visibility="{Binding ManualVisibility}">
+            <DockPanel Margin="0,10,0,4">
+                <TextBlock DockPanel.Dock="Right" Text="{Binding LnaLabel}" Style="{DynamicResource SmallMutedText}" />
+                <TextBlock Text="{Binding LnaText}" Style="{DynamicResource SmallMutedText}" />
+            </DockPanel>
+            <Slider Minimum="0" Maximum="{Binding LnaMax}" Value="{Binding Lna, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True" />
+            <DockPanel Margin="0,10,0,4">
+                <TextBlock DockPanel.Dock="Right" Text="{Binding IfgrLabel}" Style="{DynamicResource SmallMutedText}" />
+                <TextBlock Text="{Binding IfgrText}" Style="{DynamicResource SmallMutedText}" />
+            </DockPanel>
+            <Slider Minimum="20" Maximum="59" Value="{Binding Ifgr, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True" />
+        </StackPanel>
+
+        <TextBlock Text="{Binding Live}" Foreground="{Binding LiveBrush}" FontFamily="Consolas" FontSize="11.5" TextWrapping="Wrap" Margin="0,12,0,0" />
+        <TextBlock Text="{Binding Hint}" Style="{DynamicResource SmallMutedText}" TextWrapping="Wrap" Margin="0,10,0,0" />
+    </StackPanel>
+</UserControl>

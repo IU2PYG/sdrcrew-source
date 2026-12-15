@@ -1,0 +1,36 @@
+tetra_scbs_cc_50k.cs16  - TETRA control channel, 467.9125 MHz (MCC 250, MNC 13, colour code 44, LA 1052), 50 kHz sample rate, 16-bit I/Q, carrier at -1.4 kHz, 75000 samples.
+tetra_cc_weak_144k.cs16 - the same cell, 144 kHz sample rate, about 10 dB SNR, carrier at -0.9 kHz, 288000 samples.
+
+Both are test captures of the GopherTrunk project (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0), used here unchanged. We obtained them from the public fixtures
+of the sdrmm repository (Newspicel/sdrmm, commit ff622768dbdeb7974d862f7b735752e2cba57e97, fixtures/tetra_scbs_offair_50k.sigmf-data and tetra_weak_offair_144k.sigmf-data), where they are
+documented as unchanged copies of GopherTrunk's cmd/gophertrunk/testdata/tetra-scbs-cc.cs16 and internal/scanner/ccdecoder/testdata/tetra_cc_sync_loss_2s_144k.cs16.
+
+dmr_voice_term_48k.cf32 - DMR (Tier II, base station, colour code 12): group call terminator, 48 kHz, 32-bit float I/Q, 1.4 s.
+dmr_t3_cc_48k.cf32      - DMR Tier III control channel (colour code 0), 48 kHz, 32-bit float I/Q, 1.3 s.
+Both are GopherTrunk test captures (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0) used unchanged, from cmd/gophertrunk/testdata/dmr-voice-term.cfile and dmr-t3-cc.cfile
+of https://github.com/MattCheramie/GopherTrunk (the files were renamed here; their sample rate and format were verified by decoding).
+
+dmr_direct_keyup_48k.cs16 / dmr_direct_ptt2_48k.cs16 - DMR direct mode (simplex) on 446.500 MHz, 48 kHz, 16-bit I/Q, carrier about 1.6 kHz off the channel centre, 1.8 s and 1.7 s:
+voice LC headers followed by the first voice superframes. GopherTrunk test captures (Apache License 2.0), used unchanged, from cmd/gophertrunk/testdata/dmr-directmode-446500-keyup-48k.cs16 and ...-ptt2-48k.cs16.
+
+nxdn96_voice_48k.cs16 / nxdn48_voice_48k.cs16 - NXDN (RAN 0 at 4800 baud, RAN 1 at 2400 baud), 48 kHz, 16-bit I/Q, first 4 s of the GopherTrunk sample captures "NXDN96 IQ.wav" and "NXDN48 IQ.wav"
+(samples/nxdn of https://github.com/MattCheramie/GopherTrunk, repository licence Apache License 2.0), WAV header removed, otherwise unchanged. Voice frames with SACCH and FACCH1 signalling, inverted polarity.
+
+p25_cc_a_48k.cf32 / p25_cc_b_48k.cf32 - P25 phase 1 (C4FM) control channel, NAC 0x164, WACN BEE00, system 0x164, about 420.09 MHz, 48 kHz, 32-bit float I/Q, 1.1 s and 1.5 s. GopherTrunk test captures
+(Apache License 2.0), used unchanged from cmd/gophertrunk/testdata/mmr-s9-cc.cfile and mmr-city-cc.cfile of https://github.com/MattCheramie/GopherTrunk (renamed here; format and rate verified by decoding).
+
+dstar_header_mmdvm.txt - D-STAR DV header bursts (41 header bytes and the on-air bits) produced by the MMDVM firmware's own encoder, from internal/radio/framing/testdata/dstar_header_mmdvm.txt
+of https://github.com/MattCheramie/GopherTrunk (Apache License 2.0), used unchanged.
+
+pager/pager_addr0.wav, pager_addr4.wav, pager_addr8.wav
+  Source: https://github.com/rrruark/POCSAG-Decoder (MIT licence, copy in pager/LICENSE-rrruark-POCSAG-Decoder.txt).
+  Real POCSAG 1200 baud transmissions (RadioLib encoder), addresses 1100000, 1100004, 1100008, text "This is a test of the pager. It should span a couple frames."
+
+drm_aac_golden.bin - runs of classic DRM audio frames (ES 201 980 clause 5.4: AAC mono and stereo, AAC + SBR) with every fourth output sample (16-bit) that faad2 2.11 (built with DRM support) decoded from them, used by DrmAacDecoderTests.
+  Section 0: 50 frames of the DRM test transmission "RSPN by Blank and Kytt" (Mode B, AAC mono 24 kHz, Test_Mode_B_10kHz_IQ_Pos_26dB_SNR), cut out by the native receiver.
+  Section 1: the same transmission, mono frames paired into stereo frames (stereo1..stereo7 built from two mono frames with the same header, with M/S masks none / per band / all); faad2's output for them.
+  Section 2: 50 frames of the DRM test signal in robustness mode A (AAC mono 24 kHz, high bit rate), as decoded by Dream 2.2 (frames taken from the decoder library interface).
+  Section 3: the first 60 frames of an AAC + SBR mono broadcast recording (mode B, 24 kHz core), as decoded by Dream 2.2 (the 4 text message bytes that Dream leaves on every tenth frame taken off), including the lost frames at the start of the recording.
+  Only the bit stream and a quarter of the decoded samples are kept; the audio itself cannot be reconstructed. faad2 is GPL-2.0-or-later (see THIRD_PARTY_NOTICES.md).
+
+mt63/ and ofdm/ recordings are left out of this public source copy (their origin is not documented); the tests that use them need those files and will fail without them.

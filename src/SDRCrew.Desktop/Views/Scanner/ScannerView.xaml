@@ -1,0 +1,471 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Scanner.ScannerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:SDRCrew.Desktop.Views.Scanner"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+             x:Name="Root" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+            <Setter Property="Margin" Value="0,10,0,4" />
+        </Style>
+        <Style x:Key="BigLabel" TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+        <Style x:Key="ToneValue" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        </Style>
+        <Style x:Key="Cmd" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <controls:PageHeader Grid.Row="0" Icon="📡" Title="{x:Static res:Strings.Tab_Scanner}"
+                              Subtitle="{x:Static res:Strings.Scanner_Subtitle}" StatusText="{Binding ScanStatusText}"
+                              StatusBrush="{Binding StatusBrush}">
+            <controls:PageHeader.Actions>
+                <controls:ReceiverReadout Module="Scanner" />
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ============ receiver settings (same side as KiwiSDR's) ============ -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="{DynamicResource BgAltBrush}">
+                <StackPanel Margin="16,16,16,20">
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_SourceSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="Dongle" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" IsEnabled="{Binding IsRunning, Converter={StaticResource InverseBool}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Label, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <TextBlock Text="{x:Static res:Strings.Common_SamplingMode}" Style="{StaticResource FieldLabel}" />
+                            <ComboBox ItemsSource="{Binding SamplingModes}" SelectedIndex="{Binding DirectSamplingIndex, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" FontSize="13" />
+
+                            <CheckBox Content="{x:Static res:Strings.Common_OffsetTuning}" IsChecked="{Binding OffsetTuning, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_RtlAgc}" IsChecked="{Binding RtlAgc, Mode=TwoWay}" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_TunerAgc}" IsChecked="{Binding TunerAgc, Mode=TwoWay}" MinWidth="0" />
+
+                            <controls:HackrfGainCard Device="{Binding SelectedDevice}" />
+                            <controls:SdrplayGainCard Device="{Binding SelectedDevice}" />
+                            <StackPanel Visibility="{Binding SelectedDevice, Converter={x:Static controls:NotHackrfVisibility.Instance}}">
+                            <DockPanel Margin="0,10,0,4">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GainLabel}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_RfGain}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="{Binding GainMax}" Value="{Binding GainIndex, Mode=TwoWay}"
+                                    TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding GainEnabled}" />
+                            </StackPanel>
+
+                            <TextBlock Text="{x:Static res:Strings.Common_FreqCorrectionPpm}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding PpmText, UpdateSourceTrigger=LostFocus}" />
+
+                            <TextBlock Text="{x:Static res:Strings.Scanner_AppliesNextStart}" Style="{StaticResource SmallMutedText}" Margin="0,10,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_AudioSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <DockPanel>
+                                <CheckBox DockPanel.Dock="Right" Content="Mute" IsChecked="{Binding Muted}" MinWidth="0" />
+                                <TextBlock Text="{x:Static res:Strings.Common_Volume}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="100" Value="{Binding Volume}" Margin="0,4,0,8" />
+                            <TextBlock Text="{x:Static res:Strings.Common_AudioLevel}" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <ProgressBar Minimum="0" Maximum="1" Value="{Binding AudioLevel, Mode=OneWay}" Height="10" Foreground="{DynamicResource GreenBrush}" />
+                            <DockPanel Margin="0,10,0,0" Visibility="{Binding NeuralAvailable, Converter={StaticResource B2V}}" ToolTip="{Binding NeuralTip}">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding NeuralLabel}" Style="{StaticResource SmallMutedText}" FontFamily="Consolas" />
+                                <TextBlock Text="AI" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" Value="{Binding NeuralLevel, Mode=TwoWay}" Visibility="{Binding NeuralAvailable, Converter={StaticResource B2V}}" ToolTip="{Binding NeuralTip}" />
+                            <controls:ParametricEqPanel />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Scanner_WhatToScan}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <RadioButton Content="{x:Static res:Strings.Scanner_SourceRange}" IsChecked="{Binding SourceRange}" GroupName="src" />
+                            <Grid Margin="22,6,0,10" IsEnabled="{Binding SourceRange}">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="70" /></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition /><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                                <TextBlock Text="{x:Static res:Strings.Scanner_RangeStart}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Grid.Column="2" Text="{x:Static res:Strings.Scanner_RangeEnd}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Grid.Column="4" Text="{x:Static res:Strings.Scanner_RangeStep}" Style="{StaticResource SmallMutedText}" />
+                                <TextBox Grid.Row="1" Text="{Binding RangeStartText, UpdateSourceTrigger=LostFocus}" Margin="0,3,0,0" />
+                                <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding RangeEndText, UpdateSourceTrigger=LostFocus}" Margin="0,3,0,0" />
+                                <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding RangeStepText, UpdateSourceTrigger=LostFocus}" Margin="0,3,0,0" />
+                                <StackPanel Grid.Row="2" Grid.ColumnSpan="5" Orientation="Horizontal" Margin="0,8,0,0">
+                                    <TextBlock Text="{x:Static res:Strings.Scanner_ModeLabel}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                    <ComboBox ItemsSource="{x:Static local:ScannerViewModel.Modes}" SelectedItem="{Binding RangeMode}" MinWidth="90" />
+                                </StackPanel>
+                            </Grid>
+
+                            <RadioButton Content="{x:Static res:Strings.Scanner_SourceList}" IsChecked="{Binding SourceList}" GroupName="src" />
+                            <StackPanel Margin="22,6,0,10" IsEnabled="{Binding SourceList}">
+                                <TextBox Text="{Binding FrequencyListText, UpdateSourceTrigger=LostFocus}" AcceptsReturn="True" TextWrapping="Wrap"
+                                         MinHeight="60" MaxHeight="110" VerticalScrollBarVisibility="Auto" />
+                                <TextBlock Text="{x:Static res:Strings.Scanner_ListHint}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,4,0,6" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static res:Strings.Scanner_ModeLabel}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                    <ComboBox ItemsSource="{x:Static local:ScannerViewModel.Modes}" SelectedItem="{Binding ListMode}" MinWidth="90" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <RadioButton Content="{x:Static res:Strings.Scanner_SourceMemories}" IsChecked="{Binding SourceMemories}" GroupName="src" />
+                            <StackPanel Margin="22,6,0,6" IsEnabled="{Binding SourceMemories}">
+                                <TextBlock Text="{x:Static res:Strings.Scanner_MemoryGroupLabel}" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding Groups}" SelectedItem="{Binding MemoryGroup}" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                            <CheckBox Content="{x:Static res:Strings.Scanner_CheckPriorityAlso}" IsChecked="{Binding AddPriorityMemories}" Margin="0,8,0,0" MinWidth="0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Scanner_SquelchTimesSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding SquelchText}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_Squelch}" />
+                            </DockPanel>
+                            <Slider Minimum="3" Maximum="40" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding SquelchDb}" Margin="0,4,0,0" />
+                            <TextBlock Text="{x:Static res:Strings.Scanner_SquelchHint}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" />
+                            <DockPanel Margin="0,12,0,0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding ResumeDelayText}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Scanner_ResumeWait}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="15" TickFrequency="0.5" IsSnapToTickEnabled="True" Value="{Binding ResumeDelaySeconds}" Margin="0,4,0,0" />
+                            <DockPanel Margin="0,12,0,0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding PriorityIntervalText}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Scanner_PriorityCheckEvery}" />
+                            </DockPanel>
+                            <Slider Minimum="2" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding PriorityIntervalSeconds}" Margin="0,4,0,0" />
+                            <CheckBox Content="{x:Static res:Strings.Scanner_VerboseLog}" IsChecked="{Binding Verbose}" Margin="0,12,0,0" MinWidth="0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+
+                    <controls:TranscriptBox DataContext="{Binding Transcript}" Margin="0,0,0,14" />
+
+                    <Border Style="{StaticResource Card}" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Scanner_LockoutSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <Button Style="{StaticResource GhostButton}" Content="{Binding UnlockAllText}" Command="{Binding UnlockAllCommand}"
+                                    HorizontalAlignment="Stretch" Margin="0,0,0,8" />
+                            <ItemsControl ItemsSource="{Binding LockedFrequencies}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,2">
+                                            <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="8,2" Content="{x:Static res:Strings.Scanner_ReEnable}"
+                                                    Command="{Binding DataContext.UnlockCommand, ElementName=Root}" CommandParameter="{Binding}" />
+                                            <TextBlock FontFamily="Consolas" VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}" Text="{Binding Converter={x:Static local:HzToMhzConverter.Instance}}" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{x:Static res:Strings.Scanner_NoLockedFreq}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ============ main area ============ -->
+            <!-- the main column scrolls when the window is too short for it (it used to be cut off, with no way to reach the rest) -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <Border Padding="20,16,20,16" MinHeight="700" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
+                <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- the display -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" BorderBrush="{Binding StatusBrush}" BorderThickness="2" Padding="20,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.4*" /><ColumnDefinition Width="1*" /><ColumnDefinition Width="1.2*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.Column="0">
+                            <TextBlock Text="FREQUENCY" Style="{StaticResource BigLabel}" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock controls:FrequencySplitDisplay.Text="{Binding FrequencyText}" Style="{StaticResource FrequencyDisplayText}" />
+                                <TextBlock Text=" MHz" FontFamily="Consolas" FontSize="18" VerticalAlignment="Bottom" Margin="0,0,0,8" Foreground="{DynamicResource MutedBrush}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding ChannelText}" Style="{StaticResource SmallMutedText}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,20,0">
+                            <TextBlock Text="SIGNAL" Style="{StaticResource BigLabel}" />
+                            <ProgressBar Minimum="0" Maximum="1" Value="{Binding SignalValue, Mode=OneWay}" Height="18" Foreground="{Binding StatusBrush}" />
+                            <TextBlock Text="{Binding SignalText}" FontFamily="Consolas" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,0" />
+                            <TextBlock Text="{Binding SignalClassText}" Style="{StaticResource SmallMutedText}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="0" Grid.Column="2">
+                            <TextBlock Text="STATUS" Style="{StaticResource BigLabel}" />
+                            <TextBlock Text="{Binding StatusText}" FontSize="21" FontWeight="Bold" Foreground="{Binding StatusBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="SCAN STATUS" Style="{StaticResource BigLabel}" Margin="0,10,0,2" />
+                            <TextBlock Text="{Binding ScanStatusText}" FontFamily="Consolas" FontSize="16" FontWeight="SemiBold" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,16,20,0">
+                            <TextBlock Text="CTCSS" Style="{StaticResource BigLabel}" />
+                            <TextBlock Text="{Binding CtcssText}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource ToneValue}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding CtcssFound}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource GreenBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding CtcssDetail}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,16,0,0">
+                            <TextBlock Text="DCS" Style="{StaticResource BigLabel}" />
+                            <TextBlock Text="{Binding DcsText}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource ToneValue}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding DcsFound}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource GreenBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding DcsDetail}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- commands -->
+                <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                    <WrapPanel>
+                        <Button Style="{StaticResource PlayButtonWide}" Margin="0,0,8,6" Content="▶ START SCAN" Command="{Binding StartCommand}" />
+                        <Button Style="{StaticResource Cmd}" Content="■ STOP" Command="{Binding StopCommand}" Margin="0,0,8,6" />
+                        <Button Style="{StaticResource Cmd}" Content="⏸ PAUSE" Command="{Binding PauseCommand}" Margin="0,0,8,6" />
+                        <Button Style="{StaticResource Cmd}" Content="⏵ RESUME" Command="{Binding ResumeCommand}" Margin="0,0,8,6" />
+                        <Button Style="{StaticResource Cmd}" Content="⛔ LOCKOUT" Command="{Binding LockoutCommand}" Margin="0,0,8,6" ToolTip="{x:Static res:Strings.Scanner_LockoutTooltip}" />
+                        <Button Style="{StaticResource Cmd}" Content="{Binding SaveFrequencyText}" Command="{Binding SaveFrequencyCommand}" Margin="0,0,8,6" ToolTip="{Binding SaveFrequencyTip}" />
+                        <Button Style="{StaticResource Cmd}" Content="{x:Static res:Strings.Scanner_PriorityButton}" Command="{Binding PriorityCommand}" Margin="0,0,8,6" ToolTip="{x:Static res:Strings.Scanner_PriorityButtonTooltip}" />
+                        <Button Style="{StaticResource Cmd}" Content="{x:Static res:Strings.Scanner_SaveCtcssDcs}" Command="{Binding SaveToMemoryCommand}" Margin="0,0,8,6" ToolTip="{x:Static res:Strings.Scanner_SaveCtcssDcsTooltip}" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding Message}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Foreground="{DynamicResource OrangeBrush}" />
+                </StackPanel>
+
+                <!-- tone scan -->
+                <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="16,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                            <!-- the explanation is a tooltip (ⓘ, field, button): the card used to be half text -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8" ToolTip="{x:Static res:Strings.Scanner_ToneScanHint}">
+                                <TextBlock Text="TONE SCAN" Style="{StaticResource SectionTitle}" Margin="0,0,6,0" />
+                                <TextBlock Text="ⓘ" Style="{StaticResource SmallMutedText}" VerticalAlignment="Top" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" ToolTip="{x:Static res:Strings.Scanner_ToneScanHint}">
+                                <TextBlock Text="{x:Static res:Strings.Scanner_ToneScanFreq}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBox Width="110" Text="{Binding ToneScanFrequencyText, UpdateSourceTrigger=LostFocus}" Margin="0,0,10,0" />
+                                <Button Style="{StaticResource PrimaryButton}" Content="TONE SCAN" Padding="14,6" Command="{Binding ToneScanCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="{DynamicResource BgAltBrush}" CornerRadius="8" Padding="14,10" MinHeight="60"
+                                Visibility="{Binding HasToneResult, Converter={StaticResource B2V}}">
+                            <TextBlock Text="{Binding ToneResultText}" FontFamily="Consolas" FontSize="14" TextWrapping="Wrap" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- memories / history / log -->
+                <TabControl Grid.Row="3" Margin="0,12,0,0" Background="Transparent" BorderThickness="0" Padding="0">
+                    <TabItem Header="{x:Static res:Strings.Scanner_MemoriesTab}">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <StackPanel Margin="0,6,0,8">
+                                <DockPanel Margin="0,0,0,8">
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Scanner_ExportCsv}" Command="{Binding ExportMemoriesCommand}" Margin="8,0,0,0" />
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Scanner_ImportCsv}" Command="{Binding ImportMemoriesCommand}" Margin="8,0,0,0" />
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Scanner_NewMemory}" Command="{Binding NewMemoryCommand}" Margin="8,0,0,0" />
+                                    <CheckBox DockPanel.Dock="Right" Content="{x:Static res:Strings.Scanner_OnlyUsed}" IsChecked="{Binding OnlyUsed}" Margin="8,0,0,0" MinWidth="0" VerticalAlignment="Center" />
+                                    <TextBox Text="{Binding MemoryFilter, UpdateSourceTrigger=PropertyChanged}" MinWidth="180" />
+                                </DockPanel>
+                                <!-- actions on the memory selected in the list -->
+                                <WrapPanel>
+                                    <TextBlock Text="{x:Static res:Strings.Scanner_SelectedMemory}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                    <Button Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Scanner_ListenScan}" Command="{Binding ListenMemoryCommand}" Margin="0,0,8,4" />
+                                    <Button Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Scanner_MoveUp}" Command="{Binding MoveMemoryUpCommand}" Margin="0,0,8,4" ToolTip="{x:Static res:Strings.Scanner_MoveUpTooltip}" />
+                                    <Button Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Scanner_MoveDown}" Command="{Binding MoveMemoryDownCommand}" Margin="0,0,8,4" ToolTip="{x:Static res:Strings.Scanner_MoveDownTooltip}" />
+                                    <Button Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Scanner_MoveTo}" Command="{Binding MoveMemoryToCommand}" Margin="0,0,8,4" ToolTip="{x:Static res:Strings.Scanner_MoveToTooltip}" />
+                                    <Button Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Scanner_DeleteMemory}" Command="{Binding ClearMemoryCommand}" Margin="0,0,8,4" ToolTip="{x:Static res:Strings.Scanner_DeleteMemoryTooltip}" />
+                                </WrapPanel>
+                            </StackPanel>
+                            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Bottom" Text="{Binding MemoryCountText}" Style="{StaticResource SmallMutedText}" Margin="10,6" />
+                                    <DataGrid x:Name="MemoriesGrid" ItemsSource="{Binding MemoriesView}" SelectedItem="{Binding SelectedMemory, Mode=TwoWay}" AutoGenerateColumns="False"
+                                              CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                              HorizontalGridLinesBrush="{DynamicResource BorderBrush2}" RowHeight="28" FontSize="13" Background="Transparent" BorderThickness="0"
+                                              RowBackground="Transparent" AlternatingRowBackground="Transparent" SelectionMode="Single" SelectionUnit="FullRow"
+                                              EnableRowVirtualization="True" VirtualizingPanel.IsVirtualizing="True"
+                                              ColumnHeaderStyle="{StaticResource DgColumnHeader}" RowStyle="{StaticResource DgRow}" CellStyle="{StaticResource DgCell}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="N°" Binding="{Binding Number}" IsReadOnly="True" Width="50" />
+                                            <DataGridTextColumn Header="{x:Static res:Strings.Scanner_ColName}" Binding="{Binding Name, UpdateSourceTrigger=LostFocus}" Width="150" />
+                                            <DataGridTextColumn Header="MHz" Binding="{Binding FrequencyMHz, StringFormat=0.0000#, ConverterCulture=en-US, UpdateSourceTrigger=LostFocus}" Width="100" />
+                                            <DataGridComboBoxColumn Header="{x:Static res:Strings.Scanner_ModeLabel}" SelectedItemBinding="{Binding Mode}" ItemsSource="{x:Static local:ScannerViewModel.Modes}" Width="75" />
+                                            <DataGridTextColumn Header="Squelch dB" Binding="{Binding SquelchDb}" Width="85" />
+                                            <DataGridComboBoxColumn Header="CTCSS Hz" SelectedItemBinding="{Binding Ctcss}" ItemsSource="{x:Static local:ScannerViewModel.CtcssChoices}" Width="90" />
+                                            <DataGridTextColumn Header="DCS" Binding="{Binding Dcs, UpdateSourceTrigger=LostFocus}" Width="60" />
+                                            <!-- template columns, not DataGridCheckBoxColumn: the theme's CheckBox has a 120 px MinWidth that clipped the box
+                                                 inside these narrow cells, and the stock column needs a second click to toggle -->
+                                            <DataGridTemplateColumn Header="DCS inv." Width="70">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <CheckBox MinWidth="0" MinHeight="0" Padding="0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                  IsChecked="{Binding DcsInverted, UpdateSourceTrigger=PropertyChanged}" ToolTip="{x:Static res:Strings.Scanner_DcsInvertedTooltip}" />
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTemplateColumn Header="{x:Static res:Strings.Scanner_ColExcluded}" Width="55">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <CheckBox MinWidth="0" MinHeight="0" Padding="0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                  IsChecked="{Binding Lockout, UpdateSourceTrigger=PropertyChanged}" ToolTip="{x:Static res:Strings.Scanner_ExcludedTooltip}" />
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTemplateColumn Header="Prio" Width="50">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <CheckBox MinWidth="0" MinHeight="0" Padding="0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                  IsChecked="{Binding Priority, UpdateSourceTrigger=PropertyChanged}" ToolTip="{x:Static res:Strings.Scanner_PriorityMemoryTooltip}" />
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTextColumn Header="{x:Static res:Strings.Scanner_ColGroup}" Binding="{Binding Group, UpdateSourceTrigger=LostFocus}" Width="100" />
+                                            <DataGridTextColumn Header="{x:Static res:Strings.Scanner_ColNotes}" Binding="{Binding Notes, UpdateSourceTrigger=LostFocus}" Width="*" MinWidth="120" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </DockPanel>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="{x:Static res:Strings.Scanner_HistoryTab}">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <DockPanel Margin="0,6,0,8">
+                                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Dv_ClearButton}" Command="{Binding ClearHistoryCommand}" Margin="8,0,0,0" />
+                                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Scanner_ExportCsv}" Command="{Binding ExportHistoryCommand}" Margin="8,0,0,0" />
+                                <TextBlock Text="{x:Static res:Strings.Scanner_HistoryExplain}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+                                <DataGrid ItemsSource="{Binding History}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                                          HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource BorderBrush2}"
+                                          RowHeight="28" FontSize="13" Background="Transparent" BorderThickness="0"
+                                          RowBackground="Transparent" AlternatingRowBackground="Transparent"
+                                          ColumnHeaderStyle="{StaticResource DgColumnHeader}" RowStyle="{StaticResource DgRow}" CellStyle="{StaticResource DgCell}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="{x:Static res:Strings.Scanner_ColDate}" Binding="{Binding DateText}" Width="105" />
+                                        <DataGridTextColumn Header="{x:Static res:Strings.Dv_ColTime}" Binding="{Binding TimeText}" Width="85" />
+                                        <DataGridTextColumn Header="{x:Static res:Strings.Scanner_ColFrequencyMhz}" Binding="{Binding FrequencyText}" Width="110" />
+                                        <DataGridTextColumn Header="{x:Static res:Strings.Scanner_ColName}" Binding="{Binding Name}" Width="120" />
+                                        <DataGridTextColumn Header="{x:Static res:Strings.Scanner_ColSignalStrength}" Binding="{Binding SnrText}" Width="80" />
+                                        <DataGridTextColumn Header="CTCSS" Binding="{Binding CtcssText}" Width="80" />
+                                        <DataGridTextColumn Header="DCS" Binding="{Binding DcsText}" Width="60" />
+                                        <DataGridTextColumn Header="{x:Static res:Strings.Scanner_ColPolarity}" Binding="{Binding PolarityText}" Width="75" />
+                                        <DataGridTextColumn Header="{x:Static res:Strings.Scanner_ColConfidence}" Binding="{Binding ConfidenceText}" Width="150" />
+                                        <DataGridTextColumn Header="{x:Static res:Strings.Dv_ColDuration}" Binding="{Binding DurationText}" Width="80" />
+                                        <DataGridTemplateColumn Header="{Binding DataContext.ColMemory, ElementName=Root}" Width="*">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Style="{StaticResource GhostButton}" Padding="8,1" Content="💾" HorizontalAlignment="Left"
+                                                            Command="{Binding DataContext.SaveHitCommand, ElementName=Root}" CommandParameter="{Binding}"
+                                                            ToolTip="{Binding DataContext.SaveHitTip, ElementName=Root}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="{x:Static res:Strings.Scanner_LogTab}">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <DockPanel Margin="0,6,0,8">
+                                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="10,5" Content="{x:Static res:Strings.Dv_ClearButton}" Command="{Binding ClearLogCommand}" />
+                                <TextBlock Text="{Binding ScanInfoText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="10,8">
+                                <ListBox ItemsSource="{Binding Log}" Background="Transparent" BorderThickness="0" FontFamily="Consolas" FontSize="12.5" />
+                            </Border>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+                </Grid>
+            </Border>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

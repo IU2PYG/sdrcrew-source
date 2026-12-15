@@ -1,0 +1,19 @@
+<Window x:Class="SDRCrew.Desktop.Views.Rtl433.RawJsonDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+        Title="{x:Static res:Strings.Rtl433_RawJsonTitle}" Width="560" Height="480"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}" FontSize="13">
+    <Grid Margin="22">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <TextBlock Text="{x:Static res:Strings.Rtl433_RawJsonTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <Border Grid.Row="1" Background="{DynamicResource PanelAltBrush}" CornerRadius="8">
+            <TextBox x:Name="JsonBox" IsReadOnly="True" Background="Transparent" BorderThickness="0" Padding="12"
+                     FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto" AcceptsReturn="True" />
+        </Border>
+        <Button Grid.Row="2" Style="{StaticResource GhostButton}" Content="{x:Static res:Strings.Common_Close}" IsCancel="True" IsDefault="True"
+                HorizontalAlignment="Right" Margin="0,16,0,0" />
+    </Grid>
+</Window>

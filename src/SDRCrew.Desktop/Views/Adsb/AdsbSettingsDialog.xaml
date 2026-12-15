@@ -1,0 +1,33 @@
+<Window x:Class="SDRCrew.Desktop.Views.Adsb.AdsbSettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+        Title="{x:Static res:Strings.Adsb_SettingsTitle}" Width="480" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}" FontSize="13">
+    <StackPanel Margin="22">
+        <TextBlock Text="{x:Static res:Strings.Adsb_SettingsTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,14" />
+
+        <Grid Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="{x:Static res:Strings.Adsb_SbsPort}" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                <TextBox x:Name="PortBox" />
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="{x:Static res:Strings.Adsb_ReceiverPosition}" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <TextBlock Style="{StaticResource SmallMutedText}" Margin="0,0,0,8"
+                   Text="{x:Static res:Strings.Adsb_ReceiverPositionHelp}" />
+        <TextBlock Text="{x:Static res:Strings.Adsb_Locator}" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+        <TextBox x:Name="LocatorBox" CharacterCasing="Upper" MaxLength="8" TextChanged="LocatorBox_TextChanged"
+                 ui:ControlHelper.PlaceholderText="{x:Static res:Strings.Adsb_LocatorPlaceholder}" />
+        <TextBlock x:Name="LocatorPreview" Style="{StaticResource SmallMutedText}" Margin="0,6,0,0" />
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource RedBrush}" FontSize="12" Margin="0,6,0,0" Visibility="Collapsed" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Style="{StaticResource GhostButton}" Content="{x:Static res:Strings.Common_Cancel}" IsCancel="True" Margin="0,0,10,0" />
+            <Button Style="{StaticResource PrimaryButton}" Content="{x:Static res:Strings.Common_Save}" IsDefault="True" Click="Save_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

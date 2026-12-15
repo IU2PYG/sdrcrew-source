@@ -1,0 +1,59 @@
+<UserControl x:Class="SDRCrew.Desktop.Controls.ParametricEqPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources">
+    <UserControl.Resources>
+        <Style x:Key="EqLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="EqValue" TargetType="TextBlock" BasedOn="{StaticResource EqLabel}">
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="Margin" Value="6,0,0,0" />
+            <Setter Property="MinWidth" Value="52" />
+        </Style>
+
+        <!-- one band: on/off + centre frequency, level, bandwidth (the three Yaesu parameters) -->
+        <DataTemplate x:Key="BandTemplate">
+            <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="74" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <CheckBox Grid.RowSpan="3" IsChecked="{Binding Enabled, Mode=TwoWay}" Content="{Binding Title}" MinWidth="0" VerticalAlignment="Center" />
+                <Slider Grid.Row="0" Grid.Column="1" Minimum="{Binding MinHz}" Maximum="{Binding MaxHz}" SmallChange="100" LargeChange="100" TickFrequency="100" IsSnapToTickEnabled="True"
+                        Value="{Binding FreqHz, Mode=TwoWay}" IsEnabled="{Binding Enabled}" ToolTip="{x:Static res:Strings.Eq_FreqTooltip}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding FreqLabel}" Style="{StaticResource EqValue}" />
+                <Slider Grid.Row="1" Grid.Column="1" Minimum="-20" Maximum="10" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True"
+                        Value="{Binding GainDb, Mode=TwoWay}" IsEnabled="{Binding Enabled}" ToolTip="{x:Static res:Strings.Eq_LevelTooltip}" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding GainLabel}" Style="{StaticResource EqValue}" />
+                <Slider Grid.Row="2" Grid.Column="1" Minimum="1" Maximum="10" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True"
+                        Value="{Binding Width, Mode=TwoWay}" IsEnabled="{Binding Enabled}" ToolTip="{x:Static res:Strings.Eq_WidthTooltip}" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding WidthLabel}" Style="{StaticResource EqValue}" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Margin="0,10,0,0" ToolTip="{x:Static res:Strings.Eq_Tooltip}">
+        <StackPanel Orientation="Horizontal" Background="Transparent" Cursor="Hand" Margin="0,2" MouseLeftButtonUp="Header_Click">
+            <TextBlock x:Name="Arrow" Text="&#x25B8;" Style="{StaticResource EqLabel}" Width="14" />
+            <TextBlock Text="{x:Static res:Strings.Eq_Title}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel x:Name="Body" Visibility="Collapsed" Margin="0,4,0,0">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Eq_Reset}" Click="Reset_Click" Padding="8,2" />
+                <CheckBox x:Name="MasterBox" Content="{x:Static res:Strings.Eq_Enable}" IsChecked="{Binding Enabled, Mode=TwoWay}" MinWidth="0" />
+            </DockPanel>
+            <StackPanel IsEnabled="{Binding Enabled}">
+                <ContentControl Content="{Binding Low}" ContentTemplate="{StaticResource BandTemplate}" />
+                <ContentControl Content="{Binding Mid}" ContentTemplate="{StaticResource BandTemplate}" />
+                <ContentControl Content="{Binding High}" ContentTemplate="{StaticResource BandTemplate}" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

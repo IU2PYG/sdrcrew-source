@@ -1,0 +1,352 @@
+# Anagrafica dei porti, Ministero delle Infrastrutture e dei Trasporti (MIT Open Data): LOCODE, lat, lon, name, precise(1 = not rounded to the minute)
+ITPCN	40.58333	8.20000	Porto Conte	0
+ITPEM	37.28439	13.52801	Porto Empedocle	1
+ITPTH	42.40000	11.20000	Porto Ercole	0
+ITPVT	45.03333	12.35000	Porto Levante	0
+ITPPF	37.58333	12.91667	Porto Palo	0
+ITPRF	43.43333	13.66667	Porto Recanati	0
+ITSIG	43.18333	13.78333	Porto San Giorgio	0
+ITPPT	44.95000	12.33333	Porto Tolle	0
+ITPTO	40.84022	8.39976	Porto Torres	1
+ITPRW	44.05000	9.83333	Porto Venere	0
+ITPOQ	45.01667	12.21667	Porto Viro	0
+ITPFE	42.81266	10.32453	Portoferraio	1
+ITPPL	36.68333	15.13333	Portopalo	0
+ITOZI	37.65000	15.18333	Pozzillo	0
+ITPIM	39.90000	15.78333	Praia a Mare	0
+ITPRL	37.15000	15.18333	Priolo Gargallo	0
+ITRPO	44.35000	9.23333	Rapallo	0
+ITLLT	40.86667	17.40000	Savelletri	0
+ITICA	41.61667	12.45000	Torvaianica	0
+ITTPS	38.01135	12.51813	Trapani	1
+ITAUG	37.24280	15.21371	Augusta	1
+ITBCB	38.28333	15.80000	Bagnara Calabra	0
+ITBRI	41.13449	16.86407	Bari	1
+ITAOL	40.16667	15.01667	Acciaroli	0
+ITACL	37.55000	15.11667	Aci Castello	0
+ITACT	37.55000	15.15000	Acitrezza	0
+ITAGP	40.35000	14.98333	Agropoli	0
+ITALS	44.00000	8.16667	Alassio	0
+ITAMT	39.11667	16.06667	Amantea	0
+ITGLJ	44.35000	9.15000	Camogli	0
+ITAOR	45.60000	12.88333	Caorle	0
+ITCOQ	38.16667	14.75000	Capo d'Orlando	0
+ITCNT	44.20000	12.40000	Cesenatico	0
+ITTAA	40.63333	14.70000	Cetara	0
+ITCCQ	39.50000	15.93333	Cetraro	0
+ITCHX	44.31667	9.35000	Chiavari	0
+ITCHI	45.21313	12.26939	Chioggia	1
+ITMRM	39.36667	17.11667	Ciro Marina	0
+ITCVV	42.09445	11.78238	Civitavecchia	1
+ITCGC	39.66349	16.52497	Corigliano Calabro	1
+ITCRV	39.08590	17.12901	Crotone	1
+ITCPM	43.01667	13.85000	Cupra Marittima	0
+ITDIA	39.68333	15.81667	Diamante	0
+ITDNO	45.76667	13.58333	Duino	0
+ITFCO	41.77067	12.22567	Fiumicino	1
+ITFAL	43.63969	13.38733	Falconara	1
+ITFNL	44.16667	8.33333	Finale Ligure	0
+ITFCV	41.91667	15.80000	Foce Varano	0
+ITFRD	40.73333	13.85000	Forio	0
+ITFDM	43.96667	10.16667	Forte dei Marmi	0
+ITFGE	41.85000	12.20000	Fregene	0
+ITFSA	45.41667	12.23333	Fusina	0
+ITGMA	43.96667	12.76667	Gabicce Mare	0
+ITGAE	41.22291	13.57277	Gaeta	1
+ITPED	43.10000	13.83333	Pedaso	0
+ITPES	43.92292	12.90526	Pesaro	1
+ITPSR	42.46910	14.23172	Pescara	1
+ITLEN	44.16667	9.60000	Levanto	0
+ITAOI	43.62063	13.50300	Ancona	1
+ITADA	43.95000	8.15000	Andora	0
+ITATX	39.93333	9.70000	Arbatax	0
+ITAZA	44.40000	8.66667	Arenzano	0
+ITATA	43.81667	7.85000	Arma di Taggia	0
+ITAOA	39.38333	16.03333	Paola	0
+ITPRR	40.63333	14.41667	Piano di Sorrento	0
+ITPIA	42.56667	10.06667	Pianosa	0
+ITPIO	42.93421	10.54470	Piombino	1
+ITPIZ	38.73333	16.15000	Pizzo	0
+ITPCR	40.21667	16.68333	Policoro	0
+ITORL	38.08333	13.53333	Porticello	0
+ITBLT	41.32553	16.29040	Barletta	1
+ITBLA	44.15000	12.46667	Bellaria	0
+ITBMT	39.61667	15.85000	Belvedere Marittimo	0
+ITBNC	38.08333	16.13333	Bianco	0
+ITBCE	41.23333	16.50000	Bisceglie	0
+ITOAA	38.05000	12.58333	Bonagia	0
+ITBGH	43.76667	7.66667	Bordighera	0
+ITBOA	40.28333	8.48333	Bosa	0
+ITBVM	37.93333	15.91667	Bova Marina	0
+ITBDS	40.65058	17.96568	Brindisi	1
+ITCAG	39.21060	9.11208	Cagliari	1
+ITNNE	40.30000	9.63333	Cala Gonone	0
+ITCPA	43.05120	9.83765	Capraia	1
+ITCRT	39.48333	16.95000	Cariati	0
+ITAEL	41.03333	13.95000	Castel Volturno	0
+ITCTR	38.01667	12.88333	Castellammare del Golfo	0
+ITCAS	40.69412	14.47144	Castellammare di Stabia	1
+ITCTK	40.90000	8.70000	Castelsardo	0
+ITATI	43.40000	10.41667	Castiglioncello	0
+ITCEQ	42.76667	10.88333	Castiglione della Pescaia	0
+ITCRQ	39.98333	18.40000	Castro Marina	0
+ITCTA	37.49644	15.09416	Catania	1
+ITCCL	43.95000	12.73333	Cattolica	0
+ITCVX	42.86024	10.42333	Cavo	1
+ITCFU	38.03333	14.01667	Cefalu	0
+ITGOA	44.40910	8.91797	Genova	1
+ITGIT	38.44688	15.90188	Gioia Tauro	1
+ITGVZ	41.18333	16.66667	Giovinazzo	0
+ITGUI	42.65000	13.93333	Giulianova Lido	0
+ITGAI	40.99507	9.62260	Golfo Aranci	1
+ITGOO	44.85000	12.30000	Goro	0
+ITIDF	38.20000	13.25000	Isola delle Femmine	0
+ITMDA	41.21667	9.38333	La Maddalena	0
+ITMDC	44.03334	10.04025	Marina di Carrara	1
+ITSPE	44.10454	9.84362	La Spezia	1
+ITLAE	40.75000	13.90000	Lacco Ameno	0
+ITLAD	41.93333	12.08333	Ladispoli	0
+ITLAW	44.30000	9.35000	Lavagna	0
+ITLER	44.08333	9.91667	Lerici	0
+ITLES	41.85000	15.35000	Lesina	0
+ITLEC	39.80000	18.35000	Leuca	0
+ITLSD	45.66667	13.10000	Lignano Sabbiadoro	0
+ITLIV	43.56095	10.30141	Livorno	1
+ITLOA	44.13333	8.25000	Loano	0
+ITIOI	40.65000	14.63333	Maiori	0
+ITMFR	41.62503	15.91781	Manfredonia	1
+ITMAJ	45.75000	13.16667	Marano Lagunare	0
+ITTEA	39.98333	15.71667	Maratea	0
+ITMAM	42.80000	10.18333	Marciana Marina	0
+ITPMA	45.45000	12.21667	Marghera	0
+ITMDW	41.36667	16.13333	Margherita di Savoia	0
+ITMGE	40.55000	14.25000	Marina Grande	0
+ITMLB	40.60000	14.33333	Marina della Lobra	0
+ITMIT	40.00000	15.36667	Marina di Camerota	0
+ITMRP	42.73333	10.55000	Marina di Campo	0
+ITMAH	40.41667	16.88333	Marina di Ginosa	0
+ITMSD	42.71667	10.96667	Marina di Grosseto	0
+ITQMM	44.00000	10.10000	Marina di Massa	0
+ITMMN	38.43333	16.56667	Marina di Monasterace	0
+ITMPA	43.66667	10.26667	Marina di Pisa	0
+ITMSB	40.11667	15.23333	Marina di Pisciotta	0
+ITMNU	37.58333	12.78333	Marinella di Selinunte	0
+ITRTT	43.76667	13.13333	Marotta	0
+ITMRA	37.80000	12.43333	Marsala	0
+ITNTA	39.06667	8.45000	Sant' Antioco	0
+ITPMO	38.12857	13.36727	Palermo	1
+ITPLN	40.05000	15.28333	Palinuro	0
+ITPMM	38.39046	15.86199	Palmi	1
+ITMSN	38.18920	15.56091	Messina	1
+ITMLZ	38.21647	15.24288	Milazzo	1
+ITMIM	38.11667	15.51667	Mili Marina	0
+ITMIS	43.96667	12.70000	Misano Adriatico	0
+ITODB	41.05000	17.08333	Mola di Bari	0
+ITMND	38.20000	13.33333	Mondello	0
+ITODG	41.11667	13.90000	Mondragone	0
+ITMNF	45.78898	13.53626	Monfalcone	1
+ITMNP	40.95542	17.30303	Monopoli	1
+ITMLS	42.35000	11.60000	Montalto di Castro	0
+ITRSM	44.15000	9.65000	Monterosso al Mare	0
+ITUGG	45.60000	13.76667	Muggia	0
+ITNAP	40.83977	14.27628	Napoli	1
+ITNTT	41.46667	12.68333	Nettuno	0
+ITNLI	44.20000	8.41667	Noli	0
+ITNTO	36.88333	15.06667	Noto	0
+ITNUM	43.50000	13.61667	Numana	0
+ITOGN	36.98333	15.25000	Ognina	0
+ITSAG	38.06667	14.63333	Sant'Agata di Militello	0
+ITOLB	40.92359	9.51930	Olbia	1
+ITOBT	42.43333	11.21667	Orbetello	0
+ITQOS	39.86258	8.55191	Oristano	1
+ITOTN	42.35136	14.41193	Ortona	1
+ITSIT	41.75000	12.30000	Ostia	0
+ITPVE	39.19748	8.38993	Portoscuso (Porto Vesme)	1
+ITRAN	44.45669	12.24864	Ravenna	1
+ITREC	44.35000	9.13333	Recco	0
+ITREG	38.12284	15.65018	Reggio Calabria	1
+ITRCE	44.00000	12.65000	Riccione	0
+ITRMA	42.81534	10.42976	Rio Marina	1
+ITRMG	44.10000	9.73333	Riomaggiore	0
+ITRTS	44.25000	9.41667	Riva Trigoso	0
+ITROC	38.31667	16.40000	Roccella Ionica	0
+ITRDA	42.68333	14.01667	Roseto Degli Abbruzzi	0
+ITSDB	42.95643	13.88864	San Benedetto Del Tronto	1
+ITSAL	40.67407	14.74646	Salerno	1
+ITSLC	37.95000	15.70000	Saline	0
+ITNCT	40.38333	18.30000	San Cataldo	0
+ITSFE	41.23333	13.08333	San Felice Circeo	0
+ITSFM	40.26667	18.33333	Santa Foca di Melendugno	0
+ITAMN	39.98333	9.68333	Santa Maria Navarrese	0
+ITSMK	40.28333	14.95000	Santa Maria di Castellabate	0
+ITSLA	38.56667	14.86667	Santa Marina Salina	0
+ITSMA	42.03333	11.83333	Santa Marinella	0
+ITSPA	37.10000	15.25000	Santa Panagia	0
+ITSTE	41.23693	9.19449	Santa Teresa di Gallura	1
+ITSSF	43.83333	7.88333	Santo Stefano al Mare	0
+ITTEF	38.01667	14.35000	Santo Stefano di Camastra	0
+ITPRH	40.05000	15.61667	Sapri	0
+ITPFX	39.08952	9.02758	Sarroch (Porto Foxi)	1
+ITSVN	44.31015	8.49046	Savona	1
+ITLEA	39.80000	15.78333	Scalea	0
+ITSRH	40.05000	15.48333	Scario	0
+ITURI	41.25000	13.70000	Scauri	0
+ITSCK	37.50000	13.06667	Sciacca	0
+ITSLL	38.25000	15.71667	Scilla	0
+ITSEG	43.71667	13.21667	Senigallia	0
+ITNTE	44.26667	9.38333	Sestri Levante	0
+ITRRV	38.20000	13.23333	Sferracavallo	0
+ITSLV	42.56667	14.10000	Silvi Marina	0
+ITSOO	38.68333	16.53333	Soverato	0
+ITNGA	41.25000	13.41667	Sperlonga	0
+ITRNS	44.21667	8.41667	Spotorno	0
+ITTTN	40.93333	8.21667	Stintino	0
+ITVSG	38.21814	15.63329	Villa San Giovanni	1
+ITTAR	40.47588	17.21342	Taranto	1
+ITTRI	37.98597	13.70495	Termini Imerese	1
+ITSNR	38.15000	13.08333	Terrasini	0
+ITTCS	40.03333	18.45000	Torre Cesarea	0
+ITTRH	38.25000	15.63333	Torre Faro	0
+ITTGV	40.81667	14.03333	Torre Gaveta	0
+ITTRU	39.88333	18.11667	Torre San Giovanni	0
+ITTTL	42.80000	13.86667	Tortoreto Lido	0
+ITTCC	39.86667	16.51667	Trebisacce	0
+ITZVK	38.13190	15.52388	Tremestieri	1
+ITTRS	45.63383	13.76176	Trieste	1
+ITTRP	38.68333	15.90000	Tropea	0
+ITVDL	44.26564	8.44536	Vado Ligure	1
+ITVRZ	44.36667	8.56667	Varazze	0
+ITVCE	45.43721	12.31071	Venezia	1
+ITVZN	44.13333	9.68333	Vernazza	0
+ITVVA	38.71667	16.12677	Vibo Valentia	1
+ITCLS			Calasetta	0
+ITPTC			Portici	0
+ITPAZ			Porto Azzurro	0
+ITPCE			Porto Cervo	0
+ITPGA			Porto Garibaldi	0
+ITPLI			Porto Lignano	0
+ITPMZ			Porto Maurizio	0
+ITPNG			Porto Nogaro	0
+ITPSS			Porto Santo Stefano	0
+ITPTF			Portofino	0
+ITPOZ			Pozzuoli	0
+ITPRO			Procida	0
+ITPUC			Punta Cugno	0
+ITTNI			Trani	0
+ITOTO			Otranto	0
+ITAV2			Avella	0
+ITAVO			Avola	0
+ITBLN			Bagnoli	0
+ITBAI			Baia	0
+ITVUL			Vulcano porto	0
+ITTMI			Termoli	0
+ITAUO			Agugliano	0
+ITAHO			Alghero	0
+ITALI			Alicudi	0
+ITAMA			Amalfi	0
+ITNIG			Cannigione	0
+ITCCB			Cape Carbonara	0
+ITPRJ			Capri	0
+ITFOM			Formia	0
+ITCL4			Cellole	0
+ITIOA			Civitanova Marche	0
+ITCPN			Copanello	0
+ITCPJ			Coppito	0
+ITCO3			Cortona	0
+ITFAO			Fano	0
+ITQNO			Farigliano	0
+ITFAV			Favignana	0
+ITFPO			Filicudi Porto	0
+ITFOL			Follonica	0
+ITFME			Francavilla al Mare	0
+ITGAL			Gallipoli	0
+ITGEA			Gela	0
+ITPTI			Patti	0
+ITLEV			Levanzo	0
+ITLIC			Licata	0
+ITULE			Zaule	0
+ITLMP			Lampedusa	0
+ITMAZ			Mazara del Vallo	0
+ITLIU			Linosa	0
+ITANZ			Anzio	0
+ITLIP			Lipari	0
+ITRMI			Rimini	0
+ITPCH			Peschici	0
+ITISB			Pier Isab	0
+ITZQQ			Polignano a Mare	0
+ITPM4			Pomaro Monferrato	0
+ITPNZ			Ponza	0
+ITBMA			Bovalino Marina	0
+ITZZQ			Caldonazzo	0
+ITCM2			Carema	0
+ITCLF			Carloforte	0
+ITCML			Casamicciola	0
+ITCEC			Cecina	0
+ITGII			Giannutri	0
+ITGIA			Giardini	0
+ITGOR			Gorgona	0
+ITGRD			Grado	0
+ITIMP			Imperia	0
+ITISH			Ischia	0
+ITISN			Isola Asinara	0
+ITISS			Isola Santo Stefano	0
+ITIDG			Isola del Giglio	0
+ITFOR			Isolotto Formica	0
+ITJLO			Jesolo	0
+ITAAS			Marina di Davoli	0
+ITAI7			Maiolati Spontini	0
+ITMMO			Marettimo	0
+ITOPD			Ospedaletti	0
+ITMTS			Martinsicuro	0
+ITMSA			Massa	0
+ITMPS			Melito di Porto Salvo	0
+ITSAX			Sant Angelo in Vado	0
+ITPAN			Panarea	0
+ITMOL			Molfetta	0
+ITMO4			Montechiaro d Asti	0
+ITMFO			Montefiorino	0
+ITFLL			Montefollonico	0
+ITMUT			Multedo	0
+ITNSR			Nova Siri	0
+ITONE			Oneglia	0
+ITOTZ			Ozegna	0
+ITVXP			Pago Veiano	0
+ITPAU			Palau	0
+ITPOS			Positano	0
+ITPZL			Pozzallo	0
+ITPNL			Pantelleria	0
+ITRIN			Rinella	0
+ITRPT			Riposto	0
+ITRGG			Rodi Garganico	0
+ITROM			Roma	0
+ITGSV			Rosignano Solvay	0
+ITSI6			Sammichele	0
+ITSG7			San Giuseppe	0
+ITSNP			San Pietro	0
+ITSRE			San Remo	0
+ITQER			San Rocco di Guastalla	0
+ITSVC			San Vito lo Capo	0
+ITSML			Santa Margherita Ligure	0
+ITSCO			Scoglitti	0
+ITSEW			Senato Lerici	0
+ITSID			Siderno Marina	0
+ITSIR			Siracusa	0
+ITS8L			Solopaca	0
+ITRRO			Sorrento	0
+ITSTR			Stromboli	0
+ITTAL			Talamone	0
+ITVIE			Vieste	0
+ITVTI			Voltri	0
+ITTRC			Terracina	0
+ITTTF			Tirrenia	0
+ITTOA			Torre Annunziata	0
+ITTDG			Torre del Greco	0
+ITTGR			Torregrande	0
+ITTMT			Tremiti	0
+ITTUF			Tufo	0
+ITUST			Ustica	0
+ITVDA			Vada	0
+ITVSO			Vasto	0
+ITVEN			Ventimiglia	0
+ITVTT			Ventotene	0
+ITVIA			Viareggio	0

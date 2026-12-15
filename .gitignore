@@ -1,0 +1,99 @@
+# .NET build output (scoped: a bare "bin/"/"obj/" would also match the vendored tools/dsd-neo/bin folder)
+src/**/bin/
+src/**/obj/
+*.user
+
+# Downloaded/generated at runtime, not source
+src/SDRCrew.Web/bin/**/data/dmr_users.csv
+
+# Third-party binaries bundled at build time (see BundledTools.props): kept out of git to avoid a
+# 100+ MB repo. README documents where each one comes from; a fresh clone needs them copied into
+# tools/ before the first build. License/readme text files ARE tracked.
+tools/dsd-neo/bin/*.exe
+tools/dsd-neo/bin/*.dll
+tools/dsd-neo/bin/*.DLL
+tools/ffmpeg/*.exe
+tools/rtl_433/*.exe
+tools/rtl-sdr/*.exe
+tools/rtl-sdr/*.dll
+tools/dream/*.exe
+tools/dream/*.dll
+tools/js8/*.exe
+tools/js8/*.dll
+tools/dumphfdl/*.exe
+tools/dumphfdl/*.dll
+tools/lora/*.exe
+tools/lora/*.dll
+tools/fldigi/*.exe
+tools/fldigi/*.dll
+tools/wsjtx/*.exe
+tools/wsjtx/*.dll
+tools/soapysdr/*.dll
+tools/soapysdr/modules/*.dll
+
+# Local secrets (Codeberg token etc.) - never committed
+tools/*.token
+tools/*secret*
+.env
+
+# tools/release.ps1 output (dotnet publish + vpk pack), not source
+tools/obj/
+tools/Releases/
+
+# Editor/OS
+.vs/
+.idea/
+*.suo
+Thumbs.db
+
+# local Claude Code settings
+.claude/
+
+# self-test project build output
+tools/tetra/voice-selftest/bin/
+tools/tetra/voice-selftest/obj/
+tools/sstv-selftest/bin/
+tools/sstv-selftest/obj/
+tools/sstv-selftest/_out/
+tools/sstv-selftest/_img/
+tools/sstv-selftest/*.wav
+tools/sstv-selftest/*.rgb
+tools/dab-bench/bin/
+tools/dab-bench/obj/
+tools/rds-selftest/bin/
+tools/rds-selftest/obj/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Build output of the bench tools and of the tests (scoped, so tools/dsd-neo/bin is not matched)
+tools/*/bin/
+!tools/dsd-neo/bin/
+tools/*/obj/
+tools/perseus/build/
+tools/stats-worker/.wrangler/
+tests/**/bin/
+tests/**/obj/
+
+# Research material: recordings and downloaded archives, kept on disk only
+research_notes/**/*.wav
+research_notes/samples/
+*.tar.gz
+docs/video.zip
+
+# Local working material, kept on disk only
+research_notes/
+reports/
+docs/video/
+tools/blog-en/
+tools/splash-screenshot.png
+
+# WSPR decoder test output written to the working directory (not source)
+/ALL_WSPR.TXT
+/hashtable.txt
+/wspr_spots.txt
+/wspr_timer.out
+/wspr_wisdom.dat
+
+*_wpftmp.csproj

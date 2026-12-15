@@ -1,0 +1,274 @@
+<UserControl x:Class="SDRCrew.Desktop.Views.Ais.AisView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:SDRCrew.Desktop.Infrastructure"
+             xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls"
+             xmlns:radio="clr-namespace:SDRCrew.Desktop.Views.Radio"
+             xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+             Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+             FontFamily="Segoe UI" FontSize="14">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="B2V" />
+        <radio:InverseBoolConverter x:Key="InverseBool" />
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+            <Setter Property="Margin" Value="0,10,0,4" />
+        </Style>
+        <Style x:Key="VesselRow" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,0,0,1" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd" CornerRadius="6" Padding="10,6" BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PanelBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= top bar ================= -->
+        <Border Grid.Row="0" Background="{DynamicResource BgAltBrush}" BorderBrush="{DynamicResource BorderBrush2}"
+                BorderThickness="0,0,0,1" Padding="20,10">
+            <controls:ResponsiveHeaderPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <TextBlock Text="🚢" FontSize="28" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static res:Strings.Ais_Header}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Static res:Strings.Ais_Subtitle}" Style="{StaticResource SmallMutedText}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <controls:ReceiverReadout Module="Ais" WholePassband="True" />
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource MutedBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding StatusLabel}" FontSize="13" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Pill}" Margin="0,0,10,0">
+                        <TextBlock Text="161.975 · 162.025 MHz" FontSize="13" FontFamily="Consolas" />
+                    </Border>
+                    <Button Style="{StaticResource PlayButton}" Content="▶" ToolTip="{x:Static res:Strings.Common_Start}" Command="{Binding StartCommand}" Margin="0,0,10,0" />
+                    <Button Style="{StaticResource IconButton}" Content="■" ToolTip="{x:Static res:Strings.Common_Stop}" Command="{Binding StopCommand}" />
+                </StackPanel>
+            </controls:ResponsiveHeaderPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ============ receiver settings (same side as KiwiSDR's) ============ -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="{DynamicResource BgAltBrush}">
+                <StackPanel Margin="16,16,16,20">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Common_SourceSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="Dongle" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Label, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <controls:HackrfGainCard Device="{Binding SelectedDevice}" />
+                            <controls:SdrplayGainCard Device="{Binding SelectedDevice}" />
+                            <StackPanel Visibility="{Binding SelectedDevice, Converter={x:Static controls:NotHackrfVisibility.Instance}}">
+                            <CheckBox Content="{x:Static res:Strings.Common_TunerAgc}" IsChecked="{Binding TunerAgc, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <CheckBox Content="{x:Static res:Strings.Common_RtlAgc}" IsChecked="{Binding RtlAgc, Mode=TwoWay}" MinWidth="0" />
+                            <DockPanel Margin="0,10,0,4">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GainLabel}" Style="{StaticResource SmallMutedText}" />
+                                <TextBlock Text="{x:Static res:Strings.Common_RfGain}" Style="{StaticResource SmallMutedText}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="{Binding GainMax}" Value="{Binding GainIndex, Mode=TwoWay}"
+                                    TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding GainEnabled}" />
+                            </StackPanel>
+                            <TextBlock Text="{x:Static res:Strings.Common_FreqCorrectionPpm}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding PpmText, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding IsLive, Converter={StaticResource InverseBool}}" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="False">
+                        <Expander.Header>
+                            <TextBlock Text="{loc:T It='Uscita NMEA', En='NMEA output'}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="{loc:T It='Ogni messaggio ricevuto viene anche mandato, nel formato standard NMEA (!AIVDM), a un indirizzo UDP: serve per contribuire ad AISHub, MarineTraffic e simili, o per leggere le navi in OpenCPN e in altri programmi di navigazione.', En='Every message received is also sent, in the standard NMEA format (!AIVDM), to a UDP address: it is used to contribute to AISHub, MarineTraffic and the like, or to read the vessels in OpenCPN and other navigation programs.'}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" />
+                            <CheckBox Content="{loc:T It='Invia i messaggi in UDP', En='Send the messages by UDP'}" IsChecked="{Binding NmeaUdpEnabled, Mode=TwoWay}" Margin="0,10,0,0" MinWidth="0" />
+                            <TextBlock Text="{loc:T It='Indirizzo (host o IP)', En='Address (host or IP)'}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding NmeaHost, UpdateSourceTrigger=LostFocus}" />
+                            <TextBlock Text="{loc:T It='Porta', En='Port'}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding NmeaPortText, UpdateSourceTrigger=LostFocus}" />
+                            <DockPanel Margin="0,12,0,4">
+                                <Button DockPanel.Dock="Right" Content="{loc:T It='Copia', En='Copy'}" Command="{Binding CopyNmeaCommand}" Style="{StaticResource GhostButton}" Padding="10,2" />
+                                <TextBlock Text="{loc:T It='Ultimi messaggi', En='Latest messages'}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <ListBox ItemsSource="{Binding NmeaLines}" Height="150" FontFamily="Consolas" FontSize="10" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{x:Static res:Strings.Ais_Summary}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding VesselCount}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}" /><TextBlock Text="{x:Static res:Strings.Ais_Vessels}" Foreground="{DynamicResource Accent2Brush}" Style="{StaticResource SmallMutedText}" /></DockPanel>
+                            <DockPanel Margin="0,4,0,0"><TextBlock DockPanel.Dock="Right" Text="{Binding PositionedCount}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}" /><TextBlock Text="{x:Static res:Strings.Ais_WithPosition}" Foreground="{DynamicResource Accent2Brush}" Style="{StaticResource SmallMutedText}" /></DockPanel>
+                            <DockPanel Margin="0,4,0,0"><TextBlock DockPanel.Dock="Right" Text="{Binding TotalMessages}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}" /><TextBlock Text="{x:Static res:Strings.Ais_Messages}" Foreground="{DynamicResource Accent2Brush}" Style="{StaticResource SmallMutedText}" /></DockPanel>
+                            <DockPanel Margin="0,4,0,0"><TextBlock DockPanel.Dock="Right" Text="{Binding BurstsDetected}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}" /><TextBlock Text="Segnali rilevati" Foreground="{DynamicResource Accent2Brush}" Style="{StaticResource SmallMutedText}" ToolTip="{loc:T It='Segnali abbastanza forti da essere provati come messaggio AIS, anche se poi non si decodificano. Se qui il numero resta a zero non arriva nulla (antenna, guadagno, frequenza); se sale ma i messaggi no, il segnale c\'è ma è troppo debole o disturbato.', En='Signals strong enough to be tried as an AIS message, even if they then fail to decode. If the number here stays at zero nothing arrives (antenna, gain, frequency); if it rises but the messages do not, the signal is there but too weak or disturbed.'}" /></DockPanel>
+                            <DockPanel Margin="0,4,0,0"><TextBlock DockPanel.Dock="Right" Text="{Binding FrequencyErrorText}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}" /><TextBlock Text="{loc:T It='Errore frequenza', En='Frequency error'}" Foreground="{DynamicResource Accent2Brush}" Style="{StaticResource SmallMutedText}" ToolTip="{loc:T It='Errore di frequenza del dongle, stimato dai segnali ricevuti e corretto in automatico. Se è grande (oltre 3-4 kHz) conviene correggere il valore ppm del dongle.', En='Dongle frequency error, estimated from the received signals and corrected automatically. If it is large (over 3-4 kHz) you should correct the dongle\'s ppm value.'}" /></DockPanel>
+                            <DockPanel Margin="0,4,0,0"><TextBlock DockPanel.Dock="Right" Text="{Binding RejectedCount}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}" /><TextBlock Text="{x:Static res:Strings.Ais_Rejected}" Foreground="{DynamicResource Accent2Brush}" Style="{StaticResource SmallMutedText}" ToolTip="{x:Static res:Strings.Ais_RejectedTip}" /></DockPanel>
+                            <DockPanel Margin="0,4,0,0"><TextBlock DockPanel.Dock="Right" Text="{Binding PerSecondText}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}" /><TextBlock Text="{x:Static res:Strings.Ais_PerSecond}" Foreground="{DynamicResource Accent2Brush}" Style="{StaticResource SmallMutedText}" /></DockPanel>
+                            <CheckBox Content="{x:Static res:Strings.Ais_Trails}" IsChecked="{Binding ShowTrails, Mode=TwoWay}" Margin="0,12,0,0" MinWidth="0" />
+                            <Button Content="{x:Static res:Strings.Ais_Clear}" Command="{Binding ClearCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
+                            <Button Content="{loc:T It='Prova con segnale simulato', En='Test with a simulated signal'}" ToolTip="{loc:T It='Fa passare navi finte nel ricevitore vero, come se arrivassero dalla chiavetta: serve a vedere che il programma funziona anche dove non ci sono navi', En='Feeds made-up vessels into the real receiver, as if they came from the dongle: it shows that the program works even where there are no ships'}" Command="{Binding SelfTestCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
+                            <TextBlock Text="{Binding SelfTestText}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                            <Button Content="{x:Static res:Strings.Dab_SendLogButton}" ToolTip="{x:Static res:Strings.Dab_SendLogTooltip}" Click="SendLog_Click" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
+                            <WrapPanel Margin="0,12,0,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
+                                <TextBlock Text="🚢" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="16" Foreground="#3B9EFF" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static res:Strings.Ais_LegA}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
+                                <TextBlock Text="🛥" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="16" Foreground="#F5A623" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static res:Strings.Ais_LegB}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
+                                <TextBlock Text="📡" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="16" Foreground="#2ECC71" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static res:Strings.Ais_LegBase}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
+                                <TextBlock Text="📍" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="16" Foreground="#A78BFA" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static res:Strings.Ais_LegAid}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
+                                <TextBlock Text="🚁" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="16" Foreground="#EF4444" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static res:Strings.Ais_LegSar}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            </WrapPanel>
+                            <TextBlock Text="{x:Static res:Strings.Ais_LegTypes}" FontFamily="Segoe UI Emoji, Segoe UI" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            <TextBlock Text="{x:Static res:Strings.Ais_Legend}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ============ list + map ============ -->
+            <Grid Grid.Column="0" Margin="20,16,20,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="320" MinWidth="260" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="6">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBox Grid.Row="0" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Margin="4,4,4,8" ToolTip="{x:Static res:Strings.Ais_SearchTip}" />
+                        <ListBox Grid.Row="1" ItemsSource="{Binding VesselsView}" SelectedItem="{Binding Selected, Mode=TwoWay}" x:Name="VesselList"
+                                 Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource VesselRow}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="34" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Icon}" Foreground="{Binding IconBrush}" FontFamily="Segoe UI Emoji, Segoe UI Symbol" FontSize="20"
+                                                   VerticalAlignment="Center" HorizontalAlignment="Left" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding SubTitle}" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding MotionText}" FontSize="12" HorizontalAlignment="Right" FontFamily="Consolas" />
+                                            <TextBlock Text="{Binding LastSeenText}" FontSize="12" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Right" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="1" Text="{x:Static res:Strings.Ais_EmptyHint}" TextWrapping="Wrap" TextAlignment="Center"
+                                   Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="320"
+                                   IsHitTestVisible="False" Visibility="{Binding NoVessels, Converter={StaticResource B2V}}" />
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Style="{StaticResource Card}" Padding="0" ClipToBounds="True">
+                        <Grid>
+                            <controls:TrackMap x:Name="Map" Items="{Binding Vessels}" Selected="{Binding Selected, Mode=OneWay}"
+                                               ReceiverLat="{Binding ReceiverLat}" ReceiverLon="{Binding ReceiverLon}"
+                                               ShowTrails="{Binding ShowTrails}" Version="{Binding PlotVersion}" />
+                            <Button Content="{x:Static res:Strings.Ais_Fit}" Click="Fit_Click" Style="{StaticResource GhostButton}"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Padding="10,3" />
+                        </Grid>
+                    </Border>
+                    <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="12,8" MaxHeight="250"
+                            Visibility="{Binding HasSelection, Converter={StaticResource B2V}}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding SelectionTitle}" FontSize="15" FontWeight="SemiBold" />
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <TextBlock Text="{x:Static res:Strings.Ais_LookupOnline}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <Button Content="MarineTraffic" Command="{Binding LookupCommand}" CommandParameter="marinetraffic" Style="{StaticResource GhostButton}" Padding="10,3" Margin="0,0,6,0" />
+                                <Button Content="VesselFinder" Command="{Binding LookupCommand}" CommandParameter="vesselfinder" Style="{StaticResource GhostButton}" Padding="10,3" Margin="0,0,6,0" />
+                                <Button Content="ShipSpotting" Command="{Binding LookupCommand}" CommandParameter="shipspotting" Style="{StaticResource GhostButton}" Padding="10,3" />
+                            </StackPanel>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="190" Margin="0,4,0,0">
+                                <TextBox Text="{Binding SelectionText, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                                         TextWrapping="Wrap" FontSize="12" FontFamily="Consolas" />
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

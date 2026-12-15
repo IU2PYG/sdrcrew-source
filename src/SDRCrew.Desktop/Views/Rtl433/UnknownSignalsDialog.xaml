@@ -1,0 +1,53 @@
+<Window x:Class="SDRCrew.Desktop.Views.Rtl433.UnknownSignalsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+        Title="{x:Static res:Strings.Rtl433_UnknownTitle}" Width="560" Height="560"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}" FontSize="13">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+            <RowDefinition Height="*" /><RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="{x:Static res:Strings.Rtl433_UnknownTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <TextBlock Grid.Row="1" Style="{StaticResource SmallMutedText}" Margin="0,0,0,8"
+                   Text="{x:Static res:Strings.Rtl433_UnknownExplain}" />
+        <TextBlock x:Name="HintText" Grid.Row="2" Style="{StaticResource SmallMutedText}" Margin="0,0,0,8" Visibility="Collapsed"
+                   Text="{x:Static res:Strings.Rtl433_UnknownPulseAnalyzerOff}" />
+        <Grid Grid.Row="3">
+            <ListBox x:Name="SignalList" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0,0,0,6" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Focusable" Value="False" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource PanelAltBrush}" CornerRadius="8" Padding="10,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="70" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding TimeText}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="📡" ToolTip="{Binding ModulationGuess}" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="2" Text="{Binding Label, UpdateSourceTrigger=LostFocus}"
+                                         ui:ControlHelper.PlaceholderText="{x:Static res:Strings.Rtl433_UnknownLabelPlaceholder}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="EmptyText" Style="{StaticResource MutedText}" TextAlignment="Center" VerticalAlignment="Top" Margin="0,24"
+                       Text="{x:Static res:Strings.Rtl433_UnknownEmpty}" Visibility="Collapsed" />
+        </Grid>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Style="{StaticResource GhostButton}" Content="{x:Static res:Strings.Rtl433_UnknownClear}" Click="Clear_Click" Margin="0,0,10,0" />
+            <Button Style="{StaticResource GhostButton}" Content="{x:Static res:Strings.Common_Close}" IsCancel="True" IsDefault="True" />
+        </StackPanel>
+    </Grid>
+</Window>

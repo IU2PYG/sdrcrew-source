@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "verifiedOn": "2026-11-15",
+  "note": "ISS amateur-radio frequencies as documented by ARISS and AMSAT on 2026-11-15 (research_notes/ISS_frequenze_verifica.md). The pages were read through a summarising tool: check the status on ariss.org before relying on an entry. Status values: operational, testing, events, historical, unconfirmed. Direction is always the satellite's: down = what you receive, up = what you would transmit (information only: SDRCrew never transmits).",
+  "entries": [
+    {
+      "id": "voice-down", "mhz": 145.800, "band": "VHF", "direction": "down", "mode": "FM", "service": "voice", "ctcss": "", "status": "operational",
+      "activity": { "it": "Voce: collegamenti ARISS con le scuole e QSO dell'equipaggio", "en": "Voice: ARISS school contacts and crew QSOs" },
+      "tech": { "it": "FM stretta (NBFM), in tutto il mondo; nessun tono indicato", "en": "Narrow FM (NBFM), worldwide; no tone listed" },
+      "notes": { "it": "Si ascolta solo quando c'è un collegamento o l'equipaggio è in radio: controlla il calendario ARISS.", "en": "You hear it only during a contact or when the crew is on the air: check the ARISS calendar." },
+      "sourceName": "ARISS - Contact the ISS", "sourceUrl": "https://ariss.org/contact-the-iss.html", "sourceDate": "2026-11"
+    },
+    {
+      "id": "voice-up-r23", "mhz": 144.490, "band": "VHF", "direction": "up", "mode": "FM", "service": "voice", "ctcss": "", "status": "operational",
+      "activity": { "it": "Voce, uplink delle Regioni IARU 2 e 3 (per chi chiama l'equipaggio)", "en": "Voice uplink for IARU Regions 2 and 3 (for those calling the crew)" },
+      "tech": { "it": "FM stretta; nessun tono indicato", "en": "Narrow FM; no tone listed" },
+      "notes": { "it": "Solo informazione: SDRCrew non trasmette. Serve una licenza radioamatoriale.", "en": "Information only: SDRCrew does not transmit. An amateur licence is required." },
+      "sourceName": "ARISS - Contact the ISS", "sourceUrl": "https://ariss.org/contact-the-iss.html", "sourceDate": "2026-11"
+    },
+    {
+      "id": "voice-up-r1", "mhz": 145.200, "band": "VHF", "direction": "up", "mode": "FM", "service": "voice", "ctcss": "", "status": "operational",
+      "activity": { "it": "Voce, uplink della Regione IARU 1 (Europa, Russia, Africa)", "en": "Voice uplink for IARU Region 1 (Europe, Russia, Africa)" },
+      "tech": { "it": "FM stretta; nessun tono indicato", "en": "Narrow FM; no tone listed" },
+      "notes": { "it": "Solo informazione: SDRCrew non trasmette. Serve una licenza radioamatoriale.", "en": "Information only: SDRCrew does not transmit. An amateur licence is required." },
+      "sourceName": "ARISS - Contact the ISS", "sourceUrl": "https://ariss.org/contact-the-iss.html", "sourceDate": "2026-11"
+    },
+    {
+      "id": "repeater-down", "mhz": 437.800, "band": "UHF", "direction": "down", "mode": "FM", "service": "repeater", "ctcss": "", "status": "operational",
+      "activity": { "it": "Ripetitore FM incrociato NA1SS (modulo Columbus, radio Kenwood)", "en": "NA1SS crossband FM repeater (Columbus module, Kenwood radio)" },
+      "tech": { "it": "Ascolto a 437,800 MHz, ingresso a 145,990 MHz con tono 67 Hz", "en": "Output on 437.800 MHz, input on 145.990 MHz with a 67 Hz tone" },
+      "notes": { "it": "Operativo secondo la pagina di stato del 4 novembre 2026; viene spento durante le attività extraveicolari.", "en": "Operational per the 4 November 2026 status page; switched off during spacewalks." },
+      "sourceName": "ARISS - Current status of ISS stations", "sourceUrl": "https://www.ariss.org/current-status-of-iss-stations.html", "sourceDate": "2026-11-04"
+    },
+    {
+      "id": "repeater-up", "mhz": 145.990, "band": "VHF", "direction": "up", "mode": "FM", "service": "repeater", "ctcss": "67 Hz", "status": "operational",
+      "activity": { "it": "Ripetitore incrociato NA1SS: ingresso (uplink)", "en": "NA1SS crossband repeater: input (uplink)" },
+      "tech": { "it": "FM con tono CTCSS 67 Hz sull'uplink", "en": "FM with a 67 Hz CTCSS tone on the uplink" },
+      "notes": { "it": "Solo informazione: SDRCrew non trasmette. Serve una licenza radioamatoriale.", "en": "Information only: SDRCrew does not transmit. An amateur licence is required." },
+      "sourceName": "ARISS - Current status of ISS stations", "sourceUrl": "https://www.ariss.org/current-status-of-iss-stations.html", "sourceDate": "2026-11-04"
+    },
+    {
+      "id": "aprs-down", "mhz": 437.825, "band": "UHF", "direction": "down", "mode": "Packet 1200", "service": "aprs", "ctcss": "", "status": "testing",
+      "activity": { "it": "APRS: digipeater RS0ISS (modulo Zvezda), alias ARISS", "en": "APRS: RS0ISS digipeater (Zvezda module), alias ARISS" },
+      "tech": { "it": "AFSK 1200 baud AX.25 su FM; percorso ARISS", "en": "1200 baud AFSK AX.25 over FM; path ARISS" },
+      "notes": { "it": "Attivo ma ancora «in prova e risoluzione problemi» (4 novembre 2026). Nel 2026 la frequenza UHF è stata presentata come funzionamento temporaneo, senza data di fine.", "en": "Active but still 'troubleshooting and testing' (4 November 2026). In 2026 the UHF frequency was described as temporary operation, with no end date." },
+      "sourceName": "ARISS status page; AMSAT-SM", "sourceUrl": "https://www.amsat.se/2026/03/01/iss-amateur-radio-packet-system-activated-for-temporary-aprs-testing/", "sourceDate": "2026-11-04"
+    },
+    {
+      "id": "aprs-up", "mhz": 437.825, "band": "UHF", "direction": "up", "mode": "Packet 1200", "service": "aprs", "ctcss": "", "status": "testing",
+      "activity": { "it": "APRS: uplink verso il digipeater RS0ISS", "en": "APRS: uplink to the RS0ISS digipeater" },
+      "tech": { "it": "AFSK 1200 baud AX.25; si consigliano 5 W o meno", "en": "1200 baud AFSK AX.25; 5 W or less recommended" },
+      "notes": { "it": "Solo informazione: SDRCrew non trasmette. Serve una licenza radioamatoriale.", "en": "Information only: SDRCrew does not transmit. An amateur licence is required." },
+      "sourceName": "ARISS status page; AMSAT-SM", "sourceUrl": "https://www.amsat.se/2026/03/01/iss-amateur-radio-packet-system-activated-for-temporary-aprs-testing/", "sourceDate": "2026-11-04"
+    },
+    {
+      "id": "sstv-down", "mhz": 437.550, "band": "UHF", "direction": "down", "mode": "SSTV Robot 36", "service": "sstv", "ctcss": "", "status": "events",
+      "activity": { "it": "Immagini SSTV: serie ARISS periodiche dalla radio di Zvezda", "en": "SSTV pictures: periodic ARISS series from the Zvezda radio" },
+      "tech": { "it": "Robot 36; circa 36 secondi di immagine ogni 2 minuti; 10 W", "en": "Robot 36; about 36 seconds of image every 2 minutes; 10 W" },
+      "notes": { "it": "Solo durante le serie annunciate. Serie 35: dal 9 novembre 2026 alle 17:45 UTC al 16 novembre alle 08:15 UTC. Serie precedenti del 2026: 31 (10-14 aprile), 32 (8-12 maggio), 20-26 ottobre.", "en": "Only during announced series. Series 35: 9 November 2026 17:45 UTC to 16 November 08:15 UTC. Earlier 2026 series: 31 (10-14 April), 32 (8-12 May), 20-26 October." },
+      "sourceName": "ARISS news release 26-67 (Series 35)", "sourceUrl": "https://www.ariss.org/press-releases/ariss-news-release-no-26-67-ariss-series-35-sstv-event-scheduled-for-november-9-16", "sourceDate": "2026-11"
+    },
+    {
+      "id": "sstv-old", "mhz": 145.800, "band": "VHF", "direction": "down", "mode": "SSTV PD120", "service": "sstv", "ctcss": "", "status": "historical",
+      "activity": { "it": "Vecchie serie SSTV in PD120 (fino al novembre 2025)", "en": "Old SSTV series in PD120 (up to November 2025)" },
+      "tech": { "it": "PD120 su FM", "en": "PD120 over FM" },
+      "notes": { "it": "STORICA: non più usata. La Serie 30 (novembre 2025) è stata sospesa e la radio messa fuori servizio; dall'aprile 2026 l'SSTV è a 437,550 in Robot 36.", "en": "HISTORICAL: no longer used. Series 30 (November 2025) was scrubbed and the radio taken out of service; since April 2026 SSTV is on 437.550 in Robot 36." },
+      "sourceName": "ARISS news release (SSTV event scheduled for this week)", "sourceUrl": "https://www.ariss.org/press-releases/ariss-news-release-ariss-sstv-event-scheduled-for-this-week", "sourceDate": "2025-11"
+    },
+    {
+      "id": "packet-vhf-down", "mhz": 145.825, "band": "VHF", "direction": "down", "mode": "Packet 1200", "service": "aprs", "ctcss": "", "status": "unconfirmed",
+      "activity": { "it": "Packet/APRS in VHF (frequenza storica)", "en": "VHF packet/APRS (historical frequency)" },
+      "tech": { "it": "1200 baud AX.25 su FM", "en": "1200 baud AX.25 over FM" },
+      "notes": { "it": "NON CONFERMATA: compare ancora nella pagina «Contact the ISS» ma non nella pagina di stato del 4 novembre 2026, che indica solo 437,825. Non fidarti.", "en": "NOT CONFIRMED: still on the 'Contact the ISS' page but not on the 4 November 2026 status page, which lists only 437.825. Do not rely on it." },
+      "sourceName": "ARISS - Contact the ISS", "sourceUrl": "https://ariss.org/contact-the-iss.html", "sourceDate": "2026-11"
+    },
+    {
+      "id": "packet-vhf-up", "mhz": 145.825, "band": "VHF", "direction": "up", "mode": "Packet 1200", "service": "aprs", "ctcss": "", "status": "unconfirmed",
+      "activity": { "it": "Packet/APRS in VHF, uplink (frequenza storica)", "en": "VHF packet/APRS, uplink (historical frequency)" },
+      "tech": { "it": "1200 baud AX.25 su FM", "en": "1200 baud AX.25 over FM" },
+      "notes": { "it": "NON CONFERMATA, come la riga in ricezione. Solo informazione.", "en": "NOT CONFIRMED, like the receive row. Information only." },
+      "sourceName": "ARISS - Contact the ISS", "sourceUrl": "https://ariss.org/contact-the-iss.html", "sourceDate": "2026-11"
+    },
+    {
+      "id": "hamtv-down", "mhz": 2395.000, "band": "SHF", "direction": "down", "mode": "DATV", "service": "atv", "ctcss": "", "status": "testing",
+      "activity": { "it": "Ham TV (video digitale dal modulo Columbus)", "en": "Ham TV (digital video from the Columbus module)" },
+      "tech": { "it": "Segnale DATV; servono una parabola e un ricevitore adatti", "en": "DATV signal; a suitable dish and receiver are needed" },
+      "notes": { "it": "Segnale di prova (4 novembre 2026). Una prova del 25 marzo 2026 è stata riferita come riuscita da una fonte secondaria (IARU Regione 1).", "en": "Test signal (4 November 2026). A 25 March 2026 test was reported successful by a secondary source (IARU Region 1)." },
+      "sourceName": "ARISS status page; IARU R1 ARSPEX", "sourceUrl": "https://www.ariss.org/current-status-of-iss-stations.html", "sourceDate": "2026-11-04"
+    }
+  ]
+}

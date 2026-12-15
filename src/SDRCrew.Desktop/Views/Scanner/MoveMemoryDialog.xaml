@@ -1,0 +1,20 @@
+<Window x:Class="SDRCrew.Desktop.Views.Scanner.MoveMemoryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:SDRCrew.Desktop.Resources"
+        Title="{x:Static res:Strings.Scanner_MoveMemoryWindowTitle}" Width="400" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}" FontSize="13">
+    <StackPanel Margin="22">
+        <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,14" />
+        <TextBlock x:Name="PromptText" Style="{StaticResource SmallMutedText}" Margin="0,0,0,4" />
+        <TextBox x:Name="TargetBox" />
+        <TextBlock Text="{x:Static res:Strings.Scanner_MoveMemorySwapNote}"
+                   Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,8,0,0" />
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource RedBrush}" Margin="0,8,0,0" Visibility="Collapsed" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Style="{StaticResource GhostButton}" Content="{x:Static res:Strings.Common_Cancel}" IsCancel="True" Margin="0,0,10,0" />
+            <Button Style="{StaticResource PrimaryButton}" Content="{x:Static res:Strings.Scanner_MoveMemoryMoveButton}" IsDefault="True" Click="Move_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

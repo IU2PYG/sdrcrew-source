@@ -1,0 +1,29 @@
+<UserControl x:Class="SDRCrew.Desktop.Controls.SdrLogo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             SnapsToDevicePixels="False">
+    <!-- SDRCrew logo: a rounded tile, radio waves leaving a source, and the spectrum trace of a signal under them (drawn on a 100x100 grid, fixed colours so it looks the same in every theme) -->
+    <Viewbox Stretch="Uniform">
+        <Canvas Width="100" Height="100">
+            <Rectangle Width="100" Height="100" RadiusX="24" RadiusY="24">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1F4B7A" Offset="0" />
+                        <GradientStop Color="#0A1828" Offset="1" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Canvas.Left="1.5" Canvas.Top="1.5" Width="97" Height="97" RadiusX="22.5" RadiusY="22.5" Stroke="#66FFB347" StrokeThickness="1.2" />
+
+            <!-- radio waves -->
+            <Path Data="M40.1,30.1 A14,14 0 0 1 59.9,30.1" Stroke="#FFB020" StrokeThickness="4.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+            <Path Data="M33,23 A24,24 0 0 1 67,23" Stroke="#FF9F1C" StrokeThickness="4.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0.85" />
+            <Path Data="M25.96,15.96 A34,34 0 0 1 74.04,15.96" Stroke="#FF8A00" StrokeThickness="4.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0.6" />
+            <Ellipse Canvas.Left="44.5" Canvas.Top="34.5" Width="11" Height="11" Fill="#FFC857" />
+
+            <!-- spectrum trace -->
+            <Polyline Points="9,80 20,80 26,70 31,80 43,80 49,56 55,80 66,80 72,68 77,80 91,80" Stroke="#38BDF8" StrokeThickness="3.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+            <Polyline Points="9,88 91,88" Stroke="#38BDF8" StrokeThickness="1.4" Opacity="0.35" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+        </Canvas>
+    </Viewbox>
+</UserControl>

@@ -1,0 +1,1285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Neutral resource = Italian (the app's original/default language). See Strings.en.resx for the
+       English satellite. Key convention: <Area>_<Name>, PascalCase. Add a key here AND in
+       Strings.en.resx together - a missing English entry silently falls back to Italian text, which
+       is easy to miss. -->
+
+  <!-- ===== Common / shared vocabulary ===== -->
+  <data name="Common_Start" xml:space="preserve"><value>Avvia</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>Ferma</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Salva</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>Sì</value></data>
+  <data name="Common_No" xml:space="preserve"><value>No</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>Errore</value></data>
+  <data name="Common_Warning" xml:space="preserve"><value>Attenzione</value></data>
+  <data name="Common_Language" xml:space="preserve"><value>Lingua</value></data>
+  <data name="Common_RestartToApply" xml:space="preserve"><value>Riavvia l'app per applicare la lingua</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Impostazioni</value></data>
+  <data name="Clock_Local" xml:space="preserve"><value>Locale</value></data>
+  <data name="Settings_Tooltip" xml:space="preserve"><value>Impostazioni generali</value></data>
+
+  <!-- Shared across module tabs (source/VFO/audio sidebar cards, lifecycle status text) -->
+  <data name="Common_SourceSection" xml:space="preserve"><value>SORGENTE</value></data>
+  <data name="Common_MemoriesSection" xml:space="preserve"><value>MEMORIE</value></data>
+  <data name="Common_MemoriesAdd" xml:space="preserve"><value>+ Salva</value></data>
+  <data name="Common_MemoriesAddTooltip" xml:space="preserve"><value>Salva la frequenza e il modo attuali come nuova memoria</value></data>
+  <data name="Common_MemoriesSearchPlaceholder" xml:space="preserve"><value>Cerca memoria...</value></data>
+  <data name="Common_MemoriesEmptyHint" xml:space="preserve"><value>Nessuna memoria salvata. Sintonizza una frequenza e premi "+ Salva".</value></data>
+  <data name="Common_MemoriesRecallTooltip" xml:space="preserve"><value>Richiama questa memoria</value></data>
+  <data name="Common_VfoSection" xml:space="preserve"><value>VFO</value></data>
+  <data name="Common_AudioSection" xml:space="preserve"><value>AUDIO</value></data>
+  <data name="Common_OffsetTuning" xml:space="preserve"><value>Offset tuning</value></data>
+  <data name="Common_RtlAgc" xml:space="preserve"><value>RTL AGC</value></data>
+  <data name="Common_TunerAgc" xml:space="preserve"><value>Tuner AGC</value></data>
+  <data name="Common_RfGain" xml:space="preserve"><value>RF gain</value></data>
+  <data name="Common_FreqCorrectionPpm" xml:space="preserve"><value>Correzione frequenza (ppm)</value></data>
+  <data name="Common_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Common_Mute" xml:space="preserve"><value>Muto</value></data>
+  <data name="SamplingMode_Quadrature" xml:space="preserve"><value>Quadrature (via tuner, ≥ ~24 MHz)</value></data>
+  <data name="SamplingMode_DirectI" xml:space="preserve"><value>Direct sampling - I ADC (HF, &lt; 28.8 MHz)</value></data>
+  <data name="SamplingMode_DirectQ" xml:space="preserve"><value>Direct sampling - Q ADC (HF, &lt; 28.8 MHz)</value></data>
+  <data name="Common_NotStarted" xml:space="preserve"><value>Non avviato</value></data>
+  <data name="Common_Stopped" xml:space="preserve"><value>Fermato</value></data>
+  <data name="Common_ReceptionActive" xml:space="preserve"><value>Ricezione attiva</value></data>
+  <data name="Common_ErrorPrefix" xml:space="preserve"><value>Errore: {0}</value></data>
+  <data name="Common_RetuneErrorPrefix" xml:space="preserve"><value>Errore retune: {0}</value></data>
+  <data name="Common_StreamLost" xml:space="preserve"><value>Interrotto (flusso perso)</value></data>
+  <data name="Common_SourceLabel" xml:space="preserve"><value>SORGENTE: {0}</value></data>
+  <data name="Common_SamplingMode" xml:space="preserve"><value>Sampling mode</value></data>
+  <data name="Common_SMeterTooltip" xml:space="preserve"><value>Livello del segnale nel canale sintonizzato (stima: la chiavetta non ha un riferimento assoluto).</value></data>
+  <data name="Common_SMeterCalDown" xml:space="preserve"><value>Abbassa la lettura di 1 dB</value></data>
+  <data name="Common_SMeterCalUp" xml:space="preserve"><value>Alza la lettura di 1 dB</value></data>
+  <data name="Common_Squelch" xml:space="preserve"><value>Squelch</value></data>
+
+  <!-- ===== Radio FM tab ===== -->
+  <data name="Radio_Title" xml:space="preserve"><value>Radio FM</value></data>
+  <data name="Radio_Subtitle" xml:space="preserve"><value>FM broadcast · 87,5 - 108 MHz</value></data>
+  <data name="Radio_LiveChangeNote" xml:space="preserve"><value>Le modifiche si applicano subito, senza interrompere l'audio: il dongle resta aperto e cambia solo la configurazione.</value></data>
+  <data name="Radio_Rds" xml:space="preserve"><value>RDS</value></data>
+  <data name="Radio_RdsWaiting" xml:space="preserve"><value>Ricezione FM – in attesa dei dati RDS della stazione</value></data>
+  <data name="Radio_DemodulatedAudio" xml:space="preserve"><value>Audio demodulato</value></data>
+  <data name="Radio_ShareIqNote" xml:space="preserve"><value>Il segnale viene demodulato via software dallo stesso flusso IQ del dongle (sempre aperto): puoi passare da Radio FM a DAB, SDR o Voce digitale senza spegnerlo.</value></data>
+  <data name="Radio_BandLimitNote" xml:space="preserve"><value>La sintonia è limitata alla banda FM di trasmissione (87,5 - 108 MHz), sempre in FM a banda larga. Per le altre bande e modulazioni usa la scheda SDR.</value></data>
+  <data name="Radio_StartupErrorDialog" xml:space="preserve"><value>Errore all'avvio della radio: {0}</value></data>
+
+  <!-- ===== Onde corte tab ===== -->
+  <data name="Shortwave_Title" xml:space="preserve"><value>Onde corte</value></data>
+  <data name="Shortwave_Subtitle" xml:space="preserve"><value>ricezione HF + ricerca stazioni broadcasting (palinsesto EiBi)</value></data>
+  <data name="Shortwave_DirectSamplingNote" xml:space="preserve"><value>Le onde corte (2,3-26,1 MHz) sono sotto il limite del tuner di molti dongle: serve il campionamento diretto (attivo di default qui), a meno di avere un upconverter.</value></data>
+  <data name="Shortwave_BandsSection" xml:space="preserve"><value>BANDE (metri)</value></data>
+  <data name="Shortwave_SearchSection" xml:space="preserve"><value>CERCA UNA STAZIONE</value></data>
+  <data name="Shortwave_StationPlaceholder" xml:space="preserve"><value>Nome stazione (es. BBC, Radio Romania…)</value></data>
+  <data name="Shortwave_OnAirNowOnly" xml:space="preserve"><value>Solo in onda ora</value></data>
+  <data name="Shortwave_ClearFilters" xml:space="preserve"><value>Pulisci filtri</value></data>
+  <data name="Shortwave_OnAirTooltip" xml:space="preserve"><value>In onda ora, in base all'orario del PC</value></data>
+  <data name="Shortwave_ColStation" xml:space="preserve"><value>Stazione</value></data>
+  <data name="Shortwave_ColLocalTime" xml:space="preserve"><value>Ora locale</value></data>
+  <data name="Shortwave_ColUtcTime" xml:space="preserve"><value>Ora UTC</value></data>
+  <data name="Shortwave_ColDays" xml:space="preserve"><value>Giorni</value></data>
+  <data name="Shortwave_ColLanguage" xml:space="preserve"><value>Lingua</value></data>
+  <data name="Shortwave_ColCountry" xml:space="preserve"><value>Paese</value></data>
+  <data name="Shortwave_ColTarget" xml:space="preserve"><value>Verso</value></data>
+  <data name="Shortwave_ColRemarks" xml:space="preserve"><value>Sito/Note</value></data>
+  <data name="Shortwave_DoubleClickNote" xml:space="preserve"><value>Doppio clic su una riga per sintonizzare in AM. Orari da eibispace.de: verifica sempre a orecchio, propagazione e programmazione possono differire dal palinsesto.</value></data>
+  <data name="Shortwave_Listening" xml:space="preserve"><value>In ascolto</value></data>
+  <data name="Shortwave_StartupErrorDialog" xml:space="preserve"><value>Errore all'avvio: {0}</value></data>
+  <data name="Shortwave_NowPlaying" xml:space="preserve"><value>Onde corte ({0}) – nessuna metadata trasmessa dalla stazione</value></data>
+  <data name="Shortwave_ResultCount" xml:space="preserve"><value>{0} risultati</value></data>
+  <data name="Shortwave_ScheduleSourceWithDate" xml:space="preserve"><value>Palinsesto EiBi (eibispace.de) · file del {0} · {1} trasmissioni</value></data>
+  <data name="Shortwave_ScheduleSourceNoDate" xml:space="preserve"><value>Palinsesto EiBi (eibispace.de) · {0} trasmissioni</value></data>
+
+  <!-- ===== DAB tab ===== -->
+  <data name="Dab_Title" xml:space="preserve"><value>DAB / DAB+ · Radio digitale</value></data>
+  <data name="Dab_Subtitle" xml:space="preserve"><value>Band III · multiplex, stazioni, ascolto DAB+ con testo e slideshow</value></data>
+  <data name="Dab_StartTooltip" xml:space="preserve"><value>Avvia sul canale scelto</value></data>
+  <data name="Dab_Channel" xml:space="preserve"><value>Canale (Band III)</value></data>
+  <data name="Dab_PpmLabel" xml:space="preserve"><value>Correzione ppm iniziale</value></data>
+  <data name="Dab_PpmTooltip" xml:space="preserve"><value>Errore del cristallo della chiavetta, in ppm. La «Prima sintonizzazione» lo misura e lo imposta da sola; modificalo solo se il sync non si aggancia mai su un canale che dovrebbe funzionare.</value></data>
+  <data name="Dab_PpmTooltipShort" xml:space="preserve"><value>Errore del cristallo della chiavetta, in ppm (lo imposta la prima sintonizzazione)</value></data>
+  <data name="Dab_StartButton" xml:space="preserve"><value>▶ Avvia</value></data>
+  <data name="Dab_StopButton" xml:space="preserve"><value>■ Ferma</value></data>
+  <data name="Dab_NoSyncHint" xml:space="preserve"><value>Se il sync non si aggancia, prova un altro canale della zona oppure usa «Avvia la sintonizzazione» per trovare i multiplex reali e calibrare la chiavetta.</value></data>
+  <data name="Dab_ListeningSection" xml:space="preserve"><value>IN ASCOLTO</value></data>
+  <data name="Dab_StopListening" xml:space="preserve"><value>■ Ferma ascolto</value></data>
+  <data name="Dab_StationsTab" xml:space="preserve"><value>Stazioni</value></data>
+  <data name="Dab_SearchStationPlaceholder" xml:space="preserve"><value>Cerca per stazione, multiplex o canale...</value></data>
+  <data name="Dab_FavoriteTooltip" xml:space="preserve"><value>Preferita: resta sempre tra le prime in elenco</value></data>
+  <data name="Dab_SortByLabel" xml:space="preserve"><value>Ordina per</value></data>
+  <data name="Dab_SortByStation" xml:space="preserve"><value>Stazione (A-Z)</value></data>
+  <data name="Dab_SortByEnsemble" xml:space="preserve"><value>Multiplex</value></data>
+  <data name="Dab_SortByChannel" xml:space="preserve"><value>Canale</value></data>
+  <data name="Dab_ColStation" xml:space="preserve"><value>Stazione</value></data>
+  <data name="Dab_ColType" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Dab_TypeData" xml:space="preserve"><value>dati</value></data>
+  <data name="Dab_TypeDataTooltip" xml:space="preserve"><value>Servizio dati</value></data>
+  <data name="Dab_TypeDabPlusTooltip" xml:space="preserve"><value>HE-AAC: ascoltabile</value></data>
+  <data name="Dab_TypeDabTooltip" xml:space="preserve"><value>MPEG Layer II: DAB classico (ascolto solo audio, senza testo né slideshow)</value></data>
+  <data name="Dab_ActionStop" xml:space="preserve"><value>⏸ Ferma</value></data>
+  <data name="Dab_ActionListen" xml:space="preserve"><value>▶ Ascolta</value></data>
+  <data name="Dab_NoStationsYet" xml:space="preserve"><value>Nessuna stazione in elenco.&#10;Premi «Avvia la sintonizzazione» a sinistra: l'app cerca i multiplex della tua zona,&#10;calibra la chiavetta e raccoglie tutte le stazioni.</value></data>
+  <data name="Dab_ColChannel" xml:space="preserve"><value>Canale</value></data>
+  <data name="Dab_ListeningQualityNote" xml:space="preserve"><value>Ascolto dal vivo dei servizi DAB+ (HE-AAC) e del DAB classico (MPEG Layer II): de-interleaving temporale, Viterbi per sotto-canale, Reed-Solomon (solo DAB+) e decodifica audio nativa, senza programmi esterni.</value></data>
+  <data name="Dab_NoEnsemble" xml:space="preserve"><value>Nessun multiplex</value></data>
+  <data name="Dab_StatusLocked" xml:space="preserve"><value>Agganciato</value></data>
+  <data name="Dab_StatusAcquiring" xml:space="preserve"><value>In acquisizione…</value></data>
+  <data name="Dab_SyncWaiting" xml:space="preserve"><value>in attesa</value></data>
+  <data name="Dab_SyncLocked" xml:space="preserve"><value>● agganciato</value></data>
+  <data name="Dab_SyncAcquiring" xml:space="preserve"><value>in acquisizione…</value></data>
+  <data name="Dab_SignalLevel" xml:space="preserve"><value>Qualità segnale (FIB)</value></data>
+  <data name="Dab_StatusCalibrating" xml:space="preserve"><value>sintonizzazione in corso…</value></data>
+  <data name="Dab_CalibrateTrying" xml:space="preserve"><value>Cerco multiplex e stazioni: {0} ({1} MHz)… {2}/{3}</value></data>
+  <data name="Dab_CalibrateRefining" xml:space="preserve"><value>Calibrazione: verifico la correzione di {0} ppm decodificando il segnale…</value></data>
+  <data name="Dab_CalibrateFailedNoLock" xml:space="preserve"><value>Calibrazione non riuscita: nessun segnale abbastanza affidabile. Il ppm e l'elenco delle stazioni salvati non sono stati modificati. Controlla l'antenna e riprova.</value></data>
+  <data name="Dab_CalibrateStarted" xml:space="preserve"><value>Calibrazione e ricerca delle stazioni su {0} canali…</value></data>
+  <data name="Dab_Listening" xml:space="preserve"><value>In ascolto</value></data>
+  <data name="Dab_SubchannelLocking" xml:space="preserve"><value>Aggancio del sotto-canale… il primo audio può richiedere qualche secondo.</value></data>
+  <data name="Dab_SubchannelLockingShort" xml:space="preserve"><value>Aggancio del sotto-canale…</value></data>
+  <data name="Dab_StartupErrorDialog" xml:space="preserve"><value>Errore all'avvio del DAB: {0}</value></data>
+  <data name="Dab_ListenErrorDialog" xml:space="preserve"><value>Impossibile ascoltare: {0}</value></data>
+  <data name="Dab_NoDlsText" xml:space="preserve"><value>(nessun testo DLS ricevuto dall'emittente)</value></data>
+  <data name="Dab_EnsembleLabel" xml:space="preserve"><value>MULTIPLEX: {0}</value></data>
+  <data name="Dab_ResultsCleared" xml:space="preserve"><value>Risultati svuotati.</value></data>
+
+  <!-- ===== ADS-B tab (AdsbView) ===== -->
+  <data name="Adsb_HeaderTitle" xml:space="preserve"><value>ADS-B · Traffico aereo</value></data>
+  <data name="Adsb_HeaderSubtitle" xml:space="preserve"><value>Mode S / 1090 MHz · decodifica in tempo reale</value></data>
+  <data name="Adsb_SbsPortTooltip" xml:space="preserve"><value>Porta del feed SBS-1 per Virtual Radar Server</value></data>
+  <data name="Adsb_Trails" xml:space="preserve"><value>Scie</value></data>
+  <data name="Adsb_AircraftChip" xml:space="preserve"><value>Aerei </value></data>
+  <data name="Adsb_WithPositionChip" xml:space="preserve"><value>Con posizione </value></data>
+  <data name="Adsb_MessagesPerSecondChip" xml:space="preserve"><value>Messaggi/s </value></data>
+  <data name="Adsb_TotalChip" xml:space="preserve"><value>Totale </value></data>
+  <data name="Adsb_MaxRangeChip" xml:space="preserve"><value>Portata max </value></data>
+  <data name="Adsb_ZoomIn" xml:space="preserve"><value>Ingrandisci</value></data>
+  <data name="Adsb_ZoomOut" xml:space="preserve"><value>Riduci</value></data>
+  <data name="Adsb_FitToTraffic" xml:space="preserve"><value>Adatta al traffico</value></data>
+  <data name="Adsb_CenterOnMe" xml:space="preserve"><value>Centra su di me (locatore)</value></data>
+  <data name="Adsb_OnlyWithPosition" xml:space="preserve"><value>Solo con posizione</value></data>
+  <data name="Adsb_SearchPlaceholder" xml:space="preserve"><value>Cerca ICAO, callsign o paese...</value></data>
+  <data name="Adsb_ColTrack" xml:space="preserve"><value>Rotta</value></data>
+  <data name="Adsb_NoAircraft" xml:space="preserve"><value>Nessun aereo ricevuto.&#10;Premi ▶ per avviare la ricezione a 1090 MHz.</value></data>
+  <data name="Adsb_Altitude" xml:space="preserve"><value>Quota</value></data>
+  <data name="Adsb_Speed" xml:space="preserve"><value>Velocità</value></data>
+  <data name="Adsb_VerticalRate" xml:space="preserve"><value>Vel. vert.</value></data>
+  <data name="Adsb_Position" xml:space="preserve"><value>Posizione</value></data>
+  <data name="Adsb_Distance" xml:space="preserve"><value>Distanza</value></data>
+  <data name="Adsb_Messages" xml:space="preserve"><value>Messaggi</value></data>
+  <data name="Adsb_LastMessage" xml:space="preserve"><value>Ultimo msg</value></data>
+  <data name="Adsb_SeenTimeFormat" xml:space="preserve"><value>{0} fa</value></data>
+  <data name="Adsb_WakeTurbulence" xml:space="preserve"><value>Turbolenza di scia</value></data>
+  <data name="Adsb_Engines" xml:space="preserve"><value>Motori</value></data>
+  <data name="Adsb_Category" xml:space="preserve"><value>Categoria</value></data>
+  <data name="Adsb_Route" xml:space="preserve"><value>Tratta</value></data>
+  <data name="Adsb_SbsNote" xml:space="preserve"><value>Il feed SBS-1/BaseStation è disponibile su 127.0.0.1:{0}: aggiungi un "ricevitore personalizzato" con questo indirizzo/porta in Virtual Radar Server per la mappa completa.</value></data>
+  <data name="Adsb_StartupErrorDialog" xml:space="preserve"><value>Errore all'avvio: {0}</value></data>
+  <data name="Adsb_SbsPortChangeNote" xml:space="preserve"><value>La nuova porta SBS sarà usata al prossimo avvio.</value></data>
+
+  <!-- ===== ADS-B aircraft details (AircraftDetails.cs) ===== -->
+  <data name="Adsb_PhotoTooltipGeneric" xml:space="preserve"><value>Apri la foto sul sito</value></data>
+  <data name="Adsb_PhotoTooltipByPhotographer" xml:space="preserve"><value>Foto di {0} - apri sul sito</value></data>
+  <data name="Adsb_SearchingOnlineData" xml:space="preserve"><value>Ricerca dei dati dell'aereo online…</value></data>
+  <data name="Adsb_NoCallsignRoute" xml:space="preserve"><value>L'aereo non trasmette il nominativo di volo</value></data>
+  <data name="Adsb_SearchingRoute" xml:space="preserve"><value>Ricerca della rotta…</value></data>
+  <data name="Adsb_AircraftNotInDb" xml:space="preserve"><value>Aereo non presente nel database online.</value></data>
+  <data name="Adsb_OnlineDataUnavailable" xml:space="preserve"><value>Dati online non disponibili ({0})</value></data>
+  <data name="Adsb_UnknownRoute" xml:space="preserve"><value>Rotta sconosciuta per questo volo</value></data>
+  <data name="Adsb_RouteUnavailable" xml:space="preserve"><value>Rotta non disponibile (rete)</value></data>
+  <data name="Adsb_WakeLight" xml:space="preserve"><value>Leggera</value></data>
+  <data name="Adsb_WakeMedium" xml:space="preserve"><value>Media</value></data>
+  <data name="Adsb_WakeHeavy" xml:space="preserve"><value>Pesante</value></data>
+  <data name="Adsb_WakeSuper" xml:space="preserve"><value>Super</value></data>
+  <data name="Adsb_EngineCount1" xml:space="preserve"><value>Monomotore</value></data>
+  <data name="Adsb_EngineCount2" xml:space="preserve"><value>Bimotore</value></data>
+  <data name="Adsb_EngineCount3" xml:space="preserve"><value>Trimotore</value></data>
+  <data name="Adsb_EngineCount4" xml:space="preserve"><value>Quadrimotore</value></data>
+  <data name="Adsb_EngineCount6" xml:space="preserve"><value>Esamotore</value></data>
+  <data name="Adsb_EngineCountOther" xml:space="preserve"><value>{0} motori</value></data>
+  <data name="Adsb_EngineTypeJet" xml:space="preserve"><value>a getto</value></data>
+  <data name="Adsb_EngineTypePiston" xml:space="preserve"><value>a pistoni</value></data>
+  <data name="Adsb_EngineTypeElectric" xml:space="preserve"><value>elettrico</value></data>
+  <data name="Adsb_EngineTypeRocket" xml:space="preserve"><value>a razzo</value></data>
+  <data name="Adsb_EngineTypeTurbo" xml:space="preserve"><value>a turbina</value></data>
+  <data name="Adsb_SpeciesLandPlane" xml:space="preserve"><value>Aereo terrestre</value></data>
+  <data name="Adsb_SpeciesSeaPlane" xml:space="preserve"><value>Idrovolante</value></data>
+  <data name="Adsb_SpeciesAmphibian" xml:space="preserve"><value>Anfibio</value></data>
+  <data name="Adsb_SpeciesHelicopter" xml:space="preserve"><value>Elicottero</value></data>
+  <data name="Adsb_SpeciesGyrocopter" xml:space="preserve"><value>Autogiro</value></data>
+  <data name="Adsb_SpeciesTiltrotor" xml:space="preserve"><value>Convertiplano</value></data>
+
+  <!-- ===== Hi-Fi tab ===== -->
+  <data name="Hifi_WaitingForTune" xml:space="preserve"><value>In attesa di sintonia…</value></data>
+  <data name="Hifi_TickerHint" xml:space="preserve"><value>Avvia DAB, Radio o Voce digitale per vedere qui i dati reali</value></data>
+  <data name="Hifi_RecordTitleWaiting" xml:space="preserve"><value>In attesa dell'audio</value></data>
+  <data name="Hifi_RecordTitleEmpty" xml:space="preserve"><value>Nastro vuoto</value></data>
+  <data name="Hifi_RecordSubtitleArmed" xml:space="preserve"><value>un file unico fino a STOP · in Musica\SDRCrew</value></data>
+  <data name="Hifi_RecordSubtitleIdle" xml:space="preserve"><value>clic sulla piastra per registrare</value></data>
+  <data name="Hifi_PlaySubtitleNoReception" xml:space="preserve"><value>nessuna ricezione</value></data>
+  <data name="Hifi_NoAudioToRecord" xml:space="preserve"><value>nessun audio da registrare</value></data>
+  <data name="Hifi_RecordErrorPrefix" xml:space="preserve"><value>errore: {0}</value></data>
+  <data name="Hifi_RecordTooltip" xml:space="preserve"><value>Clic: avvia o ferma la registrazione</value></data>
+  <data name="Hifi_Format" xml:space="preserve"><value>FORMATO</value></data>
+  <data name="Hifi_FormatTooltip" xml:space="preserve"><value>WAV: qualità piena, file grandi. MP3: lossy, molto più leggero. FLAC: come il WAV ma compresso senza perdita. Non cambiabile a registrazione avviata.</value></data>
+  <data name="Hifi_SpectrumAnalyzer" xml:space="preserve"><value>ANALIZZATORE DI SPETTRO</value></data>
+  <data name="Hifi_RecordingsSection" xml:space="preserve"><value>REGISTRAZIONI</value></data>
+  <data name="Hifi_OpenFolder" xml:space="preserve"><value>Apri cartella</value></data>
+  <data name="Hifi_ChangeFolder" xml:space="preserve"><value>Cambia cartella</value></data>
+  <data name="Hifi_PlayRecordingTooltip" xml:space="preserve"><value>Riproduci</value></data>
+  <data name="Hifi_DeleteRecordingTooltip" xml:space="preserve"><value>Elimina</value></data>
+  <data name="Hifi_DeleteAll" xml:space="preserve"><value>Elimina tutte</value></data>
+  <data name="Hifi_NoRecordings" xml:space="preserve"><value>Nessuna registrazione ancora. Premi REC per iniziare.</value></data>
+  <data name="Hifi_DeleteConfirmTitle" xml:space="preserve"><value>Elimina registrazione</value></data>
+  <data name="Hifi_DeleteConfirmText" xml:space="preserve"><value>Eliminare "{0}"? L'operazione non si può annullare.</value></data>
+  <data name="Hifi_DeleteAllConfirmTitle" xml:space="preserve"><value>Elimina tutte le registrazioni</value></data>
+  <data name="Hifi_DeleteAllConfirmText" xml:space="preserve"><value>Eliminare tutte le {0} registrazioni? L'operazione non si può annullare.</value></data>
+  <data name="Hifi_ChannelLeft" xml:space="preserve"><value>SX</value></data>
+  <data name="Hifi_ChannelRight" xml:space="preserve"><value>DX</value></data>
+  <data name="Hifi_ResumeAudioTooltip" xml:space="preserve"><value>Riattiva l'audio</value></data>
+  <data name="Hifi_MuteAudioTooltip" xml:space="preserve"><value>Silenzia l'audio (la ricezione continua)</value></data>
+  <data name="Hifi_StopListeningTooltip" xml:space="preserve"><value>Ferma l'ascolto</value></data>
+  <data name="Hifi_AudioMuted" xml:space="preserve"><value>AUDIO SILENZIATO</value></data>
+
+  <!-- ===== Voce digitale tab (DvView) ===== -->
+  <data name="Dv_Title" xml:space="preserve"><value>DMR / D-STAR / C4FM</value></data>
+  <data name="Dv_Subtitle" xml:space="preserve"><value>DMR · D-STAR · Fusion · P25 · NXDN · M17 · rilevamento automatico</value></data>
+  <data name="Dv_StartTooltip" xml:space="preserve"><value>Avvia ascolto</value></data>
+  <data name="Dv_GainLabel" xml:space="preserve"><value>Guadagno (0=AGC)</value></data>
+  <data name="Dv_GainTooltip" xml:space="preserve"><value>0 = AGC hardware, 1-49 = guadagno manuale</value></data>
+  <data name="Dv_PpmLabel" xml:space="preserve"><value>Correzione ppm</value></data>
+  <data name="Dv_PpmTooltip" xml:space="preserve"><value>Correzione iniziale del cristallo del dongle, in ppm: se non la conosci, la «Prima sintonizzazione» della scheda DAB la misura per la stessa chiavetta. --auto-ppm la raffina poi dal vivo, ma partire da 0 su una sessione breve può impedire l'aggancio.</value></data>
+  <data name="Dv_GainPpmNote" xml:space="preserve"><value>Guadagno e ppm si applicano al prossimo avvio dell'ascolto.</value></data>
+  <data name="Dv_RepeaterSection" xml:space="preserve"><value>RIPETITORI</value></data>
+  <data name="Dv_RepeaterSearchPlaceholder" xml:space="preserve"><value>Cerca nominativo, MHz o modo...</value></data>
+  <data name="Dv_FrequencySection" xml:space="preserve"><value>FREQUENZA</value></data>
+  <data name="Dv_RetuneRestartNote" xml:space="preserve"><value>Se cambi frequenza mentre ascolti, la sessione si riavvia da sola.</value></data>
+  <data name="Dv_LastTransmission" xml:space="preserve"><value>ULTIMA TRASMISSIONE</value></data>
+  <data name="Dv_TransmissionsTab" xml:space="preserve"><value>Trasmissioni</value></data>
+  <data name="Dv_ClearButton" xml:space="preserve"><value>🗑 Svuota</value></data>
+  <data name="Dv_TransmissionsExplain" xml:space="preserve"><value>Una riga per trasmissione DMR, la più recente in alto. Operatore, talkgroup e ponte sono risolti dalle directory RadioID.net / BrandMeister.</value></data>
+  <data name="Dv_ColTime" xml:space="preserve"><value>Ora</value></data>
+  <data name="Dv_ColRepeaterId" xml:space="preserve"><value>Ponte ID</value></data>
+  <data name="Dv_ColRepeater" xml:space="preserve"><value>Ponte</value></data>
+  <data name="Dv_ColTgName" xml:space="preserve"><value>Nome TG</value></data>
+  <data name="Dv_ColOperatorId" xml:space="preserve"><value>ID operatore</value></data>
+  <data name="Dv_ColCallsign" xml:space="preserve"><value>Nominativo</value></data>
+  <data name="Dv_ColFullName" xml:space="preserve"><value>Nome e cognome</value></data>
+  <data name="Dv_ColCity" xml:space="preserve"><value>Città</value></data>
+  <data name="Dv_ColDuration" xml:space="preserve"><value>Durata</value></data>
+  <data name="Dv_HeardTab" xml:space="preserve"><value>Nominativi uditi</value></data>
+  <data name="Dv_HeardExplain" xml:space="preserve"><value>Stazioni riconosciute in questa sessione: dall'ID DMR (directory RadioID.net) e dal "Talker Alias" trasmesso dalla radio.</value></data>
+  <data name="Dv_ColName" xml:space="preserve"><value>Nome</value></data>
+  <data name="Dv_ColLocation" xml:space="preserve"><value>Località</value></data>
+  <data name="Dv_ColDmrId" xml:space="preserve"><value>ID DMR</value></data>
+  <data name="Dv_ColSource" xml:space="preserve"><value>Fonte</value></data>
+  <data name="Dv_ColLastHeard" xml:space="preserve"><value>Ultima volta</value></data>
+  <data name="Dv_ColCount" xml:space="preserve"><value>N</value></data>
+  <data name="Dv_ListsTab" xml:space="preserve"><value>Elenchi DMR</value></data>
+  <data name="Dv_RefreshLists" xml:space="preserve"><value>⟳ Aggiorna elenchi</value></data>
+  <data name="Dv_RefreshListsTooltip" xml:space="preserve"><value>Riscarica nominativi e ponti da RadioID.net e i talkgroup da BrandMeister</value></data>
+  <data name="Dv_ItalyOnly" xml:space="preserve"><value>Solo ponti italiani</value></data>
+  <data name="Dv_ColTgNameFull" xml:space="preserve"><value>Nome talkgroup</value></data>
+  <data name="Dv_ColRepeaterIdShort" xml:space="preserve"><value>ID ponte</value></data>
+  <data name="Dv_ColCountry" xml:space="preserve"><value>Nazione</value></data>
+  <data name="Dv_ColNetwork" xml:space="preserve"><value>Rete</value></data>
+  <data name="Dv_ScanTab" xml:space="preserve"><value>Scansione ponti</value></data>
+  <data name="Dv_ScanStart" xml:space="preserve"><value>🔍 Cerca traffico sui ponti</value></data>
+  <data name="Dv_ScanStop" xml:space="preserve"><value>■ Ferma scansione</value></data>
+  <data name="Dv_ScanClear" xml:space="preserve"><value>🗑 Svuota risultati</value></data>
+  <data name="Dv_ColMode" xml:space="preserve"><value>Modo</value></data>
+  <data name="Dv_ColStatus" xml:space="preserve"><value>Stato</value></data>
+  <data name="Dv_HeardStatus" xml:space="preserve"><value>● sentito</value></data>
+  <data name="Dv_ColLastEvent" xml:space="preserve"><value>Ultimo evento</value></data>
+  <data name="Dv_ListenButton" xml:space="preserve"><value>▶ Ascolta</value></data>
+  <data name="Dv_SweepTab" xml:space="preserve"><value>Sweep frequenza</value></data>
+  <data name="Dv_SweepFrom" xml:space="preserve"><value>Da (MHz)</value></data>
+  <data name="Dv_SweepTo" xml:space="preserve"><value>A (MHz)</value></data>
+  <data name="Dv_SweepStep" xml:space="preserve"><value>Passo (kHz)</value></data>
+  <data name="Dv_SweepStart" xml:space="preserve"><value>▶ Avvia sweep</value></data>
+  <data name="Dv_ColFrequency" xml:space="preserve"><value>Frequenza</value></data>
+  <data name="Dv_ColDetectedActivity" xml:space="preserve"><value>Attività rilevata</value></data>
+  <data name="Dv_DirectoryStatusPrefix" xml:space="preserve"><value>Elenchi DMR (RadioID.net, BrandMeister): </value></data>
+  <data name="Dv_FooterNote" xml:space="preserve"><value>Un ponte trasmette solo durante le conversazioni: assenza di eventi non significa mancata ricezione, solo nessun traffico in quel momento. Il vocoder AMBE/IMBE (mbelib-neo) è un'implementazione open source reverse-engineered, per uso di decodifica personale.</value></data>
+  <data name="Dv_StatusListening" xml:space="preserve"><value>Ascolto attivo</value></data>
+  <data name="Dv_StatusScanningRepeaters" xml:space="preserve"><value>Scansione ponti…</value></data>
+  <data name="Dv_StatusSweeping" xml:space="preserve"><value>Sweep frequenza…</value></data>
+  <data name="Dv_WaitingForTransmission" xml:space="preserve"><value>In attesa di una trasmissione…</value></data>
+  <data name="Dv_ManualFrequency" xml:space="preserve"><value>Frequenza manuale</value></data>
+  <data name="Dv_StartupErrorDialog" xml:space="preserve"><value>Errore all'avvio: {0}</value></data>
+  <data name="Dv_ListsDownloading" xml:space="preserve"><value>Download in corso (nominativi, ponti e talkgroup)…</value></data>
+  <data name="Dv_ListCountsTalkgroups" xml:space="preserve"><value>Talkgroup: {0} di {1}</value></data>
+  <data name="Dv_ListCountsShown" xml:space="preserve"><value> (mostrati {0})</value></data>
+  <data name="Dv_ListCountsRepeaters" xml:space="preserve"><value>   ·   Ponti: {0} di {1}</value></data>
+  <data name="Dv_ListCountsShownNarrow" xml:space="preserve"><value> (mostrati {0}: restringi il filtro)</value></data>
+  <data name="Dv_ScanInProgress" xml:space="preserve"><value>Scansione in corso… (qualche secondo per ponte, in ciclo continuo)</value></data>
+  <data name="Dv_LastScanSaved" xml:space="preserve"><value>Ultima scansione salvata: {0} ponti sentiti. Doppio clic su un ponte sentito per ascoltarlo.</value></data>
+  <data name="Dv_ScanVerifying" xml:space="preserve"><value>Verifica {0} ({1}, {2})… sentiti finora: {3}</value></data>
+  <data name="Dv_ScanLoopWithHits" xml:space="preserve"><value>Un giro completo dei ponti è finito - {0} sentiti finora. Continuo in ciclo…</value></data>
+  <data name="Dv_ScanLoopNoHits" xml:space="preserve"><value>Un giro completo dei ponti è finito - nessun traffico sentito finora. Continuo in ciclo…</value></data>
+  <data name="Dv_ScanStoppedStatus" xml:space="preserve"><value>Scansione fermata.</value></data>
+  <data name="Dv_SweepInProgress" xml:space="preserve"><value>Sweep in corso…</value></data>
+  <data name="Dv_SweepRangeError" xml:space="preserve"><value>Inserisci frequenza iniziale e finale in MHz e passo in kHz (numeri positivi).</value></data>
+  <data name="Dv_SweepRangeOrderError" xml:space="preserve"><value>La frequenza finale deve essere maggiore di quella iniziale.</value></data>
+  <data name="Dv_SweepCarrierStatus" xml:space="preserve"><value>Portante su {0}: decodifica fino a 45 s… trovate finora: {1}</value></data>
+  <data name="Dv_SweepLoopStatus" xml:space="preserve"><value>Un giro completo è finito - {0} frequenze con attività. Continuo in ciclo…</value></data>
+  <data name="Dv_SweepStoppedStatus" xml:space="preserve"><value>Sweep fermato.</value></data>
+  <data name="Dv_DecoderStopped" xml:space="preserve"><value>Interrotto (decoder terminato)</value></data>
+
+  <!-- ===== Scanner tab (ScannerView) ===== -->
+  <data name="Scanner_Subtitle" xml:space="preserve"><value>Scansione di range, liste e memorie · squelch · CTCSS / DCS</value></data>
+  <data name="Scanner_AppliesNextStart" xml:space="preserve"><value>Si applicano al prossimo avvio.</value></data>
+  <data name="Scanner_WhatToScan" xml:space="preserve"><value>COSA SCANSIONARE</value></data>
+  <data name="Scanner_SourceRange" xml:space="preserve"><value>Range di frequenza</value></data>
+  <data name="Scanner_RangeStart" xml:space="preserve"><value>Inizio (MHz)</value></data>
+  <data name="Scanner_RangeEnd" xml:space="preserve"><value>Fine (MHz)</value></data>
+  <data name="Scanner_RangeStep" xml:space="preserve"><value>Passo kHz</value></data>
+  <data name="Scanner_ModeLabel" xml:space="preserve"><value>Modo</value></data>
+  <data name="Scanner_SourceList" xml:space="preserve"><value>Lista di frequenze</value></data>
+  <data name="Scanner_ListHint" xml:space="preserve"><value>MHz separati da spazio o a capo (es. 145.500 145.525 433.500)</value></data>
+  <data name="Scanner_SourceMemories" xml:space="preserve"><value>Canali memorizzati</value></data>
+  <data name="Scanner_MemoryGroupLabel" xml:space="preserve"><value>Gruppo (vuoto = tutte)</value></data>
+  <data name="Scanner_CheckPriorityAlso" xml:space="preserve"><value>Controlla anche le memorie prioritarie</value></data>
+  <data name="Scanner_SquelchTimesSection" xml:space="preserve"><value>SQUELCH E TEMPI</value></data>
+  <data name="Scanner_SquelchHint" xml:space="preserve"><value>Quanto deve superare il rumore un segnale per fermare lo scanner.</value></data>
+  <data name="Scanner_ResumeWait" xml:space="preserve"><value>Attesa prima della ripresa</value></data>
+  <data name="Scanner_PriorityCheckEvery" xml:space="preserve"><value>Controllo priorità ogni</value></data>
+  <data name="Scanner_VerboseLog" xml:space="preserve"><value>Log dettagliato (ogni frequenza)</value></data>
+  <data name="Common_AudioLevel" xml:space="preserve"><value>Livello audio</value></data>
+  <data name="Scanner_LockoutSection" xml:space="preserve"><value>FREQUENZE ESCLUSE (LOCKOUT)</value></data>
+  <data name="Scanner_ReEnable" xml:space="preserve"><value>Riabilita</value></data>
+  <data name="Scanner_NoLockedFreq" xml:space="preserve"><value>Nessuna frequenza esclusa. Durante una ricezione, LOCKOUT la esclude da tutte le scansioni successive.</value></data>
+  <data name="Scanner_LockoutTooltip" xml:space="preserve"><value>Esclude la frequenza in ascolto da tutte le scansioni successive</value></data>
+  <data name="Scanner_PriorityButton" xml:space="preserve"><value>★ PRIORITÀ</value></data>
+  <data name="Scanner_PriorityButtonTooltip" xml:space="preserve"><value>Segna/toglie la priorità alla memoria in ascolto</value></data>
+  <data name="Scanner_SaveCtcssDcs" xml:space="preserve"><value>💾 SALVA CTCSS/DCS</value></data>
+  <data name="Scanner_SaveCtcssDcsTooltip" xml:space="preserve"><value>Salva frequenza e toni rilevati in una memoria (quella selezionata, quella con la stessa frequenza o la prima libera)</value></data>
+  <data name="Scanner_ToneScanFreq" xml:space="preserve"><value>Frequenza (MHz)</value></data>
+  <data name="Scanner_ToneScanHint" xml:space="preserve"><value>Sintonizza la frequenza (NFM), attende una trasmissione e la analizza per alcuni secondi cercando CTCSS e DCS. Poi mostra il risultato.</value></data>
+  <data name="Scanner_MemoriesTab" xml:space="preserve"><value>Memorie</value></data>
+  <data name="Scanner_ExportCsv" xml:space="preserve"><value>Esporta CSV</value></data>
+  <data name="Scanner_ImportCsv" xml:space="preserve"><value>Importa CSV</value></data>
+  <data name="Scanner_NewMemory" xml:space="preserve"><value>＋ Nuova</value></data>
+  <data name="Scanner_OnlyUsed" xml:space="preserve"><value>Solo usate</value></data>
+  <data name="Scanner_SelectedMemory" xml:space="preserve"><value>Memoria selezionata:</value></data>
+  <data name="Scanner_ListenScan" xml:space="preserve"><value>▶ Ascolta memoria selezionata</value></data>
+  <data name="Scanner_MoveUp" xml:space="preserve"><value>▲ Su</value></data>
+  <data name="Scanner_MoveUpTooltip" xml:space="preserve"><value>Sposta di una posizione in alto (scambia con la memoria sopra)</value></data>
+  <data name="Scanner_MoveDown" xml:space="preserve"><value>▼ Giù</value></data>
+  <data name="Scanner_MoveDownTooltip" xml:space="preserve"><value>Sposta di una posizione in basso (scambia con la memoria sotto)</value></data>
+  <data name="Scanner_MoveTo" xml:space="preserve"><value>⇅ Sposta a…</value></data>
+  <data name="Scanner_MoveToTooltip" xml:space="preserve"><value>Sposta in una posizione a scelta (0001–1000). Se è occupata, le due memorie si scambiano</value></data>
+  <data name="Scanner_DeleteMemory" xml:space="preserve"><value>🗑 Elimina</value></data>
+  <data name="Scanner_DeleteMemoryTooltip" xml:space="preserve"><value>Elimina la memoria selezionata</value></data>
+  <data name="Scanner_ColName" xml:space="preserve"><value>Nome</value></data>
+  <data name="Scanner_DcsInvertedTooltip" xml:space="preserve"><value>Polarità DCS invertita</value></data>
+  <data name="Scanner_ColExcluded" xml:space="preserve"><value>Escl.</value></data>
+  <data name="Scanner_ExcludedTooltip" xml:space="preserve"><value>Escludi dalla scansione (lockout)</value></data>
+  <data name="Scanner_PriorityMemoryTooltip" xml:space="preserve"><value>Memoria prioritaria</value></data>
+  <data name="Scanner_ColGroup" xml:space="preserve"><value>Gruppo</value></data>
+  <data name="Scanner_ColNotes" xml:space="preserve"><value>Note</value></data>
+  <data name="Scanner_HistoryTab" xml:space="preserve"><value>Cronologia</value></data>
+  <data name="Scanner_HistoryExplain" xml:space="preserve"><value>Trasmissioni rilevate dallo scanner (le più recenti in alto).</value></data>
+  <data name="Scanner_ColDate" xml:space="preserve"><value>Data</value></data>
+  <data name="Scanner_ColFrequencyMhz" xml:space="preserve"><value>Frequenza MHz</value></data>
+  <data name="Scanner_ColSignalStrength" xml:space="preserve"><value>Intensità</value></data>
+  <data name="Scanner_ColPolarity" xml:space="preserve"><value>Polarità</value></data>
+  <data name="Scanner_ColConfidence" xml:space="preserve"><value>Affidabilità</value></data>
+  <data name="Scanner_LogTab" xml:space="preserve"><value>Log scansione</value></data>
+  <data name="Scanner_Ready" xml:space="preserve"><value>Pronto</value></data>
+  <data name="Scanner_Priority" xml:space="preserve"><value>PRIORITÀ</value></data>
+  <data name="Scanner_SignalTransmissionPresent" xml:space="preserve"><value>TRASMISSIONE PRESENTE</value></data>
+  <data name="Scanner_SignalValid" xml:space="preserve"><value>SEGNALE VALIDO</value></data>
+  <data name="Scanner_SignalNoise" xml:space="preserve"><value>RUMORE</value></data>
+  <data name="Scanner_SignalNone" xml:space="preserve"><value>NESSUN SEGNALE</value></data>
+  <data name="Scanner_HoldManual" xml:space="preserve"><value>HOLD (MANUALE)</value></data>
+  <data name="Scanner_NotApplicableNfmOnly" xml:space="preserve"><value>n/d (solo NFM)</value></data>
+  <data name="Scanner_AnalyzingInProgress" xml:space="preserve"><value>analisi in corso…</value></data>
+  <data name="Scanner_RangeInvalid" xml:space="preserve"><value>Range non valido: la frequenza finale deve essere maggiore di quella iniziale e il passo positivo.</value></data>
+  <data name="Scanner_RangeTooManyChannels" xml:space="preserve"><value>Il range contiene {0} canali (massimo 20000): aumenta il passo.</value></data>
+  <data name="Scanner_ListNoValidFreq" xml:space="preserve"><value>La lista non contiene frequenze valide (MHz, separate da spazi).</value></data>
+  <data name="Scanner_NoUsableMemory" xml:space="preserve"><value>Nessuna memoria utilizzabile (frequenza impostata e non esclusa).</value></data>
+  <data name="Scanner_InvalidToneScanFreq" xml:space="preserve"><value>Frequenza non valida per il Tone Scan.</value></data>
+  <data name="Scanner_NoFreeMemory" xml:space="preserve"><value>Nessuna memoria libera.</value></data>
+  <data name="Scanner_PriorityOnMsg" xml:space="preserve"><value>M{0:000} è ora prioritaria (al prossimo avvio).</value></data>
+  <data name="Scanner_PriorityOffMsg" xml:space="preserve"><value>M{0:000} non è più prioritaria.</value></data>
+  <data name="Scanner_AllMemoriesUsed" xml:space="preserve"><value>Tutte le 1000 memorie sono usate.</value></data>
+  <data name="Scanner_MemoryFreeMsg" xml:space="preserve"><value>Memoria {0:000} libera: scrivi la frequenza (MHz) nella riga selezionata.</value></data>
+  <data name="Scanner_DeleteMemoryConfirm" xml:space="preserve"><value>Eliminare la memoria {0:000}  «{1}»?</value></data>
+  <data name="Scanner_DeleteMemoryDialogTitle" xml:space="preserve"><value>Elimina memoria</value></data>
+  <data name="Scanner_MemoryDeletedMsg" xml:space="preserve"><value>Memoria {0:000} eliminata.</value></data>
+  <data name="Scanner_MemoriesSwappedMsg" xml:space="preserve"><value>Memorie {0:000} e {1:000} scambiate.</value></data>
+  <data name="Scanner_MemoryMovedMsg" xml:space="preserve"><value>Memoria spostata da {0:000} a {1:000}.</value></data>
+  <data name="Scanner_MemoriesSavedMsg" xml:space="preserve"><value>Salvato nella memoria {0:000} ({1:0.0000} MHz).</value></data>
+  <data name="Scanner_MemoriesExportedMsg" xml:space="preserve"><value>Memorie esportate in {0}</value></data>
+  <data name="Scanner_ImportFailedMsg" xml:space="preserve"><value>Importazione non riuscita: {0}</value></data>
+  <data name="Scanner_MemoriesImportedMsg" xml:space="preserve"><value>Importate {0} memorie.</value></data>
+  <data name="Scanner_ClearHistoryConfirm" xml:space="preserve"><value>Cancellare tutta la cronologia delle trasmissioni?</value></data>
+  <data name="Scanner_HistoryExportedMsg" xml:space="preserve"><value>Cronologia esportata in {0}</value></data>
+  <data name="Scanner_PolarityInverse" xml:space="preserve"><value>Inversa</value></data>
+  <data name="Scanner_PolarityNormal" xml:space="preserve"><value>Normale</value></data>
+  <data name="Scanner_DurationInProgress" xml:space="preserve"><value>in corso</value></data>
+  <data name="Scanner_MemoryCountFormat" xml:space="preserve"><value>{0} / {1} memorie usate</value></data>
+  <data name="Scanner_MemoriesCsvHeader" xml:space="preserve"><value>Numero;Nome;Frequenza MHz;Modo;Squelch dB;CTCSS;DCS;DCS invertito;Note;Escluso;Priorita;Gruppo</value></data>
+  <data name="Scanner_HistoryCsvHeader" xml:space="preserve"><value>Data;Ora;Frequenza MHz;Nome;Intensita dB;CTCSS Hz;DCS;Polarita DCS;Confidenza CTCSS %;Confidenza DCS %;Durata s</value></data>
+  <data name="Scanner_CtcssDetectedFormat" xml:space="preserve"><value>CTCSS DETECTED · Confidence {0}% · livello {1:0.00} kHz dev</value></data>
+  <data name="Scanner_SameWaveformNote" xml:space="preserve"><value>Stessa forma d'onda di {0}: la polarità non è distinguibile dal segnale</value></data>
+  <data name="Scanner_LogToneScanOn" xml:space="preserve"><value>TONE SCAN su {0} MHz</value></data>
+  <data name="Scanner_LogStartScan" xml:space="preserve"><value>START SCAN — {0} canali</value></data>
+  <data name="Scanner_LogReenabled" xml:space="preserve"><value>Riabilitata {0} MHz</value></data>
+
+  <!-- ===== 433/868 MHz tab (Rtl433View/Rtl433ViewModel) ===== -->
+  <data name="Rtl433_HeaderSubtitle" xml:space="preserve"><value>Ricevi · Decodifica · Monitora</value></data>
+  <data name="Rtl433_StartTooltip" xml:space="preserve"><value>Avvia monitoraggio</value></data>
+  <data name="Rtl433_UnknownSignalsTooltip" xml:space="preserve"><value>Segnali non riconosciuti (telecomandi, rolling code, ecc.)</value></data>
+  <data name="Rtl433_DecodedSensors" xml:space="preserve"><value>SENSORI DECODIFICATI</value></data>
+  <data name="Rtl433_SearchSensorPlaceholder" xml:space="preserve"><value>Cerca sensore (ID, nome, tipo...)</value></data>
+  <data name="Rtl433_SelectSensorHint" xml:space="preserve"><value>Seleziona un sensore dalla lista a destra,&#10;oppure avvia il monitoraggio per iniziare a ricevere.</value></data>
+  <data name="Rtl433_LastDecode" xml:space="preserve"><value>🕓  Ultima decodifica</value></data>
+  <data name="Rtl433_SensorId" xml:space="preserve"><value>ID sensore</value></data>
+  <data name="Rtl433_Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Rtl433_FirstDecode" xml:space="preserve"><value>📅  Prima decodifica</value></data>
+  <data name="Rtl433_Model" xml:space="preserve"><value>Modello</value></data>
+  <data name="Rtl433_Manufacturer" xml:space="preserve"><value>Produttore</value></data>
+  <data name="Rtl433_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Rtl433_SearchModelOnline" xml:space="preserve"><value>Cerca il modello online</value></data>
+  <data name="Rtl433_WhatIsSensor" xml:space="preserve"><value>ℹ️  Cos'è questo sensore?</value></data>
+  <data name="Rtl433_ModulationLabel" xml:space="preserve"><value>📻 Modulazione: </value></data>
+  <data name="Rtl433_DataFieldsLabel" xml:space="preserve"><value>📋 Dati trasmessi:</value></data>
+  <data name="Rtl433_SensorData" xml:space="preserve"><value>📊  Dati del sensore</value></data>
+  <data name="Rtl433_Trend" xml:space="preserve"><value>📈  Andamento</value></data>
+  <data name="Rtl433_RecentValues" xml:space="preserve"><value>🧾  Ultimi valori ricevuti</value></data>
+  <data name="Rtl433_ColDateTime" xml:space="preserve"><value>Data e ora</value></data>
+  <data name="Rtl433_ColTemperature" xml:space="preserve"><value>Temperatura</value></data>
+  <data name="Rtl433_ColHumidity" xml:space="preserve"><value>Umidità</value></data>
+  <data name="Rtl433_ColRain" xml:space="preserve"><value>Pioggia</value></data>
+  <data name="Rtl433_RenameButton" xml:space="preserve"><value>✏️ Nome / posizione</value></data>
+  <data name="Rtl433_ExportCsvButton" xml:space="preserve"><value>⬇ Esporta CSV</value></data>
+  <data name="Rtl433_ExportJsonButton" xml:space="preserve"><value>⬇ Esporta JSON</value></data>
+  <data name="Rtl433_RawJsonButton" xml:space="preserve"><value>{ } JSON grezzo</value></data>
+  <data name="Rtl433_DiagnosticLog" xml:space="preserve"><value>Log diagnostico rtl_433</value></data>
+  <data name="Rtl433_Range7d" xml:space="preserve"><value>7g</value></data>
+  <data name="Rtl433_Range30d" xml:space="preserve"><value>30g</value></data>
+  <data name="Rtl433_CategoryTempHumidity" xml:space="preserve"><value>Meteo / temperatura-umidità</value></data>
+  <data name="Rtl433_CategoryRain" xml:space="preserve"><value>Pluviometro</value></data>
+  <data name="Rtl433_CategoryMotion" xml:space="preserve"><value>Movimento</value></data>
+  <data name="Rtl433_CategoryDoor" xml:space="preserve"><value>Porta / finestra / sicurezza</value></data>
+  <data name="Rtl433_CategoryLeak" xml:space="preserve"><value>Perdita d'acqua</value></data>
+  <data name="Rtl433_CategoryAir" xml:space="preserve"><value>Qualità dell'aria</value></data>
+  <data name="Rtl433_CategoryTpms" xml:space="preserve"><value>Pressione pneumatici (TPMS)</value></data>
+  <data name="Rtl433_CategoryRemote" xml:space="preserve"><value>Telecomando / RF remote</value></data>
+  <data name="Rtl433_CategoryEnergy" xml:space="preserve"><value>Energia / consumi</value></data>
+  <data name="Rtl433_CategoryWater" xml:space="preserve"><value>Contatore acqua/gas</value></data>
+  <data name="Rtl433_CategorySafety" xml:space="preserve"><value>Sicurezza (fumo/gas)</value></data>
+  <data name="Rtl433_CategoryTank" xml:space="preserve"><value>Livello serbatoio</value></data>
+  <data name="Rtl433_CategoryScale" xml:space="preserve"><value>Bilancia</value></data>
+  <data name="Rtl433_CategoryPool" xml:space="preserve"><value>Piscina</value></data>
+  <data name="Rtl433_CategoryGeneric" xml:space="preserve"><value>Altro</value></data>
+  <data name="Rtl433_AllCategories" xml:space="preserve"><value>Tutte le categorie</value></data>
+  <data name="Rtl433_RelativeNow" xml:space="preserve"><value>ora</value></data>
+  <data name="Rtl433_RelativeMinutesAgo" xml:space="preserve"><value>{0} min fa</value></data>
+  <data name="Rtl433_RelativeHoursAgo" xml:space="preserve"><value>{0} ore fa</value></data>
+  <data name="Rtl433_RelativeDaysAgo" xml:space="preserve"><value>{0} giorni fa</value></data>
+  <data name="Rtl433_SummaryHumiditySuffix" xml:space="preserve"><value>% UR</value></data>
+  <data name="Rtl433_SummaryWindPrefix" xml:space="preserve"><value>vento {0} km/h</value></data>
+  <data name="Rtl433_SummaryRainPrefix" xml:space="preserve"><value>pioggia {0} mm</value></data>
+  <data name="Rtl433_SummaryBatteryOk" xml:space="preserve"><value>batteria OK</value></data>
+  <data name="Rtl433_SummaryBatteryLow" xml:space="preserve"><value>batteria scarica</value></data>
+  <data name="Rtl433_SummaryEmpty" xml:space="preserve"><value>(vedi dettaglio)</value></data>
+  <data name="Rtl433_EmptyNoSensorsYet" xml:space="preserve"><value>Nessun sensore ancora ricevuto.&#10;Avvia il monitoraggio per iniziare.</value></data>
+  <data name="Rtl433_EmptyNoMatch" xml:space="preserve"><value>Nessun sensore corrisponde alla ricerca.</value></data>
+  <data name="Rtl433_StatusRecordingActive" xml:space="preserve"><value>Registrazione attiva</value></data>
+  <data name="Rtl433_MetricTemperature" xml:space="preserve"><value>Temperatura</value></data>
+  <data name="Rtl433_MetricHumidity" xml:space="preserve"><value>Umidità</value></data>
+  <data name="Rtl433_MetricPressure" xml:space="preserve"><value>Pressione</value></data>
+  <data name="Rtl433_MetricPressureAtm" xml:space="preserve"><value>Pressione atmosferica</value></data>
+  <data name="Rtl433_MetricWind" xml:space="preserve"><value>Vento</value></data>
+  <data name="Rtl433_MetricRain" xml:space="preserve"><value>Pioggia</value></data>
+  <data name="Rtl433_MetricBattery" xml:space="preserve"><value>Batteria</value></data>
+  <data name="Rtl433_MetricBatteryLow" xml:space="preserve"><value>Scarica</value></data>
+  <data name="Rtl433_ExportFailedMsg" xml:space="preserve"><value>Esportazione non riuscita: {0}</value></data>
+
+  <!-- ===== Guida tab (GuidaView - static help text) ===== -->
+  <data name="Guida_Subtitle" xml:space="preserve"><value>come usare SDRCrew, scheda per scheda</value></data>
+  <data name="Guida_BeforeStart" xml:space="preserve"><value>Prima di iniziare</value></data>
+  <data name="Guida_BeforeStart_P1a" xml:space="preserve"><value>SDRCrew pilota una o più chiavette RTL-SDR come dispositivi di ricezione software.</value></data>
+  <data name="Guida_BeforeStart_P1b" xml:space="preserve"><value>Ogni scheda che "Avvia" occupa un dongle per conto suo</value></data>
+  <data name="Guida_BeforeStart_P1c" xml:space="preserve"><value> - con un solo dongle collegato puoi usare un modulo alla volta; con più dongle, uno per modulo, possono girare in parallelo (es. Spettro su un dongle e ADS-B su un altro). In ogni scheda il menu Dongle, nella sezione SORGENTE, sceglie quale chiavetta usare.</value></data>
+  <data name="Guida_WinUsb_Bold" xml:space="preserve"><value>Driver WinUSB (una tantum, per ogni dongle nuovo)</value></data>
+  <data name="Guida_WinUsb_P2a" xml:space="preserve"><value> - appena collegata, Windows lega la chiavetta al driver TV-tuner di serie, incompatibile con questa app ("usb_open error -3"). Va installato il driver WinUSB con</value></data>
+  <data name="Guida_WinUsb_Italic" xml:space="preserve"><value> Zadig</value></data>
+  <data name="Guida_WinUsb_P2b" xml:space="preserve"><value> (zadig.akeo.ie): apri Zadig, seleziona l'interfaccia RTL2832U dal menu e installa il driver WinUSB. Se una scheda non riesce ad aprire il dongle, è quasi sempre questo il motivo.</value></data>
+  <data name="Guida_BandsTip" xml:space="preserve"><value>Le schede Scanner, ADS-B, 433/868, Radio FM, DAB e Voce digitale funzionano su qualunque banda VHF/UHF via tuner; Onde corte e la modalità 'Direct sampling' dello Spettro servono invece per l'HF (sotto ~28,8 MHz, senza upconverter).</value></data>
+  <data name="Guida_SdrTitle" xml:space="preserve"><value>SDR · Panadapter</value></data>
+  <data name="Guida_SdrPara1" xml:space="preserve"><value>La scheda più generale: grafico spettro + waterfall in tempo reale, con ascolto (AM/NFM/WFM/USB/LSB/CW) dallo stesso flusso IQ - un dongle solo, senza bisogno di un secondo dispositivo per l'audio. Clic o trascina sul grafico per sintonizzare, rotellina per zoomare; step di sintonia, squelch e larghezza di banda sono nella barra sotto il grafico, sorgente/guadagno/campionamento diretto nella barra laterale. Tra i controlli audio ci sono anche i filtri Notch (elimina un fischio fisso), Contour (equalizzatore parametrico), NB (noise blanker, contro gli impulsi brevi) e DNR (riduzione del rumore di fondo). Sono arrivati anche il cursore «AI» (riduzione del rumore con rete neurale, per le modulazioni strette), il riquadro «Trascrizione (AI)» (Whisper in locale: scrive la voce a fine trasmissione, con parole d'allarme, ricerca e traduzione in inglese; il modello si scarica una volta dal riquadro) e il pulsante «Identifica», che misura il segnale sintonizzato e lo cerca nell'archivio dei segnali. Le trasmissioni e gli eventi finiscono nella scheda Diario.</value></data>
+  <data name="Guida_SdrPara2" xml:space="preserve"><value>Il pulsante «Modi digitali» in alto a destra apre una finestra a parte con i decodificatori, sullo stesso dongle e sulla stessa frequenza: il grafico resta a vista nella scheda. La stessa finestra si apre anche dalla scheda KiwiSDR, sull'audio del ricevitore remoto (un solo log e una sola mappa per tutti e due). La finestra ha cinque pannelli:</value></data>
+  <data name="Guida_SdrBulletSpettro" xml:space="preserve"><value>Mappa</value></data>
+  <data name="Guida_SdrBulletSpettroText" xml:space="preserve"><value> - dove sono le stazioni decodificate, in stile GridTracker: un quadrato del locatore (JN45…) per ogni stazione, del colore della banda, con le linee dal tuo QTH, il filtro per banda e per tempo e l'elenco accanto. Serve il tuo locatore (campo «Mio locatore»).</value></data>
+  <data name="Guida_SdrBulletDigitale" xml:space="preserve"><value>Digitale</value></data>
+  <data name="Guida_SdrBulletDigitaleText" xml:space="preserve"><value> - decodifica ricezione-solo FT8, FT4, FT2, JT65, MSK144, WSPR, Q65 e JS8 (passa automaticamente a USB): la tabella mostra ora UTC, SNR, DT, frequenza audio e messaggio decodificato; il menu "Modo" sceglie quale decodificare. Ogni messaggio decodificato viene scritto da solo nel log (un CSV per mese in Documenti\SDRCrew\Log digitale, con «Apri il log»), da cui si ricostruiscono mappa e statistiche: chiudere il programma non perde nulla.</value></data>
+  <data name="Guida_SdrBulletSstv" xml:space="preserve"><value>SSTV</value></data>
+  <data name="Guida_SdrBulletSstvText" xml:space="preserve"><value> - decodifica ricezione-solo di immagini SSTV (anch'essa forza USB): riconosce automaticamente 26 modi: Martin M1/M2/M3/M4, Scottie S1/S2/DX, Robot 24/36/72, Robot 8/12/24 in bianco e nero, FAX480, Wraase SC2-120/180, Pasokon P3/P5/P7 e PD50/90/120/160/180/240/290 (quelli della ISS) dall'header VIS trasmesso all'inizio di ogni immagine, mostra l'anteprima mentre arriva riga per riga e salva il risultato in una galleria (cartella Immagini\SDRCrew\SSTV); clic su una miniatura per rivederla, "Torna al live" per tornare all'anteprima in corso. Il pulsante «2m ISS (FM)» sintonizza 145,800 MHz in FM, dove la Stazione Spaziale trasmette SSTV durante i suoi eventi.</value></data>
+  <data name="Guida_SdrTip" xml:space="preserve"><value>HF SSTV (es. 14,230 MHz) e FT8/FT4/FT2 si ricevono in USB, come qualunque voce SSB - basta sintonizzare la frequenza giusta e aprire la finestra «Modi digitali».</value></data>
+  <data name="Guida_ScannerPara" xml:space="preserve"><value>Scansione automatica di un range di frequenze o di una lista di canali salvati (memorie), con squelch e riconoscimento toni CTCSS/DCS per fermarsi solo sui canali realmente attivi. Le memorie si creano, rinominano, riordinano ed eliminano dalla scheda stessa.</value></data>
+  <data name="Guida_AdsbPara" xml:space="preserve"><value>Decodifica in tempo reale dei messaggi Mode S/ADS-B trasmessi dagli aerei sui 1090 MHz: posizione, quota, velocità e nominativo di volo, con mappa del traffico nella zona di ricezione.</value></data>
+  <data name="Guida_Rtl433Para" xml:space="preserve"><value>Riceve e decodifica i sensori wireless "ISM" più comuni su 433/868 MHz (stazioni meteo, sensori di temperatura/umidità, telecomandi, contatori, TPMS, ecc.), con un catalogo di centinaia di modelli riconosciuti e uno storico dei valori ricevuti.</value></data>
+  <data name="Guida_RadioPara" xml:space="preserve"><value>Ricezione broadcast FM classica (87,5 - 108 MHz) con decodifica RDS (nome stazione, radiotext, codice PI) e qualità audio dedicata - a differenza dell'ascolto "di comunicazione" condiviso con lo Spettro, qui il percorso audio è ottimizzato per il WFM.</value></data>
+  <data name="Guida_ShortwavePara" xml:space="preserve"><value>Ricezione HF con ricerca stazioni: il database (palinsesto EiBi) elenca cosa trasmette, in che lingua e verso quale area, su ogni frequenza e orario - utile per trovare emittenti broadcasting internazionali attive adesso invece di scandagliare la banda a caso. Richiede il campionamento diretto (niente upconverter) per scendere sotto i ~24-28,8 MHz.</value></data>
+  <data name="Guida_DabPara" xml:space="preserve"><value>Radio digitale DAB/DAB+ in Banda III: elenco delle stazioni e ascolto DAB+ con testo (dynamic label) e slideshow (copertina) quando la stazione li trasmette. Il DAB classico (MPEG Layer II) non è ancora supportato in ascolto.</value></data>
+  <data name="Guida_HifiTitle" xml:space="preserve"><value>Hi-Fi</value></data>
+  <data name="Guida_HifiPara1" xml:space="preserve"><value>Un mangianastri/hi-fi virtuale che segue qualunque scheda stia attualmente riproducendo audio (Spettro, Radio, DAB, ...): VU-meter, analizzatore di spettro stereo e un "secondo mangianastri" per registrare quello che si sta ascoltando (cartella Musica\SDRCrew), una registrazione continua per sessione a prescindere dallo squelch.</value></data>
+  <data name="Guida_HifiPara2a" xml:space="preserve"><value> sotto le piastre sceglie come salvare:</value></data>
+  <data name="Guida_HifiPara2b" xml:space="preserve"><value> (qualità piena, file grandi),</value></data>
+  <data name="Guida_HifiPara2c" xml:space="preserve"><value> (lossy, molto più leggero) o</value></data>
+  <data name="Guida_HifiPara2d" xml:space="preserve"><value> (senza perdita come il WAV ma compresso, circa metà dello spazio). Non è cambiabile a registrazione avviata.</value></data>
+  <data name="Guida_DvPara" xml:space="preserve"><value>Decodifica DMR, D-STAR, YSF/System Fusion, P25, NXDN ed M17 con riconoscimento automatico del formato, pensata per i ripetitori digitali: tabella "Trasmissioni" con talkgroup/nominativo, e una rubrica dei ripetitori italiani noti per sintonizzarsi rapidamente.</value></data>
+  <data name="Guida_UpdatesTitle" xml:space="preserve"><value>Aggiornamenti</value></data>
+  <data name="Guida_UpdatesPara" xml:space="preserve"><value>L'app controlla da sola, a ogni avvio, se è disponibile una versione più recente: se sì, compare una pillola "⬆ Aggiornamento disponibile" in alto. Cliccandola si apre una finestra con le novità della versione - l'aggiornamento parte solo se lo confermi lì, mai automaticamente in background.</value></data>
+
+  <!-- ===== 433/868 MHz tab (Rtl433View + its dialogs) ===== -->
+  <data name="Rtl433_RawJsonTitle" xml:space="preserve"><value>JSON grezzo</value></data>
+  <data name="Rtl433_RenameTitle" xml:space="preserve"><value>Nome e posizione sensore</value></data>
+  <data name="Rtl433_RenameCustomName" xml:space="preserve"><value>Nome personalizzato</value></data>
+  <data name="Rtl433_RenameNamePlaceholder" xml:space="preserve"><value>es. Sensore soggiorno</value></data>
+  <data name="Rtl433_RenameLocation" xml:space="preserve"><value>Posizione</value></data>
+  <data name="Rtl433_RenameLocationPlaceholder" xml:space="preserve"><value>es. Casa - Soggiorno</value></data>
+
+  <!-- ===== Scanner tab ===== -->
+  <data name="Scanner_MoveMemoryWindowTitle" xml:space="preserve"><value>Sposta memoria</value></data>
+  <data name="Scanner_MoveMemoryTitle" xml:space="preserve"><value>Sposta la memoria {0:000}</value></data>
+  <data name="Scanner_MoveMemoryPrompt" xml:space="preserve"><value>Nuova posizione (1 - {0})</value></data>
+  <data name="Scanner_MoveMemorySwapNote" xml:space="preserve"><value>Se la posizione è già occupata, le due memorie si scambiano di posto.</value></data>
+  <data name="Scanner_MoveMemoryError" xml:space="preserve"><value>Scrivi un numero tra 1 e {0}.</value></data>
+  <data name="Scanner_MoveMemoryMoveButton" xml:space="preserve"><value>Sposta</value></data>
+
+  <!-- ===== ADS-B tab ===== -->
+  <data name="Adsb_SettingsTitle" xml:space="preserve"><value>Impostazioni ADS-B</value></data>
+  <data name="Adsb_DeviceIndex" xml:space="preserve"><value>Indice dispositivo SDR</value></data>
+  <data name="Adsb_SbsPort" xml:space="preserve"><value>Porta SBS (Virtual Radar Server)</value></data>
+  <data name="Adsb_ReceiverPosition" xml:space="preserve"><value>Posizione del ricevitore (opzionale)</value></data>
+  <data name="Adsb_ReceiverPositionHelp" xml:space="preserve"><value>Inserisci il tuo locatore Maidenhead (grid locator, 4-8 caratteri). Con la posizione il grafico è centrato su di te, mostra gli anelli di portata e la tabella indica la distanza di ogni aereo. Lascia vuoto per non usarla.</value></data>
+  <data name="Adsb_Locator" xml:space="preserve"><value>Locatore</value></data>
+  <data name="Adsb_LocatorPlaceholder" xml:space="preserve"><value>es. JN55JE</value></data>
+  <data name="Adsb_LocatorPreview" xml:space="preserve"><value>→ {0}° {1}, {2}° {3}  (centro del quadrato)</value></data>
+  <data name="Adsb_North" xml:space="preserve"><value>N</value></data>
+  <data name="Adsb_South" xml:space="preserve"><value>S</value></data>
+  <data name="Adsb_East" xml:space="preserve"><value>E</value></data>
+  <data name="Adsb_West" xml:space="preserve"><value>O</value></data>
+  <data name="Adsb_LocatorInvalid" xml:space="preserve"><value>Locatore non valido (es. JN55 oppure JN55JE).</value></data>
+  <data name="Adsb_PortRangeError" xml:space="preserve"><value>La porta SBS deve essere un numero tra 1 e 65535.</value></data>
+  <data name="Adsb_LocatorFormatError" xml:space="preserve"><value>Il locatore non è valido: usa 4, 6 o 8 caratteri, es. JN55JE.</value></data>
+
+  <data name="Rtl433_UnknownTitle" xml:space="preserve"><value>Segnali non riconosciuti</value></data>
+  <data name="Rtl433_UnknownExplain" xml:space="preserve"><value>Rilevati da "Analisi impulsi (-A)" quando un segnale arriva su questa frequenza ma non corrisponde a nessun decoder noto - tipico dei telecomandi auto a rolling code, che per motivi di sicurezza non vengono decodificati (viene solo confermata la ricezione). Premi il telecomando ora e dovrebbe comparire qui in pochi secondi; poi puoi etichettarlo tu per riferimento.</value></data>
+  <data name="Rtl433_UnknownPulseAnalyzerOff" xml:space="preserve"><value>⚠ "Analisi impulsi (-A)" non è attiva nelle Impostazioni: senza quella opzione i segnali non decodificati non vengono analizzati e questo elenco resterà vuoto.</value></data>
+  <data name="Rtl433_UnknownLabelPlaceholder" xml:space="preserve"><value>Etichetta (es. Telecomando Renault Clio)</value></data>
+  <data name="Rtl433_UnknownEmpty" xml:space="preserve"><value>Nessun segnale non riconosciuto ancora rilevato in questa sessione.</value></data>
+  <data name="Rtl433_UnknownClear" xml:space="preserve"><value>Svuota elenco</value></data>
+
+  <data name="Rtl433_SettingsTitle" xml:space="preserve"><value>Impostazioni 433/868 MHz</value></data>
+  <data name="Rtl433_SettingsHeading" xml:space="preserve"><value>Impostazioni</value></data>
+  <data name="Rtl433_Frequency" xml:space="preserve"><value>Frequenza</value></data>
+  <data name="Rtl433_SensorFrequency" xml:space="preserve"><value>Frequenza dei sensori</value></data>
+  <data name="Rtl433_Gain" xml:space="preserve"><value>Guadagno (auto o dB)</value></data>
+  <data name="Rtl433_DeviceIndex" xml:space="preserve"><value>Indice dispositivo SDR</value></data>
+  <data name="Rtl433_PulseAnalyzer" xml:space="preserve"><value>Analisi impulsi (-A, per segnali sconosciuti)</value></data>
+  <data name="Rtl433_HighSensitivity" xml:space="preserve"><value>Alta sensibilità (soglia di rilevamento più bassa)</value></data>
+  <data name="Rtl433_HighSensitivityHelp" xml:space="preserve"><value>Rileva segnali più deboli o brevi (es. telecomandi auto/cancello a bassa potenza). ⚠ Insieme a "Analisi impulsi" può usare molta CPU in ambienti con rumore RF: consigliato solo per brevi sessioni di test.</value></data>
+  <data name="Rtl433_ExtraArgs" xml:space="preserve"><value>Argomenti extra rtl_433 (avanzato)</value></data>
+  <data name="Rtl433_ExtraArgsPlaceholder" xml:space="preserve"><value>es. -R 40 -R 41</value></data>
+  <data name="Rtl433_IqRecordingTitle" xml:space="preserve"><value>REGISTRAZIONE IQ GREZZA (REVERSE ENGINEERING)</value></data>
+  <data name="Rtl433_IqRecordingHelp" xml:space="preserve"><value>Salva i campioni I/Q su disco per analizzare offline un segnale non ancora riconosciuto (es. con Universal Radio Hacker). Richiede di fermare il monitoraggio.</value></data>
+  <data name="Rtl433_RecordingFolder" xml:space="preserve"><value>Cartella registrazioni</value></data>
+  <data name="Rtl433_SignalFilter" xml:space="preserve"><value>Filtro segnali</value></data>
+  <data name="Rtl433_StartIqRecording" xml:space="preserve"><value>⏺ Avvia registrazione IQ</value></data>
+
+  <!-- ===== MainWindow ===== -->
+  <data name="Tab_Spectrum" xml:space="preserve"><value>SDR</value></data>
+  <data name="Tab_Scanner" xml:space="preserve"><value>Scanner</value></data>
+  <data name="Tab_Adsb" xml:space="preserve"><value>ADS-B</value></data>
+  <data name="Tab_Rtl433" xml:space="preserve"><value>433/868 MHz</value></data>
+  <data name="Tab_Radio" xml:space="preserve"><value>Radio FM</value></data>
+  <data name="Tab_Shortwave" xml:space="preserve"><value>Onde corte</value></data>
+  <data name="Tab_Dab" xml:space="preserve"><value>DAB</value></data>
+  <data name="Tab_HiFi" xml:space="preserve"><value>Hi-Fi</value></data>
+  <data name="Tab_Dv" xml:space="preserve"><value>DMR/D-STAR/C4FM</value></data>
+  <data name="Tab_Guida" xml:space="preserve"><value>Guida</value></data>
+  <data name="Tab_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Tetra_Receiver" xml:space="preserve"><value>RICEVITORE</value></data>
+  <data name="Tetra_Frequency" xml:space="preserve"><value>Frequenza</value></data>
+  <data name="Tetra_FrequencyHint" xml:space="preserve"><value>Qualsiasi frequenza: TETRA non è solo a 380-400 MHz, dipende dal paese e dal gestore.</value></data>
+  <data name="Tetra_RfGain" xml:space="preserve"><value>Guadagno RF</value></data>
+  <data name="Tetra_Scan" xml:space="preserve"><value>SCANSIONE</value></data>
+  <data name="Tetra_ScanRangeHint" xml:space="preserve"><value>MHz, intervallo libero</value></data>
+  <data name="Tetra_DoubleClickHint" xml:space="preserve"><value>Doppio clic su un risultato per sintonizzarti.</value></data>
+  <data name="Tetra_Voice" xml:space="preserve"><value>VOCE</value></data>
+  <data name="Tetra_Network" xml:space="preserve"><value>RETE</value></data>
+  <data name="Tetra_NetworkLabel" xml:space="preserve"><value>Rete</value></data>
+  <data name="Tetra_Cell" xml:space="preserve"><value>Cella</value></data>
+  <data name="Tetra_Encryption" xml:space="preserve"><value>Cifratura</value></data>
+  <data name="Tetra_NeighbourCells" xml:space="preserve"><value>CELLE VICINE</value></data>
+  <data name="Tetra_Legend" xml:space="preserve"><value>LEGENDA</value></data>
+  <data name="Tetra_LegendText" xml:space="preserve"><value>SSI = indirizzo radio (utente o gruppo). Encr 0 = in chiaro, Encr 1-3 = cifrato (TEA). Nessuna decifrazione viene tentata: il traffico cifrato resta solo segnalato.</value></data>
+  <data name="Tetra_SsiActivity" xml:space="preserve"><value>ATTIVITÀ INDIRIZZI (SSI)</value></data>
+  <data name="Tetra_ColUsage" xml:space="preserve"><value>Uso</value></data>
+  <data name="Tetra_ColStatus" xml:space="preserve"><value>Stato</value></data>
+  <data name="Tetra_ColCount" xml:space="preserve"><value>Conteggio</value></data>
+  <data name="Tetra_ColLastSeen" xml:space="preserve"><value>Ultima volta</value></data>
+  <data name="Tetra_SdsMessages" xml:space="preserve"><value>MESSAGGI SDS</value></data>
+  <data name="Tetra_SdsEmptyHint" xml:space="preserve"><value>Nessun messaggio SDS ricevuto. SDS è l'equivalente TETRA degli SMS: testo e messaggi di stato tra radio.</value></data>
+  <data name="Tetra_ColFrom" xml:space="preserve"><value>Da</value></data>
+  <data name="Tetra_ColTo" xml:space="preserve"><value>A</value></data>
+  <data name="Tetra_ColMsgType" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Tetra_ColText" xml:space="preserve"><value>Testo</value></data>
+  <data name="Tetra_StartTooltip" xml:space="preserve"><value>Avvia</value></data>
+  <data name="Tetra_StopTooltip" xml:space="preserve"><value>Ferma</value></data>
+  <data name="NavGroup_Reception" xml:space="preserve"><value>RICEZIONE</value></data>
+  <data name="NavGroup_Aviation" xml:space="preserve"><value>AVIAZIONE · MARE</value></data>
+  <data name="NavGroup_Data" xml:space="preserve"><value>DATI &amp; DIGITALE</value></data>
+  <data name="NavGroup_Music" xml:space="preserve"><value>MUSICA E BROADCASTING</value></data>
+  <data name="NavGroup_Other" xml:space="preserve"><value>ALTRO</value></data>
+  <data name="Tab_CitizenBand" xml:space="preserve"><value>Citizen Band</value></data>
+  <data name="CitizenBand_Subtitle" xml:space="preserve"><value>banda cittadina 27 MHz · 40 canali CEPT</value></data>
+  <data name="CitizenBand_Listening" xml:space="preserve"><value>In ascolto</value></data>
+  <data name="CitizenBand_StartupErrorDialog" xml:space="preserve"><value>Errore all'avvio: {0}</value></data>
+  <data name="CitizenBand_NowPlaying" xml:space="preserve"><value>Citizen Band ({0})</value></data>
+  <data name="CitizenBand_ChannelsSection" xml:space="preserve"><value>CANALI</value></data>
+  <data name="CitizenBand_BandInfo" xml:space="preserve"><value>Banda {0} · {1}</value></data>
+  <data name="CitizenBand_Positive" xml:space="preserve"><value>canali positivi</value></data>
+  <data name="CitizenBand_Negative" xml:space="preserve"><value>canali negativi</value></data>
+  <data name="CitizenBand_Official" xml:space="preserve"><value>banda ufficiale</value></data>
+  <data name="CitizenBand_NoteAlpha" xml:space="preserve"><value>Attenzione: sei sul canale alfa {0} (+10 kHz sopra il canale {1})</value></data>
+  <data name="CitizenBand_StepN" xml:space="preserve"><value>Passo: {0} kHz</value></data>
+  <data name="CitizenBand_BandsSection" xml:space="preserve"><value>BANDE</value></data>
+  <data name="CitizenBand_ChannelN" xml:space="preserve"><value>Canale {0}</value></data>
+  <data name="CitizenBand_BetweenChannels" xml:space="preserve"><value>Fuori canale</value></data>
+  <data name="CitizenBand_NoteEmergency" xml:space="preserve"><value>Canale 9: emergenza</value></data>
+  <data name="CitizenBand_NoteRoad" xml:space="preserve"><value>Canale 19: traffico stradale</value></data>
+  <data name="CitizenBand_ScanStart" xml:space="preserve"><value>Scansione canali</value></data>
+  <data name="CitizenBand_ScanStop" xml:space="preserve"><value>Ferma scansione</value></data>
+  <data name="CitizenBand_DirectSamplingNote" xml:space="preserve"><value>A 27 MHz il tuner dei dongle comuni funziona (debole); il V4 ha l'upconverter. Il campionamento diretto qui è spento di default: a questa frequenza non rende.</value></data>
+  <data name="MainWindow_SearchPlaceholder" xml:space="preserve"><value>Cerca modalità... Ctrl+K</value></data>
+  <data name="MainWindow_SearchLabel" xml:space="preserve"><value>RICERCA</value></data>
+  <data name="MainWindow_LinkQrz" xml:space="preserve"><value>La mia pagina QRZ</value></data>
+  <data name="MainWindow_LinkEmail" xml:space="preserve"><value>Scrivimi una e-mail</value></data>
+  <data name="MainWindow_LinkBlogger" xml:space="preserve"><value>Il blog di SDRCrew</value></data>
+  <data name="MainWindow_LinkKofi" xml:space="preserve"><value>Sostienimi su Ko-fi</value></data>
+  <data name="MainWindow_LinkBmc" xml:space="preserve"><value>Offrimi un caffè (Buy Me a Coffee)</value></data>
+  <data name="MainWindow_LinkPaypal" xml:space="preserve"><value>Dona con PayPal</value></data>
+  <data name="MainWindow_LinkYoutube" xml:space="preserve"><value>Il canale YouTube di SDRCrew</value></data>
+  <data name="MainWindow_UpdateAvailable" xml:space="preserve"><value>⬆ Aggiornamento disponibile</value></data>
+  <data name="MainWindow_UpdateTooltip" xml:space="preserve"><value>Scarica e installa la nuova versione</value></data>
+  <data name="MainWindow_AlreadyRunningMessage" xml:space="preserve"><value>SDRCrew è già in esecuzione.</value></data>
+  <data name="MainWindow_StartupErrorMessage" xml:space="preserve"><value>Impossibile avviare SDRCrew:</value></data>
+
+  <!-- ===== Info tab ===== -->
+  <data name="Info_Title" xml:space="preserve"><value>Info</value></data>
+  <data name="Info_Subtitle" xml:space="preserve"><value>contatti, idee e supporto al progetto</value></data>
+  <data name="Info_AboutTitle" xml:space="preserve"><value>Chi c'è dietro SDRCrew</value></data>
+  <data name="Info_AboutBody" xml:space="preserve"><value>SDRCrew è un progetto hobbistico, sviluppato e mantenuto da un singolo radioamatore nel tempo libero, distribuito gratuitamente.</value></data>
+  <data name="Info_SuggestTitle" xml:space="preserve"><value>Proponi un'integrazione o segnala un problema</value></data>
+  <data name="Info_SuggestBody" xml:space="preserve"><value>Idee per nuove funzionalità, modi/decoder da aggiungere, bug trovati durante l'uso: sono benvenuti via email o QRZ.</value></data>
+  <data name="Info_CreditsTitle" xml:space="preserve"><value>🙏 Crediti e fonti dei dati</value></data>
+  <data name="Info_CreditsBody" xml:space="preserve"><value>SDRCrew si appoggia al lavoro di altri, che ringraziamo: SatDump (GPLv3, il decodificatore dei satelliti, scaricato a parte); SatNOGS DB (database dei trasmettitori dei satelliti radioamatoriali); AMSAT (stato dei satelliti radioamatoriali); CelesTrak (elementi orbitali TLE); RadioReference (piano dei canali UHF militari); Matt Blaze e satellitenwelt.de (posizioni e transponder dei satelliti UHF); IZ0KBA e I6IBE (frequenze segnalate dagli ascoltatori italiani); JH1NHK (frequenze di chiamata FT4 via satellite); FBSAT59 (fonte di idee per le funzioni HAM). SoapySDR, libairspy, libhackrf e libusb (pilota di Airspy, HackRF e SDRplay); NASA Blue Marble (la mappa del mondo). Le posizioni dei satelliti e i transponder attivi cambiano nel tempo: i dati sono indicativi. RNNoise (Xiph.Org, licenza BSD: riduzione del rumore con rete neurale); whisper.cpp (Georgi Gerganov e collaboratori, MIT) e i modelli Whisper di OpenAI (MIT): trascrizione della voce; Signal Identification Wiki (sigidwiki.com) raccolto da Artemis-Database di AresValley: archivio dei segnali; libperseus-sdr (Microtelecom, LGPL): Perseus via USB.</value></data>
+  <data name="Info_CoffeeTitle" xml:space="preserve"><value>☕ Offrimi un caffè</value></data>
+  <data name="Info_CoffeeBody" xml:space="preserve"><value>SDRCrew è e resterà gratuito. Se lo trovi utile e vuoi comunque lasciare qualcosa, ecco tre modi - scegli quello che preferisci, nessuno è "quello giusto":</value></data>
+
+  <!-- ===== SDR / Spettro tab ===== -->
+  <data name="Spectrum_HeaderTitle" xml:space="preserve"><value>SDR · Panadapter</value></data>
+  <data name="Spectrum_HeaderSubtitle" xml:space="preserve"><value>grafico + waterfall, sintonia col clic, ascolto dallo stesso flusso IQ</value></data>
+  <data name="Spectrum_TabSpettro" xml:space="preserve"><value>Spettro</value></data>
+  <data name="Spectrum_TabSpettroTooltip" xml:space="preserve"><value>Mostra il grafico/waterfall</value></data>
+  <data name="Spectrum_TabDigitale" xml:space="preserve"><value>Digitale</value></data>
+  <data name="Spectrum_TabDigitaleTooltip" xml:space="preserve"><value>Decodifica FT8/FT4/FT2 (solo ricezione)</value></data>
+  <data name="Spectrum_TabSstv" xml:space="preserve"><value>SSTV</value></data>
+  <data name="Spectrum_TabSstvTooltip" xml:space="preserve"><value>Decodifica immagini SSTV</value></data>
+  <data name="Spectrum_TabStatistiche" xml:space="preserve"><value>Statistiche</value></data>
+  <data name="Spectrum_TabStatisticheTooltip" xml:space="preserve"><value>Riepilogo Digitale per banda: paesi più ricevuti/lontani/vicini</value></data>
+  <data name="Spectrum_SMeterTooltip" xml:space="preserve"><value>Livello del segnale nel canale sintonizzato. I dBm sono una stima: la chiavetta non ha un riferimento assoluto (S9 = −73 dBm sotto 30 MHz, −93 dBm sopra).</value></data>
+  <data name="Spectrum_SMeterCalTextTooltip" xml:space="preserve"><value>Correzione manuale della lettura: tara l'S-meter su un segnale di livello noto.</value></data>
+  <data name="Spectrum_DirectSamplingHint" xml:space="preserve"><value>Il campionamento diretto bypassa il tuner: unico modo per ricevere sotto i ~24-28.8 MHz (HF, CB…) senza upconverter, con qualità ridotta.</value></data>
+  <data name="Spectrum_DisplaySection" xml:space="preserve"><value>DISPLAY</value></data>
+  <data name="Spectrum_RangeLabel" xml:space="preserve"><value>Range</value></data>
+  <data name="Spectrum_ResetZoom" xml:space="preserve"><value>Reset zoom</value></data>
+  <data name="Spectrum_ZoomOutTooltip" xml:space="preserve"><value>Mostra più frequenza (zoom out)</value></data>
+  <data name="Spectrum_ZoomInTooltip" xml:space="preserve"><value>Mostra meno frequenza, più dettaglio (zoom in)</value></data>
+  <data name="Spectrum_ZoomFormat" xml:space="preserve"><value>Zoom ×{0}</value></data>
+  <data name="Spectrum_ModeLabel" xml:space="preserve"><value>Modo</value></data>
+  <data name="Spectrum_MyLocatorLabel" xml:space="preserve"><value>Mio locatore</value></data>
+  <data name="Spectrum_MyLocatorTooltip" xml:space="preserve"><value>Il tuo locatore Maidenhead (es. JN45SO): serve per calcolare la distanza dei nominativi ricevuti</value></data>
+  <data name="Spectrum_FrequenciesLabel" xml:space="preserve"><value>Frequenze</value></data>
+  <data name="Spectrum_ColMessage" xml:space="preserve"><value>Messaggio</value></data>
+  <data name="Spectrum_ColCountry" xml:space="preserve"><value>Paese</value></data>
+  <data name="Spectrum_ColDistance" xml:space="preserve"><value>Distanza</value></data>
+  <data name="Spectrum_OpenFolder" xml:space="preserve"><value>Apri cartella</value></data>
+  <data name="Spectrum_OpenFolderTooltip" xml:space="preserve"><value>Apri la cartella delle immagini SSTV ricevute</value></data>
+  <data name="Spectrum_SstvWaiting" xml:space="preserve"><value>In attesa di una trasmissione SSTV (VIS header) sulla frequenza sintonizzata…</value></data>
+  <data name="Spectrum_GallerySection" xml:space="preserve"><value>GALLERIA</value></data>
+  <data name="Spectrum_BackToLive" xml:space="preserve"><value>Torna al live</value></data>
+  <data name="Spectrum_ClearStats" xml:space="preserve"><value>Svuota statistiche</value></data>
+  <data name="Spectrum_ClearStatsTooltip" xml:space="preserve"><value>Riparte da zero: conta solo quello che decodifichi da ora. I file di log restano dove sono.</value></data>
+  <data name="Spectrum_StatsHint" xml:space="preserve"><value>Riepilogo per banda, ricostruito dal log (Documenti\SDRCrew\Log digitale): non si perde chiudendo il programma. Serve un nominativo e, per la distanza, un locatore nel messaggio.</value></data>
+  <data name="Spectrum_TopReceived" xml:space="preserve"><value>PIÙ RICEVUTI</value></data>
+  <data name="Spectrum_TopFarthest" xml:space="preserve"><value>PIÙ LONTANI</value></data>
+  <data name="Spectrum_TopClosest" xml:space="preserve"><value>PIÙ VICINI</value></data>
+  <data name="Spectrum_NoMessage" xml:space="preserve"><value>(messaggio non disponibile)</value></data>
+  <data name="Spectrum_StepLabel" xml:space="preserve"><value>Step (kHz)</value></data>
+  <data name="Spectrum_StepTooltip" xml:space="preserve"><value>Passo di sintonia (kHz): tasti del VFO e clic sul grafico</value></data>
+  <data name="Spectrum_SquelchLedTooltip" xml:space="preserve"><value>Verde: il silenziatore lascia passare l'audio</value></data>
+  <data name="Spectrum_SquelchTooltip" xml:space="preserve"><value>Squelch: soglia del rapporto segnale/rumore sul canale (0 = disattivato)</value></data>
+  <data name="Spectrum_BandwidthTooltip" xml:space="preserve"><value>Larghezza di banda del canale (scala logaritmica, 100 Hz - 250 kHz)</value></data>
+  <data name="Spectrum_BandwidthLabel" xml:space="preserve"><value>Bandwidth</value></data>
+  <data name="Spectrum_Notch" xml:space="preserve"><value>Notch</value></data>
+  <data name="Spectrum_NotchTooltip" xml:space="preserve"><value>Filtro stretto e sintonizzabile: elimina un fischio/portante fissa nel passband</value></data>
+  <data name="Spectrum_NotchFreqTooltip" xml:space="preserve"><value>Frequenza del notch (100-3000 Hz, passi da 50 Hz)</value></data>
+  <data name="Spectrum_Contour" xml:space="preserve"><value>Contour</value></data>
+  <data name="Spectrum_ContourTooltip" xml:space="preserve"><value>Equalizzatore parametrico largo: taglia o esalta una zona del passband per migliorare l'intelligibilità</value></data>
+  <data name="Spectrum_ContourFreqTooltip" xml:space="preserve"><value>Frequenza centrale del contour (300-3000 Hz, passi da 50 Hz)</value></data>
+  <data name="Spectrum_ContourGainTooltip" xml:space="preserve"><value>Guadagno del contour: negativo = taglia (tipico), positivo = esalta</value></data>
+  <data name="Spectrum_NbTooltip" xml:space="preserve"><value>Noise Blanker: elimina impulsi brevi (accensioni auto, click) prima del filtro stretto</value></data>
+  <data name="Spectrum_NbLevelTooltip" xml:space="preserve"><value>Livello Noise Blanker (0 = disattivato)</value></data>
+  <data name="Spectrum_DnrTooltip" xml:space="preserve"><value>Digital Noise Reduction: riduce il rumore di fondo a banda larga (livelli alti = suono più 'metallico')</value></data>
+  <data name="Spectrum_DnrLevelTooltip" xml:space="preserve"><value>Livello DNR (0 = disattivato)</value></data>
+  <data name="Spectrum_BottomHint" xml:space="preserve"><value>Clic o trascina sul grafico/waterfall per sintonizzare; rotellina per zoomare. L'audio è demodulato via software dallo stesso flusso IQ (un dongle solo, qualità «comunicazioni»); per FM broadcast di qualità migliore usa la scheda Radio.</value></data>
+  <data name="Spectrum_Active" xml:space="preserve"><value>Spettro attivo</value></data>
+  <data name="Spectrum_ModuleName" xml:space="preserve"><value>Spettro</value></data>
+  <data name="Spectrum_StartErrorDialog" xml:space="preserve"><value>Errore all'avvio dello spettro: {0}</value></data>
+  <data name="Spectrum_RdsSearching" xml:space="preserve"><value>(in ricerca…)</value></data>
+  <data name="Spectrum_RdsPiPrefix" xml:space="preserve"><value>PI {0}</value></data>
+  <data name="Spectrum_AnalogNoMetadata" xml:space="preserve"><value>Ricezione analogica ({0}) – nessuna metadata trasmessa dalla stazione</value></data>
+  <data name="Spectrum_CalibrationZero" xml:space="preserve"><value>Taratura: 0 dB</value></data>
+  <data name="Spectrum_CalibrationFormat" xml:space="preserve"><value>Taratura: {0} dB</value></data>
+  <data name="Spectrum_StartHint" xml:space="preserve"><value>Avvia lo spettro per vedere il segnale</value></data>
+  <data name="Common_NoAudioPlaying" xml:space="preserve"><value>Nessun audio in riproduzione</value></data>
+  <data name="Vfo_ModeCwTooltip" xml:space="preserve"><value>Telegrafia</value></data>
+  <data name="Vfo_ModeLsbTooltip" xml:space="preserve"><value>Banda laterale inferiore</value></data>
+  <data name="Vfo_ModeUsbTooltip" xml:space="preserve"><value>Banda laterale superiore</value></data>
+  <data name="Vfo_ModeAmTooltip" xml:space="preserve"><value>Modulazione d'ampiezza</value></data>
+  <data name="Vfo_ModeNfmTooltip" xml:space="preserve"><value>Banda stretta: 2m/70cm, PMR, marine</value></data>
+  <data name="Vfo_ModeWfmTooltip" xml:space="preserve"><value>Banda larga: FM broadcast 87.5-108 MHz</value></data>
+  <data name="Vfo_StepBigDownTooltip" xml:space="preserve"><value>Passo grande ({0}) in giù</value></data>
+  <data name="Vfo_StepMedDownTooltip" xml:space="preserve"><value>Passo medio ({0}) in giù</value></data>
+  <data name="Vfo_StepSmallDownTooltip" xml:space="preserve"><value>Passo piccolo ({0}) in giù</value></data>
+  <data name="Vfo_StepRoundTooltip" xml:space="preserve"><value>Arrotonda al passo piccolo più vicino</value></data>
+  <data name="Vfo_StepSmallUpTooltip" xml:space="preserve"><value>Passo piccolo ({0}) in su</value></data>
+  <data name="Vfo_StepMedUpTooltip" xml:space="preserve"><value>Passo medio ({0}) in su</value></data>
+  <data name="Vfo_StepBigUpTooltip" xml:space="preserve"><value>Passo grande ({0}) in su</value></data>
+  <data name="Rtl433_MetricsEmptyText" xml:space="preserve"><value>Nessun valore numerico in questo evento - vedi il JSON grezzo.</value></data>
+  <data name="Rtl433_ChartEmptyText" xml:space="preserve"><value>Nessun valore numerico da mostrare</value></data>
+  <data name="Rtl433_StartErrorDialog" xml:space="preserve"><value>Errore all'avvio: {0}</value></data>
+  <data name="Rtl433_RecordingStartErrorDialog" xml:space="preserve"><value>Errore all'avvio della registrazione: {0}</value></data>
+  <data name="Rtl433_StopMonitorFirstDialog" xml:space="preserve"><value>Ferma prima il monitoraggio: la registrazione IQ e il monitoraggio non possono girare insieme.</value></data>
+  <data name="UpdateDialog_Downloading" xml:space="preserve"><value>Scaricamento… {0}%</value></data>
+  <data name="UpdateDialog_WindowTitle" xml:space="preserve"><value>Aggiornamento disponibile</value></data>
+  <data name="UpdateDialog_NewVersionAvailable" xml:space="preserve"><value>È disponibile una nuova versione</value></data>
+  <data name="UpdateDialog_VersionFormat" xml:space="preserve"><value>SDRCrew {0} · versione attuale {1}</value></data>
+  <data name="UpdateDialog_UnknownVersion" xml:space="preserve"><value>sconosciuta</value></data>
+  <data name="UpdateDialog_DownloadingPlain" xml:space="preserve"><value>Scaricamento…</value></data>
+  <data name="UpdateDialog_Restarting" xml:space="preserve"><value>Riavvio in corso…</value></data>
+  <data name="UpdateDialog_UpdateFailedDialog" xml:space="preserve"><value>Aggiornamento non riuscito: {0}</value></data>
+  <data name="UpdateDialog_Later" xml:space="preserve"><value>Più tardi</value></data>
+  <data name="UpdateDialog_InstallAndRestart" xml:space="preserve"><value>Aggiorna e riavvia</value></data>
+  <data name="Shortwave_EveryDay" xml:space="preserve"><value>tutti i giorni</value></data>
+  <data name="Shortwave_DayInitials" xml:space="preserve"><value>LMMGVSD</value></data>
+  <data name="Scanner_AnalyzedSecondsSuffix" xml:space="preserve"><value>analizzati {0} s</value></data>
+  <data name="Scanner_IdenticalWaveformParenthetical" xml:space="preserve"><value>(identico sull'aria a DCS {0})</value></data>
+  <data name="Rtl433_ChartNotEnoughData" xml:space="preserve"><value>Non ancora abbastanza dati per il grafico</value></data>
+  <data name="AudioRecorder_FfmpegStartError" xml:space="preserve"><value>Impossibile avviare ffmpeg.</value></data>
+  <data name="AudioRecorder_FfmpegNotFound" xml:space="preserve"><value>ffmpeg.exe non trovato (serve per registrare in MP3/FLAC).</value></data>
+  <data name="Vfo_FreqBoxTooltip" xml:space="preserve"><value>Scrivi una frequenza in MHz e premi Invio; rotella = passo piccolo</value></data>
+  <data name="Vfo_AbSwapTooltip" xml:space="preserve"><value>Scambia tra le due frequenze memorizzate A e B</value></data>
+  <data name="Vfo_AeqBTooltip" xml:space="preserve"><value>Copia la frequenza attiva sull'altro slot</value></data>
+  <data name="CassetteDeck_Record" xml:space="preserve"><value>REGISTRA</value></data>
+  <data name="CassetteDeck_Reception" xml:space="preserve"><value>RICEZIONE</value></data>
+  <data name="CassetteDeck_ClickToStop" xml:space="preserve"><value>clic per fermare</value></data>
+  <data name="CassetteDeck_ClickToRecord" xml:space="preserve"><value>clic per registrare</value></data>
+  <data name="CassetteDeck_ListeningSource" xml:space="preserve"><value>sorgente in ascolto</value></data>
+  <data name="Dab_SetupSection" xml:space="preserve"><value>SINTONIZZAZIONE</value></data>
+  <data name="Dab_SetupHint" xml:space="preserve"><value>Un solo passaggio: calibra la chiavetta, cerca tutti i multiplex DAB della tua zona e raccoglie l'elenco delle stazioni, che resta salvato. Dura circa 6-7 minuti, durante i quali questa scheda resta bloccata in attesa. Poi basta scegliere una stazione.</value></data>
+  <data name="Dab_SetupConfirmTitle" xml:space="preserve"><value>Prima sintonizzazione</value></data>
+  <data name="Dab_SetupConfirmMessage" xml:space="preserve"><value>L'operazione dura circa 6-7 minuti. Durante questo tempo la scheda DAB resta bloccata in attesa: potrai solo annullare. Procedere?</value></data>
+  <data name="Dab_SetupOverlayTitle" xml:space="preserve"><value>Prima sintonizzazione in corso...</value></data>
+  <data name="Dab_SetupOverlayHint" xml:space="preserve"><value>Dura circa 6-7 minuti. Attendi senza chiudere il programma.</value></data>
+  <data name="Dab_SetupCancelButton" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Dab_SetupButton" xml:space="preserve"><value>Avvia la sintonizzazione</value></data>
+  <data name="Dab_SendLogButton" xml:space="preserve"><value>Invia il log a IU2PYG</value></data>
+  <data name="Dab_SendLogTooltip" xml:space="preserve"><value>Invia a IU2PYG, con un clic, i dettagli dell'ultima sintonizzazione (versione, chiavetta, canali provati). Nessun nominativo né posizione.</value></data>
+  <data name="Report_Sent" xml:space="preserve"><value>Log inviato: grazie! Lo guardo appena possibile.</value></data>
+  <data name="Report_Dialog" xml:space="preserve"><value>Ho salvato il log in:&#10;{0}&#10;&#10;Non sono riuscito a inviarlo (manca la connessione a internet?). Ho aperto la cartella e una nuova mail indirizzata a {1}: allega il file e inviala.</value></data>
+  <data name="Report_Error" xml:space="preserve"><value>Non sono riuscito a salvare il log: {0}</value></data>
+  <data name="Report_MailSubject" xml:space="preserve"><value>SDRCrew - segnalazione: {0}</value></data>
+  <data name="Report_MailBody" xml:space="preserve"><value>Ciao, ho un problema con SDRCrew ({0}).&#13;&#10;&#13;&#10;Allego il file di log: {1}&#13;&#10;&#13;&#10;Stato: {2}&#13;&#10;&#13;&#10;(Dove abito / che antenna uso / cosa stavo facendo: ...)</value></data>
+  <data name="Report_Button" xml:space="preserve"><value>Segnala un problema</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Qualcosa non funziona?</value></data>
+  <data name="Report_Body" xml:space="preserve"><value>Premi il pulsante: invio a IU2PYG un registro tecnico di quello che è successo dall'avvio dell'app (versione, Windows, chiavette, messaggi dei moduli). Non contiene nominativo, posizione né audio. Mi serve per capire cosa è andato storto e correggerlo.</value></data>
+  <data name="Info_FeedbackTitle" xml:space="preserve"><value>Un bug o un'idea, in forma anonima</value></data>
+  <data name="Info_FeedbackBody" xml:space="preserve"><value>Scrivi qui un bug che hai trovato o un'idea per una nuova funzione. Il messaggio arriva a IU2PYG senza nominativo, email o altro: solo versione dell'app, sistema operativo e quello che scrivi.</value></data>
+  <data name="Info_FeedbackKindBug" xml:space="preserve"><value>Segnalazione di bug</value></data>
+  <data name="Info_FeedbackKindRequest" xml:space="preserve"><value>Richiesta/idea</value></data>
+  <data name="Info_FeedbackPlaceholder" xml:space="preserve"><value>Cosa hai trovato, o cosa vorresti...</value></data>
+  <data name="Info_FeedbackSend" xml:space="preserve"><value>Invia in forma anonima</value></data>
+  <data name="Info_FeedbackSent" xml:space="preserve"><value>Inviato: grazie! Lo leggo appena possibile.</value></data>
+  <data name="Info_FeedbackFailed" xml:space="preserve"><value>Non sono riuscito a inviarlo (manca la connessione a internet?). Riprova più tardi.</value></data>
+  <data name="Info_FeedbackEmpty" xml:space="preserve"><value>Scrivi prima un messaggio.</value></data>
+  <data name="Dab_SetupCollecting" xml:space="preserve"><value>Lettura delle stazioni di {0} (canale {1})…</value></data>
+  <data name="Dab_SetupDone" xml:space="preserve"><value>Fatto: {0} multiplex e {1} stazioni trovati. Segnale migliore: {2} ({3}), correzione {4} ppm.</value></data>
+  <data name="Dab_AdvancedSection" xml:space="preserve"><value>Sintonia manuale (avanzate)</value></data>
+  <data name="Dab_ClearStations" xml:space="preserve"><value>Svuota elenco</value></data>
+  <data name="Dab_ClearStationsConfirm" xml:space="preserve"><value>Cancellare l'elenco salvato delle stazioni? Potrai ricrearlo con «Avvia la sintonizzazione».</value></data>
+  <data name="Dab_StationsSummary" xml:space="preserve"><value>{0} stazioni · {1} multiplex</value></data>
+  <data name="Dab_ColEnsemble" xml:space="preserve"><value>Multiplex</value></data>
+  <data name="Dab_SetupSearching" xml:space="preserve"><value>Calibrazione della chiavetta: cerco un segnale ({0}, {1} MHz)…</value></data>
+  <data name="Dab_DongleUnstable" xml:space="preserve"><value>La chiavetta non risponde correttamente (il sintonizzatore non si inizializza o ha smesso di rispondere). Non è stato modificato nulla: stazioni e ppm salvati sono intatti. Scollega e ricollega la chiavetta, meglio a un'altra porta USB collegata direttamente al PC, poi riprova.</value></data>
+  <data name="Dab_DongleUnstableShort" xml:space="preserve"><value>chiavetta non risponde</value></data>
+  <data name="Dab_SetupTimerRunning" xml:space="preserve"><value>Tempo: {0}</value></data>
+  <data name="Dab_SetupTimerDone" xml:space="preserve"><value>Durata: {0}</value></data>
+  <data name="Guida_UsbTrouble_Bold" xml:space="preserve"><value>Se la chiavetta smette di rispondere</value></data>
+  <data name="Guida_UsbTrouble_P" xml:space="preserve"><value> - dopo molte ore di uso, o con una porta USB o un'alimentazione incerte, una chiavetta può bloccarsi: il sintonizzatore non si inizializza o si ferma a metà lavoro. L'app lo riconosce e lo segnala con un messaggio, senza modificare i tuoi dati (stazioni e ppm salvati restano intatti). Scollega e ricollega la chiavetta, meglio a un'altra porta USB collegata direttamente al PC; se è molto calda, lasciala raffreddare qualche minuto.</value></data>
+  <data name="Guida_Settings_Bold" xml:space="preserve"><value>Impostazioni</value></data>
+  <data name="Guida_Settings_P" xml:space="preserve"><value> - l'ingranaggio in alto a destra apre le impostazioni generali: l'aspetto (tema scuro, chiaro o come Windows, che cambia subito) e la lingua dell'app (italiano o inglese, che si applica al riavvio).</value></data>
+  <data name="Guida_DabPara2" xml:space="preserve"><value>• Al primo utilizzo premi «Avvia la sintonizzazione»: in un solo passaggio calibra la chiavetta (misura l'errore del suo cristallo e lo verifica decodificando davvero il segnale), cerca tutti i multiplex della tua zona e raccoglie l'elenco delle stazioni. Dura qualche minuto; un timer sotto il pulsante mostra il tempo trascorso e, alla fine, la durata.&#10;• L'elenco delle stazioni resta salvato e riappare a ogni avvio; si aggiorna anche mentre ascolti, e «Svuota elenco» lo cancella.&#10;• Per ascoltare scegli una stazione (doppio clic o «Ascolta»): se è su un altro multiplex, l'app sintonizza il canale da sola.&#10;• «Sintonia manuale (avanzate)» permette di scegliere a mano canale e correzione ppm; di norma non serve.</value></data>
+  <data name="Guida_DabTip" xml:space="preserve"><value>Rifai la sintonizzazione se cambi chiavetta o antenna, o se le stazioni non si agganciano più come prima. Se non trova nulla, ppm ed elenco salvati non vengono modificati: controlla l'antenna e riprova.</value></data>
+  <data name="Iq_Section" xml:space="preserve"><value>REGISTRAZIONE IQ</value></data>
+  <data name="Iq_Record" xml:space="preserve"><value>● Registra IQ</value></data>
+  <data name="Iq_StopRecord" xml:space="preserve"><value>■ Ferma registrazione</value></data>
+  <data name="Iq_OpenFolder" xml:space="preserve"><value>Cartella</value></data>
+  <data name="Iq_OpenFile" xml:space="preserve"><value>Apri registrazione…</value></data>
+  <data name="Iq_Hint" xml:space="preserve"><value>Salva il segnale grezzo della banda (circa 4 MB al secondo) in un file WAV, leggibile anche da SDR# e SDR++. Aprendo una registrazione la sintonia si sposta dentro la banda registrata.</value></data>
+  <data name="Iq_RecordingFormat" xml:space="preserve"><value>● REC {0} · {1} MB · {2}</value></data>
+  <data name="Iq_PlayingFormat" xml:space="preserve"><value>Riproduzione: {0} · banda centrata su {1} MHz</value></data>
+  <data name="Iq_Loop" xml:space="preserve"><value>Ripeti</value></data>
+  <data name="Iq_PauseTip" xml:space="preserve"><value>Pausa / riprendi</value></data>
+  <data name="Iq_PlaybackEnded" xml:space="preserve"><value>Riproduzione terminata</value></data>
+  <data name="Iq_OpenDialogTitle" xml:space="preserve"><value>Apri una registrazione IQ</value></data>
+  <data name="Iq_OpenFilter" xml:space="preserve"><value>Registrazioni IQ (*.wav, *.sbr)|*.wav;*.sbr|Tutti i file|*.*</value></data>
+  <data name="Iq_OpenError" xml:space="preserve"><value>Impossibile aprire la registrazione: {0}</value></data>
+  <data name="Iq_RecordError" xml:space="preserve"><value>Impossibile avviare la registrazione: {0}</value></data>
+  <data name="Iq_NeedRunning" xml:space="preserve"><value>Avvia prima lo spettro: si registra ciò che arriva dalla chiavetta.</value></data>
+  <data name="Iq_DiskFull" xml:space="preserve"><value>Registrazione fermata: {0}</value></data>
+  <data name="Iq_Dropped" xml:space="preserve"><value>attenzione: {0} MB persi (disco lento)</value></data>
+  <data name="Guida_SdrIq" xml:space="preserve"><value>Registrazione IQ: nella barra laterale, «Registra IQ» salva il segnale grezzo della banda in un file WAV (circa 4 MB al secondo, con un nuovo file ogni quindici minuti circa), nella cartella Documenti\SDRCrew\Registrazioni IQ; il nome contiene la frequenza centrale e i file si aprono anche in SDR# e SDR++. «Apri registrazione…» riascolta un file: lo spettro, l'ascolto e i decodificatori funzionano come dal vivo, con pausa, barra di scorrimento e ripetizione, e la sintonia si sposta dentro la banda registrata. Servono file a 2,048 MHz di campionamento (quelli di SDRCrew) con la frequenza centrale nel nome.</value></data>
+  <data name="Tab_Ais" xml:space="preserve"><value>AIS</value></data>
+  <data name="Tab_Acars" xml:space="preserve"><value>ACARS</value></data>
+  <data name="Ais_Header" xml:space="preserve"><value>AIS · Navi</value></data>
+  <data name="Ais_Subtitle" xml:space="preserve"><value>Automatic Identification System: navi e imbarcazioni su mappa (161,975 e 162,025 MHz)</value></data>
+  <data name="Ais_Gain" xml:space="preserve"><value>Guadagno (dB)</value></data>
+  <data name="Ais_GainTip" xml:space="preserve"><value>0 = automatico. Se vicino a un porto i segnali sono molto forti, prova un valore più basso.</value></data>
+  <data name="Ais_Summary" xml:space="preserve"><value>RIEPILOGO</value></data>
+  <data name="Ais_Vessels" xml:space="preserve"><value>Mezzi</value></data>
+  <data name="Ais_WithPosition" xml:space="preserve"><value>Con posizione</value></data>
+  <data name="Ais_Messages" xml:space="preserve"><value>Messaggi</value></data>
+  <data name="Ais_PerSecond" xml:space="preserve"><value>Messaggi al secondo</value></data>
+  <data name="Ais_Trails" xml:space="preserve"><value>Mostra le scie</value></data>
+  <data name="Ais_Clear" xml:space="preserve"><value>Svuota</value></data>
+  <data name="Ais_Fit" xml:space="preserve"><value>Inquadra tutto</value></data>
+  <data name="Ais_Legend" xml:space="preserve"><value>Il colore dice la classe, l'icona il tipo di mezzo. Un clic su un mezzo mostra i dettagli; trascina per spostare la mappa, rotellina per lo zoom.</value></data>
+  <data name="Ais_SearchTip" xml:space="preserve"><value>Cerca per nome, MMSI, nominativo o destinazione</value></data>
+  <data name="Ais_EmptyHint" xml:space="preserve"><value>Ancora nessun mezzo. Premi ▶ per ascoltare. L'AIS si riceve in VHF a vista: serve un'antenna per i 2 metri e di solito la costa, un porto o un grande fiume non lontani.</value></data>
+  <data name="Ais_Flag" xml:space="preserve"><value>Bandiera</value></data>
+  <data name="Ais_Class" xml:space="preserve"><value>Classe</value></data>
+  <data name="Ais_Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Ais_NavStatus" xml:space="preserve"><value>Stato</value></data>
+  <data name="Ais_CallSign" xml:space="preserve"><value>Nominativo</value></data>
+  <data name="Ais_Size" xml:space="preserve"><value>Dimensioni</value></data>
+  <data name="Ais_Draught" xml:space="preserve"><value>Pescaggio</value></data>
+  <data name="Ais_Destination" xml:space="preserve"><value>Destinazione</value></data>
+  <data name="Ais_Position" xml:space="preserve"><value>Posizione</value></data>
+  <data name="Ais_Motion" xml:space="preserve"><value>Velocità e rotta</value></data>
+  <data name="Ais_Heading" xml:space="preserve"><value>Prua</value></data>
+  <data name="Ais_Distance" xml:space="preserve"><value>Distanza</value></data>
+  <data name="Ais_Channel" xml:space="preserve"><value>Canale</value></data>
+  <data name="Ais_FirstSeen" xml:space="preserve"><value>Visto la prima volta</value></data>
+  <data name="Ais_StartError" xml:space="preserve"><value>Impossibile avviare l'AIS: {0}</value></data>
+  <data name="Acars_Header" xml:space="preserve"><value>ACARS · Messaggi degli aerei</value></data>
+  <data name="Acars_Subtitle" xml:space="preserve"><value>Dati di bordo trasmessi in VHF: rapporti di volo, meteo, messaggi di scalo e manutenzione</value></data>
+  <data name="Acars_RegionEurope" xml:space="preserve"><value>Europa</value></data>
+  <data name="Acars_RegionAmericas" xml:space="preserve"><value>Americhe</value></data>
+  <data name="Acars_RegionCustom" xml:space="preserve"><value>Personalizzato</value></data>
+  <data name="Acars_Channels" xml:space="preserve"><value>Canali</value></data>
+  <data name="Acars_CustomTip" xml:space="preserve"><value>Frequenze in MHz separate da spazi o punto e virgola (entro circa 1,6 MHz una dall'altra), per esempio 131,550 131,725</value></data>
+  <data name="Acars_Gain" xml:space="preserve"><value>Guadagno (dB)</value></data>
+  <data name="Acars_GainTip" xml:space="preserve"><value>0 = automatico.</value></data>
+  <data name="Acars_Messages" xml:space="preserve"><value>Messaggi</value></data>
+  <data name="Acars_AircraftCount" xml:space="preserve"><value>Aerei diversi</value></data>
+  <data name="Acars_Hint" xml:space="preserve"><value>L'ACARS è in AM a 2400 baud: ogni messaggio è un blocco con matricola dell'aereo, etichetta (il tipo di messaggio) e testo. Molti messaggi sono per le compagnie e possono contenere dati di volo; ricevili solo per ascolto personale. Con un'antenna da 2 metri si ricevono gli aerei in volo sopra la zona e quelli a terra negli aeroporti vicini.</value></data>
+  <data name="Acars_SearchTip" xml:space="preserve"><value>Cerca per matricola, volo, etichetta o testo</value></data>
+  <data name="Acars_Time" xml:space="preserve"><value>Ora</value></data>
+  <data name="Acars_Aircraft" xml:space="preserve"><value>Aereo</value></data>
+  <data name="Acars_Flight" xml:space="preserve"><value>Volo</value></data>
+  <data name="Acars_LabelField" xml:space="preserve"><value>Etichetta</value></data>
+  <data name="Acars_Text" xml:space="preserve"><value>Testo</value></data>
+  <data name="Acars_EmptyHint" xml:space="preserve"><value>Ancora nessun messaggio. Premi ▶ per ascoltare i canali ACARS: ne arrivano in media alcuni al minuto vicino a un aeroporto o a una rotta, molti meno in aperta campagna.</value></data>
+  <data name="Acars_Direction" xml:space="preserve"><value>Direzione</value></data>
+  <data name="Acars_Downlink" xml:space="preserve"><value>dall'aereo a terra (↑)</value></data>
+  <data name="Acars_Uplink" xml:space="preserve"><value>da terra all'aereo (↓)</value></data>
+  <data name="Acars_Block" xml:space="preserve"><value>Blocco</value></data>
+  <data name="Acars_MessageNo" xml:space="preserve"><value>Numero messaggio</value></data>
+  <data name="Acars_StartError" xml:space="preserve"><value>Impossibile avviare l'ACARS: {0}</value></data>
+  <data name="Guida_AisTitle" xml:space="preserve"><value>AIS · Navi</value></data>
+  <data name="Guida_AisPara" xml:space="preserve"><value>Riceve i messaggi AIS che navi e imbarcazioni trasmettono in VHF su 161,975 e 162,025 MHz e li mostra su mappa: nome, tipo di mezzo, bandiera, posizione, velocità, rotta e destinazione, con la scia degli ultimi spostamenti. Le due frequenze vengono ascoltate insieme con una sola chiavetta. È un segnale a vista: servono un'antenna adatta ai 2 metri e la vicinanza di una costa, di un porto o di un grande fiume.</value></data>
+  <data name="Guida_AcarsPara" xml:space="preserve"><value>Riceve l'ACARS, i messaggi di dati degli aerei in VHF (131 MHz in Europa): rapporti di volo, richieste meteo, messaggi di scalo e manutenzione. Si ascoltano insieme più canali con una sola chiavetta; scegli l'area (Europa, Americhe o frequenze tue). Ogni messaggio mostra matricola, volo, etichetta e testo.</value></data>
+  <data name="Ais_Rejected" xml:space="preserve"><value>Scartati (non plausibili)</value></data>
+  <data name="Ais_RejectedTip" xml:space="preserve"><value>Pacchetti che hanno superato il controllo CRC ma non somigliano a un vero AIS: numero MMSI impossibile, velocità assurde o posizione oltre la portata della VHF. Possono essere altri trasmettitori sulla stessa frequenza.</value></data>
+  <data name="Ais_LookupOnline" xml:space="preserve"><value>Cerca online:</value></data>
+  <data name="Aprs_Header" xml:space="preserve"><value>Ricezione APRS</value></data>
+  <data name="Aprs_Subtitle" xml:space="preserve"><value>Automatic Packet Reporting System: le stazioni radioamatoriali in VHF, su mappa</value></data>
+  <data name="Aprs_FrequencyLabel" xml:space="preserve"><value>Frequenza / regione</value></data>
+  <data name="Aprs_FreqEurope" xml:space="preserve"><value>Europa e Africa · 144,800 MHz</value></data>
+  <data name="Aprs_FreqNorthAmerica" xml:space="preserve"><value>Nord America · 144,390 MHz</value></data>
+  <data name="Aprs_FreqAustralia" xml:space="preserve"><value>Australia · 145,175 MHz</value></data>
+  <data name="Aprs_FreqJapan" xml:space="preserve"><value>Giappone e Cina · 144,640 MHz</value></data>
+  <data name="Aprs_FreqBrazil" xml:space="preserve"><value>Brasile · 145,570 MHz</value></data>
+  <data name="Aprs_FreqNewZealand" xml:space="preserve"><value>Nuova Zelanda · 144,575 MHz</value></data>
+  <data name="Aprs_FreqIss" xml:space="preserve"><value>Stazione spaziale ISS · 145,825 MHz</value></data>
+  <data name="Aprs_FreqCustom" xml:space="preserve"><value>Altra frequenza</value></data>
+  <data name="Aprs_Gain" xml:space="preserve"><value>Guadagno (dB)</value></data>
+  <data name="Aprs_GainTip" xml:space="preserve"><value>0 = automatico. Se i segnali sono forti e il decoder non aggancia, prova un valore più basso.</value></data>
+  <data name="Aprs_Audio" xml:space="preserve"><value>Audio</value></data>
+  <data name="Aprs_Packets" xml:space="preserve"><value>Pacchetti</value></data>
+  <data name="Aprs_Stations" xml:space="preserve"><value>Stazioni</value></data>
+  <data name="Aprs_StationsTitle" xml:space="preserve"><value>Stazioni ascoltate</value></data>
+  <data name="Aprs_PacketsTitle" xml:space="preserve"><value>Ultimi pacchetti</value></data>
+  <data name="Aprs_Object" xml:space="preserve"><value>oggetto</value></data>
+  <data name="Aprs_KindPosition" xml:space="preserve"><value>Posizione</value></data>
+  <data name="Aprs_KindMicE" xml:space="preserve"><value>Mic-E</value></data>
+  <data name="Aprs_KindMessage" xml:space="preserve"><value>Messaggio</value></data>
+  <data name="Aprs_KindObject" xml:space="preserve"><value>Oggetto</value></data>
+  <data name="Aprs_KindItem" xml:space="preserve"><value>Elemento</value></data>
+  <data name="Aprs_KindWeather" xml:space="preserve"><value>Meteo</value></data>
+  <data name="Aprs_KindStatus" xml:space="preserve"><value>Stato</value></data>
+  <data name="Aprs_KindTelemetry" xml:space="preserve"><value>Telemetria</value></data>
+  <data name="Aprs_KindThirdParty" xml:space="preserve"><value>Terze parti</value></data>
+  <data name="Aprs_KindOther" xml:space="preserve"><value>Altro</value></data>
+  <data name="Aprs_Wind" xml:space="preserve"><value>Vento</value></data>
+  <data name="Aprs_Gust" xml:space="preserve"><value>Raffica</value></data>
+  <data name="Aprs_Rain" xml:space="preserve"><value>Pioggia</value></data>
+  <data name="Aprs_Symbol" xml:space="preserve"><value>Simbolo</value></data>
+  <data name="Aprs_Position" xml:space="preserve"><value>Posizione</value></data>
+  <data name="Aprs_Speed" xml:space="preserve"><value>Velocità</value></data>
+  <data name="Aprs_Altitude" xml:space="preserve"><value>Quota</value></data>
+  <data name="Aprs_Path" xml:space="preserve"><value>Percorso</value></data>
+  <data name="Tab_Aprs" xml:space="preserve"><value>APRS</value></data>
+  <data name="Aprs_StartError" xml:space="preserve"><value>Impossibile avviare l'APRS: {0}</value></data>
+  <data name="Aprs_EmptyHint" xml:space="preserve"><value>Ancora nessuna stazione. Premi ▶ per ascoltare: in Europa l'APRS è su 144,800 MHz. Serve un'antenna adatta ai 2 metri (VHF); i segnali arrivano anche solo ogni qualche minuto.</value></data>
+  <data name="Aprs_Legend" xml:space="preserve"><value>L'icona dice che tipo di stazione è, il colore la categoria. Un clic su una stazione mostra i dettagli e il pacchetto; trascina per spostare la mappa, rotellina per lo zoom.</value></data>
+  <data name="Guida_AprsTitle" xml:space="preserve"><value>APRS · Posizioni radioamatoriali</value></data>
+  <data name="Guida_AprsPara" xml:space="preserve"><value>Riceve l'APRS, il sistema con cui i radioamatori trasmettono posizione, messaggi e dati meteo in VHF (144,800 MHz in Europa; preset anche per Nord America, Australia, Giappone, Brasile, Nuova Zelanda e per la ISS). Elenco delle stazioni ascoltate, ultimi pacchetti e mappa con le posizioni. Serve un'antenna adatta ai 2 metri.</value></data>
+  <data name="Acars_Kind" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Acars_WhatItMeans" xml:space="preserve"><value>Cosa significa</value></data>
+  <data name="Acars_Technical" xml:space="preserve"><value>Dati tecnici</value></data>
+  <data name="Acars_AircraftIs" xml:space="preserve"><value>Aereo</value></data>
+  <data name="Acars_ServiceHint" xml:space="preserve"><value>Nascondi i messaggi di servizio ({0})</value></data>
+  <data name="Acars_HideServiceTip" xml:space="preserve"><value>I messaggi di servizio sono segnali automatici (ping, prove del collegamento, segnali delle stazioni a terra) che non parlano di un volo.</value></data>
+  <data name="Tab_Vdl" xml:space="preserve"><value>VDL2</value></data>
+  <data name="Vdl_Header" xml:space="preserve"><value>VDL2 · Dati digitali degli aerei</value></data>
+  <data name="Vdl_Subtitle" xml:space="preserve"><value>Il collegamento dati digitale degli aerei (D8PSK, 136 MHz): ACARS, CPDLC, ADS-C e traffico di rete</value></data>
+  <data name="Vdl_RegionEurope" xml:space="preserve"><value>Europa (5 canali)</value></data>
+  <data name="Vdl_RegionCustom" xml:space="preserve"><value>Personalizzato</value></data>
+  <data name="Vdl_Channels" xml:space="preserve"><value>Canali</value></data>
+  <data name="Vdl_CustomTip" xml:space="preserve"><value>Frequenze in MHz separate da spazi o punto e virgola (entro circa 1,3 MHz una dall'altra), per esempio 136,975 136,725</value></data>
+  <data name="Vdl_Frames" xml:space="preserve"><value>Pacchetti</value></data>
+  <data name="Vdl_AircraftCount" xml:space="preserve"><value>Aerei diversi</value></data>
+  <data name="Vdl_Hint" xml:space="preserve"><value>Il VDL2 è la versione digitale dell'ACARS: pacchetti D8PSK a 10,5 kbaud su 136,725 / 136,775 / 136,825 / 136,875 / 136,975 MHz. La decodifica è fatta dal programma dumpvdl2. Molti pacchetti sono solo di servizio (conferme, ricerca della stazione a terra, passaggi tra stazioni); quelli con testo sono i messaggi ACARS. Con un'antenna da 2 metri si ricevono gli aerei in volo sopra la zona e quelli a terra negli aeroporti vicini. Ricevi solo per ascolto personale.</value></data>
+  <data name="Vdl_SearchTip" xml:space="preserve"><value>Cerca per indirizzo, matricola, volo o testo</value></data>
+  <data name="Vdl_From" xml:space="preserve"><value>Da</value></data>
+  <data name="Vdl_To" xml:space="preserve"><value>A</value></data>
+  <data name="Vdl_Signal" xml:space="preserve"><value>Segnale</value></data>
+  <data name="Vdl_EmptyHint" xml:space="preserve"><value>Ancora nessun pacchetto. Premi ▶ per ascoltare i canali VDL2: vicino a un aeroporto o a una rotta ne arrivano decine al minuto.</value></data>
+  <data name="Vdl_StartError" xml:space="preserve"><value>Impossibile avviare il VDL2: {0}</value></data>
+  <data name="Vdl_HideServiceTip" xml:space="preserve"><value>I pacchetti di servizio sono conferme, collegamenti e passaggi tra stazioni: non portano messaggi.</value></data>
+  <data name="Vdl_ServiceHint" xml:space="preserve"><value>Nascondi i pacchetti di servizio ({0})</value></data>
+  <data name="Vdl_KindAcars" xml:space="preserve"><value>Messaggio ACARS</value></data>
+  <data name="Vdl_KindCpdlc" xml:space="preserve"><value>Controllo del traffico (CPDLC)</value></data>
+  <data name="Vdl_KindAdsc" xml:space="preserve"><value>Posizione (ADS-C)</value></data>
+  <data name="Vdl_KindData" xml:space="preserve"><value>Dati di rete (ATN)</value></data>
+  <data name="Vdl_KindAck" xml:space="preserve"><value>Conferma di ricezione</value></data>
+  <data name="Vdl_KindLink" xml:space="preserve"><value>Collegamento / passaggio di stazione</value></data>
+  <data name="Vdl_KindOther" xml:space="preserve"><value>Altro</value></data>
+  <data name="Vdl_Explain_Ack" xml:space="preserve"><value>Il pacchetto conferma che l'altra parte ha ricevuto i dati precedenti: non contiene un messaggio.</value></data>
+  <data name="Vdl_Explain_Link" xml:space="preserve"><value>Pacchetto di gestione del collegamento: l'aereo cerca o cambia la stazione a terra a cui è agganciato. Non contiene un messaggio.</value></data>
+  <data name="Vdl_Explain_Data" xml:space="preserve"><value>Traffico dati della rete aeronautica (ATN): può contenere comunicazioni con il controllo del traffico o dati di bordo. Qui sotto trovi i campi decodificati.</value></data>
+  <data name="Vdl_Explain_Cpdlc" xml:space="preserve"><value>Comunicazione scritta tra pilota e controllo del traffico aereo (CPDLC).</value></data>
+  <data name="Vdl_Explain_Adsc" xml:space="preserve"><value>Rapporto di posizione automatico dell'aereo verso il controllo (ADS-C).</value></data>
+  <data name="Vdl_Explain_Other" xml:space="preserve"><value>Pacchetto di cui il programma non decodifica il contenuto.</value></data>
+  <data name="Vdl_Aircraft" xml:space="preserve"><value>Aereo (indirizzo ICAO)</value></data>
+  <data name="Vdl_Ground" xml:space="preserve"><value>Stazione a terra</value></data>
+  <data name="Vdl_Airborne" xml:space="preserve"><value>in volo</value></data>
+  <data name="Vdl_OnGround" xml:space="preserve"><value>a terra</value></data>
+  <data name="Vdl_Fields" xml:space="preserve"><value>Campi decodificati</value></data>
+  <data name="Guida_VdlTitle" xml:space="preserve"><value>VDL2 · Dati digitali degli aerei</value></data>
+  <data name="Guida_VdlPara" xml:space="preserve"><value>Riceve il VDL Mode 2, il collegamento dati digitale degli aerei su 136 MHz che sta sostituendo l'ACARS analogico. Con una sola chiavetta si ascoltano insieme i cinque canali europei. La decodifica usa il programma dumpvdl2 e mostra messaggi ACARS (con spiegazione), comunicazioni con il controllo e pacchetti di rete.</value></data>
+  <data name="Tab_Pager" xml:space="preserve"><value>Pager</value></data>
+  <data name="Pager_Header" xml:space="preserve"><value>Pager · POCSAG e FLEX</value></data>
+  <data name="Pager_Subtitle" xml:space="preserve"><value>I messaggi dei cercapersone (POCSAG 512/1200/2400 e FLEX), con il testo in chiaro</value></data>
+  <data name="Pager_FrequencyLabel" xml:space="preserve"><value>Frequenza</value></data>
+  <data name="Pager_FrequencyTip" xml:space="preserve"><value>Frequenza in MHz, tra 30 e 1700</value></data>
+  <data name="Pager_Messages" xml:space="preserve"><value>Messaggi</value></data>
+  <data name="Pager_Capcodes" xml:space="preserve"><value>Indirizzi diversi</value></data>
+  <data name="Pager_Hint" xml:space="preserve"><value>I cercapersone trasmettono su una frequenza fissa: ogni messaggio ha l'indirizzo del destinatario (capcode) e un testo. In Italia questo servizio è ormai quasi scomparso, ricevi di più in Germania, Francia, Regno Unito e USA; in genere servono antenna esterna e un po' di pazienza. I messaggi possono contenere dati di persone (per esempio sanitari): ricevi solo per ascolto personale e non diffonderli.</value></data>
+  <data name="Pager_SearchTip" xml:space="preserve"><value>Cerca per indirizzo o testo</value></data>
+  <data name="Pager_Protocol" xml:space="preserve"><value>Protocollo</value></data>
+  <data name="Pager_Capcode" xml:space="preserve"><value>Indirizzo</value></data>
+  <data name="Pager_Kind" xml:space="preserve"><value>Fn</value></data>
+  <data name="Pager_Function" xml:space="preserve"><value>Funzione</value></data>
+  <data name="Pager_Numeric" xml:space="preserve"><value>numerico</value></data>
+  <data name="Pager_Message" xml:space="preserve"><value>Messaggio</value></data>
+  <data name="Pager_NoText" xml:space="preserve"><value>(nessun testo: solo una chiamata)</value></data>
+  <data name="Pager_EmptyHint" xml:space="preserve"><value>Ancora nessun messaggio. Premi ▶ per ascoltare la frequenza scelta: dove il servizio è attivo ne arrivano alcuni al minuto.</value></data>
+  <data name="Pager_StartError" xml:space="preserve"><value>Impossibile avviare il pager: {0}</value></data>
+  <data name="Pager_HideEmptyTip" xml:space="preserve"><value>Le chiamate senza testo avvisano solo il cercapersone di richiamare o di leggere altrove: non hanno un messaggio da mostrare.</value></data>
+  <data name="Pager_HideEmptyHint" xml:space="preserve"><value>Nascondi le chiamate senza testo ({0})</value></data>
+  <data name="Guida_PagerTitle" xml:space="preserve"><value>Pager · POCSAG e FLEX</value></data>
+  <data name="Guida_PagerPara" xml:space="preserve"><value>Riceve i messaggi dei cercapersone (POCSAG e FLEX) su una frequenza a scelta, con alcune frequenze già pronte per vari Paesi. Ogni messaggio mostra indirizzo e testo. I messaggi possono contenere dati di persone: ricevi solo per ascolto personale.</value></data>
+  <data name="Tab_Map" xml:space="preserve"><value>Mappa</value></data>
+  <data name="Map_Header" xml:space="preserve"><value>Mappa · Aerei, navi e APRS</value></data>
+  <data name="Map_Subtitle" xml:space="preserve"><value>Tutto quello che ricevi, su un'unica mappa</value></data>
+  <data name="Map_Aircraft" xml:space="preserve"><value>Aerei</value></data>
+  <data name="Map_Ships" xml:space="preserve"><value>Navi</value></data>
+  <data name="Map_Stations" xml:space="preserve"><value>Stazioni APRS</value></data>
+  <data name="Map_Stopped" xml:space="preserve"><value>spento</value></data>
+  <data name="Map_Trails" xml:space="preserve"><value>Scie</value></data>
+  <data name="Map_Fit" xml:space="preserve"><value>Inquadra tutto</value></data>
+  <data name="Map_EmptyHint" xml:space="preserve"><value>Nessun mezzo sulla mappa. Avvia gli aerei (ADS-B), le navi (AIS) o l'APRS dalle rispettive schede: appariranno qui, ciascuno con la sua chiavetta.</value></data>
+  <data name="Map_KindAircraft" xml:space="preserve"><value>Aereo (ADS-B)</value></data>
+  <data name="Map_KindShip" xml:space="preserve"><value>Nave (AIS)</value></data>
+  <data name="Map_KindStation" xml:space="preserve"><value>Stazione APRS</value></data>
+  <data name="Guida_MapTitle" xml:space="preserve"><value>Mappa</value></data>
+  <data name="Guida_MapPara" xml:space="preserve"><value>Riunisce su una sola mappa aerei (ADS-B), navi (AIS) e stazioni APRS, di quelli che stai ricevendo. Puoi accendere o spegnere ogni gruppo, vedere le scie e cliccare un elemento per i dettagli. Ogni ricezione usa una chiavetta: per avere tutto insieme servono tre chiavette.</value></data>
+  <data name="Tab_Satellite" xml:space="preserve"><value>Satelliti</value></data>
+  <data name="Sat_Header" xml:space="preserve"><value>Satelliti</value></data>
+  <data name="Sat_Subtitle" xml:space="preserve"><value>Meteo, HAM, geostazionari e scientifici: passaggi, ascolto e decodifica</value></data>
+  <data name="Sat_RecordNowTip" xml:space="preserve"><value>Registra subito il passaggio scelto (o il prossimo)</value></data>
+  <data name="Sat_Locator" xml:space="preserve"><value>La tua posizione (locator)</value></data>
+  <data name="Sat_LocatorTip" xml:space="preserve"><value>Locator Maidenhead (per esempio JN55JE) oppure latitudine e longitudine in gradi (45.51, 9.21): serve per calcolare i passaggi</value></data>
+  <data name="Sat_NeedLocator" xml:space="preserve"><value>Scrivi il tuo locator (per esempio JN55JE) nel campo «La tua posizione» della card Sorgente, a destra: serve per calcolare i passaggi.</value></data>
+  <data name="Sat_MinElevation" xml:space="preserve"><value>Elevazione minima (gradi)</value></data>
+  <data name="Sat_MinElevationTip" xml:space="preserve"><value>Considera solo i passaggi che salgono almeno a questa altezza sull'orizzonte; quelli bassi danno immagini scarse.</value></data>
+  <data name="Sat_AutoSection" xml:space="preserve"><value>REGISTRAZIONE</value></data>
+  <data name="Sat_AutoRecord" xml:space="preserve"><value>Registra automaticamente i passaggi</value></data>
+  <data name="Sat_AutoRecordTip" xml:space="preserve"><value>Con il programma aperto registra e decodifica da solo ogni passaggio. La chiavetta resta libera per le altre schede fino al passaggio.</value></data>
+  <data name="Sat_KeepRaw" xml:space="preserve"><value>Conserva la registrazione IQ</value></data>
+  <data name="Sat_KeepRawTip" xml:space="preserve"><value>Il file è grande (circa 35 MB al minuto): di solito si cancella quando le immagini sono state create.</value></data>
+  <data name="Sat_NeedSatDump" xml:space="preserve"><value>Per decodificare serve SatDump, un programma libero (circa 48 MB da scaricare, 150 MB installato).</value></data>
+  <data name="Sat_Download" xml:space="preserve"><value>Scarica SatDump</value></data>
+  <data name="Sat_DownloadError" xml:space="preserve"><value>Impossibile scaricare SatDump: {0}</value></data>
+  <data name="Sat_Hint" xml:space="preserve"><value>I satelliti Meteor-M trasmettono immagini digitali (LRPT) intorno a 137,9 MHz. Servono un'antenna adatta ai 137 MHz (dipolo a V o QFH, all'aperto, con vista libera del cielo) e un passaggio abbastanza alto. Ogni passaggio dura 10-15 minuti. Le immagini si ottengono dopo il passaggio, non in diretta.</value></data>
+  <data name="Sat_NextPasses" xml:space="preserve"><value>Prossimi passaggi</value></data>
+  <data name="Sat_Refresh" xml:space="preserve"><value>Aggiorna</value></data>
+  <data name="Sat_Satellite" xml:space="preserve"><value>Satellite</value></data>
+  <data name="Sat_Start" xml:space="preserve"><value>Inizio</value></data>
+  <data name="Sat_Duration" xml:space="preserve"><value>Durata</value></data>
+  <data name="Sat_Countdown" xml:space="preserve"><value>Manca</value></data>
+  <data name="Sat_MaxElevation" xml:space="preserve"><value>Max</value></data>
+  <data name="Sat_Direction" xml:space="preserve"><value>Direzione</value></data>
+  <data name="Sat_NoPasses" xml:space="preserve"><value>Nessun passaggio da mostrare: controlla il locator e l'elevazione minima, e di essere online per scaricare i dati dei satelliti.</value></data>
+  <data name="Sat_Recordings" xml:space="preserve"><value>Registrazioni e immagini</value></data>
+  <data name="Sat_OpenFolder" xml:space="preserve"><value>Apri la cartella</value></data>
+  <data name="Sat_NoRecordings" xml:space="preserve"><value>Ancora nessuna registrazione. Attiva la registrazione automatica o premi ● durante un passaggio.</value></data>
+  <data name="Sat_ImagesCount" xml:space="preserve"><value>{0} immagini</value></data>
+  <data name="Sat_StateNow" xml:space="preserve"><value>in corso</value></data>
+  <data name="Sat_StateRecording" xml:space="preserve"><value>registrazione…</value></data>
+  <data name="Sat_StateDecoding" xml:space="preserve"><value>decodifica…</value></data>
+  <data name="Sat_StateDone" xml:space="preserve"><value>fatto</value></data>
+  <data name="Sat_StateFailed" xml:space="preserve"><value>nessuna immagine</value></data>
+  <data name="Sat_StateSkipped" xml:space="preserve"><value>saltato (dongle occupato)</value></data>
+  <data name="Sat_StatusRecording" xml:space="preserve"><value>Registro {0} · {1} · fine tra {2} s</value></data>
+  <data name="Sat_StatusDecoding" xml:space="preserve"><value>Decodifica in corso…</value></data>
+  <data name="Sat_StatusArmed" xml:space="preserve"><value>In attesa del prossimo passaggio</value></data>
+  <data name="Guida_SatTitle" xml:space="preserve"><value>Satelliti</value></data>
+  <data name="Guida_SatPara" xml:space="preserve"><value>Prevede i passaggi dei satelliti sopra di te e li registra e decodifica da solo: i meteo Meteor-M (immagini a 137 MHz), i radioamatori HAM (ascolto con Doppler, SSTV, FT4, pacchetti 1200 e 9600 baud), i geostazionari in banda L e gli scientifici. La decodifica usa SatDump (da scaricare una volta). La scheda Guida indica quale dongle e quale antenna servono per ogni segnale.</value></data>
+  <data name="Spectrum_TabModi" xml:space="preserve"><value>Modi</value></data>
+  <data name="Spectrum_TabModiTooltip" xml:space="preserve"><value>Altri modi: RTTY, CW, toni di chiamata selettiva e altri</value></data>
+  <data name="Spectrum_ModeMenuTooltip" xml:space="preserve"><value>Scegli il modo: prima il menu principale (RTTY, marittimo, utility, MFSK, PSK...), poi il modo</value></data>
+  <data name="Modi_FaxSaved" xml:space="preserve"><value>Immagine salvata in:</value></data>
+  <data name="Tab_Sonde" xml:space="preserve"><value>Radiosonde</value></data>
+  <data name="Sonde_Header" xml:space="preserve"><value>Radiosonde · Palloni meteo</value></data>
+  <data name="Sonde_Subtitle" xml:space="preserve"><value>Le sonde dei palloni meteorologici (400-406 MHz): posizione, quota e velocità in tempo reale</value></data>
+  <data name="Sonde_FrequencyLabel" xml:space="preserve"><value>Frequenza (MHz)</value></data>
+  <data name="Sonde_FrequencyTip" xml:space="preserve"><value>Frequenza della sonda in MHz, tra 400,15 e 406</value></data>
+  <data name="Sonde_Messages" xml:space="preserve"><value>Sonde</value></data>
+  <data name="Sonde_Capcodes" xml:space="preserve"><value>Pacchetti</value></data>
+  <data name="Sonde_Hint" xml:space="preserve"><value>Ogni giorno, di solito alle 00 e alle 12 UTC (e a volte alle 06 e 18), molte stazioni meteo lanciano un pallone con una radiosonda che trasmette su 400,15-406 MHz. La frequenza si trova su sondehub.org; con una chiavetta ricevi i modelli RS41, DFM, M10/M20, iMet-4, LMS6 e Meisei, GTH3, decodificati tutti insieme. La sonda sale per circa 90 minuti fino a 30 km, poi scende con il paracadute: se la posizione scende sotto i 2 km puoi anche ritrovarla. Per ora solo l'RS41 è stato provato; gli altri tipi non sono verificati.</value></data>
+  <data name="Sonde_RefreshFailed" xml:space="preserve"><value>Aggiornamento non riuscito: {0}</value></data>
+  <data name="Sonde_RefreshDone" xml:space="preserve"><value>Aggiornamento terminato con successo: {0} sonde in volo entro 600 km da te.</value></data>
+  <data name="Ais_LegTypes" xml:space="preserve"><value>Icone: 🚢 mercantile · 🛢 petroliera · ⛴ passeggeri · 🎣 pesca · ⛵ vela · 🛥 diporto · ⚓ rimorchiatore · 🚤 mezzo veloce · 🎖 militare · 🆘 soccorso · 🚔 forze dell'ordine</value></data>
+  <data name="Ais_LegSar" xml:space="preserve"><value>Aereo SAR</value></data>
+  <data name="Ais_LegAid" xml:space="preserve"><value>Boe e fari</value></data>
+  <data name="Ais_LegBase" xml:space="preserve"><value>Stazione a terra</value></data>
+  <data name="Ais_LegB" xml:space="preserve"><value>Classe B (diporto, pesca)</value></data>
+  <data name="Ais_LegA" xml:space="preserve"><value>Classe A (navi grandi)</value></data>
+  <data name="Aprs_LegObject" xml:space="preserve"><value>Oggetti</value></data>
+  <data name="Aprs_LegWeather" xml:space="preserve"><value>Stazioni meteo</value></data>
+  <data name="Aprs_LegInfra" xml:space="preserve"><value>Digipeater, iGate, ripetitori</value></data>
+  <data name="Aprs_LegMobile" xml:space="preserve"><value>Mezzi in movimento</value></data>
+  <data name="Aprs_LegFixed" xml:space="preserve"><value>Stazioni fisse</value></data>
+  <data name="Sonde_MapButton" xml:space="preserve"><value>🗺 Mappa</value></data>
+  <data name="Sonde_ListButton" xml:space="preserve"><value>☰ Elenco</value></data>
+  <data name="Sonde_AlertOpt" xml:space="preserve"><value>Avvisa quando una sonda scende vicino a te</value></data>
+  <data name="Sonde_AlertOptTip" xml:space="preserve"><value>Quando una sonda (ascoltata da te o segnalata da SondeHub) sta scendendo e dovrebbe atterrare entro 150 km da te, compare un avviso con la stima del punto di atterraggio e suona un segnale.</value></data>
+  <data name="Sonde_AlertText" xml:space="preserve"><value>↓ {0} in discesa: atterra fra circa {1} min, a {2} km da te, direzione {3}°</value></data>
+  <data name="Sonde_LandingLine" xml:space="preserve"><value>Atterraggio stimato: fra circa {0} min (verso le {1}) · {2}{3}</value></data>
+  <data name="Sonde_LandingFromYou" xml:space="preserve"><value> · {0} km da te, direzione {1}°</value></data>
+  <data name="Sonde_LandingRough" xml:space="preserve"><value>Stima grezza: il vento cambia con la quota, l'errore puo' essere di vari km.</value></data>
+  <data name="Sonde_LandingShort" xml:space="preserve"><value>↓ atterra ~{0} min</value></data>
+  <data name="Sonde_Online" xml:space="preserve"><value>Mostra le sonde in volo vicino a te (SondeHub)</value></data>
+  <data name="Sonde_OnlineTip" xml:space="preserve"><value>Chiede a sondehub.org le sonde in volo entro 600 km dal tuo locatore (impostato nelle impostazioni ADS-B). Viene inviata la tua posizione arrotondata a circa 10 km. Dati aperti SondeHub, licenza CC BY-SA 2.0.</value></data>
+  <data name="Sonde_OnlineTitle" xml:space="preserve"><value>In volo vicino a te (dati SondeHub, CC BY-SA 2.0)</value></data>
+  <data name="Sonde_OnlineNeedLocator" xml:space="preserve"><value>Per cercare le sonde vicine serve il tuo locatore: impostalo nelle impostazioni della scheda ADS-B.</value></data>
+  <data name="Sonde_OnlineStatus" xml:space="preserve"><value>{0} sonde in volo entro 600 km · aggiornato alle {1}</value></data>
+  <data name="Sonde_OnlineError" xml:space="preserve"><value>SondeHub non risponde ({0}). Riprovo fra qualche minuto.</value></data>
+  <data name="Sonde_OnlineListen" xml:space="preserve"><value>Ascolta</value></data>
+  <data name="Sonde_OnlineRefresh" xml:space="preserve"><value>Aggiorna</value></data>
+  <data name="Sonde_OnlineHeard" xml:space="preserve"><value>ascoltata</value></data>
+  <data name="Sonde_AutoScan" xml:space="preserve"><value>Cerca le sonde da sola (400-406 MHz)</value></data>
+  <data name="Sonde_AutoScanTip" xml:space="preserve"><value>Scorre tutta la banda delle radiosonde, prova a decodificare i segnali che spiccano dal rumore e si ferma sulla sonda che risponde. Non serve conoscere la frequenza.</value></data>
+  <data name="Sonde_NowOn" xml:space="preserve"><value>In ascolto su {0} MHz</value></data>
+  <data name="Sonde_EmptyHint" xml:space="preserve"><value>Nessuna sonda ricevuta. Imposta la frequenza di una sonda in volo (da sondehub.org) e premi ▶. Servono un'antenna per i 400 MHz e una sonda nel raggio visivo.</value></data>
+  <data name="Sonde_StartError" xml:space="preserve"><value>Impossibile avviare le radiosonde: {0}</value></data>
+  <data name="Sonde_ListTitle" xml:space="preserve"><value>Sonde ricevute</value></data>
+  <data name="Sonde_Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Sonde_Frame" xml:space="preserve"><value>Pacchetto</value></data>
+  <data name="Sonde_Climb" xml:space="preserve"><value>Salita</value></data>
+  <data name="Sonde_Satellites" xml:space="preserve"><value>Satelliti GPS</value></data>
+  <data name="Sonde_Battery" xml:space="preserve"><value>Batteria</value></data>
+  <data name="Sonde_Temperature" xml:space="preserve"><value>Temperatura</value></data>
+  <data name="Guida_SondeTitle" xml:space="preserve"><value>Radiosonde · Palloni meteo</value></data>
+  <data name="Guida_SondePara" xml:space="preserve"><value>Riceve le radiosonde dei palloni meteorologici sui 400-406 MHz (RS41, DFM, M10/M20, iMet-4, LMS6, Meisei, GTH3) e ne mostra posizione, quota, velocità e salita; compaiono anche sulla Mappa. Imposta la frequenza di una sonda in volo (si trova su sondehub.org).</value></data>
+  <data name="Map_Sondes" xml:space="preserve"><value>Radiosonde</value></data>
+  <data name="Map_KindSonde" xml:space="preserve"><value>Radiosonda (pallone meteo)</value></data>
+  <data name="Guida_ModiTitle" xml:space="preserve"><value>SDR · Modi</value></data>
+  <data name="Guida_ModiPara" xml:space="preserve"><value>Nella scheda SDR il pannello "Modi" decodifica i segnali continui dall'audio ricevuto. Radioamatori: RTTY e ASCII (45-300 baud), CW, PSK31 e tutta la famiglia PSK (anche PSK-R, 8PSK, QPSK), DominoEX, MFSK, Olivia, Contestia, MT63, THOR, Throb, FSQ, IFKP, SCAMP, Hellschreiber (il testo arriva come immagine), Packet HF a 300 baud. Servizi: NAVTEX/SITOR-B, fax meteo HF (con anteprima dell'immagine), GMDSS DSC, ALE (collegamenti automatici delle radio HF), AMTOR-ARQ, SELCAL degli aerei e i toni di chiamata selettiva (DTMF, ZVEI, CCIR, EEA, EIA, NWR SAME). Per i modi senza decoder libero (STANAG 4285, MIL-STD-110, PACTOR 2/3, CLOVER...) c'è l'"Analisi del segnale": misura banda, toni e velocità di simbolo e dice a cosa assomiglia, senza decodificare. Sintonizza il segnale in USB, scegli il modo: tono, velocità e spostamento si trovano da soli. Verificati su registrazioni vere: NAVTEX, ALE, RTTY, PSK31, fax meteo, Feld Hell, MFSK16, Throb, AMTOR-ARQ (in parte); gli altri solo con segnali simulati. I modi di fldigi (MFSK, Olivia, MT63...) decodificano a blocchi di 30 secondi: il testo compare a ondate.</value></data>
+  <data name="Lora_Header" xml:space="preserve"><value>Ricezione LoRa</value></data>
+  <data name="Lora_Subtitle" xml:space="preserve"><value>reti LoRa, LoRaWAN, Meshtastic e LoRa-APRS</value></data>
+  <data name="Lora_ExperimentalBanner" xml:space="preserve"><value>Funzione sperimentale: il decoder è stato verificato su registrazioni, non ancora su segnali ricevuti dal vivo con questa chiavetta. I pacchetti LoRaWAN sono cifrati: si vedono indirizzo, contatore e porta, non i valori misurati. LoRa richiede un'antenna adatta alla banda (868 o 433 MHz) e di solito trasmette di rado: lascia in ascolto a lungo.</value></data>
+  <data name="Lora_WhatToReceive" xml:space="preserve"><value>NETWORK LORA</value></data>
+  <data name="Lora_GainLabel" xml:space="preserve"><value>Guadagno</value></data>
+  <data name="Lora_GainTooltip" xml:space="preserve"><value>Guadagno manuale del tuner in dB (0-49); questo ricevitore non supporta l'AGC automatico.</value></data>
+  <data name="Lora_PpmLabel" xml:space="preserve"><value>Correzione ppm</value></data>
+  <data name="Lora_GainPpmNote" xml:space="preserve"><value>Guadagno e ppm si applicano al prossimo avvio della ricezione.</value></data>
+  <data name="Lora_Explanation" xml:space="preserve"><value>LoRa è una modulazione radio a lungo raggio e basso consumo, usata da reti come LoRaWAN (sensori IoT), Meshtastic (messaggistica tra dispositivi, senza infrastruttura) e LoRa APRS. I dispositivi trasmettono pacchetti brevi e poco frequenti; con un'antenna esterna si ricevono quelli nel raggio di qualche chilometro.</value></data>
+  <data name="Lora_PresetLabel" xml:space="preserve"><value>Rete / banda</value></data>
+  <data name="Lora_PresetLoRaWan" xml:space="preserve"><value>LoRaWAN Europa 868 MHz</value></data>
+  <data name="Lora_PresetMesh" xml:space="preserve"><value>Meshtastic / MeshCore 869 MHz</value></data>
+  <data name="Lora_PresetAprs" xml:space="preserve"><value>LoRa-APRS 433,775 MHz</value></data>
+  <data name="Lora_PresetAutoScan" xml:space="preserve"><value>Scansione automatica (tutte le bande)</value></data>
+  <data name="Lora_ScanMinutes" xml:space="preserve"><value>Minuti per banda</value></data>
+  <data name="Lora_ScanMinutesTip" xml:space="preserve"><value>Quanto resta in ascolto su ogni banda prima di passare alla successiva (1-120 minuti). Vale dal prossimo avvio.</value></data>
+  <data name="Lora_PresetCustom" xml:space="preserve"><value>Personalizzato</value></data>
+  <data name="Lora_CustomFrequencies" xml:space="preserve"><value>Frequenze (MHz, separate da spazio o ;)</value></data>
+  <data name="Lora_CustomSf" xml:space="preserve"><value>SF (5-12)</value></data>
+  <data name="Lora_CustomBw" xml:space="preserve"><value>Banda (kHz, separate da spazio o ;)</value></data>
+  <data name="Lora_CustomSync" xml:space="preserve"><value>Sync word (hex, 0 = qualsiasi)</value></data>
+  <data name="Lora_ColTime" xml:space="preserve"><value>Ora</value></data>
+  <data name="Lora_ColChannel" xml:space="preserve"><value>Canale</value></data>
+  <data name="Lora_ColSnr" xml:space="preserve"><value>SNR</value></data>
+  <data name="Lora_ColType" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Lora_ColDetails" xml:space="preserve"><value>Dettagli</value></data>
+  <data name="Lora_KindLoRaWan" xml:space="preserve"><value>LoRaWAN</value></data>
+  <data name="Lora_KindAprs" xml:space="preserve"><value>LoRa-APRS</value></data>
+  <data name="Lora_KindMeshtastic" xml:space="preserve"><value>Meshtastic</value></data>
+  <data name="Lora_KindText" xml:space="preserve"><value>Testo</value></data>
+  <data name="Lora_KindBinary" xml:space="preserve"><value>Dati</value></data>
+  <data name="Lora_Frames" xml:space="preserve"><value>Pacchetti</value></data>
+  <data name="Lora_Sources" xml:space="preserve"><value>Sorgenti</value></data>
+  <data name="Lora_Clear" xml:space="preserve"><value>Svuota</value></data>
+  <data name="Lora_Log" xml:space="preserve"><value>Log del ricevitore</value></data>
+  <data name="Lora_NoCrc" xml:space="preserve"><value>senza CRC</value></data>
+  <data name="Lora_Payload" xml:space="preserve"><value>Contenuto (esadecimale)</value></data>
+  <data name="Lora_EmptyHint" xml:space="preserve"><value>Nessun pacchetto ricevuto. LoRa trasmette di rado: lascia in ascolto qualche minuto, con un'antenna adatta alla banda scelta.</value></data>
+  <data name="Lora_StartError" xml:space="preserve"><value>Impossibile avviare il ricevitore LoRa: {0}</value></data>
+  <data name="Lora_NotBundled" xml:space="preserve"><value>lora_rx.exe non trovato: reinstalla l'applicazione.</value></data>
+  <data name="Tab_Lora" xml:space="preserve"><value>LoRa</value></data>
+  <data name="Tab_Hfdl" xml:space="preserve"><value>HFDL</value></data>
+  <data name="Guida_LoraTitle" xml:space="preserve"><value>LoRa · Reti a lungo raggio</value></data>
+  <data name="Guida_LoraPara" xml:space="preserve"><value>Riceve LoRa: LoRaWAN (868 e 433 MHz e gli altri piani regionali), Meshtastic e MeshCore, LoRa-APRS (433,775 MHz). Scegli la rete o la scansione automatica di tutte le bande. Si legge solo ciò che viaggia in chiaro: i pacchetti LoRaWAN sono cifrati (si vedono indirizzo, contatore e porta), Meshtastic ha l'intestazione in chiaro, LoRa-APRS è testo. Funzione sperimentale: serve un'antenna adatta alla banda e LoRa trasmette di rado.</value></data>
+  <data name="Guida_HfdlTitle" xml:space="preserve"><value>HFDL · Dati degli aerei in HF</value></data>
+  <data name="Guida_HfdlPara" xml:space="preserve"><value>Riceve l'HFDL, il collegamento dati sulle onde corte (3-22 MHz) usato dagli aerei di linea sulle rotte oceaniche e polari: segnali delle stazioni a terra, collegamenti, messaggi ACARS con meteo e posizioni. Scegli la banda: tutti i suoi canali si decodificano insieme (dumphfdl). I segnali sono deboli: servono un'antenna per onde corte e, con un dongle senza convertitore, il campionamento diretto (a 8 bit rende poco). Verificato su una registrazione vera, non ancora dal vivo con questo dongle.</value></data>
+  <data name="Guida_KiwiTitle" xml:space="preserve"><value>KiwiSDR / Web-888 · Ricevitori remoti</value></data>
+  <data name="Guida_KiwiPara" xml:space="preserve"><value>Ascolta HF da ricevitori di tutto il mondo senza dongle né antenna: ti colleghi a un KiwiSDR o a un Web-888 (anche il tuo) e ricevi l'audio e la cascata da 0 a 30 MHz. Scegli un ricevitore dall'elenco pubblico di kiwisdr.com (doppio clic) oppure scrivi l'indirizzo, per esempio host:8073. Sintonizzi con i pulsanti delle bande, la frequenza, i passi o un clic sulla cascata, e scegli il modo (USB, LSB, CW, AM, FM). Ogni ricevitore ha pochi posti: se è pieno scegline un altro. Nella pagina Decodifica FT8/FT4 trovi i messaggi decodificati dall'audio remoto (serve l'ora del PC esatta), e la scheda Hi-Fi può registrare quello che ascolti. Verificato dal vivo su ricevitori pubblici; non ancora provato con un Web-888 vero e con ricevitori protetti da password.</value></data>
+  <data name="Guida_TetraTitle" xml:space="preserve"><value>TETRA · Radio digitale trunked</value></data>
+  <data name="Guida_TetraPara" xml:space="preserve"><value>Riceve la segnalazione delle reti TETRA (rete, cella, celle vicine, attività degli indirizzi radio - SSI) su qualunque frequenza, non solo 380-400 MHz: dipende dal paese e dal gestore. La scansione cerca le portanti in un intervallo che scegli tu. Se il traffico non è cifrato, SDRCrew lo ascolta in automatico; se è cifrato (il caso più comune per le reti di sicurezza pubblica), lo segnala soltanto, senza tentare nulla. La voce richiede un codec facoltativo non incluso nell'installazione (vedi tools/tetra nel sorgente): senza, la scheda resta comunque utile per rete, celle e indirizzi. Verificata dal vivo su più reti.</value></data>
+  <data name="Sstv_Progress" xml:space="preserve"><value>{0}: ricezione riga {1}/{2} ({3}%)</value></data>
+  <data name="Fax_Progress" xml:space="preserve"><value>Fax in ricezione: {0} righe ricevute</value></data>
+  <data name="Aircraft_Title" xml:space="preserve"><value>AEREO</value></data>
+  <data name="Aircraft_NoIdentity" xml:space="preserve"><value>Il messaggio non indica la matricola dell'aereo.</value></data>
+  <data name="Aircraft_Select" xml:space="preserve"><value>Seleziona un messaggio per vedere i dati dell'aereo.</value></data>
+  <data name="Dv_AllCountries" xml:space="preserve"><value>Tutti i paesi</value></data>
+  <data name="Dv_CountryFilter" xml:space="preserve"><value>Paese dei ponti</value></data>
+  <data name="Readout_Tooltip" xml:space="preserve"><value>Livello stimato {0} dBm (S9 = {1} dBm), misurato sul segnale che il dongle sta ricevendo. È una stima: il dongle non è tarato.</value></data>
+  <data name="Readout_TooltipOff" xml:space="preserve"><value>Nessun segnale: il ricevitore di questa scheda non è avviato.</value></data>
+  <data name="Busy_Title" xml:space="preserve"><value>Ricevitore occupato</value></data>
+  <data name="Busy_Text" xml:space="preserve"><value>Il dongle #{0} sta già ricevendo con «{1}».&#10;&#10;Vuoi interromperlo e avviare «{2}»?&#10;&#10;(Oppure scegli un altro dongle nella scheda SORGENTE.)</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>Aspetto</value></data>
+  <data name="Settings_ThemeDark" xml:space="preserve"><value>Scuro</value></data>
+  <data name="Settings_ThemeLight" xml:space="preserve"><value>Chiaro</value></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>Come Windows</value></data>
+  <data name="Spectrum_OpenDigitalWindow" xml:space="preserve"><value>Modi digitali ↗</value></data>
+  <data name="Spectrum_OpenDigitalWindowTooltip" xml:space="preserve"><value>Apre la finestra dei decodificatori: FT8/FT4/FT2, WSPR e altri, mappa, statistiche, SSTV e modi continui. Il ricevitore resta quello di questa scheda.</value></data>
+  <data name="Spectrum_DigitalWindowTitle" xml:space="preserve"><value>Modi digitali</value></data>
+  <data name="Spectrum_TabMappa" xml:space="preserve"><value>Mappa</value></data>
+  <data name="Spectrum_TabMappaTooltip" xml:space="preserve"><value>Dove sono le stazioni ricevute: i quadrati del locatore, colorati per banda</value></data>
+  <data name="Map_All" xml:space="preserve"><value>Tutte</value></data>
+  <data name="Map_Age15" xml:space="preserve"><value>15 minuti</value></data>
+  <data name="Map_Age60" xml:space="preserve"><value>1 ora</value></data>
+  <data name="Map_Age360" xml:space="preserve"><value>6 ore</value></data>
+  <data name="Map_Age1440" xml:space="preserve"><value>24 ore</value></data>
+  <data name="Map_AgeAll" xml:space="preserve"><value>Tutto (48 h)</value></data>
+  <data name="Map_Band" xml:space="preserve"><value>Banda</value></data>
+  <data name="Map_Age" xml:space="preserve"><value>Ascoltate negli ultimi</value></data>
+  <data name="Map_Lines" xml:space="preserve"><value>Linee dal mio QTH</value></data>
+  <data name="Map_Summary" xml:space="preserve"><value>Quadrati / stazioni</value></data>
+  <data name="Map_Hint" xml:space="preserve"><value>Un quadrato per ogni locatore (JN45…) in cui hai decodificato una stazione, del colore della banda. Passa sopra un quadrato per vedere chi c'è; trascina e usa la rotellina per muoverti. Serve il tuo locatore per le linee e le distanze.</value></data>
+  <data name="Map_ColCall" xml:space="preserve"><value>Nominativo</value></data>
+  <data name="Map_ColBand" xml:space="preserve"><value>Banda</value></data>
+  <data name="Map_ColMode" xml:space="preserve"><value>Modo</value></data>
+  <data name="Map_ColAge" xml:space="preserve"><value>Quando</value></data>
+  <data name="Spectrum_OpenLog" xml:space="preserve"><value>Apri il log</value></data>
+  <data name="Spectrum_OpenLogTooltip" xml:space="preserve"><value>Apre la cartella con i file di log: un CSV per mese, ogni messaggio decodificato con data, banda, modo, nominativo, paese, locatore e distanza (si apre con Excel).</value></data>
+  <data name="Spectrum_SstvEnhance" xml:space="preserve"><value>Ottimizza immagine</value></data>
+  <data name="Spectrum_SstvEnhanceTooltip" xml:space="preserve"><value>Dopo la ricezione toglie i puntini di disturbo, corregge contrasto e colori e rende l'immagine più nitida. L'immagine originale resta nella cartella Originali.</value></data>
+  <data name="Dab_GainAuto" xml:space="preserve"><value>Guadagno automatico</value></data>
+  <data name="Dab_GainAutoTooltip" xml:space="preserve"><value>Il programma regola da solo il guadagno del sintonizzatore in base al livello del segnale: evita il sovraccarico sui multiplex forti e aiuta quelli deboli. Consigliato. Togli la spunta per scegliere un guadagno fisso.</value></data>
+  <data name="Eq_Title" xml:space="preserve"><value>EQUALIZZATORE PARAMETRICO</value></data>
+  <data name="Eq_Tooltip" xml:space="preserve"><value>Tre bande (basse, medie, alte) come sulle radio Yaesu: per ognuna frequenza centrale, livello e larghezza. Vale per tutte le schede audio.</value></data>
+  <data name="Eq_Enable" xml:space="preserve"><value>Attiva equalizzatore</value></data>
+  <data name="Eq_Reset" xml:space="preserve"><value>Azzera</value></data>
+  <data name="Eq_FreqTooltip" xml:space="preserve"><value>Frequenza centrale della banda (passi da 100 Hz)</value></data>
+  <data name="Eq_LevelTooltip" xml:space="preserve"><value>Livello: da -20 a +10 dB</value></data>
+  <data name="Eq_WidthTooltip" xml:space="preserve"><value>Larghezza di banda: da 1 (stretta) a 10 (larga)</value></data>
+  <data name="Spectrum_SnrTooltip" xml:space="preserve"><value>SNR del canale sintonizzato: quanto il segnale emerge dal rumore di fondo (non è la squelch e non è la larghezza di banda)</value></data>
+  <data name="Spectrum_ShiftLabel" xml:space="preserve"><value>Offset</value></data>
+  <data name="Spectrum_ShiftTooltip" xml:space="preserve"><value>Sposta la banda ascoltata rispetto alla frequenza sintonizzata (negativo = sotto, positivo = sopra), per centrare una stazione senza ritoccare la frequenza. CW ±1200 Hz, FSK ±3000 Hz</value></data>
+  <data name="Spectrum_ShiftZeroTooltip" xml:space="preserve"><value>Azzera l'offset</value></data>
+  <data name="Spectrum_PitchLabel" xml:space="preserve"><value>Tono</value></data>
+  <data name="Spectrum_PitchTooltip" xml:space="preserve"><value>Tonalità della nota (CW o FSK) che senti (300 - 1200 Hz)</value></data>
+  <data name="Vfo_ModeFskTooltip" xml:space="preserve"><value>FSK / RTTY (come il CW, con offset regolabile fino a ±3 kHz)</value></data>
+  <data name="Iq_CompressWhile" xml:space="preserve"><value>Comprimi mentre registri</value></data>
+  <data name="Iq_CompressWhileTip" xml:space="preserve"><value>Scrive subito un file .sbr, senza perdite. Quanto si risparmia dipende dal segnale. Si applica alla registrazione successiva.</value></data>
+  <data name="Iq_Compress" xml:space="preserve"><value>Comprimi / decomprimi…</value></data>
+  <data name="Iq_CompressTitle" xml:space="preserve"><value>Comprimi o decomprimi una registrazione IQ</value></data>
+  <data name="Iq_CompressFilter" xml:space="preserve"><value>Registrazioni IQ (*.wav, *.sbr)|*.wav;*.sbr</value></data>
+  <data name="Iq_CompressDone" xml:space="preserve"><value>{0}: da {1:F1} MB a {2:F1} MB</value></data>
+  <data name="Iq_CompressError" xml:space="preserve"><value>Operazione non riuscita: {0}</value></data>
+  <data name="Rec_Calls" xml:space="preserve"><value>Registra ogni chiamata in un file</value></data>
+  <data name="Rec_CallsTip" xml:space="preserve"><value>Un file per chiamata, con gli identificativi nel nome (DMR: talkgroup, radio, colour code, slot; TETRA: rete e indirizzi). Va nella cartella delle registrazioni della scheda Hi-Fi.</value></data>
+  <data name="Rec_Log" xml:space="preserve"><value>Scrivi un registro .txt delle attività</value></data>
+  <data name="Rec_LogTip" xml:space="preserve"><value>Una riga per chiamata (ora, identificativi, durata) in un file di testo al giorno, nella cartella delle registrazioni.</value></data>
+  <data name="Dv_PersonalList" xml:space="preserve"><value>Elenco personale</value></data>
+  <data name="Dv_PersonalListTooltip" xml:space="preserve"><value>Apre il tuo elenco di ponti, talkgroup e nominativi: vince su quello scaricato e resta dopo ogni aggiornamento</value></data>
+  <data name="Dv_PersonalReload" xml:space="preserve"><value>Ricarica</value></data>
+  <data name="Dv_PersonalLoaded" xml:space="preserve"><value>{0} voci personali caricate</value></data>
+</root>

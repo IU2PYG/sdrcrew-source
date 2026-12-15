@@ -1,0 +1,294 @@
+[
+{
+"name": "'Vario' Airplane Data Controller",
+"en": "### SUMMARY\nThis transmitter is found within the UHF FMRS bands, most likely used at airshows to give off barometric pressure, height in altitude represented by  a voice, including various tones representing how high/how low the model plane is in the air.\n### DETAILS\nThe SkyAssistant variometer is a small on-board instrument which indicates the RC sailplane model's vertical speed by an audible signal. Lift is indicated by a pulsed tone with rate and frequency of the pulses depending on the climb rate. Sink is indicated by a low, continuous tone depending on the sink rate. Audible signal and voice messages about model state are transmitted by built-in radio transmitter and can be received on standard LPD or PMR receiver (European version), FRS (American version) or UHF CB (Australian version)."
+},
+{
+"name": "3G WCDMA",
+"en": "### SUMMARY\nWCDMA, known primarily as 3G mobile, is a family of 3G data protocols used to send voice, text and signaling data to smart phones and other wireless devices.\n### DETAILS\nUMTS (Universal Mobile Telecommunications System) is a 3rd generation mobile phone technology developed by the 3GPP partnership. Unlike 2G GSM, UMTS uses CDMA (Code Division Multiple Access) technology. Despite UMTS using CDMA technology, it is a different standard than cdmaOne and CDMA2000, competing 2G and 3G standards developed by 3GPP2. UMTS is further improved and extended to support higher data rates by the HSPA (High Speed Packet Access) standard."
+},
+{
+"name": "77Ya6 'Voronezh' radar",
+"en": "### SUMMARY\nVoronezh (Воронеж) is a Russian radar family capable of aircraft and ballistic missile monitoring.\n### DETAILS\nVoronezh (Воронеж) is a Russian radar family capable of aircraft and ballistic missile monitoring."
+},
+{
+"name": "Aircraft Communications Addressing and Reporting System (ACARS)",
+"en": "### SUMMARY\nACARS is a digital datalink system for the transmission of short messages between aircraft and ground stations via airband radio or satellite.\n### DETAILS\nIn aviation, ACARS (/ˈeɪkɑːrz/; an acronym for Aircraft Communications Addressing and Reporting System) is a digital datalink system for transmission of short messages between aircraft and ground stations via airband radio or satellite. The protocol was designed by ARINC and deployed in 1978, using the Telex format. More ACARS radio stations were added subsequently by SITA."
+},
+{
+"name": "AMSAT-P3D",
+"en": "### SUMMARY\nAMSAT-P3D (Known as Phase 3D, OSCAR-40, and AO-40) is a amateur radio satellite built by AMSAT. As of 2004, the satellite's systems have failed.\n### DETAILS\n**AMSAT-P3D** (Known as Phase 3D, OSCAR-40, and AO-40) is a amateur radio satellite built by AMSAT. As of 2004, the satellite's systems have failed.\n \nThe satellite was OSCAR-40, and was built and launched by the German chapter AMSAT-DL of [AMSAT](https://en.wikipedia.org/wiki/AMSAT). It was launched on November 16, 2000, and boasted 5 receivers (in the HF, VHF/UHF, L, S, and C bands) and seven transmitters (in the HF, K, VHF/UHF, S, and X-bands), as well as a number of experimental instruments and equipment for scientific measurement.\n\nThe satellite suffered technical faults on December 13th, 2000, due to a protective cap having accidentally remained before launch. This caused an explosion that affected the satellite. \n\nOn January 25, 2004, due to effects caused by the explosion, the satellite suffered a critical failure when the main battery failed, short circuiting the auxiliary battery. Since then, only one official suspected contact was heard from the satellite."
+},
+{
+"name": "ARQ-M4-342",
+"en": "### SUMMARY\nARQ-M4-342 (Also known as TDM 342, TDM-4, 192-TDM, and ARQ-56) is a four-channel time division multiplexed telex system. This is the CCIR 342 standard version. Used in Aeronautical, Maritime, and Point-to-Point services.\n### DETAILS\n**ARQ-M4-342** (Also known as TDM 342, TDM-4, 192-TDM, and ARQ-56) is a four-channel time division multiplexed telex system. This is the CCIR 342 standard version. Used in Aeronautical, Maritime, and Point-to-Point services. This mode has been used by Chinese, Vietnamese and Spanish embassies, along with some French Military Forces stations.\n\nARQ-M stands for Automatic Repeat reQuest, Multiplex, and as such, has a time-division based multiplex of two channels using ITA-3 7-bit encoding. FSK shift of 400 Hz.\n \nUses 87 Bd, 96 Bd, 172 Bd, 192 Bd, or 200 Bd."
+},
+{
+"name": "Autocab",
+"en": "### SUMMARY\nThis is an example of the Autocab Media Data Terminals used by cab companies all over the world.\n### DETAILS\nThis is an example of the Autocab Media Data Terminals used by cab companies all over the world. Autocab is an example of Digital Dispatch System (DDS) for taxis. These use QPSK modulation."
+},
+{
+"name": "Automatic Packet Reporting System (APRS)",
+"en": "### SUMMARY\nPacket system for real time data communications. Used by hams for location reporting, weather stations etc.\n### DETAILS\nPacket system for real time data communications. Used by hams for location reporting, weather stations etc. APRS is transported over the AX.25 protocol using 1200 bit/s Bell 202 AFSK on frequencies located within the 2 meter amateur band."
+},
+{
+"name": "Binary Interchange of Information and Signaling (BIIS)",
+"en": "### SUMMARY\nBIIS (also known as BIIS 1200) is an ETSI protocol for a digital selective calling method with the added benefit of extended capability of transmitting data that exceeds what could be done with old 5-tone analog calling methods like CCIR and ZVEI.\n### DETAILS\n**BIIS** (also known as BIIS 1200) is an ETSI protocol for a digital selective calling method with the added benefit of extended capability of transmitting data that exceeds what could be done with old 5-tone analog calling methods like [CCIR](https://www.sigidwiki.com/wiki/CCIR_Selcall) and [ZVEI](https://www.sigidwiki.com/wiki/ZVEI_Selcall).\n\nBIIS is defined as ETSI 300-230 and it's official description is \"A Selective Calling and Data Transmission on Single Frequencies System\". BIIS operates at 1200 bps, which gives its name BIIS 1200. This is used by many public and private users, such as the Italian Red Cross. Receivers like Icom IC-F1710 also support this digital calling mode. \n \nBIIS has a center frequency of 1500 Hz with a FSK shift of 600 Hz. Channel spacing is set at 12.5, 20, and 25 kHz."
+},
+{
+"name": "BRAS-3 (RS-10)",
+"en": "### SUMMARY\nBRAS-3 and the closely related RS-10 are Russian medium frequency hyperbolic navigation systems used for marine navigation\n### DETAILS\n**BRAS-3** and the closely related **RS-10** are Russian medium frequency hyperbolic navigation systems designed mainly for marine navigation. Information about these systems, especially RS-10, is scarce. It is known that the systems are deployed as \"chains\" of three stations, each with one master and two slave stations which transmit pulsed signals in a rather complex sequence. As of 2026, most chains have been decommissioned. At least one chain is still operational somewhere in the Baltic Sea area, likely in Kaliningrad. [LINK](https://groups.io/g/UDXF/topic/32694719)\n\nThe system is said to have range of 200 km or more, and accuracy of 12 to 60 meters. Transmitter output power is said to be only 15 watts. [LINK](https://web.archive.org/web/20210418015255/http://alancordwell.co.uk:80/Legacy/radionavigation/russian/bras.html)"
+},
+{
+"name": "CDMA2000 (3G physical layer)",
+"en": "### SUMMARY\nCDMA2000, or IS-2000, is a cellular network standard utilizing the CDMA technology for calls and data.\n### DETAILS\nCDMA2000 also known as TIA/EIA IS-2000 is a 3rd generation cellular standard developed by 3GPP2. CDMA2000 uses CDMA technology, similar to and backwards compatible with its predecessor cdmaOne. This standard is not compatible with and competed with UMTS (WCDMA), developed by 3GPP. \n \nCDMA2000 has largely been phased out worldwide, in favor of the new 5G NR and 4G LTE networks. In the US, CDMA2000 has been entirely phased out by the major operators such as Verizon and Sprint in 2022, and US Cellular shut down its 1xRTT network in 2024. Small, regional carriers have also been shutting down their CDMA2000 networks in the United States. In December 2024, Cellcom decommissioned its 1xRTT network, and in September 2025, Inland Cellular has shut down its CDMA2000 network.\n\nWhile rare, as of January 2026, CDMA2000 is still used in some parts of the world, including Ecuador, Mongolia, Myanmar, Uzbekistan and Yemen. CDMA2000 may also be available in United States with limited, regional coverage through GCI Mobile (Alaska) and Sagebrush Cellular (Montana)."
+},
+{
+"name": "Chinese Firedrake Jammer",
+"en": "### SUMMARY\nCommercial AM Broadcast jamming signal that plays Chinese folk songs to jam specific radio stations in Asia from being received by listeners.\n### DETAILS\nThe **Chinese Firedrake Jammer** (also known as FireDragon) is a Commercial AM Broadcast jamming signal that aims to jam specific radio stations in Asia from being received by listeners. It plays the characteristic Chinese folk song \"The Firedrake\" which runs for an hour duration, the same duration of radio programmes on shortwave.\n\nThe jamming signal has been traced to be sourced from ChinaSat 6B within the China National Radio (CNR) satellite feed circuits. In 2024, it was replaced by the ChinaSat 6E satellite. Jamming signals were also present on the APStar 6C satellite. The satellite relays the jamming music to ground transmitters across China to then transmit on the same frequencies as radio stations that China sees as unfavorable, including (but not limited to) [Voice of America](https://en.wikipedia.org/wiki/Voice_of_America), [Radio Free Asia](https://en.wikipedia.org/wiki/Radio_Free_Asia), [BBC World Service](https://en.wikipedia.org/wiki/BBC_World_Service) etc. as well as stations based in Taiwan."
+},
+{
+"name": "CIS 3xBaudot-50 VFT",
+"en": "### SUMMARY\nThree 50 bd Baudot signals in a 3100 Hz VFT bandwidth.\n### DETAILS\nThree 50 bd Baudot signals in a 3100 Hz VFT bandwidth. \n\nVFT (Voice-Frequency Telegraphy), i.e. a technique that uses the entire voice-frequency range 300-3400 Hz for sending multiple transmissions simultaneously over one voice-bandwidth radio channel so that the entire frequency bandwidth of the channel is used."
+},
+{
+"name": "CIS OFDM HDR Modem",
+"en": "### SUMMARY\nRussian OFDM HDR (High Data Rate) Modem. Has three main modes: CIS-45, CIS-60, and CIS-93, corresponding to the number of OFDM tones in the signal.\n### DETAILS\n**Russian OFDM HDR (High Data Rate) Modem**. Has three main modes: **CIS-45**, **CIS-60**, and **CIS-93**, corresponding to the number of OFDM tones in the signal. For all three modes, there is a carrier located 3300 Hz from the suppressed carrier. In addition, all three modes utilize PSK OFDM Modulation."
+},
+{
+"name": "CIS-1280",
+"en": "### SUMMARY\nCIS-1280 is a OQPSK (Offset Quadrature Phase Shift-Keying) modulation data  modem signal. Also known as Soviet Mil(MOD)/FAPSI/PTT system. These stations are recognizable in that they are all placed on .081 offsets from a kilohertz or half kilohertz point.\n### DETAILS\n**CIS-1280** is an OQPSK (Offset Quadrature Phase Shift-Keying) modulation data modem signal. Also known as Soviet Mil(MOD)/FAPSI/PTT system. These stations are recognizable in that they are all placed on .081 offsets from a kilohertz or half kilohertz point.\n\nOQPSK means the width of the signal is exactly equal to the speed of the signal, which in this case is 1280 bps.\n\nData on this signal is found in Roland Proesch's *Technical Handbook for Radio Monitoring HF*."
+},
+{
+"name": "CIS-48",
+"en": "### SUMMARY\nCIS-48 is an interesting data mode with a unique format. It uses a 4 DBPSK Preamble with a constant tone and changing OFDM modes as it transmits data. Origin is suspected to be in Russia.\n### DETAILS\n**CIS-48** is an interesting data mode with a unique format. It uses a 4 DBPSK preamble with a constant tone and changing OFDM modes as it transmits data. Origin is suspected to be in Russia.\n\nThe first part of the transmission, the \"Channel marker/beacon\", is comprised of 4 DBPSK carriers, each pair spaced 500 Hz apart, with 700 Hz spacing within the pair. Each DBPSK carrier runs at 50 Bd, and usually has the tone interrupt up to two times during the transmission, possibly indicating a different type of data being transmitted or codeword. Sometimes this beacon repeats during the transmission, or it may solely repeat without any data. \n\nIf there is data, after the beacon it will start transmitting a series of OFDM waveforms, each ~3440 ms long, and often changing the OFDM waveform. The bandwidth of these waveforms range from ~2 kHz to ~3 kHz, and between these waveforms is a constant sinusoid tone."
+},
+{
+"name": "Cobra Dane",
+"en": "### SUMMARY\nThe AN/FPS-108 COBRA DANE is a PESA phased array radar installation operated by Raytheon for the United States Space Force (originally for the United States Air Force) at Eareckson Air Station on the island of Shemya, Aleutian Islands, Alaska.\n### DETAILS\nThe AN/FPS-108 COBRA DANE is a PESA phased array radar installation operated by Raytheon for the United States Space Force at Eareckson Air Station on the island of Shemya, Aleutian Islands, Alaska.[1] This radar system was built in 1976 and brought on-line in 1977 for the primary mission of gathering intelligence about Russia's ICBM program in support of verification of the SALT II arms limitation treaty. Its single face 29 m (95 ft) diameter phased array radar antenna 52.7373°N 174.0914°E faces the Kamchatka Peninsula and Russia's Kura Test Range. COBRA DANE operates in the 1215–1400 MHz band."
+},
+{
+"name": "Continuous Tone-Coded Squelch System (CTCSS)",
+"en": "### SUMMARY\nCTCSS, also known as Private Line and Channel Guard, is a low continuous tone transmitted on NFM voice transmissions that is used to squelch and manage transmissions on a given frequency.\n### DETAILS\n**Continuous Tone-Coded Squelch System (CTCSS)** is a low continuous tone transmitted on NFM voice transmissions that is used to squelch and manage transmissions on a given frequency. This is also known as Private Line® (PL) by Motorola, Channel Guard® (CG) by General Electric and generically as tone squelch. The CTCSS system sounds like a low hum to listeners. \n\nCTCSS is used in many analog FM public safety radios. They have a characteristic look on the waterfall, as continuous lines emanating around the center frequency carrier."
+},
+{
+"name": "Datawell Buoy HF Link",
+"en": "### SUMMARY\nDatawell Buoy HF Links transmitted by Datawell Marine measurement buoys, measuring ocean conditions, temperature, and wave current.\n### DETAILS\n**Datawell Buoy HF Links** transmitted by Datawell Marine measurement buoys, measuring ocean conditions, temperature, and wave current. Developed by [Datawell BV](http://www.datawell.nl/Home.aspx) in the Netherlands. The buoys get 50 km transmission range with the HF link. There are two transmission modes used by the buoys, 2FSK and 4MFSK. HXV firmware uses 2FSK, where HVA firmware uses 4MFSK. \n\n2FSK uses 65 Hz shift at 81.92 baud. 4MFSK uses 4 frequencies at ~85 Hz shift between frequencies at 163.84 baud."
+},
+{
+"name": "Digisonde",
+"en": "### SUMMARY\nDigisondes are ionosondes that use pulsed signal that can gather more radar information than a traditional ionosonde sweep.\n### DETAILS\nDigisondes are ionosondes that use pulsed signal that can gather more radar information than a traditional ionosonde sweep. It is sometimes called \"The Grinder\" by amateur operators.\n\nThe specifications of the Digisonde transmitters can be found here on the [manufacture's website](https://www.digisonde.com/digisonde.html#features-section). A map of all the Digisonde locations can be found on their [main page](https://www.digisonde.com/index.html)."
+},
+{
+"name": "Digital Private Mobile Radio (dPMR)",
+"en": "### SUMMARY\ndPMR is an open, non-proprietary trunked radio standard developed by ETSI, published under ETSI TS 102 658. Supports both data and digital voice transmission.\n### DETAILS\n**dPMR** is an open, non-proprietary trunked radio standard developed by ETSI, published under ETSI TS 102 658. Supports both data and digital voice transmission."
+},
+{
+"name": "Distress Radiobeacon (Analog)",
+"en": "### SUMMARY\nAnalog Distress Radiobeacons are simple siren-based transmitters that were installed in older EPIRB's, PLB's and ELT's. Currently used as a supplementary homing signal in modern digital radiobeacons.\n### DETAILS\n[Digital Beacon](https://www.sigidwiki.com/wiki/Distress_Radiobeacon_%28Digital%29) | [Analog Beacon](https://www.sigidwiki.com/wiki/Distress_Radiobeacon_%28Analog%29) \n\n**Analog Distress Radiobeacons** are simple siren-based transmitters that were installed in older EPIRB's, PLB's and ELT's. No longer being used as the main signal but instead as a supplementary homing signal in modern digital radiobeacons. Distress Radiobeacons include PLB (Personal Locator Beacon), ELT (Emergency Locator Transmitter) and EPIRB (Emergency Position-Indicating Radio Beacon). \n\nOld distress beacons equipped solely with the analog distress radiobeacon emit a siren signal when activated and was used in combination with radio direction-finding equipment for Search and Rescue teams to find the vessel, plane, or person in distress. The siren audio is Frequency-Modulated Continuous Wave modulated (FMCW).\n\nWhen Analog distress beacons were used, many false alerts were made, and confirming if the alert was real required multiple confirmations of reception of signal and triangulation of the signal's location. Since the sirens were also anonymous, it made identifying what was to be looked for difficult (boat, plane, or person). The newer digital radiobeacons on 406 MHz solve this by transmitting data that includes registration information, as well as GPS location if the radiobeacon is GPS-enabled. \n\n**Old Analog only distress radiobeacons have stopped being manufactured and are no longer recommended for use**. Search and Rescue Satellites have stopped monitoring the 121.5 MHz and 243 MHz bands, instead only monitoring the new 406 MHz digital distress signal band. \n\nAlthough analog radiobeacons are defunct, the **Analog Radiobeacon siren is still being equipped on many digital radiobeacons as a supplementary homing signal** transmitted on 121.5 MHz (243 MHz for Military), which are still consistently listened to by SAR (Search and Rescue) stations. This gives the EPIRB, PLB, or ELT both analog and digital capability for locating the distressed persons. \n**Such ELTs have been banned by the FAA from sale, and certification, after December 18 2018. **"
+},
+{
+"name": "DUP-ARQ",
+"en": "### SUMMARY\nDUP-ARQ, also known as ARTRAC and 125-ARTRAC, is a semi-duplex ARQ system once used by Thai and Hungarian Diplomatic services.\n### DETAILS\n**DUP-ARQ**, also known as ARTRAC and 125-ARTRAC, is a semi-duplex ARQ system once used by Thai and Hungarian Diplomatic services.\n\nBaud rate is typically 125 bd at 170 Hz shift using ITA-2. If a DUP-ARQ system detects interference it will change frequency in 400 Hz steps (See DUP-ARQ ALE sample below). If a 3kHz channel is full of interference the system will select another frequency."
+},
+{
+"name": "EIA",
+"en": "### SUMMARY\nEIA is a 5/6-tone selcall mode defined by the Electronics Industries Association in the United States. Also known as Motorola MetroPage.\n### DETAILS\n**EIA** is a 5/6 tone selcall mode defined by the [Electronics Industries Association](http://en.wikipedia.org/wiki/Electronic_Industries_Alliance) in the United States. Also known as Motorola MetroPage.\n\nSelcall (selective calling) is a type of squelch protocol used in radio communications systems, in which transmissions include a brief burst of sequential audio tones. Receivers that are set to respond to the transmitted tone sequence will open their squelch, while others will remain muted.\n\nEIA has 15 tones to choose from, but only sends bursts of up to 5 or 6 tones. Each tone has a duration of 33 ms per tone. The bursts transmit right before a radio transmission."
+},
+{
+"name": "EURO",
+"en": "### SUMMARY\nEURO is a 6/7-tone selcall mode used in VHF/UHF radios. Also known as EuroSignal.\n### DETAILS\n**EURO** is a 6/7-tone selcall mode used in VHF/UHF radios. Also known as EuroSignal.\n\nSelcall (selective calling) is a type of squelch protocol used in radio communications systems, in which transmissions include a brief burst of sequential audio tones. Receivers that are set to respond to the transmitted tone sequence will open their squelch, while others will remain muted.\n\nEURO has 16 tones to choose from, but can send at most 7 tones at a time. EURO commonly sends 6-7 tones per burst. Each tone has a duration of 100 ms per tone. The bursts transmit right before a radio transmission."
+},
+{
+"name": "FLEX",
+"en": "### SUMMARY\nFLEX (Flexible Wide Area Paging Protocol) is Motorola's high speed one-way paging protocol that supports 1600, 3200, and 6400 bps. FLEX can transmit tone, numeric, alphanumeric, and binary data.\n### DETAILS\n**FLEX** (Flexible Wide Area Paging Protocol) is Motorola's high speed one-way paging protocol that supports 1600, 3200, and 6400 bps. FLEX can transmit numeric, alphanumeric, and binary data. \n\nFLEX uses either 2FSK or 4FSK. 2FSK speeds are 1600 bps and 3200 bps. 4FSK speeds are 3200 bps and 6400 bps.\n\n [ReFLEX](https://www.sigidwiki.com/wiki/ReFLEX) is the two-way variant of the FLEX protocol."
+},
+{
+"name": "FSQ",
+"en": "### SUMMARY\nFast Simple QSO (FSQ) is an amateur radio digital modulation mode developed by Con Wassilieff ZL2AFP with Murray Greenman ZL1BPU in 2015.\n### DETAILS\n**Fast Simple QSO (FSQ)** is an amateur radio digital modulation mode developed by Con Wassilieff ZL2AFP with Murray Greenman ZL1BPU in 2015. FSQ is used on HF on fixed frequency channels. VHF adaptions of FSQ are also supported using VHF FM. FSQ uses IFK+ and has efficient alphabet encoding as well as no need for syncing to receive. The FSQ modulation, coding and FSQCall protocol are publicly disclosed and described, and the software is open source. \n\nFSQ is intended for fixed frequency (channelized) operation, with dedicated calling frequencies. It isn't intended as a 'tune around to see what you can find' mode!"
+},
+{
+"name": "Gandalf MDT",
+"en": "### SUMMARY\nGandalf MDT was developed by Gandalf Mobile Systems, a subsidiary of Canadian company Gandalf Technologies. Used primarily by taxi and courier services in Canada and the United States. This protocol was used in Gandalf's Cabmate systems.\n### DETAILS\n**Gandalf MDT** was developed by Gandalf Mobile Systems, a subsidiary of Canadian company Gandalf Technologies. Used primarily by taxi and courier services in Canada and the United States. This protocol was used in Gandalf's Cabmate systems.\n\nGandalf's Cabmate system consists of a Dispatch Terminal set up in a driver dash-mounted computer terminal linked by radio transceiver to a host dispatcher's computer. The options available in the Cabmate System include customized city street directory, interface capability with accounting software, an integrated parcel dispatching system and an option which allows drivers to queue into the open available cab list before a fare is completed.\n\nGandalf Mobile Systems was eventually acquired by Israeli company Geotek Industries in 1993 to contribute it's mobile data terminal IP to Geotek's own system.\n\nGandalf Technologies eventually went bankrupt in 1997, unable to adapt to the quickly modernizing field of data communications.\n\nThe MDT is still in use in some parts of the United States. \n\nUPDATE 2019: The signals responsible are no longer being transmitted."
+},
+{
+"name": "GOES High Rate Information Transmission (HRIT)",
+"en": "### SUMMARY\nGOES HRIT is a retransmission of satellite imagery and other information from the GOES-R series of satellites.\n### DETAILS\nGOES HRIT is a retransmission of satellite imagery and other information from the GOES-R series of satellites. It is possible to decode it and get images with cheap hardware."
+},
+{
+"name": "Graw DFM-17 (Radiosonde)",
+"en": "### SUMMARY\nRadiosonde developed by Graw/Noris Group GmbH for upper air weather observation\n### DETAILS\nThe DFM-17 is a radiosonde developed by Graw/Noris Group GmbH which contains a temperature, barometric pressure (optional), and humidity sensor for upper air weather observations. It also contains a GPS receiver for position tracking as well as calculating wind speeds. \n\nCurrently in the United States, the National Oceanic and Atmospheric Administration (NOAA) is in the process transitioning some of it's National Weather Service (NWS) offices that are part of the upper-air observation program to the Graw DFM-17 radiosonde. Other offices are being transitioned to different variations of the [Vaisala RS-41 Radiosonde](https://www.sigidwiki.com/wiki/Vaisala_RS41-SG_Weather_Balloon_(Radiosonde)). A list of upper-air sites and their new radiosonde types can be found [here on the weather.gov website](https://www.weather.gov/media/upperair/Documents/Upper%20Air%20Sites%20Ground%20Equipment%20and%20Radiosonde%20Types.pdf)."
+},
+{
+"name": "HDMI RFI Clock",
+"en": "### SUMMARY\nHDMI is a popular media source for delivering video, audio, all in the same stream.  Unfortunately, there is massive interference from it when a neighboring SDR is near it.  It can disrupt receiving to a great degree.\n### DETAILS\nHDMI is a popular media source for delivering video, audio, all in the same stream. Unfortunately, there is massive interference from it when a neighboring SDR is near it. It can disrupt receiving to a great degree."
+},
+{
+"name": "High Resolution Data (HRD)",
+"en": "### SUMMARY\nThe HRD direct broadcast is an X-band continuous downlink from NOAA JPSS satellites of mission environmental data to users on the ground that are equipped with a suitable receiver.\n### DETAILS\nThe HRD direct broadcast is an X-band continuous downlink from NOAA JPSS satellites of mission environmental data to users on the ground that are equipped with a suitable receiver when the satellite is within view.\nOffering over 20 times faster data transfer than HRPT, this enables the use of more modern instruments with higher resolution and more channels."
+},
+{
+"name": "Hyundai Mobis RKE-4F16 Key Fob",
+"en": "### SUMMARY\nHyundai Mobis RKE-4F16 Wireless Key Fob for Hyundai Sonata models 2014-Present.\n### DETAILS\n**Hyundai Mobis RKE-4F16 Wireless Key Fob** for Hyundai Sonata models 2014-Present."
+},
+{
+"name": "Industrial key opener",
+"en": "### SUMMARY\nkey opener commonly used in industrial applications\n### DETAILS\n"
+},
+{
+"name": "Interoperable Electronic Train Management System (I-ETMS)",
+"en": "### SUMMARY\nTransmits train telemetry\n### DETAILS\n**Interoperable Electronic Train Management System (I-ETMS)** transmits train telemetry between cars and wayside equipment."
+},
+{
+"name": "IsatData Pro",
+"en": "### SUMMARY\nInmarsat's M2M data service for SCADA asset tracking and reporting.\n### DETAILS\n[Category:Requested](https://www.sigidwiki.com/wiki/Category%3ARequested)"
+},
+{
+"name": "Japanese Slot Machine (XSL)",
+"en": "### SUMMARY\nThe Japanese Slot Machine (Enigma Designation XSL) is a simplex system used by the Japanese Maritime Self-Defense Force in Ichihara, Japan.\n### DETAILS\nThe **Japanese Slot Machine** (Enigma Designation **XSL**) is a simplex system used by the Japanese Maritime Self-Defense Force in Ichihara, Japan. This signal is transmitted from the [Japanese Maritime Self-Defense Force Ichihara Transmitting Station](https://www.google.com/maps/place/35%C2%B026'46.0%22N+140%C2%B010'52.0%22E/@35.4460995,140.1844078,247m/data=!3m1!1e3!4m3!3m2!1s0x0:0x0!4b1!6m1!1e1) (海上自衛隊市原送信所) in Ichihara, Japan. Uses QPSK at 1500 Bd to transmit. Has a very interesting and unique idling format which sounds akin to a slot machine, hence the attributed name. This modem has been active since 2001."
+},
+{
+"name": "JT6M",
+"en": "### SUMMARY\nJT6M is part of the WSJT suite of digital weak signal software applications developed by Joe Taylor, K1JT\n### DETAILS\n**JT6M** is optimized for 6M meteor scatter but is equally effective with Tropo, weak ES and scatter modes of propagation.\n\nJT6M uses 44-tone FSK with a \"sync tone\" and 43 possible data tones, one for each character in the supported alphanumeric set. The sync tone is at 1076.66 Hz, and the 43 other possible tones are spaced at 21.53 HZ intervals up to 2002.59 Hz. The tones are keyed at a rate of 21.53 baud, so each one lasts for 1/21.53 = 0.04644 seconds. The sync tone is ON during every 3rd transmission interval; tones representing two data characters follow each sync tone. The transmission rate of user data is therefore (2/3)*21.53 = 14.4 characters per second. The transmitted signal sounds a bit like piccolo music."
+},
+{
+"name": "Land Rover Discovery 4 Car Key",
+"en": "### SUMMARY\n2FSK transmission mode 20828 baud,\nInformation is transmitted by the code \"Manchester\", respectively, the data transfer rate is twice lower (7785.63 baud).\n### DETAILS\n"
+},
+{
+"name": "Logitech(R) Wireless Mouse+Keyboard Signal",
+"en": "### SUMMARY\nThis signal comes from Logitech(R) Brand wireless mouse and keyboard combo unit.\n### DETAILS\nThe keyboard contains two radios, one sends the mouse+kbd signal to the USB dongle, the other listens to the mouse's transmitter and multiplexes it into the signal sent to the USB Dongle Receiver, that is the signal in the image. You can't see the much weaker mouse signal, but it is there between the pulses of the main radio. The keyboards main radio sends PPM, the mouse, for some reason, uses GFSK."
+},
+{
+"name": "M17 RF Protocol",
+"en": "### SUMMARY\nAn open source digital mode developed for amateur and other radio applications.\n### DETAILS\nThe **M17 RF Protocol** is an open source digital radio mode developed for amateur radio applications and experimentation. The air interface is designed to transmit digital voice and data with a rate of 3200 bits/s, modulated with square root raised cosine filtered 4FSK at 9600 bits/s and 9 kHz wide channels."
+},
+{
+"name": "MDC-4800",
+"en": "### SUMMARY\nMotorola's MDC-4800 is a data protocol that was used in ARDIS and DataTAC Networks as well as in MDT networks. RD-LAP was derived from this mode. Also known as Motorola Mobile Data Communications System (MODACOM)\n### DETAILS\nMotorola's **MDC-4800** is a data protocol that was used in ARDIS and DataTAC Networks as well as in MDT networks. [RD-LAP](https://www.sigidwiki.com/wiki/Radio_Data_Link_Access_Procedure_%28RD-LAP%29) was derived from this mode. Also known as Motorola Mobile Data Communications System (MODACOM)\n\nApart from ARDIS, MDC-4800 was used in MDT, public safety, and other data terminal usages."
+},
+{
+"name": "Microsonde Mark II Weather Balloon - LORAN-C signal (Radiosonde)",
+"en": "### SUMMARY\nWeather balloon telemetry data. The LORAN-C signal is mixed into the carrier.\n### DETAILS\nWeather balloon telemetry data. The LORAN-C signal's data is retransmitted by the radiosonde to geo-tag it's measurements to the receiving operator.\n\nThe Microsonde Mark II was originally made by VIZ Manufacturing Company in Philadelphia, Pennsylvania, USA. VIZ was later bought in 1997 by Sippican Corporation, forming the VIZ Meteorological Systems Group of Sippican's Sea-Air Systems Division. In 2004, Sippican itself was purchased by Lockheed Martin Corporation, becoming part of their MS2 division."
+},
+{
+"name": "MOBITEX",
+"en": "### SUMMARY\nMOBITEX is an OSI based open standard, national public access wireless packet-switched data network.\n### DETAILS\n**MOBITEX** is an OSI based open standard, national public access wireless packet-switched data network that was used by military, police, firefighters and ambulance services. It was developed in the beginning of the 1980s by the Swedish Televerket Radio. From 1988 the development took place in Eritel, a joint-venture between Ericsson and Televerket, later on as an Ericsson subsidiary. Mobitex became operational in Sweden in 1986.\n \nMobitex was offered on over 30 networks on five continents. In Canada it was first introduced in 1990 by Rogers Cantel, and in 1991 by carrier RAM Mobile Data. By 2005, it was primarily used in the USA and Canada. European Mobitex networks completely withered in the shadow of the overwhelming success of GSM there in the early 1990s. Exceptions to this are Mobitex networks in the Netherlands, Belgium and Luxembourg. MOBITEX is still in use in countries such as Hong Kong."
+},
+{
+"name": "Motorola SECURENET",
+"en": "### SUMMARY\nMotorola SECURENET (\"analog\" encryption) was a secure voice option for conventional and Motorola Type II trunked systems, encoding the voice using 12kbps CVSD and encrypting the bitstream. It is easily identified by the 6 kHz tone at the end of transmission. As it is not 12.5 kHz FCC narrowbanding mandate compliant, it does not see much use anymore.\n### DETAILS\n- Not to be confused with the [Motorola Type II](https://www.sigidwiki.com/wiki/Motorola_Type_II) trunking system*\n\nMotorola SECURENET is an obsolete voice encryption algorithm supported by Motorola MX300, Saber/Spectra, STX, MTS/MCS, ASTRO Saber/Spectra, XTL/XTS, and APX radios. Standard SECURENET operation begins with analog voice sampled and digitized with [CVSD](https://en.wikipedia.org/wiki/Continuously_variable_slope_delta_modulation) at 12 kHz, and the resulting bitstream is encrypted before transmission using 2-level FSK at 4 kHz deviation. Motorola made a 4FSK 2.4 kHz deviation variant named FRED (Four-level Recovery Encode/Decode) for use with 800 MHz NPSPAC frequencies and with simulcast systems. There is minimal data transmitted alongside the CVSD voice to prevent interruptions in the voice audio, and due to the encryption algorithms' high-entropy output, SECURENET sounds like noise when tuned with a conventional FM receiver (with exception to the 6 kHz end-of-transmission tone). SECURENET decoded audio quality is poor due to the heavy lowpassing necessary with CVSD. \n\nSECURENET can be used simplex, through a repeater (capable of passing unfiltered audio, or via reconstruction of the bitstream), or as a system voice option of a Motorola Type I or [Type II](https://www.sigidwiki.com/wiki/Motorola_Type_II) trunked system. If MDC1200 pre-transmission PTT-ID/RAC is enabled on a secure channel, the radio will send the MDC in clear analog with any configured PL/DPL, drop PL/DPL after sending MDC1200, and proceed with SECURENET voice; this permits repeaters to use PL/DPL squelch and/or MDC Repeater Access Codes with secure voice. <!-- I haven't tried EOT MDC transmission -->"
+},
+{
+"name": "MSK144",
+"en": "### SUMMARY\nMSK144 is a Minimum Shift Keying FSK signal used for amateur radio meteor-scatter contacts. It transmits 144 bit long packets at a baudrate of 2000 bps using frequencies 1000 and 2000 Hz.\n### DETAILS\n**MSK144** is a Minimum Shift Keying FSK signal used for amateur radio meteor-scatter contacts. It transmits 144 bit long packets at a baudrate of 2000 bps using frequencies 1000 and 2000 Hz. It is part of the WSJT-X suite, developed by Joe Taylor K1JT and others."
+},
+{
+"name": "NATEL",
+"en": "### SUMMARY\nNATEL is a 5-tone selcall mode defined by Scandinavian National Telephone recommendations.\n### DETAILS\n**NATEL** is a 5-tone selcall mode defined by Scandinavian National Telephone recommendations.\n\nSelcall (selective calling) is a type of squelch protocol used in radio communications systems, in which transmissions include a brief burst of sequential audio tones. Receivers that are set to respond to the transmitted tone sequence will open their squelch, while others will remain muted.\n\nNATEL has 15 tones to choose from, but can send at most 5 tones at a time. Each tone has a duration of 70 ms per tone. The bursts transmit right before a radio transmission. \n\n| Digit | Hz | Digit | Hz |\n| --- | --- | --- | --- |\n| 0 | 1633 | 8 | 1336 |\n| 1 | 631 | 9 | 1477 |\n| 2 | 697 | A | 1633 |\n| 3 | 770 | B | 600 |\n| 4 | 852 | C | 1995 |\n| 5 | 941 | D | 2205 |\n| 6 | 1040 | E | 1805 |\n| 7 | 1209 | Tone Duration | 70 ms |"
+},
+{
+"name": "Nissan Qashqai Keyless Entry LF (Intelligent Key)",
+"en": "### SUMMARY\nThis signal is the Low Frequency (LF) interrogation ping from a Nissan Qashqai (Intelligent Key / Keyless Entry system). \n\nThe vehicle's Body Control Module (BCM) transmits short 125 kHz ASK-modulated pulses via internal and external antennas to detect the presence of the key fob. \n\nThe system operates on a trigger-based logic: a single short pulse is transmitted when any door is opened or closed. If the key fob is not detected inside the cabin after a door closes, the system switches to a continuous cycling search pattern accompanied by a dashboard warning and an interior buzzer until a timeout is reached.\n### DETAILS\nThis signal is the Low Frequency (LF) interrogation ping from a Nissan Qashqai (Intelligent Key / Keyless Entry system). \n\nThe vehicle's Body Control Module (BCM) transmits short 125 kHz ASK-modulated pulses via internal and external antennas to detect the presence of the key fob. \n\nThe system operates on a trigger-based logic: a single short pulse is transmitted when any door is opened or closed. If the key fob is not detected inside the cabin after a door closes, the system switches to a continuous cycling search pattern accompanied by a dashboard warning and an interior buzzer until a timeout is reached."
+},
+{
+"name": "North Korean Diplo PSK",
+"en": "### SUMMARY\nNorth Korean Diplomatic PSK link. Also known as KRE-PSK. Four speed modes have been seen, 150 bd, 300 bd, 600 bd, and 1200 bd. All use BPSK modulation. The main identifying feature of this signal are the preambles and end of transmission patterns.\n### DETAILS\n**North Korean Diplomatic PSK** link. Used by North Korean Diplomatic Services Also known as KRE-PSK. Four speed modes have been seen, 150 bd, 300 bd, 600 bd, and 1200 bd. All use BPSK modulation. The main identifying feature of this signal are the preambles and end of transmission patterns.\n\n- 150 Bd signal has 300 Hz Bandwidth.\n- 300 Bd signal has 600 Hz Bandwidth\n- 600 Bd signal has 1200 Hz Bandwidth\n- 1200 Bd signal has 2400 Hz Bandwidth"
+},
+{
+"name": "Olivia",
+"en": "### SUMMARY\nOLIVIA is an amateur digital teletype mode designed by Pawel Jalocha SP9VRC in 2005. Its goal was to be effective even in poor propagation conditions.\n### DETAILS\n**OLIVIA** is an amateur digital teletype mode designed by Pawel Jalocha SP9VRC in 2005. Its goal was to be effective even in poor propagation conditions. It can also decode well under other noise, QSB, QRM, flutter caused by polar path propagation and even auroral conditions. Olivia uses 7-bit ASCII alphabet. There are a handful of amateur digital modes that are derived from Olivia, including [RTTYM](https://www.sigidwiki.com/wiki/RTTYM) and [PAX](https://www.sigidwiki.com/wiki/PAX).\n\nOlivia is occasionally utilized during the Shortwave Radiogram transmissions, which run every weekend on WRMI and WINB (USA). See the [SW Radiogram](http://swradiogram.net/) website for the schedule."
+},
+{
+"name": "OTP-2 Satellite Musical Beacon",
+"en": "### SUMMARY\nMusical transmission originating from the OTP-2 Cubesat\n### DETAILS\nSignal now identified as OTP-2/Barry-2. (2025-052AB; 63235) Satellite will broadcast this tune in-between telemetry bursts. Song is the [Kerbal Space Program theme](https://youtu.be/-idB7XK2xI8?si=d1uN16s6_gYFhjYL)\n\nThumbnail image was created by slowing down playback with high waterfall speed. \n\n [I/Q on MEGA](https://mega.nz/file/0z1QCLpA#mtLZ6PL7HzepXB7na-os1f93jWVuoiqGf95uwLWpA4k)"
+},
+{
+"name": "Pager (POCSAG 1200)",
+"en": "### SUMMARY\n[POCSAG 1200]\nUsed in places like hospitals and other areas.\nTransmits at 1200 bps.\n### DETAILS\n#REDIRECT [POCSAG](https://www.sigidwiki.com/wiki/POCSAG)"
+},
+{
+"name": "POCSAG",
+"en": "### SUMMARY\nPOCSAG (Post Office Code Standardisation Advisory Group), also known as Super-POCSAG, Radio Paging Code No. 1 or RPC1, is a one-way 2FSK paging protocol that supports 512, 1200, and 2400 bps.\n### DETAILS\n**POCSAG** (**Post Office Code Standardisation Advisory Group**), also known as Super-POCSAG, Radio Paging Code No. 1 or RPC1, is a one-way 2FSK paging protocol that supports 512, 1200, and 2400 bps. POCSAG transmissions of different speeds and different paging protocols (e.g. [FLEX](https://www.sigidwiki.com/wiki/FLEX)) on the same paging channel are supported. POCSAG's official designation is \"*CCIR Recommendation 584, Radio Paging Code No. 1*\". \n\nThe Post Office Code Standardisation Advisory Group was from the British Post Office, which used to run nearly all telecommunications in Britain before privatization."
+},
+{
+"name": "Primex Wireless Time Sync",
+"en": "### SUMMARY\nPrimex Wireless Time Sync is a VHF Time Synchronization signal used in Primex Wireless's XR Series.\n### DETAILS\n**Primex Wireless Time Sync** is a VHF Time Synchronization signal used in Primex Wireless's XR Series. Has data rate of 2 KBps. Uses BPSK modulation (possible Offset mode)."
+},
+{
+"name": "Pursuit Wireless Car Key",
+"en": "### SUMMARY\nPursuit series wireless car alarm entry key, for use on vehicles equipped with Pursuit Series Car Alarm System.\n### DETAILS\n**Pursuit series wireless car alarm** entry key, for use on vehicles equipped with Pursuit Series Car Alarm System. The transmitting key fob's are manufactured by Nutek Corporation in Taiwan."
+},
+{
+"name": "Radar altimeter",
+"en": "### SUMMARY\nAircrafts radar altimeter.\n### DETAILS\nA radar altimeter (RA), also called a radio altimeter (RALT), electronic altimeter, reflection altimeter, or low-range radio altimeter (LRRA), measures altitude above the terrain presently beneath an aircraft or spacecraft by timing how long it takes a beam of radio waves to travel to ground, reflect, and return to the craft. This type of altimeter provides the distance between the antenna and the ground directly below it, in contrast to a barometric altimeter which provides the distance above a defined vertical datum, usually mean sea level.\n\nReceived on a regular C-band LNB, the signal is very wide, 20+ MHz, differs in frequency and shape depending on the manufacturer. It is better to receive the edge of the signal to distinguish different ones, about 910 MHz IF is a good starting point. \nAirplanes fly with the altimeter constantly on, even at high altitudes outside its operating range."
+},
+{
+"name": "Rain Master sprinkler control",
+"en": "### SUMMARY\nControl signal for grass sprinkler watering system\n### DETAILS\n"
+},
+{
+"name": "Road Coordination/Maintenance Telemetry",
+"en": "### SUMMARY\nA sort of SCADA signaling method used to cooordinate traffic or other road works using external NFM transmitters.  Can also be shared with road commission vehicles and related things.\n### DETAILS\n{{#tag:html5media|File:SDRSharp_20171204_074409Z_151010000Hz_AF.wav}}\n\n- [Roads Department License](https://wireless2.fcc.gov/UlsApp/UlsSearch/license.jsp?licKey=1199540)"
+},
+{
+"name": "Russian Intelligence 200bd 500Hz FSK (F01)",
+"en": "### SUMMARY\nAlso known as F01, this is a digital FSK mode used by Russian intelligence to deliver encrypted messages to their operatives abroad. Transmissions usually happen on fixed schedules.\n### DETAILS\nThis is a digital FSK mode used by the \"Russian 6\" numbers station operator which is likely a major Russian intelligence agency. It is also known as **F01** and it is technically similar to [RTTY](https://www.sigidwiki.com/wiki/Radio_Teletype_%28RTTY%29). The message contents are encrypted but header data such as serial numbers can be identified.\n\nFrequency shift is 500 Hz and symbol rate is 200 bd. F01 transmissions happen on a fixed schedule and sometimes sporadically. Typical F01 schedules have 2 or 3 transmissions 10 minutes apart and each 1 to 3 MHz lower or higher in frequency."
+},
+{
+"name": "Samsung Washing Machine Interference",
+"en": "### SUMMARY\nInterference from a samsung washing machine. Manifests as lines and bulb-looking patterns across the spectrum.\n### DETAILS\nInterference from a samsung washing machine. Manifests as lines and bulb-looking patterns across the spectrum. Discovered when the washing machine was started while listening to shortwave."
+},
+{
+"name": "Sensus Water meter (Acquisition units)",
+"en": "### SUMMARY\nThese are samples from the Sensus Water meters. They are a FHSS ASK encoded data transmission for purposes of providing municipalities water meter telemetry (for billing how much water you use).\n### DETAILS\n"
+},
+{
+"name": "SIMONe meteor radar",
+"en": "### SUMMARY\nThe SIMONe radar is a meteor detection system that is operated in multiple research sites around the world. It uses continuous spread-spectrum coded transmissions which gives it an unusual sound when demodulated into audio. It can be received over long distances during sporadic-E and other special propagation conditions.\n### DETAILS\nThe **SIMONe** radar, short for **Spread spectrum Interferometric multistatic Meteor radar Observing Network**, is a meteor detection system that is operated in multiple sites around the world, currently mainly in Europe and South America Leibniz-Institut für Atmosphären Physik: SIMONe systems - [LINK](https://www.iap-kborn.de/forschung/abteilung-radarsondierungen/instrumente/meteorradare/simone-radar-networks/.) The SIMONe radar networks implement the **MMARIA** research concept (**Multistatic Multifrequency Agile Radar for Investigations of the Atmosphere**). Each network consists of multiple transmitters and receivers in different locations, with all transmitters sharing the same frequency. The radar uses spread-spectrum technology with pseudo-random phase modulated coding to identify the sources of the received signals. Huyghebaert et al.: Multiple E-Region Radar Propagation Modes Measured by the VHF SIMONe Norway System During Active Ionospheric Conditions - [LINK](https://www.frontiersin.org/journals/astronomy-and-space-sciences/articles/10.3389/fspas.2022.886037/full)\n\nCode repetition interval of the transmission is 10 ms which gives the signal a 100 Hz tone when it's demodulated into audio as AM or FM. Symbol length is 10 µs. Nominal bandwidth of the signal is 100 kHz but in practice it spreads a bit more. It may have been defined as -3 dB bandwidth or in a similar way.\n\nThe SIMONe radar can be identified based on the unusual sound with 100 Hz tone, lack of pulsed or FMCW signal structure, bandwidth, and the transmission frequency of 32.55 MHz which is used by most transmitters. Under normal propagation conditions, SIMONe can't usually be received beyond line of sight, but special propagation modes such as sporadic E sometimes allow reception much further away. Reception of the signal reflections from meteors may be possible by using sensitive equipment and a good antenna."
+},
+{
+"name": "Slow-Scan Television (SSTV)",
+"en": "### SUMMARY\nSlow-scan television (SSTV) is a method for picture transmission used by amateur radio operators to transmit and receive images.\n### DETAILS\n**Slow-scan television (SSTV)** is a method for picture transmission used by amateur radio operators to transmit and receive images. A technical term for SSTV is narrowband television. The most popular modes of SSTV are Robot, Scottie, and Martin.\n\nCommercial analog television signals require 6 to 8 MHz of bandwidth, because it transmits 25 or 30 picture frames per second (in the [NTSC](https://www.sigidwiki.com/wiki/NTSC_Broadcast), [PAL](https://www.sigidwiki.com/wiki/PAL_Broadcast) or SECAM color systems), but SSTV usually only takes up a maximum of 3 kHz of bandwidth. It is a much slower method of still picture transmission, usually taking from about eight seconds to a couple of minutes, depending on the mode used, to transmit one image frame.\n \nSSTV uses analog frequency modulation, in which every different value of brightness in the image gets a different audio frequency. In other words, the signal frequency shifts up to create brighter pixels and shifts down to create darker pixels. Color is achieved by sending the brightness of each color component (usually red, green and blue) separately.\n\nSync is 1100 to 1300 Hz; channel information is 1500 to 2300 Hz.\n\nSSTV has been used in popular culture, including secret easter eggs in the video games Portal and Portal 2 by Valve. It was also used in the famous entertainment site Newgrounds, for their opensource video game Friday Night Funkin. << The mode used for the resulting image was Scottie 2, and decodes to a note made by the author about how the internet has evolved along with its culture, how it was formed, etc. \n\nThe reddit article to prove this image here: [LINK](https://www.reddit.com/r/FridayNightFunkin/comments/kk9j1v/the_possible_friday_night_funkin_arg/)"
+},
+{
+"name": "Spectrum Painting",
+"en": "### SUMMARY\nA form of SSTV that directly modulates an image to IQ by scanning across it so it shows up when viewed using a waterfall.\n\nUsed by Hams for experimentation methods.\n### DETAILS\nSpectrum Painting, also known as RF paint, is a form of SSTV that uses an input image directly modulated to IQ over the RF spectrum to produce a raw result, instead of a modulated scanline sequence in the form of an actual analog signal (Robot, Martin, Scottie, PD) or digital bitstream (FSK, PSK, etc)."
+},
+{
+"name": "STANAG 5065",
+"en": "### SUMMARY\nSTANAG 5065 is defined as \"Minimum Standards for Naval Low Frequency (LF) Shore-To-Ship Surface Broadcast Systems\", with two primary protocols, FSK75 and MSK300.\n### DETAILS\n**STANAG 5065** is defined as \"Minimum Standards for Naval Low Frequency (LF) Shore-To-Ship Surface Broadcast Systems\", with two primary protocols, FSK75 and MSK300.\n\nFSK75 uses a 85 Hz shift at 75 Bd. The upper frequency tone is the space, and the lower frequency tone is the mark.\n\nMSK300 uses a 150 Hz shift at 300 Bd, MSK modulation."
+},
+{
+"name": "Terrestrial Trunked Radio (TETRA)",
+"en": "### SUMMARY\nTETRA is a professional mobile radio and two-way transceiver (walkie-talkie) specification\n### DETAILS\n**TETRA** is a professional mobile radio and two-way transceiver (walkie-talkie) specification. Formerly known as Trans-European Trunked Radio. Used extensively in Europe, especially Great Britain and Germany. Modulated with π/4 DQPSK. Runs on 18000 baud with 36000 bps maximum user bitrate. TETRA is not to be confused with [Tetrapol](https://www.sigidwiki.com/wiki/Tetrapol).\n\nSeveral levels of encryption are offered, however, many networks are unencrypted. For unencrypted networks, several software projects (see links below) exist allowing decoding of low-level signaling and full voice decode. There is also a basic Wireshark GSMTAP dissector and on some networks SDSs (short data messages) can be decoded.\n\nEncryption specification is available only with NDA from ETSI [link](http://www.etsi.org/standards-search#page=1&search=101%20053&title=0&etsiNumber=1&content=0&version=0&onApproval=1&published=1&historical=0&startDate=1988-01-15&endDate=2015-08-07&harmonized=0&keyword=&TB=&stdType=&frequency=&mandate=&sort=1) (requires JavaScript)"
+},
+{
+"name": "The Buzzer (ZhUOZ MDZhB UZB76)",
+"en": "### SUMMARY\nThe Buzzer, call-sign NZhTI (formerly ANVF, ZhUOZ, MDZhB and UZB-76), is a Russian Military Commandment system signal used to broadcast diplomatic ciphered messages known as \"monolit\" to the russian navy.  If there is no message to broadcast, its \"homing\" signal is a loud ship-horn buzzing sound.  It is believed to serve a similar purposes to The Alarm and The Air Horn.\n### DETAILS\n**The Buzzer**, call-sign **НЖТИ (NZhTI)**, nicknamed Жужжалка, formerly known by its previous callsigns **АНВФ (ANVF)**, **ЖУОЗ (ZhUOZ)**, **МДЖБ (MDZhB)** and **УЗБ-76 (UZB-76)**, is a Russian-based military station that frequently broadcasts * [Monolit](http://priyom.org/military-stations/russia/monolyth-messages-description)* format messages in Russian. Its official name is actually вулкан (Vulkan, Volcano in English). Its trademark buzzer is constantly transmitted while there is no message to broadcast. Active since the late 1970s.\n\nNZhTI is an analogue [Upper Side Band](https://www.sigidwiki.com/wiki/Single_Sideband_Voice) voice signal. It has an active carrier at 4625 kHz. It is believed that the buzzer is not directly modulated but actually recorded by an active microphone, as there have been reports of hearing background chatter while the buzzer was on."
+},
+{
+"name": "Traffic Light Control R09",
+"en": "### SUMMARY\nAFSK Modulated signal with 2400Baud for traffic light control. Contains R09.16 telegrams as specified per VDV Standard 420.\n### DETAILS\nAFSK Modulated signal with 2400Baud for traffic light control. Contains R09.16 telegrams as specified per [VDV Standard 420](https://knowhow.vdv.de/documents/420/).\nOne Half Wave of a 1200Hz tone is a 1.\nOne Full Wave of a 2400Hz tone is a 0.\n\nThe sample was received at 170.81 MHz."
+},
+{
+"name": "UK GOV MIL WINDRM51",
+"en": "### SUMMARY\nUK GOV/MIL \"WinDRM51\" variant. Unknown purpose, But link between UK & Cyprus has been found some years ago.\n### DETAILS\nUK GOV/MIL \"WinDRM51\" variant, supposed to be idle only, seen on many frequencies in the past, for an unknown purpose yet. But the link between the UK & Cyprus was found some years ago. Credit: Linkz -- [Cartoonman](https://www.sigidwiki.com/wiki/User%3ACartoonman) ( [talk](https://www.sigidwiki.com/wiki/User_talk%3ACartoonman)) 08:59, 18 January 2016 (NZDT)\n\nIt is a special case of OFDM that uses only one of every two symbols."
+},
+{
+"name": "VDEW",
+"en": "### SUMMARY\nVDEW is a 5-tone selcall mode defined by the Vereinigung Deutscher Elektrizitaetswerke in Germany.\n### DETAILS\n**VDEW** is a 5-tone selcall mode defined by the [Vereinigung Deutscher Elektrizitaetswerke](https://de.wikipedia.org/wiki/Verband_der_Elektrizit%C3%A4tswirtschaft) in Germany.\n\nSelcall (selective calling) is a type of squelch protocol used in radio communications systems, in which transmissions include a brief burst of sequential audio tones. Receivers that are set to respond to the transmitted tone sequence will open their squelch, while others will remain muted.\n\nVDEW has 15 tones to choose from, but only sends bursts of up to 5 tones. Each tone has a duration of 100 ms per tone. The bursts transmit right before a radio transmission."
+},
+{
+"name": "VOICE",
+"en": "### SUMMARY\nVOICE is a MFSK mode developed by Patrick Lindecker F6CTE in 2006, and was derived from Olivia. It was designed for blind or partially sighted amateur radio operators.\n### DETAILS\nOLIVIA based Modes: [Olivia](https://www.sigidwiki.com/wiki/Olivia) - [Contestia](https://www.sigidwiki.com/wiki/Contestia) - [RTTYM](https://www.sigidwiki.com/wiki/RTTYM) - [PAX](https://www.sigidwiki.com/wiki/PAX) - [VOICE](https://www.sigidwiki.com/wiki/VOICE)\n\n**VOICE** is a MFSK mode developed by Patrick Lindecker F6CTE in 2006, and was derived from [Olivia](https://www.sigidwiki.com/wiki/Olivia). It was designed for blind or partially sighted amateur radio operators where all received characters can be pronounced.\n\nVOICE was derived from the 8 tone, 62.5 baud Olivia mode, but with a 32 bit vector instead of a 64 bit vector, a different set of characters and a different speed. \n\nVOICE uses 8MFSK with a shift of 21 Hz between tones. VOICE runs at 21 Bd, 20 wpm. VOICE uses a limited ASCII character set of 61 usable characters. The minimum ratio Signal-to-Noise ratio is about - 14.5 dB which makes it very sensitive and takes up only 200 Hz of bandwidth."
+},
+{
+"name": "Wireless Smart Utility Networks (Wi-SUN)",
+"en": "### SUMMARY\nWireless Smart Utility Networks (Wi-SUN）\n### DETAILS\n- Used for communication of smart meters, photovoltaic setups etc. in Japan\n- Standardized in: 802.15.4g/e/6LoWPAN\n- Modulation Binary GFSK\n- Channel Spacing (KHz): 200, 400, 600, Total Number of channels: 38, 18, 12\n- Data Rate: 50 kbps"
+},
+{
+"name": "Yugoslavian 20-Tone Modem",
+"en": "### SUMMARY\nThe Yugoslavian 20-Tone Modem, also known as YUG-MIL 20-Tone and YUG Diplo 20-Tone, is a 20 tone OFDM PSK modem used in former Yugoslavia for military and diplomatic use. No longer used today.\n### DETAILS\nThe **Yugoslavian 20-Tone Modem**, also known as YUG-MIL 20-Tone and YUG Diplo 20-tone, is a 20 tone OFDM PSK modem used in former Yugoslavia for military and diplomatic use. No longer used today."
+}
+]

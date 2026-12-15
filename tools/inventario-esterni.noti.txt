@@ -1,0 +1,31 @@
+# Programmi e librerie gia' conosciuti (ROADMAP_MP_1_ESTERNI.md). Una riga per voce: prog:<nome> o lib:<nome>.
+# Si aggiunge una voce solo dopo averla decisa, e si scrive nel registro di MP_1.
+lib:crypt32
+lib:kernel32
+lib:rtlsdr
+lib:soapysdr
+lib:user32
+prog:cloudflared
+prog:dfm09mod
+prog:dream
+prog:dsd-neo
+prog:dumphfdl
+prog:dumpvdl2
+prog:ffmpeg
+prog:fldigi
+prog:imet54mod
+prog:js8cli
+prog:jt9
+prog:lms6Xmod
+prog:lora_rx
+prog:m10m20mod
+prog:meisei100mod
+prog:multimon-ng
+prog:perseus-host
+prog:rs41mod
+prog:rtl_433
+prog:rtl_tcp
+prog:satdump
+prog:satdump-ui
+prog:whisper-cli
+prog:wsprd

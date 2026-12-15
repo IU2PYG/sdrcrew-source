@@ -1,0 +1,10 @@
+using SDRCrew.Web.Services.Modes;
+var data = File.ReadAllBytes(args[0]);
+var pcm = new short[(data.Length - 44) / 2];
+Buffer.BlockCopy(data, 44, pcm, 0, pcm.Length * 2);
+var dec = new DgpsDecoder();
+if (args.Length > 1) dec.Trace = s => Console.WriteLine("  . " + s);
+dec.Text += t => Console.Write(t);
+dec.Info += t => Console.WriteLine("  [info] " + t);
+for (var p = 0; p < pcm.Length; p += 800) dec.Feed(pcm.AsSpan(p, Math.Min(800, pcm.Length - p)));
+Console.WriteLine();

@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- a call that exists only on Windows must be guarded (OperatingSystem.IsWindows) or the build fails: see ROADMAP_MP_2_NUCLEO.md 0.3 -->
+    <WarningsAsErrors>$(WarningsAsErrors);CA1416</WarningsAsErrors>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>SDRCrew.Web</RootNamespace>
+    <UserSecretsId>sdrcrew</UserSecretsId>
+  </PropertyGroup>
+
+  <!-- The DSP (OFDM/FFT/Viterbi/demodulators) is real-time work: keep it optimized even in Debug builds (unoptimized
+       it decodes DAB audio at ~1/4 of real time), while still emitting symbols for debugging. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SDRCrew.Web.Tests" />
+    <InternalsVisibleTo Include="DrmLive" />
+    <EmbeddedResource Include="Services\Rtl433Native\Flex\*.conf" />
+    <EmbeddedResource Include="Services\Rtl433Native\protocols.txt" LogicalName="SDRCrew.Web.Services.Rtl433Native.protocols.txt" />
+    <EmbeddedResource Include="Services\AircraftData\*.json" LogicalName="SDRCrew.Web.Services.AircraftData.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Services\SigId\sigid_model.json" />
+    <!-- Artemis descriptions translated offline, one file per language (sigid_it.json, sigid_fr.json...): see tools/sigid-tr -->
+    <EmbeddedResource Include="Services\SigId\sigid_??.json" />
+    <EmbeddedResource Include="Services\Satellite\Data\ne_50m_coastline.geojson" LogicalName="SDRCrew.Web.Services.Satellite.Data.ne_50m_coastline.geojson" />
+    <EmbeddedResource Include="Services\Satellite\Data\sat_info.json" LogicalName="SDRCrew.Web.Services.Satellite.Data.sat_info.json" />
+    <EmbeddedResource Include="Services\Satellite\Data\sat_launch.json" LogicalName="SDRCrew.Web.Services.Satellite.Data.sat_launch.json" />
+    <EmbeddedResource Include="Services\Satellite\Iss\iss_frequencies.json" LogicalName="SDRCrew.Web.Services.Satellite.Iss.iss_frequencies.json" />
+    <EmbeddedResource Include="Services\Satellite\Iss\iss_modules.json" LogicalName="SDRCrew.Web.Services.Satellite.Iss.iss_modules.json" />
+    <EmbeddedResource Include="Services\Satellite\Iss\iss_history.json" LogicalName="SDRCrew.Web.Services.Satellite.Iss.iss_history.json" />
+    <EmbeddedResource Include="Services\Satellite\Iss\iss_crew.json" LogicalName="SDRCrew.Web.Services.Satellite.Iss.iss_crew.json" />
+    <EmbeddedResource Include="Services\Satellite\Iss\iss_photos.json" LogicalName="SDRCrew.Web.Services.Satellite.Iss.iss_photos.json" />
+    <EmbeddedResource Include="Services\Places\wpi_positions.tsv" LogicalName="SDRCrew.Web.Services.Places.wpi_positions.tsv" />
+    <EmbeddedResource Include="Services\Places\mit_porti.tsv" LogicalName="SDRCrew.Web.Services.Places.mit_porti.tsv" />
+    <EmbeddedResource Include="Services\Places\osm_harbours.tsv" LogicalName="SDRCrew.Web.Services.Places.osm_harbours.tsv" />
+    <EmbeddedResource Include="Services\Data\airports.tsv" LogicalName="SDRCrew.Web.Services.Data.airports.tsv" />
+    <EmbeddedResource Include="Services\Js8\jsc_words.bin.gz" LogicalName="SDRCrew.Web.Services.Js8.jsc_words.bin.gz" />
+    <!-- One table per extra language (English text -> translated text), see Loc.cs. Add fr.json, de.json, es.json, pt.json here. -->
+    <EmbeddedResource Include="Translations\*.json" LogicalName="SDRCrew.Web.Translations.%(Filename)%(Extension)" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.11" />
+    <PackageReference Include="One_Sgp4" Version="1.1.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.10" />
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+  </ItemGroup>
+  <!-- DeepCW model by e04 (MIT, see tools\cw-neural\LICENSE): neural Morse decoder -->
+  <ItemGroup>
+    <None Include="..\..\tools\cw-neural\model.onnx" Link="cw-neural\model.onnx" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\tools\cw-neural\LICENSE" Link="cw-neural\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Import Project="..\BundledTools.props" />
+
+</Project>

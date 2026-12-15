@@ -1,0 +1,366 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SDRCrew.Desktop.Controls">
+
+    <!-- Palette shared with the web UI / the earlier 433-868 monitor (css :root) -->
+    <Color x:Key="BgColor">#0d1420</Color>
+    <Color x:Key="BgAltColor">#0a0f18</Color>
+    <Color x:Key="PanelColor">#151d2c</Color>
+    <Color x:Key="PanelAltColor">#1b2434</Color>
+    <Color x:Key="BorderColor">#263349</Color>
+    <Color x:Key="TextColor">#e6ecf5</Color>
+    <Color x:Key="MutedColor">#8494ac</Color>
+    <!-- 2.0.0 restyle: primary accent moved from blue to orange/amber to match the new mockup
+         (primary buttons, active toggles, selected presets, the frequency readout - everywhere this
+         app calls something "the accent colour"). AccentBlueColor keeps the old blue for the handful
+         of spots that want a blue specifically (e.g. the local-time clock digit), not "the accent". -->
+    <Color x:Key="AccentColor">#f5a623</Color>
+    <Color x:Key="AccentBlueColor">#3b9eff</Color>
+    <Color x:Key="Accent2Color">#22d3ee</Color>
+    <Color x:Key="OrangeColor">#f5a623</Color>
+    <Color x:Key="BlueColor">#4da6ff</Color>
+    <Color x:Key="GreenColor">#2ecc71</Color>
+    <Color x:Key="RedColor">#ef4444</Color>
+    <Color x:Key="PurpleColor">#a78bfa</Color>
+    <!-- the lime numbers (bandwidth, offset, tone): bright on the dark look, a deep green on the light one -->
+    <Color x:Key="ReadoutColor">#9cff00</Color>
+
+    <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}" />
+    <SolidColorBrush x:Key="BgAltBrush" Color="{StaticResource BgAltColor}" />
+    <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource PanelColor}" />
+    <SolidColorBrush x:Key="PanelAltBrush" Color="{StaticResource PanelAltColor}" />
+    <SolidColorBrush x:Key="BorderBrush2" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}" />
+    <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedColor}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="Accent2Brush" Color="{StaticResource Accent2Color}" />
+    <SolidColorBrush x:Key="OrangeBrush" Color="{StaticResource OrangeColor}" />
+    <SolidColorBrush x:Key="BlueBrush" Color="{StaticResource BlueColor}" />
+    <SolidColorBrush x:Key="GreenBrush" Color="{StaticResource GreenColor}" />
+    <SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColor}" />
+    <SolidColorBrush x:Key="PurpleBrush" Color="{StaticResource PurpleColor}" />
+    <SolidColorBrush x:Key="ReadoutBrush" Color="{StaticResource ReadoutColor}" />
+    <!-- 2.0.0 restyle: the selection/checked blue every view repeated as a literal "#263b59" -->
+    <SolidColorBrush x:Key="SelectionBrush" Color="#263b59" />
+
+    <!-- Base text -->
+    <Style x:Key="MutedText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+    </Style>
+    <Style x:Key="SmallMutedText" TargetType="TextBlock" BasedOn="{StaticResource MutedText}">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- 2.0.0 restyle: was copy-pasted identically into Kiwi/Tetra/Scanner/Pager's own UserControl.Resources -->
+    <Style x:Key="SectionTitle" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+
+    <!-- 2.0.0 restyle: the "frequency dominates the page" readout - one shared look for every tuned tab
+         (Kiwi/TETRA/Scanner/DAB today each roll their own FontSize/FontFamily by hand). Two variants
+         since TextBox and TextBlock share no common stylable base with FontSize/Foreground of their own. -->
+    <!-- Views bind controls:FrequencySplitDisplay.Text instead of Text directly (binding the attached
+         property to this TextBlock's own Text would re-trigger itself every time the Inlines rebuild -
+         WPF treats that as the text content changing and crashes with a re-entrancy FailFast). -->
+    <Style x:Key="FrequencyDisplayText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="48" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource OrangeBrush}" />
+    </Style>
+    <Style x:Key="FrequencyDisplayBox" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="48" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource OrangeBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource OrangeBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <!-- Display mode: the two-tier read-only readout. Edit mode (focused): the real
+                         editable content host, single size - PART_ContentHost is the name WPF's TextBox
+                         logic looks for, so typing/caret/selection keep working exactly as before. -->
+                    <Grid>
+                        <TextBlock x:Name="SplitDisplay" VerticalAlignment="Center"
+                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                   FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}"
+                                   FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}"
+                                   controls:FrequencySplitDisplay.Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <ScrollViewer x:Name="PART_ContentHost" Visibility="Hidden" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="SplitDisplay" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_ContentHost" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Collapsible card section (2.0.0 restyle): a chevron next to the section title toggles the rest of
+         the card's content, for columns with many stacked cards (Scanner's receiver-settings column).
+         Used as <Expander Style="{StaticResource CardExpander}"><Expander.Header>...SectionTitle...</Expander.Header>
+         ...rest of the card's content...</Expander>, with the outer Card Border's own Padding set to 0 so this
+         template's own padding is the only one (avoids doubling the inset). -->
+    <Style x:Key="CardExpander" TargetType="Expander">
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Expander">
+                    <StackPanel>
+                        <ToggleButton x:Name="Toggle" Cursor="Hand" Content="{TemplateBinding Header}"
+                                      IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="Bd" Background="Transparent" Padding="16,14,16,14">
+                                        <DockPanel LastChildFill="True">
+                                            <TextBlock x:Name="Arrow" DockPanel.Dock="Right" Text="⌄" FontSize="14" FontWeight="Bold"
+                                                       Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="10,0,0,0"
+                                                       RenderTransformOrigin="0.5,0.5">
+                                                <TextBlock.RenderTransform>
+                                                    <RotateTransform Angle="0" />
+                                                </TextBlock.RenderTransform>
+                                            </TextBlock>
+                                            <ContentPresenter VerticalAlignment="Center" />
+                                        </DockPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                                        </Trigger>
+                                        <Trigger Property="IsChecked" Value="False">
+                                            <Setter TargetName="Arrow" Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <RotateTransform Angle="-90" />
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="ContentHost" Visibility="Collapsed" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="ContentHost" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Card -->
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush2}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!-- Buttons: ghost (outlined), primary (accent), icon (square) -->
+    <ControlTemplate x:Key="RoundButtonTemplate" TargetType="Button">
+        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.4" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="GhostButton" TargetType="Button">
+        <Setter Property="Template" Value="{StaticResource RoundButtonTemplate}" />
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush2}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+        <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Foreground" Value="#04121f" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="16,8" />
+    </Style>
+
+    <!-- Start button of every tab: while it can be pressed (the tab is stopped) it blinks white / orange so it is easy to find; once running it turns calm green and disabled. -->
+    <Style x:Key="PlayButton" TargetType="Button">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Foreground" Value="#0b1020" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" CornerRadius="10" BorderBrush="#80ffffff" BorderThickness="1">
+                        <Border.Background><SolidColorBrush x:Name="Br" Color="#1e7a46" /></Border.Background>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard x:Name="PlayPulse">
+                                    <Storyboard RepeatBehavior="Forever">
+                                        <ColorAnimationUsingKeyFrames Storyboard.TargetName="Br" Storyboard.TargetProperty="Color">
+                                            <LinearColorKeyFrame Value="#ffffff" KeyTime="0:0:0" />
+                                            <LinearColorKeyFrame Value="#ff9a1f" KeyTime="0:0:0.6" />
+                                            <LinearColorKeyFrame Value="#ffffff" KeyTime="0:0:1.2" />
+                                        </ColorAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Bd" Storyboard.TargetProperty="Opacity">
+                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:0" />
+                                            <LinearDoubleKeyFrame Value="0.55" KeyTime="0:0:0.3" />
+                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:0.6" />
+                                            <LinearDoubleKeyFrame Value="0.55" KeyTime="0:0:0.9" />
+                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:1.2" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <StopStoryboard BeginStoryboardName="PlayPulse" />
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.8" /></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="White" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- same, wide, for buttons with a text (START SCAN) -->
+    <Style x:Key="PlayButtonWide" TargetType="Button" BasedOn="{StaticResource PlayButton}">
+        <Setter Property="Width" Value="Auto" />
+        <Setter Property="MinWidth" Value="150" />
+        <Setter Property="Padding" Value="18,0" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+        <Setter Property="Width" Value="34" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <!-- Range toggle (24h / 7g / 30g) -->
+    <Style x:Key="RangeButton" TargetType="ToggleButton">
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PanelAltBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush2}" />
+        <Setter Property="Padding" Value="9,3" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="4,0,0,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Pill (status / frequency) -->
+    <Style x:Key="Pill" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush2}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Padding" Value="14,6" />
+    </Style>
+
+    <!-- Data grid columns/rows used by the "ultimi valori" table -->
+    <Style x:Key="TableHeaderText" TargetType="TextBlock" BasedOn="{StaticResource MutedText}">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="10,6" />
+    </Style>
+    <Style x:Key="TableCellText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="10,6" />
+    </Style>
+    <!-- Dark DataGrid pieces (header / row / cell), shared by the native tabs -->
+    <Style x:Key="DgColumnHeader" TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush2}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style x:Key="DgRow" TargetType="DataGridRow">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <!-- own template: the grids set RowBackground="Transparent", which a style trigger on the row cannot override, so the selected row
+             was never lit; triggers on the template's border do win. The selected row gets the selection colour, an accent bar and bold text. -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridRow">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="4,0,0,0" SnapsToDevicePixels="True">
+                        <DataGridCellsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBrush}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="DgCell" TargetType="DataGridCell">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="Transparent" Padding="8,0" VerticalAlignment="Center">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

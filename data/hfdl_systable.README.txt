@@ -1,0 +1,2 @@
+hfdl_systable.conf - the HFDL ground station table (ARINC 635 frequency plan): station identifier, position and the frequencies of each ground station, highest first (the index of a frequency is the bit of the "frequencies in use" mask of the squitter).
+Version 52. The file was taken unchanged from the dumphfdl Windows release v1.7.0 (z1000biker build of szpajder/dumphfdl, GPL-3), where it is the table of the published ARINC ground station list; here it is read as data only.

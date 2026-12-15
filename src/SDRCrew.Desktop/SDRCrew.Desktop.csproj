@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>SDRCrew</AssemblyName>
+    <RootNamespace>SDRCrew.Desktop</RootNamespace>
+    <!-- Single source of truth for the app version: shown in the update dialog, and what tools/release.ps1 (see
+         README) passes to vpk's own packVersion option when publishing - bump this before each release. -->
+    <Version>3.4.10</Version>
+    <StartupObject>SDRCrew.Desktop.Program</StartupObject>
+    <!-- Real-time DSP: run fully optimized code from the first call (tiered JIT starts every method in slow unoptimized
+         code, which made the first seconds of DAB audio decode fall seconds behind real time). -->
+    <TieredCompilation>false</TieredCompilation>
+    <!-- .exe/taskbar/Explorer icon - see MainWindow.xaml for the same file set as the runtime Window.Icon too. -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- App.xaml is compiled as a plain page: Program.Main starts it (or the dongle helper mode instead). -->
+    <ApplicationDefinition Remove="App.xaml" />
+    <PackageReference Include="Velopack" Version="1.2.158" />
+    <Page Include="App.xaml" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="ModernWpfUI" Version="0.9.6" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <ProjectReference Include="..\SDRCrew.Web\SDRCrew.Web.csproj" />
+    <Resource Include="Assets\app.ico" />
+    <None Include="Assets\worldmap.jpg" Link="Assets\worldmap.jpg"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+    <Resource Include="Assets\Iss\iss_overview.jpg" />
+    <Resource Include="Assets\Iss\photos\*.jpg" />
+    <Resource Include="Assets\Satellites\*.jpg" />
+    <Resource Include="Assets\Brand\qrz.png" />
+    <Resource Include="Assets\Brand\artemis.png" />
+    <Resource Include="Assets\Brand\blogger.png" />
+    <Resource Include="Assets\Brand\kofi.png" />
+    <Resource Include="Assets\Brand\bmc.png" />
+    <Resource Include="Assets\Brand\paypal.png" />
+  </ItemGroup>
+
+  <Import Project="..\BundledTools.props" />
+
+</Project>
