@@ -117,7 +117,10 @@ namespace SDRCrew.Web.Services.Tetra.Native
         // Other PDU types (the long report with its shapes) are left as an unread location message.
         private static TetraSdsData Location(long calling, long addressed, int pid, int reference, Bits r, byte[] data)
         {
-            if (r.Left < 2 + 2 + 25 + 24 + 3 + 7 + 4 + 1 || r.Get(2) != 0) return new TetraSdsData(calling, addressed, "location", pid, null, reference, false, data);
+            if (r.Left < 2) return new TetraSdsData(calling, addressed, "location", pid, null, reference, false, data);
+            var pduType = r.Get(2);
+            if (pduType == 1) return LongMessage(calling, addressed, pid, reference, r, data);   // the long location messages (clause 6.2.2 and following)
+            if (pduType != 0 || r.Left < 2 + 25 + 24 + 3 + 7 + 4 + 1) return new TetraSdsData(calling, addressed, "location", pid, null, reference, false, data);
             var elapsed = r.Get(2);
             var lon = SignExtend(r.GetL(25), 25) * 360.0 / (1L << 25);
             var lat = SignExtend(r.GetL(24), 24) * 180.0 / (1L << 24);
@@ -125,6 +128,52 @@ namespace SDRCrew.Web.Services.Tetra.Native
             double? heading = dir == 15 ? null : dir * 22.5;       // 15 = 337.5 degrees or not known: it is not drawn
             var accuracy = error == 7 ? Loc.T("non nota", "not known") : PositionErrors[error];
             return new TetraSdsData(calling, addressed, "location", pid, null, reference, false, data, new TetraPosition(lat, lon, speed, heading, accuracy, elapsed));
+        }
+
+        // LIP PDU type 1 = long location message, followed by the 4 bit PDU type extension (clause 6.3.62): 1 = immediate location report request (sent by the control room
+        // to a radio), 3 = long location report. Every other extension (triggers, parameters, acknowledgements...) is left as an unread location message.
+        private static TetraSdsData LongMessage(long calling, long addressed, int pid, int reference, Bits r, byte[] data)
+        {
+            var unread = new TetraSdsData(calling, addressed, "location", pid, null, reference, false, data);
+            if (r.Left < 4) return unread;
+            var ext = r.Get(4);
+            if (ext == 1)
+            {
+                if (r.Left < 1 || r.Get(1) != 0) return unread;           // request/response: 0 = request (a response goes from the radio to the control room)
+                return new TetraSdsData(calling, addressed, "location-request", pid, Loc.T("richiesta di posizione immediata (la centrale chiede alla radio dove si trova)", "immediate location request (the control room asks the radio where it is)"), reference, false, data);
+            }
+            return ext == 3 ? LongLocationReport(calling, addressed, pid, reference, r, data, unread) : unread;
+        }
+
+        private static readonly int[] ShapeBits = { 0, 49, 55, 72, 61, 67, 84, 70, 87, -1, 52 };
+        private static readonly int[] VelocityBits = { 0, 7, 10, 15, 21, 15, 21, 32 };
+
+        // The long location report (clause 6.2.2): time data (type 2 bits: 0 none, 1 time elapsed 2 bits, 2 time of position 22 bits), location data (shape 4 bits then the shape: every
+        // shape from 1 to 8 and 10 starts with longitude 25 and latitude 24 like the short report; 9, the arc, is not read), velocity data (type 3 bits, the first 7 bits of the types 1..7 are the horizontal velocity).
+        private static TetraSdsData LongLocationReport(long calling, long addressed, int pid, int reference, Bits r, byte[] data, TetraSdsData unread)
+        {
+            if (r.Left < 2) return unread;
+            var timeType = r.Get(2); var elapsed = 3;
+            if (timeType == 1) { if (r.Left < 2) return unread; elapsed = r.Get(2); }
+            else if (timeType == 2) { if (r.Left < 22) return unread; r.Get(22); }
+            else if (timeType != 0) return unread;
+            if (r.Left < 4) return unread;
+            var shape = r.Get(4);
+            if (shape == 0) return new TetraSdsData(calling, addressed, "location", pid, null, reference, false, data);   // no shape: the radio has no position to give
+            if (shape >= ShapeBits.Length || ShapeBits[shape] < 0 || r.Left < ShapeBits[shape]) return unread;
+            var start = r.Pos;
+            var lon = SignExtend(r.GetL(25), 25) * 360.0 / (1L << 25);
+            var lat = SignExtend(r.GetL(24), 24) * 180.0 / (1L << 24);
+            var accuracy = "";
+            if (shape == 10) { var error = r.Get(3); accuracy = error == 7 ? Loc.T("non nota", "not known") : PositionErrors[error]; }
+            r.Pos = start + ShapeBits[shape];
+            double? speed = null;
+            if (r.Left >= 3)
+            {
+                var vt = r.Get(3);
+                if (vt >= 1 && r.Left >= VelocityBits[vt]) speed = SpeedFromCode(r.Get(7));
+            }
+            return new TetraSdsData(calling, addressed, "location", pid, null, reference, false, data, new TetraPosition(lat, lon, speed, null, accuracy, elapsed));
         }
 
         /// <summary>Encoder for tests: a short location report (as the user data of an SDS of type 4, protocol 0x0A), one byte per bit.</summary>

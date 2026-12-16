@@ -119,6 +119,47 @@ public class TetraSdsTests
         Assert.Null(p.SpeedKmh); Assert.Null(p.HeadingDegrees); Assert.Equal(1, p.TimeElapsed);
     }
 
+    // the long location messages (clause 6.2.2 / 6.2.16): bits built by hand from the tables, one byte per bit
+    private static byte[] Bits(params (long v, int n)[] fields)
+    {
+        var bits = new System.Collections.Generic.List<byte>();
+        foreach (var (v, n) in fields) for (var i = n - 1; i >= 0; i--) bits.Add((byte)((v >> i) & 1));
+        return bits.ToArray();
+    }
+    private static long Lon(double d) => (long)Math.Round(d * (1L << 25) / 360.0) & ((1L << 25) - 1);
+    private static long Lat(double d) => (long)Math.Round(d * (1L << 24) / 180.0) & ((1L << 24) - 1);
+
+    [Fact] public void ImmediateLocationRequest_FromTheControlRoom_IsDescribed_NotLeftUnread()
+    {
+        // the first 16 bits of a real message heard on a network: protocol 0x0A, PDU type 1, extension 1, request, report type starting with 1
+        var msg = Bits((0x0A, 8), (1, 2), (1, 4), (0, 1), (2, 2), (0, 16));
+        var m = Assert.Single(Receive(Resource(77, Sdu(DSdsData(1231400, msg)), 268)));
+        Assert.Equal("location-request", m.Kind); Assert.Null(m.Position); Assert.False(string.IsNullOrEmpty(m.Text));
+    }
+
+    [Fact] public void LongLocationReport_Point_WithTimeElapsedAndHorizontalVelocity()
+    {
+        var msg = Bits((0x0A, 8), (1, 2), (3, 4), (1, 2), (1, 2), (1, 4), (Lon(12.4964), 25), (Lat(41.9028), 24), (1, 3), (30, 7), (0, 1), (0, 1));
+        var m = Assert.Single(Receive(Resource(77, Sdu(DSdsData(555, msg)), 268)));
+        var p = Assert.IsType<TetraPosition>(m.Position);
+        Assert.Equal(41.9028, p.Latitude, 4); Assert.Equal(12.4964, p.Longitude, 4); Assert.Equal(1, p.TimeElapsed); Assert.Equal(30.2, p.SpeedKmh!.Value, 0);
+    }
+
+    [Fact] public void LongLocationReport_Circle_NoTime_NoVelocity()
+    {
+        var msg = Bits((0x0A, 8), (1, 2), (3, 4), (0, 2), (2, 4), (Lon(-70.6693), 25), (Lat(-33.8688), 24), (12, 6), (0, 3), (0, 1), (0, 1));
+        var m = Assert.Single(Receive(Resource(77, Sdu(DSdsData(556, msg)), 268)));
+        var p = Assert.IsType<TetraPosition>(m.Position);
+        Assert.Equal(-33.8688, p.Latitude, 4); Assert.Equal(-70.6693, p.Longitude, 4); Assert.Null(p.SpeedKmh); Assert.Equal(3, p.TimeElapsed);
+    }
+
+    [Fact] public void LongLocationReport_NoShape_HasNoPosition()
+    {
+        var msg = Bits((0x0A, 8), (1, 2), (3, 4), (0, 2), (0, 4), (0, 3), (0, 1), (0, 1));
+        var m = Assert.Single(Receive(Resource(77, Sdu(DSdsData(557, msg)), 268)));
+        Assert.Null(m.Position);
+    }
+
     [Fact] public void SpeedCodes_FollowTheSpecificationTable()
     {
         Assert.Equal(0.0, TetraSds.SpeedFromCode(0)); Assert.Equal(28.0, TetraSds.SpeedFromCode(28));

@@ -2956,6 +2956,7 @@
 "helicopter": "Hubschrauber",
 "high performance": "Hochleistung",
 "high resolution {}/3": "hohe Auflösung {0}/3",
+"immediate location request (the control room asks the radio where it is)": "sofortige Positionsanfrage (die Leitstelle fragt das Funkgerät, wo es sich befindet)",
 "in service since ": "im Dienst seit ",
 "inactive": "inaktiv",
 "instruments 1-4": "Instrumente 1-4",

@@ -10,7 +10,7 @@
     <RootNamespace>SDRCrew.Desktop</RootNamespace>
     <!-- Single source of truth for the app version: shown in the update dialog, and what tools/release.ps1 (see
          README) passes to vpk's own packVersion option when publishing - bump this before each release. -->
-    <Version>3.4.12</Version>
+    <Version>3.4.13</Version>
     <StartupObject>SDRCrew.Desktop.Program</StartupObject>
     <!-- Real-time DSP: run fully optimized code from the first call (tiered JIT starts every method in slow unoptimized
          code, which made the first seconds of DAB audio decode fall seconds behind real time). -->
