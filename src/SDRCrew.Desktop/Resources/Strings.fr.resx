@@ -1305,6 +1305,12 @@ Voulez-vous l’arrêter et démarrer « {2} » ?
   <data name="Rec_CallsTip" xml:space="preserve"><value>Un fichier par appel, avec les identifiants dans le nom (DMR : talkgroup, radio, colour code, slot ; TETRA : réseau et adresses). Il va dans le dossier des enregistrements de l’onglet Hi-Fi.</value></data>
   <data name="Rec_Log" xml:space="preserve"><value>Écrire un journal d’activité .txt</value></data>
   <data name="Rec_LogTip" xml:space="preserve"><value>Une ligne par appel (heure, identifiants, durée) dans un fichier texte par jour, dans le dossier des enregistrements.</value></data>
+  <data name="Dv_Trunking" xml:space="preserve"><value>Suivre les appels (trunking P25 / DMR / NXDN)</value></data>
+  <data name="Dv_TrunkingTip" xml:space="preserve"><value>Avec un système à plusieurs canaux (P25 phase 1, DMR Tier III, Connect Plus ou NXDN) : réglez le canal de contrôle ; quand le système attribue un appel, le récepteur passe tout seul sur son canal voix, puis revient au contrôle. Le DMR et le NXDN demandent la liste des canaux du site (ci-dessous). Avec une seule clé, on entend un appel à la fois et le contrôle est perdu pendant l'écoute. Les appels P25 chiffrés ne sont pas suivis.</value></data>
+  <data name="Dv_TrunkTalkgroups" xml:space="preserve"><value>Groupes à suivre (vide = tous)</value></data>
+  <data name="Dv_TrunkTalkgroupsTip" xml:space="preserve"><value>Numéros de groupes (talkgroup) séparés par des virgules ou des espaces. Vide : tous les appels sont suivis.</value></data>
+  <data name="Dv_DmrChannels" xml:space="preserve"><value>Canaux DMR / NXDN du site : une ligne par canal, numéro et fréquence en MHz (ex. 1 431.5125)</value></data>
+  <data name="Dv_DmrChannelsTip" xml:space="preserve"><value>Le DMR ne diffuse pas la fréquence des canaux voix, seulement leur numéro : écrivez-la ici, une par ligne. Exemple : 1 431.5125 puis 2 431.5375. En Tier III, les deux slots d'une porteuse ont des numéros différents : écrivez la même fréquence pour les deux.</value></data>
   <data name="Dv_PersonalList" xml:space="preserve"><value>Liste personnelle</value></data>
   <data name="Dv_PersonalListTooltip" xml:space="preserve"><value>Ouvre ta propre liste de relais, talkgroups et indicatifs : elle prime sur celle téléchargée et survit à chaque mise à jour</value></data>
   <data name="Dv_PersonalReload" xml:space="preserve"><value>Recharger</value></data>

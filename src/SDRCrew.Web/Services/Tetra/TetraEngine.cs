@@ -138,7 +138,11 @@ namespace SDRCrew.Web.Services.Tetra
                     InfoChanged?.Invoke();
                     return;
                 }
-                if (sds.Text is not { Length: > 0 } text) return;
+                if (sds.Text is not { Length: > 0 } text)
+                {
+                    NoteUnreadSds(sds);
+                    return;
+                }
                 lock (_sdsLock)
                 {
                     _sdsMessages.Insert(0, new TetraSdsMessage(DateTime.UtcNow, sds.CallingSsi, sds.AddressedSsi, sds.Kind, text, sds.Encrypted));
@@ -148,6 +152,23 @@ namespace SDRCrew.Web.Services.Tetra
             };
             rx.CallEventReceived += OnCallEvent;
             rx.SpeechSlotReceived += (a, b) => OnSpeechSlot(a, b);
+        }
+
+        // A message the engine could not turn into text or a position (another protocol, a long location report, encrypted): it goes to the log, once a minute for each kind,
+        // so that a report of "no more positions" can be told apart from a network that sends something else.
+        private readonly Dictionary<string, DateTime> _unreadSdsLogged = new();
+        private void NoteUnreadSds(Native.TetraSdsData sds)
+        {
+            var key = sds.Encrypted ? "encrypted" : sds.Kind;
+            lock (_unreadSdsLogged)
+            {
+                if (_unreadSdsLogged.TryGetValue(key, out var last) && (DateTime.UtcNow - last).TotalSeconds < 60) return;
+                _unreadSdsLogged[key] = DateTime.UtcNow;
+            }
+            var head = string.Concat(sds.UserData.Take(16).Select(b => b.ToString("X2")));
+            StatusChanged?.Invoke(sds.Encrypted
+                ? Loc.T($"SDS cifrato da {sds.CallingSsi}: non leggibile", $"Encrypted SDS from {sds.CallingSsi}: not readable")
+                : Loc.T($"SDS non letto da {sds.CallingSsi}: tipo {sds.Kind}, {sds.UserData.Length} byte, inizio {head}", $"Unread SDS from {sds.CallingSsi}: kind {sds.Kind}, {sds.UserData.Length} bytes, starts {head}"));
         }
 
         private readonly object _callLock = new(); private TetraCallInfo? _currentCall;
@@ -227,6 +248,18 @@ namespace SDRCrew.Web.Services.Tetra
                 await Task.Delay(300, ct);
                 async Task ReadAll(byte[] buf) { var off = 0; while (off < buf.Length) { var n = await stream.ReadAsync(buf.AsMemory(off), ct); if (n == 0) throw new IOException("rtl_tcp closed the connection"); off += n; } }
 
+                // An SDRplay server serves one program at a time: if another tab holds the dongle, nothing arrives here and the tuner never gets the commands above.
+                // Better to say so than to wait for ever.
+                try
+                {
+                    using var first = CancellationTokenSource.CreateLinkedTokenSource(ct); first.CancelAfter(TimeSpan.FromSeconds(12));
+                    var one = new byte[2]; var got = 0; while (got < one.Length) { var n = await stream.ReadAsync(one.AsMemory(got), first.Token); if (n == 0) throw new IOException("rtl_tcp closed the connection"); got += n; }
+                }
+                catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+                {
+                    throw new IOException(Loc.T("la chiavetta non manda dati: probabilmente un'altra scheda la sta usando (un RSP serve un programma alla volta). Ferma le altre schede e riavvia il TETRA.",
+                                                "the dongle sends no data: another tab is probably using it (an RSP serves one program at a time). Stop the other tabs and start TETRA again."));
+                }
                 var settle = new byte[Rate]; await ReadAll(settle);
                 var capture = new byte[(int)(Rate * 2 * 1.5)]; await ReadAll(capture);
                 var (bi, bq) = Native.TetraAcquire.ToBaseband(capture, Rate);

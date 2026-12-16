@@ -82,6 +82,33 @@ public class HfdlNativeTests
         Assert.Equal("AVA244", logon.FlightId); Assert.InRange(logon.Latitude!.Value, 4.69, 4.70); Assert.InRange(logon.Longitude!.Value, -74.14, -74.12);
     }
 
+    // Real traffic heard through a public KiwiSDR (USB audio, 12 kHz): the audio is turned into a baseband signal about the 1440 Hz sub-carrier.
+    [Fact] public void KiwiAudio_Recordings_Riverhead_13276_AreDecoded_AlsoAt1200()
+    {
+        var dir = AppContext.BaseDirectory; string[] files = Array.Empty<string>();
+        for (var i = 0; i < 8 && dir != null && files.Length == 0; i++, dir = Path.GetDirectoryName(dir))
+        { var d = Path.Combine(dir, "research_notes", "samples", "hfdl"); if (Directory.Exists(d)) files = Directory.GetFiles(d, "kiwi_13276_*.wav"); }
+        if (files.Length == 0) return;
+        var frames = new List<(int rate, HfdlFrame f)>();
+        foreach (var path in files)
+        {
+            var b = File.ReadAllBytes(path); var fs = BitConverter.ToInt32(b, 24); var n = (b.Length - 44) / 2;
+            var h = new double[201]; for (var k = 0; k < h.Length; k++) { var m = k - 100; var x = 2 * 1500.0 / fs; h[k] = (m == 0 ? x : Math.Sin(Math.PI * x * m) / (Math.PI * m)) * (0.54 + 0.46 * Math.Cos(Math.PI * m / 100)); }
+            var mr = new double[n]; var mi = new double[n];
+            for (var k = 0; k < n; k++) { var p = -2 * Math.PI * 1440.0 * k / fs; var v = BitConverter.ToInt16(b, 44 + 2 * k) / 32768.0; mr[k] = v * Math.Cos(p); mi[k] = v * Math.Sin(p); }
+            var re = new float[n]; var im = new float[n];
+            for (var k = 0; k < n; k++) { double sr = 0, si = 0; for (var j = 0; j < h.Length; j++) { var q = k - j + 100; if (q < 0 || q >= n) continue; sr += h[j] * mr[q]; si += h[j] * mi[q]; } re[k] = (float)sr * 4; im[k] = (float)si * 4; }
+            var rx = new HfdlSyncReceiver(fs);
+            rx.BurstReceived += burst => { var f = HfdlFrames.Parse(burst.Octets); if (f != null) frames.Add((burst.BitRate, f)); };
+            for (var i = 0; i < n; i += 4096) { var m = Math.Min(4096, n - i); rx.Process(re.AsSpan(i, m), im.AsSpan(i, m)); }
+        }
+        Assert.True(frames.Count >= 12, $"only {frames.Count} frames");
+        Assert.Contains(frames, x => x.f.Kind == "SPDU" && x.f.GroundStationId == 4);                // Riverhead
+        Assert.Contains(frames, x => x.rate == 600);
+        if (files.Length >= 2) Assert.Contains(frames, x => x.rate == 1200);                          // QPSK: two bursts with a valid CRC in the second recording
+        Assert.All(frames.SelectMany(x => x.f.Lpdus).Where(l => l.Latitude.HasValue), l => Assert.InRange(l.Latitude!.Value, -90, 90));
+    }
+
     [Fact] public void Systable_Parse_ReadsStationsAndFrequencies()
     {
         HfdlSystable.Parse("version = 52;\nstations = (\n  {\n    id = 4;\n    lat = 40.881922;\n    lon = -72.63762;\n    frequencies = ( 21931.0, 17919.0, 13276.0 );\n    name = \"Riverhead, New York\";\n  }\n);");

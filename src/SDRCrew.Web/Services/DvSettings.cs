@@ -20,6 +20,9 @@ namespace SDRCrew.Web.Services
         public bool RecordCalls { get; set; }     // one audio file per call, named with the call identifiers
         public int RecordFormat { get; set; }      // 0 WAV, 1 MP3, 2 FLAC
         public bool LogActivity { get; set; }      // daily .txt with one line per call
+        public bool Trunking { get; set; }         // follow the calls of a P25 trunked system (the tuned frequency is its control channel)
+        public string TrunkTalkgroups { get; set; } = "";  // talkgroups to follow, empty = all
+        public string DmrChannelMap { get; set; } = "";   // DMR trunking: one line per channel, number and frequency (MHz)
 
         // Raw frequency sweep (DvFrequencySweepScanner).
         public double SweepStartMHz { get; set; } = 430.0;

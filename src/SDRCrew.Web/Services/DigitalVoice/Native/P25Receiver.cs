@@ -18,12 +18,20 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
             + (Group >= 0 ? $" TG {Group}" : "") + (Source >= 0 ? $" src {Source}" : "") + (Target >= 0 ? $" dst {Target}" : "");
     }
 
+    /// <summary>The header word that opens a voice transmission: message indicator, manufacturer, algorithm and key id (0x80 = in clear) and the talkgroup. Receive only: encryption is reported, never decrypted.</summary>
+    public sealed class P25Header
+    {
+        public int Nac, Mfid, AlgId, KeyId, Talkgroup, Errors; public byte[] MessageIndicator = new byte[9];
+        public bool Encrypted => AlgId != 0x80 && AlgId != 0;
+        public override string ToString() => $"talkgroup {Talkgroup}, " + (Encrypted ? $"encrypted (algorithm {AlgId:X2}, key {KeyId:X4})" : "in clear") + (Mfid > 1 ? $", manufacturer {Mfid:X2}" : "");
+    }
+
     public sealed class P25Frame { public int Nac, Duid; public int NidErrors; public string DuidName = ""; }
 
     /// <summary>Link control word of an LDU1 (who is talking to whom). Receive only: encryption is reported, never decrypted.</summary>
     public sealed class P25LinkControl
     {
-        public int Lco, Mfid, ServiceOptions, Group = -1, Source = -1, Destination = -1; public bool Emergency, Encrypted, Private; public int RsErrors; public int Nac;
+        public int Lco, Mfid, ServiceOptions, Group = -1, Source = -1, Destination = -1; public string Text = ""; public bool Emergency, Encrypted, Private; public int RsErrors; public int Nac;
         public override string ToString() => (Private ? $"individual call {Source} -> {Destination}" : $"group call TG {Group} from {Source}") + (Emergency ? " EMERGENCY" : "") + (Encrypted ? " ENCRYPTED" : "");
     }
 
@@ -44,6 +52,7 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
         public event Action<P25Tsbk>? TsbkReceived;
         public event Action<P25Voice>? VoiceReceived;
         public event Action<P25LinkControl>? LinkControlReceived;
+        public event Action<P25Header>? HeaderReceived;
         public event Action<P25EncryptionSync>? EncryptionSyncReceived;
         private readonly ImbeDecoder _imbe = new();
         public long Frames { get; private set; }
@@ -80,7 +89,7 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
         {
             // dibits after the sync word, status symbol (one dibit every 36, counted from the frame start) removed
             var body = new List<byte>(400);
-            for (var i = 24; s + i < _lv.Count && body.Count < 340; i++) { if (i % 36 == 35) continue; body.Add((byte)Dibit(s + i, pol)); }
+            for (var i = 24; s + i < _lv.Count && body.Count < 400; i++) { if (i % 36 == 35) continue; body.Add((byte)Dibit(s + i, pol)); }
             if (body.Count < 32) return 0;
             var nid = new byte[64]; for (var i = 0; i < 32; i++) { nid[2 * i] = (byte)(body[i] >> 1); nid[2 * i + 1] = (byte)(body[i] & 1); }
             if (!P25Fec.DecodeNid(nid, 11, out var nac, out var duid, out var errs)) return 0;
@@ -92,6 +101,7 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
                 var full = new byte[864]; for (var i = 0; i < 864; i++) full[i] = (byte)Dibit(s + i, pol);
                 DecodeLdu(full, nac, duid == 5 ? 1 : 2); used = 864 - 8;
             }
+            if (duid == 0 && body.Count >= 32 + 324 && DecodeHeader(body, 32, nac)) used = 24 + 32 + 324 + 324 / 36;
             if (duid == 7)
             {
                 for (var blk = 0; blk < 3; blk++)
@@ -106,6 +116,24 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
                 }
             }
             return used;
+        }
+
+        /// <summary>The header word (HDU): 20 data and 16 parity hex words, each protected by a shortened Golay code, the whole by a Reed-Solomon (36,20,17).</summary>
+        private bool DecodeHeader(List<byte> body, int at, int nac)
+        {
+            var hex = new int[36]; var fixedBits = 0; var bits = new byte[18];
+            for (var w = 0; w < 36; w++)
+            {
+                for (var d = 0; d < 9; d++) { var v = body[at + 9 * w + d]; bits[2 * d] = (byte)(v >> 1); bits[2 * d + 1] = (byte)(v & 1); }
+                // the first 6 received bits are the data of the word, the next 12 its parity; DSD-neo keeps the first received bit as bit 0 of the word
+                var h = P25Golay.DecodeHex6(bits, out var e); if (h < 0) return false;
+                fixedBits += e; var rev = 0; for (var j = 0; j < 6; j++) rev |= ((h >> j) & 1) << (5 - j); hex[w] = rev;
+            }
+            var rs = P25Rs.Decode(hex, 16); if (rs < 0) return false;
+            var all = new byte[15]; for (var i = 0; i < 120; i++) { var hv = (hex[i / 6] >> (5 - i % 6)) & 1; all[i >> 3] |= (byte)(hv << (7 - (i & 7))); }
+            var hdr = new P25Header { Nac = nac, Errors = fixedBits + rs };
+            Array.Copy(all, 0, hdr.MessageIndicator, 0, 9); hdr.Mfid = all[9]; hdr.AlgId = all[10]; hdr.KeyId = (all[11] << 8) | all[12]; hdr.Talkgroup = (all[13] << 8) | all[14];
+            HeaderReceived?.Invoke(hdr); return true;
         }
 
         private void DecodeLdu(byte[] dibits, int nac, int ldu)
@@ -126,6 +154,7 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
                     var lc = new P25LinkControl { Lco = by[0] & 0x3F, Mfid = by[1], ServiceOptions = by[2], Nac = nac, RsErrors = e };
                     if (lc.Lco == 0x00) { lc.Emergency = (by[2] & 0x80) != 0; lc.Encrypted = (by[2] & 0x40) != 0; lc.Group = (by[4] << 8) | by[5]; lc.Source = (by[6] << 16) | (by[7] << 8) | by[8]; }
                     else if (lc.Lco == 0x03) { lc.Private = true; lc.Emergency = (by[2] & 0x80) != 0; lc.Encrypted = (by[2] & 0x40) != 0; lc.Destination = (by[3] << 16) | (by[4] << 8) | by[5]; lc.Source = (by[6] << 16) | (by[7] << 8) | by[8]; }
+                    lc.Text = P25LinkControlText.Describe(by);
                     LinkControlReceived?.Invoke(lc);
                 }
             }
@@ -165,7 +194,7 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
             {
                 case 0x00: t.Name = "GRP_V_CH_GRANT"; t.ServiceOptions = b[2]; t.Channel = U(b, 24, 16); t.Group = U(b, 40, 16); t.Source = U(b, 56, 24); break;
                 case 0x02: t.Name = "GRP_V_CH_GRANT_UPDT"; t.Channel = U(b, 16, 16); t.Group = U(b, 32, 16); t.Channel2 = U(b, 48, 16); t.Group2 = U(b, 64, 16); break;
-                case 0x04: t.Name = "UU_V_CH_GRANT"; t.Channel = U(b, 24, 16); t.Target = U(b, 40, 24); t.Source = U(b, 64, 24); break;
+                case 0x04: t.Name = "UU_V_CH_GRANT"; t.Channel = U(b, 16, 16); t.Target = U(b, 32, 24); t.Source = U(b, 56, 24); break;
                 case 0x39: t.Name = "SCCB"; t.RfssId = b[2]; t.SiteId = b[3]; t.Channel = U(b, 32, 16); t.ServiceClass = b[6]; break;
                 case 0x3A: t.Name = "RFSS_STS_BCST"; t.Lra = b[2]; t.SystemId = U(b, 28, 12); t.RfssId = b[5]; t.SiteId = b[6]; t.Channel = U(b, 56, 16); t.ServiceClass = b[9]; break;
                 case 0x3B: t.Name = "NET_STS_BCST"; t.Lra = b[2]; t.Wacn = U(b, 24, 20); t.SystemId = U(b, 44, 12); t.Channel = U(b, 56, 16); t.ServiceClass = b[9]; break;

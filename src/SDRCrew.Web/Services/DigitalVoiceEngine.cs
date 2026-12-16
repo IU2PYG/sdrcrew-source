@@ -56,6 +56,14 @@ namespace SDRCrew.Web.Services
         public long FrequencyHz { get; private set; }
         public int Gain { get; private set; }
         public int PpmError { get; private set; }
+        /// <summary>The frequency the receiver is on now: the one chosen by the user, or the voice channel of a call followed by trunking.</summary>
+        public long CurrentChannelHz { get; private set; }
+        /// <summary>Follow the calls of a P25 trunked system: the frequency given at the start is its control channel.</summary>
+        public bool TrunkingEnabled { get; set; }
+        /// <summary>Talkgroups to follow, separated by commas or spaces; empty means all of them.</summary>
+        public string TrunkTalkgroups { get; set; } = "";
+        /// <summary>The channels of a DMR trunked site, one per line: number and frequency (MHz).</summary>
+        public string DmrChannelMap { get; set; } = "";
 
         public DigitalVoiceEngine(EventBroadcaster broadcaster, DmrUserDirectory dmrUsers)
         {
@@ -95,11 +103,13 @@ namespace SDRCrew.Web.Services
                     RtlTcp.Send(stream, RtlTcp.CmdAgcMode, 0);
                     RtlTcp.Send(stream, RtlTcp.CmdDirectSampling, 0);
                     RtlTcp.Send(stream, RtlTcp.CmdFreqCorrection, PpmError);
-                    RtlTcp.Send(stream, RtlTcp.CmdCenterFreq, FrequencyHz - (long)TuneOffsetHz);
+                    long centerHz = FrequencyHz - (long)TuneOffsetHz; long channelHz = FrequencyHz; CurrentChannelHz = channelHz;
+                    RtlTcp.Send(stream, RtlTcp.CmdCenterFreq, centerHz);
 
                     var down = new SDRCrew.Web.Services.Dsp.ChannelDownconverter(HubRate, TuneOffsetHz, boxcar: 12, firDecimation: 2, cutoffHz: 7_500, taps: 63);
                     var pipe = new SDRCrew.Web.Services.DigitalVoice.NativeDvPipeline(InjectEventLine, OnDmrActivity, PublishAudio);
                     _pipe = pipe;
+                    foreach (var tr in pipe.Trunkers) tr.ControlHz = FrequencyHz; string? tgText = null, mapText = null;
                     // follows a transmitter (or a dongle) a few kHz off: the mixer moves so that the channel filter does not cut the signal
                     var centring = new SDRCrew.Web.Services.DigitalVoice.CarrierCentering();
                     const int frames = 24_000;                       // a multiple of 24: whole 48 kHz samples
@@ -110,8 +120,25 @@ namespace SDRCrew.Web.Services
                     {
                         await RtlTcp.ReadExactAsync(stream, buffer, token);
                         var n = down.Process(buffer, frames, re, im);
-                        if (centring.Process(re.AsSpan(0, n), im.AsSpan(0, n))) { down.SetOffsetHz(TuneOffsetHz + centring.CorrectionHz); _correctionHz = centring.CorrectionHz; }
+                        if (centring.Process(re.AsSpan(0, n), im.AsSpan(0, n))) { down.SetOffsetHz(channelHz - centerHz + centring.CorrectionHz); _correctionHz = centring.CorrectionHz; }
                         pipe.Process(re.AsSpan(0, n), im.AsSpan(0, n));
+                        foreach (var tr in pipe.Trunkers) { tr.Enabled = TrunkingEnabled; if (!TrunkingEnabled && tr.Following) tr.ReturnToControl("trunking turned off"); }
+                        if (!ReferenceEquals(tgText, TrunkTalkgroups))
+                        {
+                            tgText = TrunkTalkgroups;
+                            var wanted = new HashSet<int>(); foreach (var part in tgText.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries)) if (int.TryParse(part, out var tg)) wanted.Add(tg);
+                            foreach (var tr in pipe.Trunkers) { tr.Talkgroups.Clear(); foreach (var tg in wanted) tr.Talkgroups.Add(tg); }
+                        }
+                        if (!ReferenceEquals(mapText, DmrChannelMap)) { mapText = DmrChannelMap; pipe.DmrTrunker.SetChannels(mapText); pipe.NxdnTrunker.SetChannels(mapText); }
+                        long? retune = null; foreach (var tr in pipe.Trunkers) retune ??= tr.TakeRetune();
+                        if (retune is { } target)
+                        {
+                            // a channel close to the one the dongle is tuned to is reached by moving the mixer only; a far one needs the dongle itself retuned
+                            var off = target - centerHz;
+                            if (Math.Abs(off) is < 400_000 and > 30_000) down.SetOffsetHz(off);
+                            else { centerHz = target - (long)TuneOffsetHz; RtlTcp.Send(stream, RtlTcp.CmdCenterFreq, centerHz); down.SetOffsetHz(TuneOffsetHz); }
+                            channelHz = target; CurrentChannelHz = target; centring.Reset(); _correctionHz = 0;
+                        }
                         if (!_monitorSubscribers.IsEmpty) PublishMonitor(_fmMonitor.Process(re.AsSpan(0, n), im.AsSpan(0, n)));
                         if (DateTime.UtcNow - lastStats > TimeSpan.FromSeconds(30))
                         {

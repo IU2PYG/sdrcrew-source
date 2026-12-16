@@ -1305,6 +1305,12 @@ Möchten Sie ihn stoppen und «{2}» starten?
   <data name="Rec_CallsTip" xml:space="preserve"><value>Eine Datei pro Anruf, mit den Kennungen im Namen (DMR: Talkgroup, Funkgerät, Colour Code, Slot; TETRA: Netz und Adressen). Sie landet im Aufnahmeordner des Hi-Fi-Tabs.</value></data>
   <data name="Rec_Log" xml:space="preserve"><value>Ein .txt-Aktivitätsprotokoll schreiben</value></data>
   <data name="Rec_LogTip" xml:space="preserve"><value>Eine Zeile pro Anruf (Zeit, Kennungen, Dauer) in einer Textdatei pro Tag, im Aufnahmeordner.</value></data>
+  <data name="Dv_Trunking" xml:space="preserve"><value>Anrufe verfolgen (P25-/DMR-/NXDN-Trunking)</value></data>
+  <data name="Dv_TrunkingTip" xml:space="preserve"><value>Bei einem System mit mehreren Kanälen (P25 Phase 1, DMR Tier III, Connect Plus oder NXDN): den Steuerkanal einstellen; wenn das System einen Anruf zuteilt, wechselt der Empfänger selbst auf dessen Sprachkanal und kehrt danach zum Steuerkanal zurück. Für DMR und NXDN braucht es die Liste der Kanäle des Standorts (unten). Mit einem Stick hört man einen Anruf nach dem anderen, und der Steuerkanal geht beim Zuhören verloren. Verschlüsselte P25-Anrufe werden nicht verfolgt.</value></data>
+  <data name="Dv_TrunkTalkgroups" xml:space="preserve"><value>Zu verfolgende Gruppen (leer = alle)</value></data>
+  <data name="Dv_TrunkTalkgroupsTip" xml:space="preserve"><value>Gruppennummern (Talkgroup), durch Komma oder Leerzeichen getrennt. Leer: alle Anrufe werden verfolgt.</value></data>
+  <data name="Dv_DmrChannels" xml:space="preserve"><value>DMR-/NXDN-Kanäle des Standorts: eine Zeile pro Kanal, Nummer und Frequenz in MHz (z. B. 1 431.5125)</value></data>
+  <data name="Dv_DmrChannelsTip" xml:space="preserve"><value>DMR sendet nicht die Frequenz der Sprachkanäle, nur ihre Nummer: hier eintragen, eine pro Zeile. Beispiel: 1 431.5125, dann 2 431.5375. Bei Tier III haben die beiden Zeitschlitze eines Trägers verschiedene Nummern: für beide dieselbe Frequenz eintragen.</value></data>
   <data name="Dv_PersonalList" xml:space="preserve"><value>Eigene Liste</value></data>
   <data name="Dv_PersonalListTooltip" xml:space="preserve"><value>Öffnet deine eigene Liste mit Relais, Sprechgruppen und Rufzeichen: sie hat Vorrang vor der heruntergeladenen und bleibt bei jeder Aktualisierung erhalten</value></data>
   <data name="Dv_PersonalReload" xml:space="preserve"><value>Neu laden</value></data>

@@ -409,7 +409,7 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
                 var crcOk = DmrCsbkCrc.Check(bytes);
                 ok = crcOk;
                 var opcode = bytes[0] & 0x3F; var fid = bytes[1];
-                var (nm, tgt, src) = DescribeCsbk(opcode, fid, bytes);
+                var (nm, tgt, src) = DmrCsbkText.Describe(bytes);
                 CsbkReceived?.Invoke(new DmrCsbk(name, cc, opcode, fid, (bytes[0] & 0x80) != 0, bytes[2..10], crcOk, nm, tgt, src) { Slot = slot });
             }
             else ok = true;         // other data types: the product code is correct (their content is not interpreted yet)
@@ -460,23 +460,6 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
                 if (q >= 0) { sf.Cc = q >> 3; pi = ((q >> 2) & 1) != 0; lcss = q & 3; ColourCode = sf.Cc; }
             }
             VoiceBurstReceived?.Invoke(new DmrVoiceBurst(_burstStart + 66, index, sf.Sync, f, index == 0 ? -1 : sf.Cc, pi, lcss) { Slot = slot });
-        }
-
-        // Tier II opcodes of ETSI TS 102 361-2 annex B.2; other opcodes (Tier III trunking, manufacturer extensions) are named by number
-        private static (string name, int? target, int? source) DescribeCsbk(int opcode, int fid, byte[] b)
-        {
-            int Addr(int at) => (b[at] << 16) | (b[at + 1] << 8) | b[at + 2];
-            if (fid == 0)
-                switch (opcode)
-                {
-                    case 4: return ("Unit to unit voice service request", Addr(4), Addr(7));
-                    case 5: return ("Unit to unit voice service answer response", Addr(4), Addr(7));
-                    case 7: return ("Channel timing", null, null);
-                    case 38: return ("Negative acknowledgement response", Addr(4), Addr(7));
-                    case 56: return ("BS outbound activation", Addr(4), Addr(7));
-                    case 61: return ("Preamble", Addr(4), Addr(7));
-                }
-            return ($"CSBK opcode 0x{opcode:X2} (feature set 0x{fid:X2})", null, null);
         }
     }
 

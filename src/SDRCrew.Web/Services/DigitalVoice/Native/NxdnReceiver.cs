@@ -11,8 +11,8 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
         public int Ran;
         public bool Superframe;          // true: assembled from the 4 SACCH fragments, false: FACCH1/UDCH
         public byte[] Bytes = Array.Empty<byte>();
-        public int Source = -1, Destination = -1; public bool Group; public int CallType = -1;
-        public override string ToString() => Name + (Source >= 0 ? $" {Source} -> {(Group ? "TG " : "")}{Destination}" : "") + $" (RAN {Ran})";
+        public int Source = -1, Destination = -1; public bool Group; public int CallType = -1; public string Detail = "";
+        public override string ToString() => Name + (Source >= 0 ? $" {Source} -> {(Group ? "TG " : "")}{Destination}" : "") + (Detail.Length > 0 ? ": " + Detail : "") + $" (RAN {Ran})";
     }
 
     /// <summary>20 ms of decoded speech (AMBE+2 half rate, 72-bit frames, four per voice frame).</summary>
@@ -138,6 +138,7 @@ namespace SDRCrew.Web.Services.DigitalVoice.Native
                 m.CallType = (bytes[2] >> 5) & 7; m.Group = (m.CallType & 4) == 0;
                 m.Source = (bytes[3] << 8) | bytes[4]; m.Destination = (bytes[5] << 8) | bytes[6];
             }
+            m.Detail = NxdnControlText.Describe(type, bytes);
             MessageReceived?.Invoke(m);
         }
 

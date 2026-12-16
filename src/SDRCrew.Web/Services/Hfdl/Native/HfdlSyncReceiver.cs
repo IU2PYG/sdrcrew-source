@@ -321,7 +321,13 @@ namespace SDRCrew.Web.Services.Hfdl.Native
         {
             static float Q(double llr) { var v = Math.Clamp((int)(llr * 16 + 127), 0, 255); return -(v - 127) / 16f; }
             if (arity == 1) { o[at] = Q(-2.0 * x.Real * 4.0); return; }
-            if (arity == 2) { o[at] = Q(-2.0 * x.Imaginary * 5.8); o[at + 1] = Q(-2.0 * x.Real * 5.8); return; }
+            if (arity == 2)
+            {
+                // liquid-dsp PSK4 (what dumphfdl uses): constellation points at 0, 90, 180 and 270 degrees, symbol bits = Gray code of the point index,
+                // so the first bit is the sign of (re + im) and the second the sign of (re - im), each projected on a diagonal
+                const double r = 0.70710678118654752;
+                o[at] = Q(-2.0 * (x.Real + x.Imaginary) * r * 5.8); o[at + 1] = Q(-2.0 * (x.Real - x.Imaginary) * r * 5.8); return;
+            }
             var idx = Psk8Index(x);
             var d0 = new double[3]; var d1 = new double[3];
             for (var k = 0; k < 3; k++) { d0[k] = 8.0; d1[k] = 8.0; }

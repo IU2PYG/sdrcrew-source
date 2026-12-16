@@ -29,6 +29,15 @@ namespace SDRCrew.Web.Services.DigitalVoice
         private string _owner = ""; private DateTime _ownerAt = DateTime.MinValue;
         private bool _p25Encrypted;
 
+        /// <summary>Follows the calls of a P25 trunked system when it is enabled (the engine does the tuning).</summary>
+        public P25Trunker Trunker { get; } = new();
+        /// <summary>The same for a DMR trunked system (Tier III, Connect Plus), with the channel list given by the user.</summary>
+        public DmrTrunker DmrTrunker { get; } = new();
+        /// <summary>Both followers: only one of them follows a call at a time.</summary>
+        public NxdnTrunker NxdnTrunker { get; } = new();
+        public System.Collections.Generic.IReadOnlyList<TrunkerBase> Trunkers => _trunkers ??= new TrunkerBase[] { Trunker, DmrTrunker, NxdnTrunker };
+        private TrunkerBase[]? _trunkers;
+
         /// <summary>The D-STAR receiver, for diagnostics and tests.</summary>
         public DStarReceiver DStar => _dstar;
         /// <summary>The DMR receiver, for diagnostics and tests.</summary>
@@ -62,13 +71,26 @@ namespace SDRCrew.Web.Services.DigitalVoice
             _dmr.VoiceBurstReceived += OnDmrVoice;
             _dmr.DataBlockReceived += b => _dmrData.Burst(b.Slot, b.DataType, b.Bits);
             _dmr.TalkerInfoReceived += (slot, lc) => { if (_talker.Add(slot, lc) is { } line) Line($"DMR slot {(slot is 1 or 2 ? slot : 1)} {line}", 20); };
+            _dmr.CsbkReceived += c => { if (c.CrcOk && c.Name.Length > 0) Line($"DMR control channel (slot {(c.Slot is 1 or 2 ? c.Slot : 1)}, colour code {c.ColourCode}): {c.Name}"+ (c.Target is { } t ? $", to {t}" : "") + (c.Source is { } sr ? $", from {sr}" : ""), 30); };
             _dmr.BurstReceived += b => { if (b.Kind == DmrBurstKind.DataSync && b.DataType is 1 or 2 && b.PayloadOk) _talker.Reset(b.Slot); };
             _dmrData.MessageReceived += (slot, text) => Line($"DMR slot {(slot is 1 or 2 ? slot : 1)} {text}", 10);
             _dmr.BurstReceived += OnDmrBurst;
-            _p25.LinkControlReceived += lc => { _p25Encrypted = lc.Encrypted; Line($"P25 NAC {lc.Nac:X3}: {lc}", 3); };
+            _p25.LinkControlReceived += lc =>
+            {
+                if (lc.Text.Length > 0) { Line($"P25 NAC {lc.Nac:X3} link control: {lc.Text}", 30); return; }
+                _p25Encrypted = lc.Encrypted; Line($"P25 NAC {lc.Nac:X3}: {lc}", 3);
+            };
+            _p25.HeaderReceived += h => { _p25Encrypted = h.Encrypted; Line($"P25 NAC {h.Nac:X3} header: {h}", 3); };
             _p25.EncryptionSyncReceived += es => { _p25Encrypted = es.Encrypted; };
-            _p25.TsbkReceived += t => { if (t.Name.Length > 0 && t.Opcode is 0x3B or 0x3A or 0x3C) Line($"P25 NAC {t.Nac:X3} control channel: {t}", 30); };
-            _p25.VoiceReceived += v => { if (!_p25Encrypted) Voice("P25", v.Pcm); };
+            _p25.TsbkReceived += t => { if (t.Mfid <= 1 && P25ControlText.Describe(t.Bytes) is { Length: > 0 } text) Line($"P25 NAC {t.Nac:X3} control channel: {text}", 30); };
+            _p25.VoiceReceived += v => { Trunker.OnVoice(); if (!_p25Encrypted) Voice("P25", v.Pcm); };
+            _p25.TsbkReceived += Trunker.OnTsbk;
+            Trunker.Info += text => Line(text, 0);
+            DmrTrunker.Info += text => Line(text, 0);
+            NxdnTrunker.Info += text => Line(text, 0);
+            foreach (var tr in Trunkers) { var self = tr; tr.OtherBusy = () => Trunkers.Any(o => !ReferenceEquals(o, self) && o.Following); }
+            _dmr.CsbkReceived += DmrTrunker.OnCsbk;
+            _dmr.VoiceBurstReceived += _ => DmrTrunker.OnVoice();
             Hook(_nxdn96); Hook(_nxdn48);
             _ysf.CallReceived += c => Line($"YSF {c.Source} -> {c.Destination}", 4);
             _ysf.VoiceReceived += v => Voice("YSF", v.Pcm);
@@ -93,7 +115,7 @@ namespace SDRCrew.Web.Services.DigitalVoice
             {
                 // two conversations share the carrier: one is followed until it has been silent for a while
                 if (channel != _p25p2Channel && _p25p2.Frames - _p25p2Heard < 3) return;
-                _p25p2Channel = channel; _p25p2Heard = _p25p2.Frames; Voice("P25 phase 2", pcm);
+                _p25p2Channel = channel; _p25p2Heard = _p25p2.Frames; Trunker.OnVoice(); Voice("P25 phase 2", pcm);
             };
         }
 
@@ -138,8 +160,9 @@ namespace SDRCrew.Web.Services.DigitalVoice
 
         private void Hook(NxdnReceiver rx)
         {
-            rx.MessageReceived += m => { if (m.Source >= 0 || m.Name.StartsWith("VCALL", StringComparison.Ordinal)) Line("NXDN " + m, 3); };
-            rx.VoiceReceived += v => Voice("NXDN", v.Pcm);
+            rx.MessageReceived += m => { if (m.Detail.Length > 0) Line("NXDN control channel " + m, 30); else if (m.Source >= 0 || m.Name.StartsWith("VCALL", StringComparison.Ordinal)) Line("NXDN " + m, 3); };
+            rx.MessageReceived += NxdnTrunker.OnMessage;
+            rx.VoiceReceived += v => { NxdnTrunker.OnVoice(); Voice("NXDN", v.Pcm); };
         }
 
         // one event line per distinct text within the quiet time (a call is repeated in every superframe)
@@ -290,6 +313,7 @@ namespace SDRCrew.Web.Services.DigitalVoice
             _dstar.Process(i, q);
             _levels.Clear(); _gmsk9600.Process(i, q, _levels);
             if (_levels.Count > 0) _edacs.Process(_levels);
+            Trunker.Advance(i.Length / (double)SampleRateHz); DmrTrunker.Advance(i.Length / (double)SampleRateHz); NxdnTrunker.Advance(i.Length / (double)SampleRateHz);
             WatchFrames("P25", _p25.Frames, 3); WatchFrames("NXDN", _nxdn96.Frames + _nxdn48.Frames, 3); WatchFrames("YSF", _ysf.Frames, 2); WatchFrames("D-STAR", _dstar.Frames, 3); WatchFrames("M17", _m17.LsfFrames, 1); WatchFrames("dPMR", _dpmr.Frames, 2); WatchFrames("P25 phase 2", _p25p2.Frames, 2); WatchFrames("EDACS", _edacs.Frames, 3); WatchFrames("ProVoice", _edacs.VoiceFrames, 2); WatchFrames("X2-TDMA", _x2.Frames, 2);
         }
     }

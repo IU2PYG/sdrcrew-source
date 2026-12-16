@@ -1305,6 +1305,12 @@ Estado: {2}
   <data name="Rec_CallsTip" xml:space="preserve"><value>Un archivo por llamada, con los identificadores en el nombre (DMR: talkgroup, radio, colour code, slot; TETRA: red y direcciones). Va a la carpeta de grabaciones de la pestaña Hi-Fi.</value></data>
   <data name="Rec_Log" xml:space="preserve"><value>Escribir un registro de actividad .txt</value></data>
   <data name="Rec_LogTip" xml:space="preserve"><value>Una línea por llamada (hora, identificadores, duración) en un archivo de texto por día, en la carpeta de grabaciones.</value></data>
+  <data name="Dv_Trunking" xml:space="preserve"><value>Seguir las llamadas (trunking P25 / DMR / NXDN)</value></data>
+  <data name="Dv_TrunkingTip" xml:space="preserve"><value>Con un sistema de varios canales (P25 fase 1, DMR Tier III, Connect Plus o NXDN): sintoniza el canal de control y, cuando el sistema asigna una llamada, el receptor pasa solo a su canal de voz y luego vuelve al control. El DMR y el NXDN necesitan la lista de canales del sitio (abajo). Con un solo dongle se oye una llamada a la vez y se pierde el control mientras se escucha. Las llamadas P25 cifradas no se siguen.</value></data>
+  <data name="Dv_TrunkTalkgroups" xml:space="preserve"><value>Grupos a seguir (vacío = todos)</value></data>
+  <data name="Dv_TrunkTalkgroupsTip" xml:space="preserve"><value>Números de grupo (talkgroup) separados por comas o espacios. Vacío: se siguen todas las llamadas.</value></data>
+  <data name="Dv_DmrChannels" xml:space="preserve"><value>Canales DMR / NXDN del sitio: una línea por canal, número y frecuencia en MHz (p. ej. 1 431.5125)</value></data>
+  <data name="Dv_DmrChannelsTip" xml:space="preserve"><value>El DMR no emite la frecuencia de los canales de voz, solo su número: escríbela aquí, una por línea. Ejemplo: 1 431.5125 y luego 2 431.5375. En Tier III los dos slots de una portadora tienen números distintos: escribe la misma frecuencia para ambos.</value></data>
   <data name="Dv_PersonalList" xml:space="preserve"><value>Lista personal</value></data>
   <data name="Dv_PersonalListTooltip" xml:space="preserve"><value>Abre tu propia lista de repetidores, grupos de conversación e indicativos: prevalece sobre la descargada y se conserva en cada actualización</value></data>
   <data name="Dv_PersonalReload" xml:space="preserve"><value>Recargar</value></data>

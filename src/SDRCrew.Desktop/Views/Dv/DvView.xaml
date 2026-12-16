@@ -124,6 +124,11 @@
                             <CheckBox Content="{x:Static res:Strings.Rec_Calls}" ToolTip="{x:Static res:Strings.Rec_CallsTip}" IsChecked="{Binding RecordCalls, Mode=TwoWay}" MinWidth="0" Margin="0,10,0,0" />
                             <ComboBox ItemsSource="{x:Static dv:DvViewModel.RecordFormats}" SelectedItem="{Binding RecordFormat, Mode=TwoWay}" Margin="22,4,0,0" HorizontalAlignment="Left" MinWidth="90" />
                             <CheckBox Content="{x:Static res:Strings.Rec_Log}" ToolTip="{x:Static res:Strings.Rec_LogTip}" IsChecked="{Binding LogActivity, Mode=TwoWay}" MinWidth="0" Margin="0,8,0,0" />
+                            <CheckBox Content="{x:Static res:Strings.Dv_Trunking}" ToolTip="{x:Static res:Strings.Dv_TrunkingTip}" IsChecked="{Binding Trunking, Mode=TwoWay}" MinWidth="0" Margin="0,8,0,0" />
+                            <TextBox Text="{Binding TrunkTalkgroups, UpdateSourceTrigger=LostFocus}" ToolTip="{x:Static res:Strings.Dv_TrunkTalkgroupsTip}" Margin="22,4,0,0" />
+                            <TextBlock Text="{x:Static res:Strings.Dv_TrunkTalkgroups}" Style="{StaticResource SmallMutedText}" Margin="22,2,0,0" TextWrapping="Wrap" />
+                            <TextBox Text="{Binding DmrChannelMap, UpdateSourceTrigger=LostFocus}" ToolTip="{x:Static res:Strings.Dv_DmrChannelsTip}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="54" MaxHeight="120" VerticalScrollBarVisibility="Auto" Margin="22,8,0,0" />
+                            <TextBlock Text="{x:Static res:Strings.Dv_DmrChannels}" Style="{StaticResource SmallMutedText}" Margin="22,2,0,0" TextWrapping="Wrap" />
                             <ToggleButton Content="{Binding MonitorText}" ToolTip="{Binding MonitorTip}" IsChecked="{Binding MonitorFm, Mode=TwoWay}" Style="{StaticResource RangeButton}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
                             <controls:ParametricEqPanel />
                         </StackPanel>

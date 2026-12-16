@@ -1283,6 +1283,12 @@
   <data name="Rec_CallsTip" xml:space="preserve"><value>Un file per chiamata, con gli identificativi nel nome (DMR: talkgroup, radio, colour code, slot; TETRA: rete e indirizzi). Va nella cartella delle registrazioni della scheda Hi-Fi.</value></data>
   <data name="Rec_Log" xml:space="preserve"><value>Scrivi un registro .txt delle attività</value></data>
   <data name="Rec_LogTip" xml:space="preserve"><value>Una riga per chiamata (ora, identificativi, durata) in un file di testo al giorno, nella cartella delle registrazioni.</value></data>
+  <data name="Dv_Trunking" xml:space="preserve"><value>Segui le chiamate (trunking P25 / DMR / NXDN)</value></data>
+  <data name="Dv_TrunkingTip" xml:space="preserve"><value>Con un sistema a più canali (P25 fase 1, DMR Tier III, Connect Plus o NXDN): sintonizza il canale di controllo, e quando il sistema assegna una chiamata il ricevitore si sposta da solo sul suo canale voce, poi torna al controllo. Per DMR e NXDN serve l'elenco dei canali del sito (qui sotto). Con una sola chiavetta si sente una chiamata alla volta e il controllo si perde mentre si ascolta. Le chiamate cifrate P25 non si seguono.</value></data>
+  <data name="Dv_TrunkTalkgroups" xml:space="preserve"><value>Gruppi da seguire (vuoto = tutti)</value></data>
+  <data name="Dv_TrunkTalkgroupsTip" xml:space="preserve"><value>Numeri dei gruppi (talkgroup) separati da virgola o spazio. Vuoto: segue tutte le chiamate.</value></data>
+  <data name="Dv_DmrChannels" xml:space="preserve"><value>Canali DMR / NXDN del sito: una riga per canale, numero e frequenza in MHz (es. 1 431.5125)</value></data>
+  <data name="Dv_DmrChannelsTip" xml:space="preserve"><value>Il DMR non trasmette la frequenza dei canali voce, solo il loro numero: va scritto qui, uno per riga. Esempio: 1 431.5125 poi 2 431.5375. Per il Tier III i due slot di una portante hanno numeri diversi: scrivi la stessa frequenza per entrambi.</value></data>
   <data name="Dv_PersonalList" xml:space="preserve"><value>Elenco personale</value></data>
   <data name="Dv_PersonalListTooltip" xml:space="preserve"><value>Apre il tuo elenco di ponti, talkgroup e nominativi: vince su quello scaricato e resta dopo ogni aggiornamento</value></data>
   <data name="Dv_PersonalReload" xml:space="preserve"><value>Ricarica</value></data>

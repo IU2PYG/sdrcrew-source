@@ -873,6 +873,12 @@ namespace SDRCrew.Desktop.Resources
         public static string Iq_RecordError => Get("Iq_RecordError");
         public static string Rec_Calls => Get("Rec_Calls");
         public static string Rec_CallsTip => Get("Rec_CallsTip");
+        public static string Dv_Trunking => Get("Dv_Trunking");
+        public static string Dv_TrunkingTip => Get("Dv_TrunkingTip");
+        public static string Dv_TrunkTalkgroups => Get("Dv_TrunkTalkgroups");
+        public static string Dv_TrunkTalkgroupsTip => Get("Dv_TrunkTalkgroupsTip");
+        public static string Dv_DmrChannels => Get("Dv_DmrChannels");
+        public static string Dv_DmrChannelsTip => Get("Dv_DmrChannelsTip");
         public static string Rec_Log => Get("Rec_Log");
         public static string Rec_LogTip => Get("Rec_LogTip");
         public static string Iq_Compress => Get("Iq_Compress");

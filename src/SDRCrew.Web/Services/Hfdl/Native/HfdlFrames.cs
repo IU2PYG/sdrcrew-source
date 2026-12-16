@@ -195,6 +195,7 @@ namespace SDRCrew.Web.Services.Hfdl.Native
                 ParseLpduContent(lp, f.GroundStationId, acn, DateTime.Now);
                 // FANS-1/A ADS-C reports travel inside the ACARS text and carry the position of the aircraft (as in dumphfdl)
                 if (lp.Acars != null && !lp.Latitude.HasValue && Vdl.Native.Arinc622.Parse(lp.Acars.Text, f.Uplink) is { Latitude: { } alat, Longitude: { } alon } ads) { lp.Latitude = alat; lp.Longitude = alon; lp.Detail = ads.Summary; }
+                if (lp.Latitude is > 90 or < -90) { lp.Latitude = null; lp.Longitude = null; }        // an aircraft without a fix sends all ones (180, 180): that is no position
                 f.Lpdus.Add(lp);
             }
             var types = f.Lpdus.Select(l => l.TypeName).Distinct().ToList();

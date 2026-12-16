@@ -433,6 +433,9 @@ namespace SDRCrew.Desktop.Views.Dv
         public bool RecordCalls { get => _s.RecordCalls; set { if (_s.RecordCalls == value) return; _s.RecordCalls = value; OnPropertyChanged(); if (!value) _callRec.Stop(); Save(); } }
         public RecordingFormat RecordFormat { get => (RecordingFormat)Math.Clamp(_s.RecordFormat, 0, 2); set { _s.RecordFormat = (int)value; OnPropertyChanged(); Save(); } }
         public bool LogActivity { get => _s.LogActivity; set { if (_s.LogActivity == value) return; _s.LogActivity = value; OnPropertyChanged(); Save(); } }
+        public bool Trunking { get => _s.Trunking; set { if (_s.Trunking == value) return; _s.Trunking = value; _engine.TrunkingEnabled = value; OnPropertyChanged(); Save(); } }
+        public string DmrChannelMap { get => _s.DmrChannelMap; set { value ??= ""; if (_s.DmrChannelMap == value) return; _s.DmrChannelMap = value; _engine.DmrChannelMap = value; OnPropertyChanged(); Save(); } }
+        public string TrunkTalkgroups { get => _s.TrunkTalkgroups; set { value ??= ""; if (_s.TrunkTalkgroups == value) return; _s.TrunkTalkgroups = value; _engine.TrunkTalkgroups = value; OnPropertyChanged(); Save(); } }
 
         private void BeginCallRecording(DvCallRow row)
         {
@@ -528,6 +531,7 @@ namespace SDRCrew.Desktop.Views.Dv
                 await LoadDevicesAsync();   // fresh receiver list (only refilled on status changes: a swapped dongle left the old index)
                 var device = _selectedDevice?.Index ?? _s.DeviceIndex;
                 int.TryParse(_ppmText.Trim(), out var ppm);
+                _engine.TrunkingEnabled = _s.Trunking; _engine.TrunkTalkgroups = _s.TrunkTalkgroups; _engine.DmrChannelMap = _s.DmrChannelMap;
                 await _manager.StartDigitalVoiceAsync(device, _frequencyHz, EffectiveGain(), ppm);
 
                 if (_player == null)

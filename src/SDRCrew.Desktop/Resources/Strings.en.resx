@@ -1284,6 +1284,12 @@
   <data name="Rec_CallsTip" xml:space="preserve"><value>One file per call, with the identifiers in the name (DMR: talkgroup, radio, colour code, slot; TETRA: network and addresses). It goes in the recordings folder of the Hi-Fi tab.</value></data>
   <data name="Rec_Log" xml:space="preserve"><value>Write a .txt activity log</value></data>
   <data name="Rec_LogTip" xml:space="preserve"><value>One line per call (time, identifiers, duration) in one text file per day, in the recordings folder.</value></data>
+  <data name="Dv_Trunking" xml:space="preserve"><value>Follow calls (P25 / DMR / NXDN trunking)</value></data>
+  <data name="Dv_TrunkingTip" xml:space="preserve"><value>With a multi-channel system (P25 phase 1, DMR Tier III, Connect Plus or NXDN): tune the control channel, and when the system grants a call the receiver moves by itself to its voice channel, then goes back to the control channel. DMR and NXDN need the list of the site's channels (below). With one dongle you hear one call at a time and the control channel is lost while you listen. Encrypted P25 calls are not followed.</value></data>
+  <data name="Dv_TrunkTalkgroups" xml:space="preserve"><value>Talkgroups to follow (empty = all)</value></data>
+  <data name="Dv_TrunkTalkgroupsTip" xml:space="preserve"><value>Talkgroup numbers separated by commas or spaces. Empty: every call is followed.</value></data>
+  <data name="Dv_DmrChannels" xml:space="preserve"><value>DMR / NXDN site channels: one line per channel, number and frequency in MHz (e.g. 1 431.5125)</value></data>
+  <data name="Dv_DmrChannelsTip" xml:space="preserve"><value>DMR does not broadcast the frequency of the voice channels, only their number: write it here, one per line. Example: 1 431.5125 then 2 431.5375. For Tier III the two slots of a carrier have different numbers: write the same frequency for both.</value></data>
   <data name="Dv_PersonalList" xml:space="preserve"><value>Personal list</value></data>
   <data name="Dv_PersonalListTooltip" xml:space="preserve"><value>Opens your own list of repeaters, talkgroups and callsigns: it wins over the downloaded one and survives every update</value></data>
   <data name="Dv_PersonalReload" xml:space="preserve"><value>Reload</value></data>

@@ -33,4 +33,7 @@ drm_aac_golden.bin - runs of classic DRM audio frames (ES 201 980 clause 5.4: AA
   Section 3: the first 60 frames of an AAC + SBR mono broadcast recording (mode B, 24 kHz core), as decoded by Dream 2.2 (the 4 text message bytes that Dream leaves on every tenth frame taken off), including the lost frames at the start of the recording.
   Only the bit stream and a quarter of the decoded samples are kept; the audio itself cannot be reconstructed. faad2 is GPL-2.0-or-later (see THIRD_PARTY_NOTICES.md).
 
+p25_vc_48k.cu8 - P25 phase 1 (C4FM) voice channel, NAC 0x293, talkgroup 1 in clear, 851.375 MHz, 48 kHz, unsigned 8-bit I/Q, 3 s: header word, five LDU1, four LDU2. RTL-SDR capture from the
+test fixtures of DSD-neo (tests/fixtures/iq/p25p1_c4fm_vc.iq of https://github.com/arancormonk/dsd-neo, GPL-3.0-or-later / ISC), used unchanged, renamed here.
+
 mt63/ and ofdm/ recordings are left out of this public source copy (their origin is not documented); the tests that use them need those files and will fail without them.
