@@ -110,7 +110,7 @@ namespace SDRCrew.Web.Services.Hfdl
 
     /// <summary>
     /// HFDL (High Frequency Data Link, the HF data link of airliners on 3-22 MHz), entirely native: the dongle's IQ for one band is split into the channels of the frequency plan, each channel is
-    /// taken to baseband and read by a HfdlReceiver (burst search, carrier and phase from the preamble and the probe symbols, PSK demodulation, Viterbi, CRC); the squitters
+    /// taken to baseband and read by a HfdlSyncReceiver (the signal chain of dumphfdl: symbol synchroniser, Costas loop, equalizer trained on the probe symbols, search of the A and M1 sequences; then PSK demodulation, Viterbi, CRC); the squitters
     /// and message PDUs found are shown as HfdlMessage objects. No other program is started.
     /// </summary>
     public class HfdlEngine : IDisposable
@@ -126,7 +126,7 @@ namespace SDRCrew.Web.Services.Hfdl
 
         private sealed class Channel
         {
-            public double FreqKHz; public Dsp.ChannelDownconverter Down = null!; public Native.HfdlReceiver Rx = null!;
+            public double FreqKHz; public Dsp.ChannelDownconverter Down = null!; public Native.HfdlSyncReceiver Rx = null!;
             public float[] Re = Array.Empty<float>(), Im = Array.Empty<float>();
         }
 
@@ -161,7 +161,7 @@ namespace SDRCrew.Web.Services.Hfdl
             {
                 var offset = (f - band.CenterKHz) * 1000 + CarrierOffsetHz;
                 var down = new Dsp.ChannelDownconverter(SampleRate, offset, boxcar: 20, firDecimation: 2, cutoffHz: 2200, taps: 63);
-                var rx = new Native.HfdlReceiver(down.OutputRate);
+                var rx = new Native.HfdlSyncReceiver(down.OutputRate);
                 var ch = new Channel { FreqKHz = f, Down = down, Rx = rx, Re = new float[32768 / 40 + 8], Im = new float[32768 / 40 + 8] };
                 rx.BurstReceived += b => OnBurst(ch, b);
                 _channels.Add(ch);
@@ -252,8 +252,8 @@ namespace SDRCrew.Web.Services.Hfdl
                 Icao = icao, Flight = withNet?.FlightId ?? withAcars?.FlightId ?? "", Registration = withAcars?.Acars?.Registration ?? "", AcarsText = withAcars?.Acars?.Text ?? "",
                 Latitude = withPos?.Latitude, Longitude = withPos?.Longitude,
                 TimeUtc = DateTime.UtcNow, FrequencyKHz = freqKHz, BitRate = b.BitRate, SigLevel = b.SnrDb,
-                SrcType = f.Uplink ? "Ground station" : "Aircraft", SrcId = f.Uplink ? f.GroundStationId : f.AircraftIds.FirstOrDefault(), SrcName = f.Uplink ? gs : (f.AircraftIds.Count > 0 ? "Aircraft " + f.AircraftIds[0] : ""),
-                DstType = f.Kind == "SPDU" ? "" : f.Uplink ? "Aircraft" : "Ground station", DstId = f.Kind == "SPDU" ? null : f.Uplink ? f.AircraftIds.FirstOrDefault() : f.GroundStationId, DstName = f.Kind == "SPDU" ? "" : f.Uplink ? ac : gs,
+                SrcType = f.Uplink ? "Ground station" : "Aircraft", SrcId = f.Uplink ? f.GroundStationId : f.AircraftIds.FirstOrDefault(), SrcName = f.Uplink ? gs : (f.AircraftIds.Count > 0 ? (icao.Length > 0 ? icao : "Aircraft " + f.AircraftIds[0]) : ""),
+                DstType = f.Kind == "SPDU" ? "" : f.Uplink ? "Aircraft" : "Ground station", DstId = f.Kind == "SPDU" ? null : f.Uplink ? f.AircraftIds.FirstOrDefault() : f.GroundStationId, DstName = f.Kind == "SPDU" ? "" : f.Uplink ? (icao.Length > 0 ? icao : ac) : gs,
                 Type = type, Summary = summary, Raw = Convert.ToHexString(b.Octets.AsSpan(0, Math.Min(b.Octets.Length, 80))),
             };
         }

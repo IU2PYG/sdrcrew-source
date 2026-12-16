@@ -22,6 +22,24 @@ public class HfdlNativeTests
         Assert.Equal(bits.Take(594), dec.Take(594));
     }
 
+    // ADS-C reports ride inside the ACARS text of an HFDL data unit: the position of the aircraft must come out of it
+    [Fact] public void Mpdu_WithAdsC_GivesPosition()
+    {
+        byte[] Fcs(byte[] d) { var c = HfdlCrc.Compute(d); return d.Concat(new[] { (byte)(c & 0xFF), (byte)(c >> 8) }).ToArray(); }
+        var text = "/LPAFAYA.ADS.VQ-BPJ1423CCA85D2D090886301D0D24C7D0704309088442255CC87CE2C90880DF97";
+        var acars = new List<byte> { (byte)'2' };
+        acars.AddRange(System.Text.Encoding.ASCII.GetBytes(".VQ-BPJ")); acars.Add(0x15); acars.AddRange(System.Text.Encoding.ASCII.GetBytes("B6")); acars.Add((byte)'1');
+        acars.Add(0x02); acars.AddRange(System.Text.Encoding.ASCII.GetBytes("M01AQF0001" + text)); acars.Add(0x03);
+        var lpdu = new List<byte> { 0x0D, 0xFF, 0xFF }; lpdu.AddRange(acars);
+        var lp = Fcs(lpdu.ToArray());
+        var hdr = new List<byte> { (byte)(0x01 | 0x02 | (1 << 2)), 4, 77, 0, 0, 0, (byte)(lp.Length - 1) };
+        var mpdu = Fcs(hdr.ToArray()).Concat(lp).ToArray();
+        var f = HfdlFrames.Parse(mpdu);
+        Assert.NotNull(f); var l = Assert.Single(f!.Lpdus);
+        Assert.True(l.CrcOk); Assert.NotNull(l.Acars);
+        Assert.True(l.Latitude.HasValue && l.Longitude.HasValue, "no position from ADS-C");
+    }
+
     [Fact] public void Sequences_HaveTheDocumentedShape()
     {
         Assert.Equal(127, HfdlTables.A.Length); Assert.Equal(127, HfdlTables.M1Base.Length); Assert.Equal(15, HfdlTables.T.Length); Assert.Equal(120, HfdlTables.Scrambler.Length);
@@ -49,14 +67,19 @@ public class HfdlNativeTests
             var c = new Complex(BitConverter.ToSingle(b, at + 8 * k), BitConverter.ToSingle(b, at + 8 * k + 4)) * Complex.FromPolarCoordinates(1, -2 * Math.PI * 1440.0 * k / fs);
             re[k] = (float)c.Real; im[k] = (float)c.Imaginary;
         }
-        var rx = new HfdlReceiver(fs); var frames = new List<HfdlFrame>();
+        var rx = new HfdlSyncReceiver(fs); var frames = new List<HfdlFrame>();
         rx.BurstReceived += burst => { var f = HfdlFrames.Parse(burst.Octets); if (f != null) frames.Add(f); };
         for (var i = 0; i < n; i += 4096) { var m = Math.Min(4096, n - i); rx.Process(re.AsSpan(i, m), im.AsSpan(i, m)); }
-        Assert.True(frames.Count >= 10, $"only {frames.Count} frames with a valid CRC");
+        Assert.True(frames.Count >= 22, $"only {frames.Count} frames with a valid CRC");
         var spdus = frames.Where(f => f.Kind == "SPDU").ToList();
         Assert.True(spdus.Count >= 3);
         Assert.All(spdus, s => Assert.Equal(4, s.GroundStationId));                         // Riverhead, New York, the station of 21931 kHz
         Assert.Contains(frames, f => f.Kind == "MPDU" && f.Lpdus.Any(l => l.TypeName == "Logon confirm" && l.CrcOk));
+        // what dumphfdl printed for the same recording: addresses, and the frequency data PDU a logon request carries (flight, position)
+        var icaos = frames.SelectMany(f => f.Lpdus).Select(l => l.Icao).Where(x => x.Length > 0).ToHashSet();
+        foreach (var want in new[] { "A9B27C", "AAE1F1", "495266", "49526D", "A06E35", "347518", "040087", "04C11B" }) Assert.Contains(want, icaos);
+        var logon = frames.SelectMany(f => f.Lpdus).First(l => l.Icao == "AAE1F1" && l.Latitude.HasValue);
+        Assert.Equal("AVA244", logon.FlightId); Assert.InRange(logon.Latitude!.Value, 4.69, 4.70); Assert.InRange(logon.Longitude!.Value, -74.14, -74.12);
     }
 
     [Fact] public void Systable_Parse_ReadsStationsAndFrequencies()
@@ -82,7 +105,7 @@ public class HfdlNativeTests
 
     [Fact] public void Logon_ThenPosition_AndAcars_AreRead()
     {
-        var logon = WithFcs(new byte[] { 0x9F, 0x4A, 0xB1, 0x2C, 17, 0, 0, 0 });
+        var logon = WithFcs(new byte[] { 0x9F, 0x52, 0x8D, 0x34, 17, 0, 0, 0 });
         var m1 = HfdlFrames.Parse(DownlinkMpdu(4, 17, logon))!;
         Assert.Equal("4AB12C", m1.Lpdus[0].Icao); Assert.Equal(17, m1.Lpdus[0].AircraftId);
 
@@ -120,7 +143,7 @@ public class HfdlNativeTests
             iq[j++] = (byte)Math.Clamp((int)Math.Round(127.5 + 127 * c.Real + rnd.NextDouble() - 0.5), 0, 255); iq[j++] = (byte)Math.Clamp((int)Math.Round(127.5 + 127 * c.Imaginary + rnd.NextDouble() - 0.5), 0, 255);
         }
         var down = new SDRCrew.Web.Services.Dsp.ChannelDownconverter(300000, shift + 1440, boxcar: 20, firDecimation: 2, cutoffHz: 2200, taps: 63);
-        var rx = new HfdlReceiver(down.OutputRate); var frames = new List<HfdlFrame>();
+        var rx = new HfdlSyncReceiver(down.OutputRate); var frames = new List<HfdlFrame>();
         rx.BurstReceived += burst => { var f = HfdlFrames.Parse(burst.Octets); if (f != null) frames.Add(f); };
         var buf = new byte[65536]; var re = new float[32768 / 40 + 8]; var im = new float[32768 / 40 + 8];
         for (var p = 0; p + buf.Length <= iq.Length; p += buf.Length)
