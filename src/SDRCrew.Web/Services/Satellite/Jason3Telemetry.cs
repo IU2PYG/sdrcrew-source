@@ -9,8 +9,8 @@ namespace SDRCrew.Web.Services.Satellite
 {
     /// <summary>
     /// Jason-3 (S-band, SCID 524) science telemetry from the space packets recovered by <see cref="CcsdsDump"/>; no imagery exists for this mission. Layout (public descriptions of the downlink, checked against the
-    /// packet lengths of a real recording): payload bytes 0-5 = time (16-bit weeks + 32-bit seconds since 1980-01-06, no leap seconds); AMR-2 radiometer APID 1408, payload 186 bytes, 12 groups of three 16-bit
-    /// little-endian counts from byte 37 (groups 3, 7, 11 are calibration); Poseidon-3B altimeter APID 1031 (C band) / 1032 (Ku band), payload at least 930 bytes, echo waveform = 8 rows of 104 bytes from byte 96;
+    /// packet lengths of a real recording): payload bytes 0-5 = time (16-bit weeks + 32-bit seconds since 1980-01-06, no leap seconds); AMR-2 radiometer APID 1408, payload 186 bytes, 16 groups of three 16-bit
+    /// little-endian counts from byte 37 (12 measurements, and groups 3, 7, 11, 15 are calibration; checked against the reference pictures of a real recording, 2026-12-17); Poseidon-3B altimeter APID 1031 (C band) / 1032 (Ku band), payload at least 930 bytes, echo waveform = 8 rows of 104 bytes from byte 96;
     /// LPT sensors APID 1316..1319, 16-bit big-endian words after the time (raw, meaning not decoded). Poseidon sample layout and all units are not verified: counts are raw.
     /// </summary>
     public static class Jason3Telemetry
@@ -32,7 +32,7 @@ namespace SDRCrew.Web.Services.Satellite
                     if (apid == 1408 && pl == 186)
                     {
                         var t = T(pk); na++;
-                        for (var g = 0; g < 12; g++) { var o = 6 + 37 + 6 * g; if (o + 6 > pk.Length) break; amr.Append(t).Append(';').Append(g).Append(';').Append(pk[o] | (pk[o + 1] << 8)).Append(';').Append(pk[o + 2] | (pk[o + 3] << 8)).Append(';').Append(pk[o + 4] | (pk[o + 5] << 8)).Append(';').Append(g == 3 || g == 7 || g == 11 ? 1 : 0).Append('\n'); }
+                        for (var g = 0; g < 16; g++) { var o = 6 + 37 + 6 * g; if (o + 6 > pk.Length) break; amr.Append(t).Append(';').Append(g).Append(';').Append(pk[o] | (pk[o + 1] << 8)).Append(';').Append(pk[o + 2] | (pk[o + 3] << 8)).Append(';').Append(pk[o + 4] | (pk[o + 5] << 8)).Append(';').Append(g % 4 == 3 ? 1 : 0).Append('\n'); }
                     }
                     else if ((apid == 1031 || apid == 1032) && pl >= 930)
                     {

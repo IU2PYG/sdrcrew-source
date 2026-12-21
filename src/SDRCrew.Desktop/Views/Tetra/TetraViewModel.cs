@@ -108,6 +108,7 @@ namespace SDRCrew.Desktop.Views.Tetra
             _enumerator = enumerator;
             _dispatcher = dispatcher;
             _engine = new TetraEngine();
+            _manager.RegisterOutside(SDRCrew.Web.Models.ModuleKind.Tetra, () => (_running || _busy) && _selectedDevice != null ? _selectedDevice.Index : -1, () => _dispatcher.Invoke(Stop));
             _s = _store.Load();
             // the receiver position the ADS-B tab already knows (Maidenhead locator in its settings): shown on the map as the listening place
             var adsb = new AdsbSettingsStore().Load(); ReceiverLat = adsb.ReceiverLat; ReceiverLon = adsb.ReceiverLon;
@@ -285,7 +286,9 @@ namespace SDRCrew.Desktop.Views.Tetra
                 // Candidates (scan results) are independent of the listening session and must survive Start/Stop,
                 // otherwise double-clicking one to tune to it would wipe the very list it came from.
                 SsiRows.Clear(); if (!_keepNeighboursUntilNew) NeighbourRows.Clear(); MapItems.Clear(); SelectedTrack = null; MapVersion++; TetraMapHub.Publish(MapItems); OnPropertyChanged(nameof(NoPositions));
-                await _engine.StartAsync(SelectedDevice.Index, _frequencyHz, GainSteps[_gainIndex], _s.PpmError);
+                _manager.ClaimOutside(SelectedDevice.Index, SDRCrew.Web.Models.ModuleKind.Tetra);       // another tab on the same dongle: the usual question, not a silent wait
+                try { await _engine.StartAsync(SelectedDevice.Index, _frequencyHz, GainSteps[_gainIndex], _s.PpmError); }
+                catch { _manager.ReleaseOutside(SelectedDevice.Index, SDRCrew.Web.Models.ModuleKind.Tetra); throw; }
                 _player = new PcmAudioPlayer(TetraEngine.PcmSampleRateHz) { Volume = (float)(Volume / 100.0) };
                 PlayingSince = DateTime.UtcNow;
                 IsRunning = true;
@@ -317,6 +320,7 @@ namespace SDRCrew.Desktop.Views.Tetra
             Transcript.ReceiverStateChanged(false);
             EndVoiceCall();
             _engine.Stop();
+            if (_selectedDevice != null) _manager.ReleaseOutside(_selectedDevice.Index, SDRCrew.Web.Models.ModuleKind.Tetra);
             _player?.Dispose(); _player = null;
             IsRunning = false;
             OnPropertyChanged(nameof(VoiceStatusText));

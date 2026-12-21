@@ -317,7 +317,7 @@ namespace SDRCrew.Desktop.Views.Satellite
         public string ProjMercator => Loc.T("Mercatore", "Mercator");
         public string ProjStereo => Loc.T("Stereografica", "Stereographic");
         public string ProjGlobe => Loc.T("Globo", "Globe");
-        public string ProjNativeTip => Loc.T("Rimette la mappa nella proiezione scelta (calcolo nostro, senza SatDump). Serve una mappa nativa: APT, HRPT, AHRPT, VIRR.", "Re-projects the map into the chosen projection (our own code, no SatDump). Needs a native map: APT, HRPT, AHRPT, VIRR.");
+        public string ProjNativeTip => Loc.T("Rimette la mappa nella proiezione scelta (calcolo nostro, senza SatDump). Vale per le mappe (APT, HRPT, AHRPT, VIRR) e per le immagini dei satelliti geostazionari.", "Re-projects the map into the chosen projection (our own code, no SatDump). Works on maps (APT, HRPT, AHRPT, VIRR) and on pictures from geostationary satellites.");
         public string OpenGeoTiff => Loc.T("GeoTIFF", "GeoTIFF");
         public string OpenGeoTiffTip => Loc.T("Mostra il file GeoTIFF di questa mappa (si apre in QGIS al posto giusto).", "Shows the GeoTIFF file of this map (opens in QGIS in the right place).");
         public string HorizonsLabel => Loc.T("Punta il rotore su un corpo celeste (JPL Horizons)", "Point the rotator at a celestial body (JPL Horizons)");
@@ -461,6 +461,8 @@ namespace SDRCrew.Desktop.Views.Satellite
             ProjectGlobeCommand = new RelayCommand(() => _ = ProjectNativeAsync(SDRCrew.Web.Services.Satellite.MapProjection.Kind.Orthographic), CanProjectNative);
             OpenGeoTiffCommand = new RelayCommand(RevealGeoTiff, () => _selectedImage != null && SatelliteEngine.GeoTiffOf(_selectedImage.Path) != null);
             PointRotatorCommand = new RelayCommand(() => { if (_horizonsBody != null) { MaidenheadLocator.TryParse(_locator, out var la, out var lo); _engine.SetObserver(la, lo); _engine.StartRotatorForBody(_horizonsBody); } OnPropertyChanged(nameof(RotatorInfo)); }, () => _horizonsBody != null);
+            StartRadioCommand = new RelayCommand(StartRadio, () => Ham?.Selected != null);
+            StopRadioCommand = new RelayCommand(() => { _engine.StopRadioDoppler(); OnPropertyChanged(nameof(RadioInfo)); });
             StopRotatorCommand = new RelayCommand(() => { _engine.StopRotator(); OnPropertyChanged(nameof(RotatorInfo)); });
             ToggleHighlightCommand = new RelayCommand(o => { var n = o as string; HighlightedSatellite = string.IsNullOrEmpty(n) || n == _highlightedSat ? null : n; });
             ProjectCommand = new RelayCommand(() => _ = ProjectAsync(), () => !_projecting && !IsLive && _selectedImage is { IsImage: true } && SatelliteEngine.SatDumpInstalled);
@@ -708,6 +710,8 @@ namespace SDRCrew.Desktop.Views.Satellite
         public ICommand OpenGeoTiffCommand { get; }
         public ICommand PointRotatorCommand { get; }
         public ICommand StopRotatorCommand { get; }
+        public ICommand StartRadioCommand { get; }
+        public ICommand StopRadioCommand { get; }
         public IReadOnlyList<SDRCrew.Web.Services.Satellite.HorizonsClient.Body> HorizonsBodies => SDRCrew.Web.Services.Satellite.HorizonsClient.Catalog;
         public SDRCrew.Web.Services.Satellite.HorizonsClient.Body? SelectedHorizonsBody { get => _horizonsBody; set => Set(ref _horizonsBody, value); }
         private SDRCrew.Web.Services.Satellite.HorizonsClient.Body? _horizonsBody = SDRCrew.Web.Services.Satellite.HorizonsClient.Catalog[0];
@@ -1007,6 +1011,64 @@ namespace SDRCrew.Desktop.Views.Satellite
         public bool RotatorEnabled { get => _settings.RotatorEnabled; set { _settings.RotatorEnabled = value; Save(); OnPropertyChanged(); } }
         public string RotatorHost { get => _rotHost; set { if (Set(ref _rotHost, value ?? "")) { _settings.RotatorHost = _rotHost.Trim(); Save(); } } }
         public string RotatorPortText { get => _rotPortText; set { if (Set(ref _rotPortText, value ?? "") && int.TryParse(_rotPortText.Trim(), out var p)) { _settings.RotatorPort = Math.Clamp(p, 1, 65535); Save(); } } }
+
+        // ---- radio (rigctld): frequency, mode, tone and Doppler of the satellite selected in the HAM list
+        public string RadioHost { get => _settings.RadioHost; set { _settings.RadioHost = (value ?? "").Trim(); Save(); OnPropertyChanged(); } }
+        public string RadioPortText { get => _settings.RadioPort.ToString(CultureInfo.InvariantCulture); set { if (int.TryParse((value ?? "").Trim(), out var p)) { _settings.RadioPort = Math.Clamp(p, 1, 65535); Save(); } OnPropertyChanged(); } }
+        public bool Radio2Enabled { get => _settings.Radio2Enabled; set { _settings.Radio2Enabled = value; Save(); OnPropertyChanged(); } }
+        public string Radio2Host { get => _settings.Radio2Host; set { _settings.Radio2Host = (value ?? "").Trim(); Save(); OnPropertyChanged(); } }
+        public string Radio2PortText { get => _settings.Radio2Port.ToString(CultureInfo.InvariantCulture); set { if (int.TryParse((value ?? "").Trim(), out var p)) { _settings.Radio2Port = Math.Clamp(p, 1, 65535); Save(); } OnPropertyChanged(); } }
+        public string[] RadioModes { get; } = { "", "FM", "USB", "LSB", "CW", "PKTUSB", "PKTFM" };
+        public string RadioMode { get => _settings.RadioMode; set { _settings.RadioMode = value ?? ""; Save(); OnPropertyChanged(); } }
+        public string RadioCtcssText
+        {
+            get => _settings.RadioCtcssHz > 0 ? _settings.RadioCtcssHz.ToString("0.#", CultureInfo.InvariantCulture) : "";
+            set { _settings.RadioCtcssHz = double.TryParse((value ?? "").Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) && v is > 30 and < 300 ? v : 0; Save(); OnPropertyChanged(); }
+        }
+        private bool _radioInvert;
+        public bool RadioInvert { get => _radioInvert; set { Set(ref _radioInvert, value); } }
+        public string RadioOffsetText
+        {
+            get => _engine.RadioOffsetKHz.ToString("0.###", CultureInfo.InvariantCulture);
+            set { if (double.TryParse((value ?? "").Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var v)) _engine.RadioOffsetKHz = Math.Clamp(v, -100, 100); OnPropertyChanged(); }
+        }
+        public string RadioInfo => _engine.RadioStatus + (_engine.StationPass is { } sp ? " · " + sp.Target.Name : "");
+        public bool StationAuto
+        {
+            get => _engine.StationRunning;
+            set
+            {
+                if (value == _engine.StationRunning) return;
+                if (value) { MaidenheadLocator.TryParse(_locator, out var la, out var lo); _engine.StartStation(la, lo); } else _engine.StopStation();
+                _settings.StationAuto = value; Save(); OnPropertyChanged(); OnPropertyChanged(nameof(RadioInfo));
+            }
+        }
+        public string StationMinElText { get => _settings.StationMinElevation.ToString(CultureInfo.InvariantCulture); set { if (int.TryParse((value ?? "").Trim(), out var v)) { _settings.StationMinElevation = Math.Clamp(v, 0, 80); Save(); } OnPropertyChanged(); } }
+        public bool AdifUdpEnabled { get => _settings.AdifUdpEnabled; set { _settings.AdifUdpEnabled = value; Save(); OnPropertyChanged(); } }
+        public string AdifUdpHost { get => _settings.AdifUdpHost; set { _settings.AdifUdpHost = (value ?? "").Trim(); Save(); OnPropertyChanged(); } }
+        public string AdifUdpPortText { get => _settings.AdifUdpPort.ToString(CultureInfo.InvariantCulture); set { if (int.TryParse((value ?? "").Trim(), out var v)) { _settings.AdifUdpPort = Math.Clamp(v, 1, 65535); Save(); } OnPropertyChanged(); } }
+        public string AdifUdpLabel => Loc.T("Invia ogni passaggio al registro (ADIF via UDP)", "Send every pass to the logbook (ADIF over UDP)");
+        public string AdifUdpTip => Loc.T("Ogni registrazione salvata parte come record ADIF verso il programma di registro (indirizzo e porta qui sotto, porta 12060 per N1MM+). Sono osservazioni di ascolto, non collegamenti: LoTW non le accetta.", "Every saved recording is sent as an ADIF record to the logbook program (address and port below, port 12060 for N1MM+). They are listening observations, not contacts: LoTW does not accept them.");
+        public string StationAutoLabel => Loc.T("Stazione automatica: segui da solo i passaggi HAM", "Automatic station: follow the HAM passes by itself");
+        public string StationAutoTip => Loc.T("A ogni passaggio HAM abbastanza alto la radio e il rotore si agganciano da soli, uno dopo l'altro, e ti avvisa a inizio e fine. L'ordine è quello della lista di priorità. Servono la posizione e, per il rotore, il rotore attivo nella sua sezione.", "On every HAM pass that is high enough the radio and the rotator lock on by themselves, one after the other, with an alert at start and end. The order is that of the priority list. Needs the station position and, for the rotator, the rotator enabled in its section.");
+        public string StationMinElLabel => Loc.T("Elevazione massima minima (°)", "Minimum maximum elevation (°)");
+        private void StartRadio()
+        {
+            if (Ham?.Selected is not { } sel) return;
+            MaidenheadLocator.TryParse(_locator, out var la, out var lo); _engine.SetObserver(la, lo);
+            RadioInvert = _engine.StartRadioFor(sel.Target);
+            OnPropertyChanged(nameof(RadioInfo));
+        }
+        public string RadioSection => Loc.T("Radio (rigctld)", "Radio (rigctld)").ToUpper();
+        public string RadioIntro => Loc.T("Imposta frequenza, modo e tono della radio e segue il Doppler del satellite scelto nell'elenco HAM. Non trasmette: imposta solo le frequenze, il PTT è tuo. Serve Hamlib rigctld.", "Sets the radio's frequency, mode and tone and follows the Doppler of the satellite chosen in the HAM list. It never transmits: it only sets frequencies, the PTT is yours. Needs Hamlib rigctld.");
+        public string RadioHostLabel => Loc.T("Indirizzo rigctld", "rigctld address");
+        public string RadioModeLabel => Loc.T("Modo (vuoto = non cambiare)", "Mode (empty = leave as is)");
+        public string RadioCtcssLabel => Loc.T("Tono CTCSS in salita (Hz)", "Uplink CTCSS tone (Hz)");
+        public string RadioOffsetLabel => Loc.T("Spostamento nel transponder (kHz)", "Offset inside the transponder (kHz)");
+        public string RadioOffsetTip => Loc.T("Per i transponder lineari: la salita si sposta insieme alla discesa (in senso opposto se il transponder è invertente). Si può cambiare mentre la radio segue.", "For linear transponders: the uplink moves with the downlink (the other way when the transponder inverts). Can be changed while the radio follows.");
+        public string Radio2Label => Loc.T("Seconda radio per la salita", "Second radio for the uplink");
+        public string RadioStart => Loc.T("Segui", "Follow");
+        public string RadioStop => Loc.T("Ferma", "Stop");
 
         // ---- tle info
         public string TleInfo
@@ -1461,13 +1523,13 @@ namespace SDRCrew.Desktop.Views.Satellite
         {
             var dlg = new Microsoft.Win32.OpenFileDialog
             {
-                Filter = Loc.T("Registrazioni e dati|*.cu8;*.cs8;*.cs16;*.cf32;*.wav;*.ziq;*.s8;*.raw;*.bin;*.cadu;*.soft;*.frm;*.tip;*.tif;*.raw16|Tutti i file|*.*", "Recordings and data|*.cu8;*.cs8;*.cs16;*.cf32;*.wav;*.ziq;*.s8;*.raw;*.bin;*.cadu;*.soft;*.frm;*.tip;*.tif;*.raw16|All files|*.*"),
+                Filter = Loc.T("Registrazioni e dati|*.cu8;*.cs8;*.cs16;*.cf32;*.wav;*.ziq;*.s8;*.raw;*.bin;*.cadu;*.soft;*.frm;*.tip;*.tif;*.raw16;*.nc;*.hdf;*.h5;*.nat;*.bz2;*.dat|Tutti i file|*.*", "Recordings and data|*.cu8;*.cs8;*.cs16;*.cf32;*.wav;*.ziq;*.s8;*.raw;*.bin;*.cadu;*.soft;*.frm;*.tip;*.tif;*.raw16;*.nc;*.hdf;*.h5;*.nat;*.bz2;*.dat|All files|*.*"),
             };
             if (dlg.ShowDialog() != true) return;
             FilePath = dlg.FileName;
             // guess the format from the extension
             var ext = Path.GetExtension(dlg.FileName).ToLowerInvariant();
-            FileFormat = ext switch { ".cu8" => "cu8", ".cs8" or ".s8" => "cs8", ".cs16" => "cs16", ".cf32" => "cf32", ".ziq" => "ziq", ".wav" => "wav16", ".cadu" or ".frm" or ".tip" => "cadu", ".raw16" => "raw16", _ => _fileFormat };
+            FileFormat = ext switch { ".cu8" => "cu8", ".cs8" or ".s8" => "cs8", ".cs16" => "cs16", ".cf32" => "cf32", ".ziq" => "ziq", ".wav" => "wav16", ".cadu" or ".frm" or ".tip" or ".nc" or ".hdf" or ".h5" or ".nat" or ".bz2" => "cadu", ".raw16" => "raw16", _ => _fileFormat };
         }
 
         private async Task ProcessFileAsync()
@@ -1560,7 +1622,7 @@ namespace SDRCrew.Desktop.Views.Satellite
             OnPropertyChanged(nameof(StatusLabel)); OnPropertyChanged(nameof(IsLive)); OnPropertyChanged(nameof(IsRecording)); OnPropertyChanged(nameof(ShowIqLevel));
             OnPropertyChanged(nameof(IsLiveDecode)); OnPropertyChanged(nameof(LockLabel)); OnPropertyChanged(nameof(LockKey)); OnPropertyChanged(nameof(WaterfallIdle));
             OnPropertyChanged(nameof(AutoRecord)); OnPropertyChanged(nameof(SatDumpInstalled)); OnPropertyChanged(nameof(NeedsSatDump)); OnPropertyChanged(nameof(NeedsDownloadButton));
-            OnPropertyChanged(nameof(TleInfo));
+            OnPropertyChanged(nameof(TleInfo)); OnPropertyChanged(nameof(RadioInfo));
             CommandManager.InvalidateRequerySuggested();
             if (!_engine.IsRecording) _ = LoadDevicesAsync();
         }

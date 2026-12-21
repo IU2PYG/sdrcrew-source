@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Numerics;
 
 namespace SDRCrew.Web.Services.Satellite
@@ -32,7 +33,7 @@ namespace SDRCrew.Web.Services.Satellite
                 if (vc == 2) { vc2.Write(b, 24, 1000); vis++; }
             }
             if (vis < 100 || other > n / 10) return false;
-            return Syncs(vc2.ToArray(), 64).Count >= 5;
+            return Frames(vc2.ToArray(), VisBytes).Count() >= 5;
         }
 
         private static IEnumerable<byte[]> Records(string path)
@@ -46,36 +47,46 @@ namespace SDRCrew.Web.Services.Satellite
             }
         }
 
+        // The virtual channel may be written in byte 5 or in byte 11; a record belongs to the first of 2, 5, 3, 4 that either one names.
+        private static int ChannelOf(byte[] r)
+        {
+            int a = (r[5] >> 1) & 7, b = (r[11] >> 1) & 7;
+            foreach (var vc in new[] { 2, 5, 3, 4 })
+                if (a == vc || b == vc) return vc;
+            return -1;
+        }
+
         private static byte[] Stream(string path, int vc)
         {
             var ms = new MemoryStream();
             foreach (var r in Records(path))
-                if (((r[5] >> 1) & 7) == vc) ms.Write(r, 24, 1000);
+                if (ChannelOf(r) == vc) ms.Write(r, 24, 1000);
             return ms.ToArray();
         }
 
-        /// <summary>Bit positions where the 64-bit pattern starts, up to two bits wrong.</summary>
-        private static List<long> Syncs(byte[] data, int limitBytesUnused)
+        /// <summary>Lines of <paramref name="length"/> bytes that start, on a byte boundary, with the 64-bit pattern (up to nine bits wrong).
+        /// A pattern found before a line is complete ends it (the missing part is zero) and starts the next one. The pattern bytes of
+        /// a line are written as the ideal pattern. The rules are those of SatDump's deframer (GPL-3.0, credited).</summary>
+        public static IEnumerable<byte[]> Frames(byte[] data, int length)
         {
-            var found = new List<long>();
-            ulong reg = 0; long bit = 0;
+            ulong reg = 0;
+            byte[]? cur = null; var at = 0;
             foreach (var by in data)
-                for (var k = 7; k >= 0; k--)
+            {
+                reg = (reg << 8) | by;
+                if (cur != null)
                 {
-                    reg = (reg << 1) | (uint)((by >> k) & 1);
-                    if (bit >= 63 && BitOperations.PopCount(reg ^ Asm) <= 2) found.Add(bit - 63);
-                    bit++;
+                    cur[at++] = by;
+                    if (at == length) { yield return cur; cur = null; }
                 }
-            return found;
-        }
-
-        private static byte[]? Bytes(byte[] data, long bitStart, int count)
-        {
-            var at = (int)(bitStart >> 3); var shift = (int)(bitStart & 7);
-            if (at + count + (shift > 0 ? 1 : 0) > data.Length) return null;
-            var r = new byte[count];
-            for (var i = 0; i < count; i++) r[i] = shift == 0 ? data[at + i] : (byte)((data[at + i] << shift) | (data[at + i + 1] >> (8 - shift)));
-            return r;
+                if (BitOperations.PopCount(reg ^ Asm) < 10)
+                {
+                    if (cur != null) yield return cur; // cut short: the rest stays zero
+                    cur = new byte[length];
+                    for (var i = 0; i < 8; i++) cur[i] = (byte)(Asm >> (56 - 8 * i));
+                    at = 8;
+                }
+            }
         }
 
         /// <summary>Four samples of 10 bits from five bytes.</summary>
@@ -95,12 +106,9 @@ namespace SDRCrew.Web.Services.Satellite
         public static ushort[]?[][] Visible(string path, int vc)
         {
             var even = new ushort[]?[VisLines]; var odd = new ushort[]?[VisLines];
-            var data = Stream(path, vc);
             var samples = new int[3002 * 4];
-            foreach (var s in Syncs(data, 64))
+            foreach (var f in Frames(Stream(path, vc), VisBytes))
             {
-                var f = Bytes(data, s, VisBytes);
-                if (f == null) continue;
                 var line = ((f[8] << 8) | f[9]) & 0x7FFF;
                 if (line >= VisLines) continue;
                 Unpack(f, 190, 3002, samples);
@@ -116,12 +124,9 @@ namespace SDRCrew.Web.Services.Satellite
         {
             var img = new ushort[IrChannels][][];
             for (var c = 0; c < IrChannels; c++) img[c] = new ushort[IrLines][];
-            var data = Stream(path, 4);
             var samples = new int[362 * 4];
-            foreach (var s in Syncs(data, 64))
+            foreach (var f in Frames(Stream(path, 4), IrBytes))
             {
-                var f = Bytes(data, s, IrBytes);
-                if (f == null) continue;
                 int line = ((f[8] & 0x1F) << 8) | f[9], segment = f[10] & 0x3F;
                 if (line >= IrLines || (segment & 1) != 0 || segment >= 36) continue;
                 Unpack(f, 5, 362, samples);

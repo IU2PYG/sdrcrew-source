@@ -48,9 +48,10 @@ namespace SDRCrew.Web.Services.Satellite
                 packets.AddRange(SatTelemetry.DescribeCsp(d));
             }
             var others = new List<Action<float[]>>(); var flushers = new List<Action>();
+            Action<byte[], bool> FskHandler(int baud) => (f, _) => { var t = Ax25Text.Describe(f); if (seen.Add(t)) { nOther++; onFrame?.Invoke(f); packets.Add($"FSK {baud}  " + t); packets.AddRange(SatTelemetry.Describe(f)); } };
             foreach (var baud in new[] { 9600, 4800 })
             {
-                var fsk = new FskPacketEnsemble(48_000, baud); fsk.OnFrame = (f, _) => { var t = Ax25Text.Describe(f); if (seen.Add(t)) { nOther++; onFrame?.Invoke(f); packets.Add($"FSK {baud}  " + t); packets.AddRange(SatTelemetry.Describe(f)); } };
+                var fsk = new FskPacketEnsemble(48_000, baud); fsk.OnFrame = FskHandler(baud);
                 others.Add(a => fsk.Process(a));
                 var ax = new Ax100AudioReceiver(48_000, baud); ax.OnFrame = (d, _) => AddCsp($"AX100 {baud}", d); others.Add(a => ax.Process(a));
                 var axr = new Ax100RsAudioReceiver(48_000, baud); axr.OnFrame = (d, _) => AddCsp($"AX100-RS {baud}", d); others.Add(a => axr.Process(a));
@@ -67,6 +68,21 @@ namespace SDRCrew.Web.Services.Satellite
             flushers.Add(() => mbx.Flush());
             G3ruhDemodulator? g3 = rate % 32 == 0 ? new G3ruhDemodulator(rate, 0) : null;
             if (g3 != null) g3.FrameDecoded += f => Add("9600", f);
+
+            // the same receivers a second time behind a front end that follows the signal and cuts the band to it: 9600 baud on an 8 kHz filter, 4800 baud on 4.5 kHz
+            NarrowFskFrontEnd? narrow = NarrowFskFrontEnd.Supports(rate) ? new NarrowFskFrontEnd(rate, 8000, 4500) : null;
+            var narrowBanks = new[] { new List<Action<float[]>>(), new List<Action<float[]>>() };
+            if (narrow != null)
+            {
+                foreach (var (idx, baud) in new[] { (0, 9600), (1, 4800) })
+                {
+                    var fsk = new FskPacketEnsemble(48_000, baud); fsk.OnFrame = FskHandler(baud); narrowBanks[idx].Add(a => fsk.Process(a));
+                    var ax = new Ax100AudioReceiver(48_000, baud); ax.OnFrame = (d, _) => AddCsp($"AX100 {baud}", d); narrowBanks[idx].Add(a => ax.Process(a));
+                    var axr = new Ax100RsAudioReceiver(48_000, baud); axr.OnFrame = (d, _) => AddCsp($"AX100-RS {baud}", d); narrowBanks[idx].Add(a => axr.Process(a));
+                }
+                var u482n = new U482cAudioReceiver(48_000); u482n.OnFrame = (d, _) => AddCsp("U482C 4800", d); narrowBanks[1].Add(a => u482n.Process(a));
+                narrow.OnAudio = (k, a) => Normalise(a, narrowBanks[k]);
+            }
 
             var carrier = FindCarrier(cu8, rate);
             var cw = new CwDecoder(); var cwText = new StringBuilder();
@@ -85,6 +101,7 @@ namespace SDRCrew.Web.Services.Satellite
             {
                 var frames = got / 2;
                 if (g3 != null) g3.ProcessIq(got == buf.Length ? buf : buf.AsSpan(0, got).ToArray(), frames);
+                narrow?.Push(buf, got);
                 for (var i = 0; i < frames; i++)
                 {
                     var re = (buf[i * 2] - 127.5f) / 127.5f; var im = (buf[i * 2 + 1] - 127.5f) / 127.5f;
@@ -110,9 +127,20 @@ namespace SDRCrew.Web.Services.Satellite
                 done += got; progress?.Invoke((double)done / Math.Max(1, len));
             }
             Flush(afsk, audio, others); foreach (var fl in flushers) fl();
+            narrow?.Finish();
             if (cwPcm.Count > 0) cw.Feed(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(cwPcm));
             cw.Dispose();
 
+            // nothing of the other kinds in the recording: look for LoRa (the spreading factors and bandwidths of the satellites), the signal is a chirp and not a tone, so it does not show above
+            var nLora = 0;
+            if (packets.Count == 0 && rate >= 150_000)
+            {
+                try
+                {
+                    foreach (var fr in SatLoraDecoder.Decode(cu8, rate)) { nLora++; packets.Add(SatLoraDecoder.Describe(fr)); packets.AddRange(SatTelemetry.Describe(fr.Payload)); }
+                }
+                catch (Exception ex) { AppLog.Write("Satellite", "LoRa: " + ex.Message); }
+            }
             var sb = new StringBuilder();
             if (packets.Count > 0) { File.WriteAllLines(Path.Combine(outDir, "packets.txt"), packets, Encoding.UTF8); }
             var cwClean = cwText.ToString().Trim();
@@ -120,8 +148,19 @@ namespace SDRCrew.Web.Services.Satellite
                 File.WriteAllText(Path.Combine(outDir, "cw.txt"), string.Format(CultureInfo.InvariantCulture, "{0} {1:+0.0;-0.0} kHz\n\n{2}\n", Loc.T("Portante a", "Carrier at"), carrier.Value / 1000.0, cwClean), Encoding.UTF8);
             sb.Append(Loc.T($"{n1200} pacchetti a 1200 baud, {n9600} a 9600 baud", $"{n1200} packets at 1200 baud, {n9600} at 9600 baud"));
             if (nOther > 0) sb.Append(Loc.T($", {nOther} da FSK/AX100/U482C/Mobitex", $", {nOther} from FSK/AX100/U482C/Mobitex"));
+            if (nLora > 0) sb.Append(Loc.T($", {nLora} LoRa", $", {nLora} LoRa"));
             if (carrier != null) sb.Append(Loc.T($"; portante a {carrier.Value / 1000.0:+0.0;-0.0} kHz", $"; carrier at {carrier.Value / 1000.0:+0.0;-0.0} kHz")).Append(cwClean.Length >= 6 ? Loc.T(", CW decodificato", ", CW decoded") : "");
             return new Result(n1200, n9600, cwClean, sb.ToString());
+        }
+
+        /// <summary>Takes out the DC term of the discriminator (the offset left over), brings the level to a fixed value and gives the audio to the receivers.</summary>
+        private static void Normalise(float[] arr, List<Action<float[]>> receivers)
+        {
+            if (arr.Length == 0) return;
+            var mean = arr.Average(); for (var i = 0; i < arr.Length; i++) arr[i] -= mean;
+            var rms = Math.Sqrt(arr.Sum(x => (double)x * x) / arr.Length) + 1e-9; var g = (float)(0.3 / rms);
+            for (var i = 0; i < arr.Length; i++) arr[i] *= g;
+            foreach (var r in receivers) r(arr);
         }
 
         private static void Flush(AfskDemodulator a, List<float> audio, List<Action<float[]>> others)

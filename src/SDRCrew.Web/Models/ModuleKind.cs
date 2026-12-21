@@ -25,5 +25,6 @@ namespace SDRCrew.Web.Models
         Ham,
         Vor,
         Meteor,
+        Tetra,
     }
 }

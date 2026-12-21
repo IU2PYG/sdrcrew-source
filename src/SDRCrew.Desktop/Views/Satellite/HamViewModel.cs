@@ -170,8 +170,9 @@ namespace SDRCrew.Desktop.Views.Satellite
                 if (!Set(ref _selected, value)) return;
                 _pos = null;
                 _offsetKHz = 0;
-                if (value != null) { SstvDecode = value.Target.Sstv; Ft4Decode = value.Target.Ft4; FuncubeDecode = value.Target.Funcube; }
+                if (value != null) { SDRCrew.Web.Services.Satellite.SatTelemetry.Norad = value.Target.Norad; SstvDecode = value.Target.Sstv; Ft4Decode = value.Target.Ft4; FuncubeDecode = value.Target.Funcube; }
                 if (_running && value != null) Retune(force: true);
+                RefreshTlm(force: true);
                 OnPropertyChanged(nameof(OffsetKHz)); OnPropertyChanged(nameof(HasPassband)); OnPropertyChanged(nameof(PassbandHalf)); OnPropertyChanged(nameof(OffsetText));
                 RaiseAll();
             }
@@ -257,6 +258,38 @@ namespace SDRCrew.Desktop.Views.Satellite
         private SDRCrew.Web.Services.Satellite.SatHamLive? _satFrames; private bool _satFramesOn;
         public ObservableCollection<string> SatFrameLines { get; } = new();
         public bool HasSatFrameLines => SatFrameLines.Count > 0;
+
+        // ---- telemetry over time: a field of the packets received from the chosen satellite, drawn as a line
+        private string _tlmField = ""; private DateTime _tlmAt = DateTime.MinValue;
+        public ObservableCollection<string> TlmFields { get; } = new();
+        public bool HasTlm => TlmFields.Count > 0;
+        public string TlmTitle => Loc.T("Telemetria nel tempo", "Telemetry over time");
+        public PointCollection TlmPoints { get; private set; } = new();
+        public string TlmRange { get; private set; } = "";
+        public string TlmField { get => _tlmField; set { if (Set(ref _tlmField, value ?? "")) DrawTlm(); } }
+
+        /// <summary>Reads the stored readings of the chosen satellite again (at most every few seconds unless <paramref name="force"/>).</summary>
+        public void RefreshTlm(bool force = false)
+        {
+            if (!force && DateTime.UtcNow - _tlmAt < TimeSpan.FromSeconds(5)) return;
+            _tlmAt = DateTime.UtcNow;
+            var norad = _selected?.Target.Norad ?? 0;
+            var fields = norad > 0 ? SatTelemetryLog.Fields(norad) : Array.Empty<string>();
+            if (!fields.SequenceEqual(TlmFields)) { TlmFields.Clear(); foreach (var f in fields) TlmFields.Add(f); OnPropertyChanged(nameof(HasTlm)); }
+            if (!fields.Contains(_tlmField)) { _tlmField = fields.Count > 0 ? fields[0] : ""; OnPropertyChanged(nameof(TlmField)); }
+            DrawTlm();
+        }
+
+        private void DrawTlm()
+        {
+            var norad = _selected?.Target.Norad ?? 0;
+            var series = norad > 0 && _tlmField.Length > 0 ? SatTelemetryLog.Series(norad, _tlmField) : Array.Empty<(DateTime T, double V)>();
+            var pts = new PointCollection();
+            foreach (var (x, y) in SatTelemetryLog.Scale(series, 300, 80)) pts.Add(new Point(x, y));
+            pts.Freeze(); TlmPoints = pts;
+            TlmRange = series.Count == 0 ? "" : string.Format(CultureInfo.InvariantCulture, "{0:0.###} … {1:0.###}  ·  {2} {3}", series.Min(s => s.V), series.Max(s => s.V), series.Count, Loc.T("letture", "readings"));
+            OnPropertyChanged(nameof(TlmPoints)); OnPropertyChanged(nameof(TlmRange));
+        }
         public bool SatFramesDecode
         {
             get => _satFramesOn;
@@ -272,6 +305,7 @@ namespace SDRCrew.Desktop.Views.Satellite
                 SatFrameLines.Insert(0, DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + "  " + f.Text);
                 while (SatFrameLines.Count > 40) SatFrameLines.RemoveAt(SatFrameLines.Count - 1);
                 OnPropertyChanged(nameof(HasSatFrameLines));
+                RefreshTlm();
             });
             // the bank needs about 40% of real time at 2 MS/s: it runs on its own thread so that a slow PC drops blocks for the bank only, not for the receiver
             var queue = new System.Collections.Concurrent.BlockingCollection<(byte[] Iq, int Frames)>(new System.Collections.Concurrent.ConcurrentQueue<(byte[], int)>(), 64);
@@ -730,7 +764,7 @@ namespace SDRCrew.Desktop.Views.Satellite
                     var h = new byte[44];
                     void P(int o, string s) { for (var i = 0; i < s.Length; i++) h[o + i] = (byte)s[i]; }
                     void I(int o, int v) { h[o] = (byte)v; h[o + 1] = (byte)(v >> 8); h[o + 2] = (byte)(v >> 16); h[o + 3] = (byte)(v >> 24); }
-                    P(0, "RIFF"); I(4, (int)(36 + _wavBytes)); P(8, "WAVE"); P(12, "fmt "); I(16, 16);
+                    P(0, "RIFF"); I(4, (int)Math.Min(uint.MaxValue, 36 + _wavBytes)); P(8, "WAVE"); P(12, "fmt "); I(16, 16);
                     h[20] = 1; h[22] = 1; I(24, rate); I(28, rate * 2); h[32] = 2; h[34] = 16; P(36, "data"); I(40, (int)_wavBytes);
                     _wav.Seek(0, SeekOrigin.Begin); _wav.Write(h, 0, 44); _wav.Dispose();
                 }

@@ -23,7 +23,8 @@ namespace SDRCrew.Web.Services.Satellite
             if (!File.Exists(path)) return false;
             using var f = File.OpenRead(path);
             var b = new byte[CaduBytes + 4];
-            return f.ReadAtLeast(b, b.Length, throwOnEndOfStream: false) == b.Length && b.AsSpan(0, 4).SequenceEqual(Marker) && b.AsSpan(CaduBytes, 4).SequenceEqual(Marker);
+            return f.ReadAtLeast(b, b.Length, throwOnEndOfStream: false) == b.Length && b.AsSpan(0, 4).SequenceEqual(Marker) && b.AsSpan(CaduBytes, 4).SequenceEqual(Marker)
+                && (((b[4] << 8 | b[5]) >> 4) & 0x3FF) == 104;      // the spacecraft: CryoSat sends frames of the same length
         }
 
         /// <summary>The transfer frames of a file of CADUs; where the marker is not at the expected place it is searched for.</summary>

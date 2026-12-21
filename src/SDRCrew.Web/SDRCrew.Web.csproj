@@ -21,11 +21,20 @@
     <EmbeddedResource Include="Services\Rtl433Native\Flex\*.conf" />
     <EmbeddedResource Include="Services\Rtl433Native\protocols.txt" LogicalName="SDRCrew.Web.Services.Rtl433Native.protocols.txt" />
     <EmbeddedResource Include="Services\AircraftData\*.json" LogicalName="SDRCrew.Web.Services.AircraftData.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Services\Satellite\atms_calibration.json" LogicalName="SDRCrew.Web.Services.Satellite.atms_calibration.json" />
     <EmbeddedResource Include="Services\SigId\sigid_model.json" />
     <!-- Artemis descriptions translated offline, one file per language (sigid_it.json, sigid_fr.json...): see tools/sigid-tr -->
     <EmbeddedResource Include="Services\SigId\sigid_??.json" />
     <EmbeddedResource Include="Services\Satellite\Data\ne_50m_coastline.geojson" LogicalName="SDRCrew.Web.Services.Satellite.Data.ne_50m_coastline.geojson" />
+    <EmbeddedResource Include="Services\Satellite\Data\satdump_composites.json.gz" LogicalName="SDRCrew.Web.Services.Satellite.Data.satdump_composites.json.gz" />
+    <EmbeddedResource Include="Services\Satellite\Data\satdump_luts.zip" LogicalName="SDRCrew.Web.Services.Satellite.Data.satdump_luts.zip" />
+    <EmbeddedResource Include="Services\Satellite\Data\satdump_maps.zip" LogicalName="SDRCrew.Web.Services.Satellite.Data.satdump_maps.zip" />
+    <EmbeddedResource Include="Services\Satellite\Data\sat_layouts.json.gz" LogicalName="SDRCrew.Web.Services.Satellite.Data.sat_layouts.json.gz" />
+    <EmbeddedResource Include="Services\Satellite\Data\gvar_temperatures.bin.gz" LogicalName="SDRCrew.Web.Services.Satellite.Data.gvar_temperatures.bin.gz" />
+    <EmbeddedResource Include="Services\Satellite\Data\abi_false_color.bin.gz" LogicalName="SDRCrew.Web.Services.Satellite.Data.abi_false_color.bin.gz" />
     <EmbeddedResource Include="Services\Satellite\Data\sat_info.json" LogicalName="SDRCrew.Web.Services.Satellite.Data.sat_info.json" />
+    <EmbeddedResource Include="Services\Satellite\Data\modis_emissive_terra.bin.gz" LogicalName="SDRCrew.Web.Services.Satellite.Data.modis_emissive_terra.bin.gz" />
+    <EmbeddedResource Include="Services\Satellite\Data\modis_emissive_aqua.bin.gz" LogicalName="SDRCrew.Web.Services.Satellite.Data.modis_emissive_aqua.bin.gz" />
     <EmbeddedResource Include="Services\Satellite\Data\sat_launch.json" LogicalName="SDRCrew.Web.Services.Satellite.Data.sat_launch.json" />
     <EmbeddedResource Include="Services\Satellite\Iss\iss_frequencies.json" LogicalName="SDRCrew.Web.Services.Satellite.Iss.iss_frequencies.json" />
     <EmbeddedResource Include="Services\Satellite\Iss\iss_modules.json" LogicalName="SDRCrew.Web.Services.Satellite.Iss.iss_modules.json" />
@@ -42,6 +51,7 @@
     <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.11" />
     <PackageReference Include="One_Sgp4" Version="1.1.0" />
     <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1" />
+    <PackageReference Include="PureHDF" Version="2.2.0" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.10" />
     <PackageReference Include="System.IO.Ports" Version="8.0.0" />
   </ItemGroup>

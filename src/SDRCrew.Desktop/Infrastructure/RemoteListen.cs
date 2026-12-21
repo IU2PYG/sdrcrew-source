@@ -47,6 +47,8 @@ namespace SDRCrew.Desktop.Infrastructure
         private sealed class Client
         {
             public readonly Channel<object> Queue = Channel.CreateBounded<object>(new BoundedChannelOptions(60) { FullMode = BoundedChannelFullMode.DropOldest });
+            public volatile string LastList = "";
+            public volatile string Watch = "";   // which list this phone is looking at: a module id, "dec", or nothing
         }
 
         private static readonly string FilePath = Path.Combine(Rtl433SettingsStore.AppDataDir, "remote-listen.json");
@@ -159,6 +161,7 @@ namespace SDRCrew.Desktop.Infrastructure
                 app.UseWebSockets();
                 app.MapGet("/", () => Results.Content(RemoteListenPage.Html, "text/html; charset=utf-8"));
                 app.Map("/ws", HandleSocket);
+                app.MapGet("/sstv", (Delegate)SstvImage);   // as a Delegate, or the returned picture is thrown away
                 await app.StartAsync();
                 _app = app;
                 StartStatus();
@@ -275,7 +278,7 @@ namespace SDRCrew.Desktop.Infrastructure
                 {
                     var r = await ws.ReceiveAsync(buf, cts.Token);
                     if (r.MessageType == WebSocketMessageType.Close) break;
-                    if (r.MessageType == WebSocketMessageType.Text && r.EndOfMessage) Command(Encoding.UTF8.GetString(buf, 0, r.Count));
+                    if (r.MessageType == WebSocketMessageType.Text && r.EndOfMessage) Command(Encoding.UTF8.GetString(buf, 0, r.Count), client);
                 }
                 client.Queue.Writer.TryComplete();
                 await sender;
@@ -299,7 +302,25 @@ namespace SDRCrew.Desktop.Infrastructure
         private static System.Threading.Timer? _statusTimer;
         private static int _rowCount;
 
-        private static void Command(string json)
+        private static long _phoneStartTicks;
+
+        /// <summary>True for a few seconds after the phone asked to start something: a busy dongle is then freed without asking on the PC.</summary>
+        public static bool PhoneJustStarted => _phoneStartTicks != 0 && Environment.TickCount64 - _phoneStartTicks < 8000;
+
+        private static async Task<IResult> SstvImage(HttpContext ctx)
+        {
+            var key = ClientKey(ctx);
+            if (LockedOut(key)) return Results.StatusCode(429);
+            if (!CodeOk(ctx.Request.Query["code"])) { NoteFailure(key); return Results.StatusCode(403); }
+            var name = ctx.Request.Query["n"].ToString();
+            var app = Application.Current;
+            if (app == null) return Results.NotFound();
+            var path = await app.Dispatcher.InvokeAsync(() => PhoneModules.ImagePath(name));
+            if (path == null || !System.IO.File.Exists(path)) return Results.NotFound();
+            return Results.File(path, path.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ? "image/png" : "image/jpeg");
+        }
+
+        private static void Command(string json, Client client)
         {
             try
             {
@@ -308,9 +329,22 @@ namespace SDRCrew.Desktop.Infrastructure
                 var cmd = root.GetProperty("cmd").GetString();
                 double num = root.TryGetProperty("v", out var v) && v.ValueKind == JsonValueKind.Number ? v.GetDouble() : 0;
                 var text = root.TryGetProperty("s", out var s) ? s.GetString() : null;
+                var key = root.TryGetProperty("k", out var k) ? k.GetString() : null;
                 Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
                 {
+                    if (cmd is "start" or "dvstart" or "mstart" or "mact" or "digital") _phoneStartTicks = Environment.TickCount64;
                     if (cmd != null && cmd.StartsWith("dv", StringComparison.Ordinal)) { DvCommand(cmd, num); return; }
+                    if (cmd == "device") { PhoneModules.SelectDevice(text ?? "", (int)num); AppLog.Write("Remoto", $"chiavetta scelta dal telefono: {text} #{num}"); return; }
+                    if (cmd == "watch")
+                    {
+                        client.Watch = text ?? "";
+                        client.LastList = "";
+                        if (client.Watch == "dec") client.Queue.Writer.TryWrite(PhoneModules.DecodeLists());
+                        return;
+                    }
+                    if (cmd != null && cmd.StartsWith("dec", StringComparison.Ordinal)) { PhoneModules.DecodeCommand(cmd, text); AppLog.Write("Remoto", $"decodifica dal telefono: {cmd} {text}"); return; }
+                    if (cmd is "mstart" or "mstop" or "mpause" or "mresume" or "mact") { PhoneModules.Command(cmd, text ?? "", key); AppLog.Write("Remoto", $"comando dal telefono: {cmd} {text} {key}"); return; }
+                    if (Radio == null && cmd == "start") (Application.Current?.MainWindow as MainWindow)?.ShowTab("spectrum");
                     var r = Radio;
                     if (r == null) return;
                     switch (cmd)
@@ -333,6 +367,8 @@ namespace SDRCrew.Desktop.Infrastructure
                         case "ai": if (r.NeuralAvailable) r.NeuralLevel = (int)num; break;
                         case "notch": r.NotchEnabled = num != 0; break;
                         case "nhz": r.NotchFrequencyHz = num; break;
+                        case "digital": r.DigitalVoiceOn = num != 0; break;        // not "dv...": those go to the DMR tab
+                        case "analogdv": r.AnalogWithDv = num != 0; break;
                     }
                     AppLog.Write("Remoto", $"comando dal telefono: {cmd} {text} {num}");
                 }));
@@ -373,6 +409,8 @@ namespace SDRCrew.Desktop.Infrastructure
             try { App.Services.GetRequiredService<ModuleManager>().Spectrum.RowUpdated -= OnRow; } catch { }
         }
 
+        private static int _statusCount;
+
         private static void SendStatus()
         {
             if (Clients.IsEmpty) return;
@@ -390,6 +428,7 @@ namespace SDRCrew.Desktop.Infrastructure
                             {
                                 radio = true,
                                 running = r.IsRunning,
+                                dev = PhoneModules.Devices(r),
                                 hz = r.FrequencyHz,
                                 mode = r.Mode.ToString(),
                                 step = r.SelectedStep.Hz,
@@ -414,6 +453,9 @@ namespace SDRCrew.Desktop.Infrastructure
                                 aiok = r.NeuralAvailable,
                                 notch = r.NotchEnabled,
                                 nhz = (int)r.NotchFrequencyHz,
+                                dvon = r.DigitalVoiceOn,
+                                dvst = r.DigitalVoiceOn ? r.DvStatus : "",
+                                adv = r.AnalogWithDv,
                                 rds = r.RdsVisible ? r.RdsStation : "",
                                 rdst = r.RdsVisible ? r.RdsText : "",
                             }
@@ -427,6 +469,7 @@ namespace SDRCrew.Desktop.Infrastructure
                             {
                                 ready = true,
                                 running = d.IsRunning,
+                                dev = PhoneModules.Devices(d),
                                 hz = d.FrequencyHz,
                                 ev = d.LastEventText,
                                 evt = d.LastEventTime,
@@ -448,6 +491,20 @@ namespace SDRCrew.Desktop.Infrastructure
                 });
                 Broadcast(msg);
                 Broadcast(dvMsg);
+
+                if (++_statusCount % 2 != 0) return;   // the lists once a second
+                var watched = Clients.Keys.Select(c => c.Watch).Where(w => w.Length > 0).Distinct().ToList();
+                var lists = new System.Collections.Generic.Dictionary<string, string>();
+                var running = "";
+                Application.Current?.Dispatcher.Invoke(() =>
+                {
+                    running = PhoneModules.RunningMessage();
+                    foreach (var w in watched) lists[w] = w == "dec" ? PhoneModules.DecodeMessage() : PhoneModules.Ids.Contains(w) ? PhoneModules.Message(w) : "";
+                });
+                Broadcast(running);
+                foreach (var c in Clients.Keys)
+                    // a long list that has not changed is not sent again (mobile data)
+                    if (lists.TryGetValue(c.Watch, out var list) && list.Length > 0 && list != c.LastList) { c.LastList = list; c.Queue.Writer.TryWrite(list); }
             }
             catch { /* app closing */ }
         }

@@ -31,6 +31,13 @@ namespace SDRCrew.Web.Services.Satellite
             [12] = ("Metop-A", new(0.053714, -2.171861, 0.158723, -54.782424, 500.54), new(0.0545174, -2.167, 0.16192, -55.91, 500.40), new(0.026446, -1.087, 0.18369, -80.01, 500.56), "NOAA KLM User's Guide, pre-launch"),
         };
 
+        /// <summary>Solar constants of channels 1, 2 and 3A from SatDump's AVHRR calibration table, by spacecraft identifier.</summary>
+        private static readonly Dictionary<int, double[]> SolarConstants = new()
+        {
+            [115] = new[] { 138.7, 235.4, 10.6 }, [118] = new[] { 130.3, 246.0, 13.53 }, [119] = new[] { 126.773, 225.698, 10.656 },
+            [11] = new[] { 140.31466, 245.00387, 13.084568 }, [13] = new[] { 133.33968, 223.41389, 13.30382 },
+        };
+
         public static bool Has(int scid) => Sets.ContainsKey(scid);
 
         // ---- Sun
@@ -63,6 +70,9 @@ namespace SDRCrew.Web.Services.Satellite
             var stats = new List<string> { $"{set.Name} (id {scid}), {n} righe; coefficienti: {set.Source}" };
             double[][]? lat = null, lon = null; int[]? pxIdx = null;
             var t = tle?.Invoke(); if (t != null) { try { (lat, lon, pxIdx) = AvhrrGeo.Locate(lines, t.Value.L1, t.Value.L2); } catch { lat = null; } }
+            // for the composites: where the pass is, and the radiance behind each albedo picture
+            if (lat != null && pxIdx != null && lines.All(l => l.Utc != null))
+                GeoRef.FromPass(2048, pxIdx, lat, lon!, lines.Select(l => l.Utc!.Value).ToList()).Save(outDir, "scena_avhrr_3");
             foreach (var (idx, gain, name) in new[] { (0, set.Ch1, "ch1"), (1, set.Ch2, "ch2"), (2, set.Ch3A, "ch3a") })
             {
                 var is3 = name == "ch3a"; var sel = Enumerable.Range(0, n).Where(i => !is3 || lines[i].Is3A).ToArray(); if (sel.Length < 20) continue;
@@ -95,6 +105,13 @@ namespace SDRCrew.Web.Services.Satellite
                 }
                 all.Sort(); stats.Add($"{name}: albedo 5%/50%/95% = {all[all.Count / 20]:0.0} / {all[all.Count / 2]:0.0} / {all[all.Count * 19 / 20]:0.0} %, massimo {all[^1]:0.0} %");
                 var png = Path.Combine(outDir, $"avhrr_{name}_albedo.png"); PngWriter.Save(png, img, 2048, n, 1); files.Add(png);
+                // radiance = F / pi * reflectance, with the solar constants and band factors SatDump uses
+                if (SolarConstants.TryGetValue(scid, out var solar))
+                {
+                    var channel = name == "ch1" ? 0 : name == "ch2" ? 1 : 2;
+                    var factor = new[] { 1.0345143074006786, 1.2401744729666442, 1.3026239067055392 }[channel];
+                    new GeoRef { Width = 2048, Height = n, Radiance = new(solar[channel] / Math.PI * factor, 0, "albedo") }.Save(outDir, $"avhrr_{name}");
+                }
                 if (refl != null) { var rp = Path.Combine(outDir, $"avhrr_{name}_riflettanza.png"); PngWriter.Save(rp, refl, 2048, n, 1); files.Add(rp); }
             }
             if (files.Count > 0) { File.WriteAllLines(Path.Combine(outDir, "avhrr_albedo.txt"), stats); foreach (var s in stats) log?.Invoke("Albedo AVHRR: " + s); }

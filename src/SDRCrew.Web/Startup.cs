@@ -12,6 +12,7 @@ namespace SDRCrew.Web
             services.AddSingleton<EventBroadcaster>();
             services.AddSingleton<DeviceEnumerator>();
             services.AddSingleton<DmrUserDirectory>();
+            services.AddSingleton<FusionRepeaterDirectory>();
             services.AddSingleton<ShortwaveScheduleTable>();
             services.AddSingleton<ModuleManager>();
         }

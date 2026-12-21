@@ -79,4 +79,28 @@ public class ImageExpressionTests
     {
         foreach (var p in ColorComposites.MsuMr) foreach (var s in new[] { p.Red, p.Green, p.Blue }) ImageExpression.Parse(s);
     }
+
+    [Fact]
+    public void Comparisons_and_the_question_mark_choose_per_pixel()
+    {
+        Assert.Equal(2f, One("ch1 < 0.5 ? 2 : 3", ("ch1", 0.2f)));
+        Assert.Equal(3f, One("ch1 < 0.5 ? 2 : 3", ("ch1", 0.7f)));
+        Assert.Equal(1f, One("ch1 >= 0.5 ? 1 : 0", ("ch1", 0.5f)));
+        Assert.Equal(5f, One("ch1 > ch2 ? ch1 : ch2", ("ch1", 5f), ("ch2", 4f)));
+        Assert.Equal(7f, One("1 > 2 ? 4 : 1 < 2 ? 7 : 9"));      // nested, right to left
+    }
+
+    [Fact]
+    public void Every_composite_taken_from_SatDump_parses_and_builds()
+    {
+        var all = SatDumpComposites.Virr.Concat(SatDumpComposites.Avhrr3).Concat(SatDumpComposites.MsuMr).ToList();
+        Assert.NotEmpty(all);
+        var chans = new Dictionary<string, byte[]>(); var rnd = new Random(1);
+        foreach (var name in new[] { "ch1", "ch2", "ch3", "ch3b", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "ch10" }) { var a = new byte[64 * 64]; rnd.NextBytes(a); chans[name] = a; }
+        foreach (var p in all)
+        {
+            foreach (var s in new[] { p.Red, p.Green, p.Blue }) ImageExpression.Parse(s);
+            Assert.NotNull(ColorComposites.Build(p, chans, 64, 64));
+        }
+    }
 }

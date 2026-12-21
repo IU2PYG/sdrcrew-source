@@ -8,8 +8,8 @@ namespace SDRCrew.Web.Services.Satellite
     /// <summary>
     /// Coriolis / WindSat microwave radiometer (S-band 2221.5 MHz, BPSK 512 ksym/s): 1024-byte frames that begin with the marker 35 2E F8 53. From offset 58, fifteen sub-frames of 64 bytes: byte 0 = 3 (high nibble)
     /// plus the channel 1..11 (low nibble), bytes 5-7 = scan counter, bytes 8-9 (low 12 bits) = pixel offset, bytes 12-63 = 13 pairs of signed 16-bit samples (two pictures per channel), written to the columns in
-    /// reverse order. Scan widths by channel: 388, 490 (x3), 812 (x3), 977, 1662 (x3), which are exactly the largest offsets found in a real frame file plus 13. The picture content (a raw scan with the
-    /// calibration views, not mapped to the ground) was NOT compared with an independent product: treat it as unverified raw data.
+    /// reverse order. Scan widths by channel: 388, 490 (x3), 812 (x3), 977, 1662 (x3), which are exactly the largest offsets found in a real frame file plus 13. The raw values of all 22 pictures were checked against the reference ones of a real recording (2026-12-17): same values, with each block in the row of its own scan counter. The pictures are a raw scan with the
+    /// calibration views, not mapped to the ground, not calibrated.
     /// </summary>
     public static class CoriolisWindsat
     {
@@ -24,9 +24,10 @@ namespace SDRCrew.Web.Services.Satellite
             catch { return false; }
         }
 
-        public static Result Decode(string path, string outDir, Action<string>? log = null)
+        /// <summary>The raw scans of the eleven channels (index 1..11), by scan counter; each row holds the two pictures of the channel.</summary>
+        public static SortedDictionary<int, short[,]>[] Scans(string path)
         {
-            Directory.CreateDirectory(outDir); var data = File.ReadAllBytes(path); var n = data.Length / FrameSize;
+            var data = File.ReadAllBytes(path); var n = data.Length / FrameSize;
             var lines = new SortedDictionary<int, short[,]>[12]; for (var c = 1; c <= 11; c++) lines[c] = new();
             for (var i = 0; i < n; i++)
             {
@@ -35,10 +36,17 @@ namespace SDRCrew.Web.Services.Satellite
                 {
                     var o = b + 58 + 64 * s; if ((data[o] >> 4) != 3) continue; var ch = data[o] & 15; if (ch < 1 || ch > 11) continue;
                     var ln = (data[o + 5] << 16) | (data[o + 6] << 8) | data[o + 7]; var off = ((data[o + 8] << 8) | data[o + 9]) & 0xFFF;
+                    if (off + 12 > Width[ch]) continue;   // position outside the scan: a damaged packet, it must not create a row
                     if (!lines[ch].TryGetValue(ln, out var row)) lines[ch][ln] = row = new short[2, Width[ch]];
                     for (var k = 0; k < 13; k++) { var x = off + 12 - k; if (x >= Width[ch]) continue; for (var im = 0; im < 2; im++) row[im, x] = (short)((data[o + 12 + 4 * k + 2 * im] << 8) | data[o + 13 + 4 * k + 2 * im]); }
                 }
             }
+            return lines;
+        }
+
+        public static Result Decode(string path, string outDir, Action<string>? log = null)
+        {
+            Directory.CreateDirectory(outDir); var lines = Scans(path);
             var images = new List<string>(); var maxScans = 0;
             for (var ch = 1; ch <= 11; ch++)
             {
@@ -51,7 +59,7 @@ namespace SDRCrew.Web.Services.Satellite
                     var png = Path.Combine(outDir, $"windsat_ch{ch:00}_{im + 1}.png"); PngWriter.Save(png, img, w, rows.Count, 1); images.Add(png);
                 }
             }
-            log?.Invoke($"Coriolis WindSat: {maxScans} scansioni, {images.Count} immagini (grezze, non verificate)");
+            log?.Invoke($"Coriolis WindSat: {maxScans} scansioni, {images.Count} immagini (grezze, non calibrate)");
             return new Result(maxScans, images);
         }
     }

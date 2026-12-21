@@ -74,6 +74,8 @@ namespace SDRCrew.Web.Services.Satellite
                     for (var k = 0; k < Pixels * rows; k++) { rgb[3 * k] = planes[r][k]; rgb[3 * k + 1] = planes[g][k]; rgb[3 * k + 2] = planes[b][k]; }
                     var cp = Path.Combine(outFolder, $"{prefix}_avhrr_{name}.png"); PngWriter.Save(cp, rgb, Pixels, rows, 3); files.Add(cp);
                 }
+                var named = new Dictionary<string, byte[]> { ["ch1"] = planes[0], ["ch2"] = planes[1], ["ch3"] = planes[2], ["ch3b"] = planes[2], ["ch4"] = planes[3], ["ch5"] = planes[4] };
+                files.AddRange(SatDumpComposites.Save(SatDumpComposites.Avhrr3, named, Pixels, rows, outFolder, prefix + "_avhrr"));
             }
             return files;
         }

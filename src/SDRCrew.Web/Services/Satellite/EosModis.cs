@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -8,7 +8,7 @@ namespace SDRCrew.Web.Services.Satellite
     /// <summary>
     /// MODIS, the imager of Terra and Aqua, from direct broadcast frames (1024-byte CADUs): APID 64 science packets of 12-bit words, 10 lines of
     /// 1354 pixels per scan at 1 km, with bands 1-2 at 250 m and bands 3-7 at 500 m by day. Packet layout as documented by SatDump's reader (facts
-    /// only). Raw counts: no calibration, no bow-tie correction, no geolocation.
+    /// only). Pictures of the counts, brightness temperatures of the thermal bands (<see cref="ModisCalibration"/>) and maps.
     /// </summary>
     public static class EosModis
     {
@@ -56,8 +56,9 @@ namespace SDRCrew.Web.Services.Satellite
         }
 
         /// <summary>The pictures as [channel][line][column], 12-bit counts, 0 where nothing was received.</summary>
-        public static List<ushort[]>[] FromPackets(IEnumerable<byte[]> packets, List<DateTime>? scanStarts = null)
+        public static List<ushort[]>[] FromPackets(IEnumerable<byte[]> packets, List<DateTime>? scanStarts = null, List<ModisCalibration.Scan>? onboard = null)
         {
+            var bbTemp = new int[12]; var mirrorTemp = new int[2]; var instrumentTemp = new int[2]; var cavityTemp = new int[2];
             var starts = new List<List<double>>();
             var images = Enumerable.Range(0, Channels).Select(_ => new List<ushort[]>()).ToArray();
             var words = new int[416];
@@ -67,7 +68,16 @@ namespace SDRCrew.Web.Services.Satellite
             {
                 if (p.Length < NightBytes || (((p[0] & 7) << 8) | p[1]) != 64) continue;
                 int flags = p[PayloadAt + 8], type = (flags >> 4) & 7;
-                if (type > 1 || (p[PayloadAt + 9] & 0x80) != 0) continue;                 // engineering or calibration
+                if (type > 1)
+                {
+                    if (onboard != null) ReadEngineering(p, type, bbTemp, mirrorTemp, instrumentTemp, cavityTemp);
+                    continue;
+                }
+                if ((p[PayloadAt + 9] & 0x80) != 0)
+                {
+                    if (onboard != null && type == 0 && p.Length >= PacketBytes && onboard.Count > 0) ReadView(p, onboard[^1]);
+                    continue;
+                }
                 var day = type == 0;
                 if (day && p.Length < PacketBytes) continue;
                 var position = (((p[PayloadAt + 9] & 0x7F) << 4) | (p[PayloadAt + 10] >> 4)) - 1;
@@ -90,6 +100,7 @@ namespace SDRCrew.Web.Services.Satellite
                 if (scanCount != scan)
                 {
                     scan = scanCount; block++; starts.Add(new List<double>());
+                    onboard?.Add(new ModisCalibration.Scan());
                     for (var c = 0; c < Channels; c++)
                     {
                         var f = Factor(c);
@@ -98,6 +109,12 @@ namespace SDRCrew.Web.Services.Satellite
                 }
 
                 if (starts.Count > 0) starts[^1].Add(scanStartMs);
+                if (onboard != null && onboard.Count > 0)
+                {
+                    var o = onboard[^1];
+                    o.Mirror = flags & 1;
+                    o.BbTemp = (int[])bbTemp.Clone(); o.MirrorTemp = (int[])mirrorTemp.Clone(); o.InstrumentTemp = (int[])instrumentTemp.Clone(); o.CavityTemp = (int[])cavityTemp.Clone();
+                }
                 if (day)
                 {
                     var first = (p[2] >> 6) == 1 ? 5 : 0;
@@ -129,6 +146,48 @@ namespace SDRCrew.Web.Services.Satellite
             return images;
         }
 
+        private static int Word12(byte[] p, int start, int index)
+        {
+            var at = start + index * 3 / 2;
+            return (index & 1) == 0 ? (p[at] << 4) | (p[at + 1] >> 4) : ((p[at] & 15) << 8) | p[at + 1];
+        }
+
+        // The two engineering packets: temperatures of the blackbody, mirror, instrument and cavity (layout as in SatDump's reader).
+        private static void ReadEngineering(byte[] p, int type, int[] bb, int[] mirror, int[] instrument, int[] cavity)
+        {
+            if (p.Length < PacketBytes) return;
+            var sequence = p[2] >> 6;
+            if (type == 2 && sequence == 2)
+            {
+                for (var i = 0; i < 12; i++) bb[i] = Word12(p, PayloadAt + 298, i);
+                mirror[0] = (p[PayloadAt + 504] & 0xF) << 8 | p[PayloadAt + 505];
+                mirror[1] = p[PayloadAt + 506] << 4 | p[PayloadAt + 507] >> 4;
+            }
+            else if (type == 4 && sequence == 1)
+                foreach (var block in new[] { PayloadAt + 76, PayloadAt + 12 })
+                {
+                    var cycle = p[block] >> 2;
+                    if (cycle == 0) { instrument[0] = Word12(p, block + 56, 4); instrument[1] = Word12(p, block + 56, 1); }
+                    else if (cycle == 3) cavity[0] = p[block + 56] << 1 | p[block + 57] >> 7;
+                    else if (cycle == 23) cavity[1] = (p[block + 58] & 0x3F) << 3 | p[block + 59] >> 5;
+                }
+        }
+
+        // A frame of the blackbody or space view: two packets of five detectors each, 83 words per detector.
+        private static void ReadView(byte[] p, ModisCalibration.Scan scan)
+        {
+            var source = (p[PayloadAt + 9] >> 5) & 3;                   // 0 solar diffuser, 1 spectral calibrator, 2 blackbody, 3 space
+            if (source < 2) return;
+            var sum = 0;
+            for (var i = 0; i < 415; i++) sum = (sum + Word12(p, DataAt, i)) & 0xFFFF;
+            if (sum >> 4 != Word12(p, DataAt, 415)) return;
+            var frame = ((p[PayloadAt + 9] >> 1) & 1) << 5 | p[PayloadAt + 10] >> 3;
+            var view = source == 2 ? scan.Blackbody : scan.Space;
+            if (!view.TryGetValue(frame, out var words)) view[frame] = words = new int[830];
+            var offset = (p[2] >> 6) == 2 ? 415 : 0;
+            for (var i = 0; i < 415; i++) words[offset + i] = Word12(p, DataAt, i);
+        }
+
         // Bow-tie: at the edges of the scan the ten detectors see overlapping ground, so a line of the corrected picture is taken from another
         // detector. Which one depends only on the column: eleven ranges of columns, each with its own pattern (read from the reference pictures).
         private static readonly (int From, int[] Source)[] BowTiePatterns =
@@ -140,12 +199,12 @@ namespace SDRCrew.Web.Services.Satellite
         };
 
         /// <summary>The 1 km pictures with the bow-tie removed (new rows; the input is not changed). Bands at 250 m and 500 m are not corrected here.</summary>
-        public static List<ushort[]> BowTie(IReadOnlyList<ushort[]> rows)
+        public static List<T[]> BowTie<T>(IReadOnlyList<T[]> rows)
         {
-            var result = new List<ushort[]>(rows.Count);
+            var result = new List<T[]>(rows.Count);
             for (var start = 0; start + 10 <= rows.Count; start += 10)
             {
-                var block = Enumerable.Range(0, 10).Select(_ => new ushort[Width]).ToArray();
+                var block = Enumerable.Range(0, 10).Select(_ => new T[Width]).ToArray();
                 for (var k = 0; k < BowTiePatterns.Length; k++)
                 {
                     var to = k + 1 < BowTiePatterns.Length ? BowTiePatterns[k + 1].From : Width;
@@ -177,14 +236,36 @@ namespace SDRCrew.Web.Services.Satellite
             return res;
         }
 
+        /// <summary>One picture of brightness temperature per thermal band (modis_31_temperatura.png), on the same fixed scale as the Meteor ones; none when the on-board readings are missing.</summary>
+        private static IReadOnlyList<string> Temperatures(List<ushort[]>[] images, IReadOnlyList<ModisCalibration.Scan> onboard, bool aqua, string outDir, Action<string>? log)
+        {
+            var files = new List<string>();
+            for (var b = 0; b < ModisCalibration.Bands.Length; b++)
+            {
+                var c = ModisCalibration.Bands[b];
+                if (images[c].Count == 0 || !images[c].Any(r => r.Any(v => v != 0))) continue;
+                var rows = BowTie(ModisCalibration.Temperature(aqua, images[c], onboard, b));
+                var kelvin = new float[rows.Count * Width];
+                for (var y = 0; y < rows.Count; y++) for (var x = 0; x < Width; x++) kelvin[y * Width + x] = rows[y][x] > 0 ? rows[y][x] : float.NaN;
+                if (kelvin.All(float.IsNaN)) continue;
+                var png = Path.Combine(outDir, $"modis_{Names[c]}_temperatura.png"); PngWriter.Save(png, MeteorMsuCalibration.Picture(kelvin), Width, rows.Count, 1); files.Add(png);
+                if (Names[c] == "31")
+                {
+                    var sorted = kelvin.Where(t => !float.IsNaN(t)).OrderBy(t => t).ToArray();
+                    log?.Invoke($"MODIS banda 31: temperature da {sorted[sorted.Length / 100] - 273.15:0} a {sorted[sorted.Length * 99 / 100] - 273.15:0} gradi (mediana {sorted[sorted.Length / 2] - 273.15:0}); nelle immagini bianco = {MeteorMsuCalibration.ColdestC:0}, nero = {MeteorMsuCalibration.WarmestC:0}");
+                }
+            }
+            return files;
+        }
+
         public static List<ushort[]>[] FromFile(string path) => FromFileTimed(path, out _);
 
         /// <summary>Like <see cref="FromFile"/>, with the UTC start of every scan (ten lines of each picture).</summary>
-        public static List<ushort[]>[] FromFileTimed(string path, out List<DateTime> scanStarts)
+        public static List<ushort[]>[] FromFileTimed(string path, out List<DateTime> scanStarts, List<ModisCalibration.Scan>? onboard = null)
         {
             var s = Satellite(path) ?? throw new InvalidDataException("MODIS: no Terra or Aqua frames");
             scanStarts = new List<DateTime>();
-            return FromPackets(SpacePackets.Read(Vcdus(path, s.Scid), s.Vc, headerAt: 6, zoneStart: 8), scanStarts);
+            return FromPackets(SpacePackets.Read(Vcdus(path, s.Scid), s.Vc, headerAt: 6, zoneStart: 8), scanStarts, onboard);
         }
 
         /// <summary>NORAD number of the satellite of a file of frames (Terra 25994, Aqua 27424), or 0.</summary>
@@ -193,13 +274,18 @@ namespace SDRCrew.Web.Services.Satellite
         /// <summary>One PNG per band that holds something (modis_1.png ... modis_36.png).</summary>
         public static IReadOnlyList<string> Decode(string path, string outDir, Action<string>? log = null, Func<(string L1, string L2)?>? tle = null)
         {
-            var images = FromFileTimed(path, out var scanStarts);
+            var onboard = new List<ModisCalibration.Scan>();
+            var images = FromFileTimed(path, out var scanStarts, onboard);
             var mapFiles = new List<string>();
             try { if (tle?.Invoke() is { } t) { Directory.CreateDirectory(outDir); mapFiles.AddRange(Maps(images, scanStarts, t.L1, t.L2, outDir, log)); } }
             catch (Exception ex) { log?.Invoke("Mappa MODIS non riuscita: " + ex.Message); }
-            for (var c = 7; c < Channels; c++) images[c] = BowTie(images[c]);
             var files = new List<string>();
             Directory.CreateDirectory(outDir);
+            // before the bow-tie correction: each line still belongs to one detector, as the calibration needs
+            try { files.AddRange(Temperatures(images, onboard, NoradOf(path) == 27424, outDir, log)); }
+            catch (Exception ex) { log?.Invoke("Temperature MODIS non calcolate: " + ex.Message); }
+            var calibrated = files.Count;
+            for (var c = 7; c < Channels; c++) images[c] = BowTie(images[c]);
             for (var c = 0; c < Channels; c++)
             {
                 if (!images[c].Any(r => r.Any(v => v != 0))) continue;                    // visible bands are absent by night
@@ -207,7 +293,7 @@ namespace SDRCrew.Web.Services.Satellite
                 images[c] = new List<ushort[]>();
             }
             files.AddRange(mapFiles);
-            log?.Invoke($"MODIS: {files.Count} bande (conteggi grezzi; bow-tie corretto solo nelle bande a 1 km)");
+            log?.Invoke($"MODIS: {files.Count - calibrated - mapFiles.Count} bande (conteggi; bow-tie corretto solo nelle bande a 1 km), {calibrated} immagini di temperatura, {mapFiles.Count} mappe");
             return files;
         }
     }

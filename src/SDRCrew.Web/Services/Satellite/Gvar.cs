@@ -86,6 +86,7 @@ namespace SDRCrew.Web.Services.Satellite
         private sealed class Disk
         {
             public readonly byte[][] Ir = Enumerable.Range(0, 4).Select(_ => new byte[IrWidth * Lines * 2]).ToArray();
+            public readonly ushort[][] Counts = Enumerable.Range(0, 4).Select(_ => new ushort[IrWidth * Lines * 2]).ToArray();   // the same pixels in 10 bits, for the temperatures
             public byte[] Vis = Array.Empty<byte>(); public readonly bool[] GotA = new bool[Lines * 2], GotB = new bool[Lines * 2], GotVis = new bool[Lines * 8]; public int Top = -1, Bottom = int.MaxValue, Blocks;
             public void Touch(int counter)
             {
@@ -94,11 +95,60 @@ namespace SDRCrew.Web.Services.Satellite
             }
         }
 
+        /// <summary>
+        /// The sounder (19 channels): block 11 with data type 35 carries, for 4 lines and 11 columns at a time, one 16-bit count for each channel;
+        /// the positions are in the block. A new picture starts when a flagged block moves to another first column (as SatDump).
+        /// </summary>
+        public sealed class Sounder
+        {
+            public const int Width = 1758, Height = 1577, Channels = 19;
+            private ushort[][]? _pixels;
+            private int _last, _number;
+
+            public void Push(byte[] frame, string outDir, List<string> files)
+            {
+                int Word(int at) => frame[at] << 8 | frame[at + 1];
+                var header = 8 + 30 * 3;
+                if (frame[header + 2] != 35) return;
+                if (frame[header + 3] != 0)
+                {
+                    if (Word(6120) != _last) Save(outDir, files);
+                    _last = Word(6120);
+                }
+                _pixels ??= Enumerable.Range(0, Channels).Select(_ => new ushort[Width * Height]).ToArray();
+                for (var y = 0; y < 4; y++)
+                {
+                    var row = Word(6112 + y * 2);
+                    if (row == 0 || row >= Height) continue;
+                    for (var x = 0; x < 11; x++)
+                    {
+                        var column = Word(6120 + x * 2);
+                        if (column == 0 || column >= Width) continue;
+                        for (var c = 0; c < Channels; c++)
+                            _pixels[c][(row - 1) * Width + column - 1] = (ushort)Word(6466 + (c * 44 + y * 11 + x) * 2);
+                    }
+                }
+            }
+
+            public void Save(string outDir, List<string> files)
+            {
+                if (_pixels == null || _pixels[0].Count(v => v != 0) < 1000) { _pixels = null; return; }
+                Directory.CreateDirectory(outDir); _number++;
+                for (var c = 0; c < Channels; c++)
+                {
+                    var path = Path.Combine(outDir, $"gvar_sounder{_number}_{c + 1:00}.png");
+                    PngWriter.Save16(path, _pixels[c], Width, Height); files.Add(path);
+                }
+                _pixels = null;
+            }
+        }
+
         /// <summary>A file of frames to pictures: the four infrared channels and the visible one (visible at half width, one line in two averaged).</summary>
         public static List<string> Images(string framesFile, string outDir, Action<string>? log = null)
         {
             var files = new List<string>(); var disk = new Disk(); var number = 0; var seriesSinceStart = 0;
             var series = new List<(int Id, int Counter, byte[] Data)>(); var widths = new Dictionary<int, int>();
+            var satellites = new Dictionary<int, int>(); var sounder = new Sounder();
             var words = new int[5252 * 4]; var vis = new int[VisWidth + 16];
 
             void Save()
@@ -113,6 +163,23 @@ namespace SDRCrew.Web.Services.Satellite
                     {
                         var path = Path.Combine(outDir, $"gvar{number}_ir{c + 1}.png"); var (px, h) = Stretch(disk.Ir[c], IrWidth, from * 2, rows * 2); PngWriter.Save(path, px, IrWidth, h); files.Add(path);
                     }
+                    var satellite = satellites.Count == 0 ? 0 : satellites.MaxBy(p => p.Value).Key;
+                    var table = TemperatureTable(satellite);
+                    if (table != null)
+                        for (var c = 0; c < 4; c++)
+                        {
+                            var h = (int)(rows * 2 * 1.75); var kelvin = new double[IrWidth * h];
+                            for (var y = 0; y < h; y++)
+                            {
+                                var line = from * 2 + Math.Min(rows * 2 - 1, (int)(y / 1.75));
+                                for (var x = 0; x < IrWidth; x++)
+                                {
+                                    var t = table[c * 1024 + disk.Counts[c][line * IrWidth + x]];
+                                    kelvin[y * IrWidth + x] = t > 0 ? t : double.NaN;
+                                }
+                            }
+                            ProductOutput.Temperature(outDir, $"gvar{number}_ir{c + 1}", kelvin, IrWidth, h, files);
+                        }
                     var (v, vh) = Stretch(disk.Vis, VisWidth / 2, from * 8, rows * 8); var visible = Path.Combine(outDir, $"gvar{number}_vis.png");
                     PngWriter.Save(visible, v, VisWidth / 2, vh); files.Add(visible);
                     log?.Invoke($"GVAR: immagine {number}, righe {from}-{disk.Top}");
@@ -146,6 +213,7 @@ namespace SDRCrew.Web.Services.Satellite
                     {
                         Words(d, 8 + 90, words, 16);
                         var count = (words[11] << 10 | words[12]) & 0x1FFF; widths[count] = widths.GetValueOrDefault(count) + 1;
+                        satellites[words[0]] = satellites.GetValueOrDefault(words[0]) + 1;
                         var width = widths.MaxBy(p => p.Value).Key; if (width > 6565) width = 6530;
                         if (width < 1000) continue;                  
                         Words(d, 8 + 90, words, words.Length);
@@ -154,6 +222,9 @@ namespace SDRCrew.Web.Services.Satellite
                         for (var x = 0; x < IrWidth; x++)
                         {
                             byte Px(int line) { var at = 16 + width * line + x; return x < width && at < words.Length ? (byte)(words[at] >> 2) : (byte)0; }
+                            ushort Raw(int line) { var at = 16 + width * line + x; return x < width && at < words.Length ? (ushort)(words[at] & 1023) : (ushort)0; }
+                            disk.Counts[a][counter * 2 * IrWidth + x] = Raw(0); disk.Counts[a][(counter * 2 + 1) * IrWidth + x] = Raw(1);
+                            disk.Counts[a + 1][counter * 2 * IrWidth + x] = Raw(2); disk.Counts[a + 1][(counter * 2 + 1) * IrWidth + x] = Raw(id == 1 && x < 5146 ? 3 : 2);
                             disk.Ir[a][counter * 2 * IrWidth + x] = Px(0); disk.Ir[a][(counter * 2 + 1) * IrWidth + x] = Px(1);
                             var second = Px(2); disk.Ir[a + 1][counter * 2 * IrWidth + x] = second;
                             // the last line of the fourth channel is incomplete (block 1), or that channel is sent once only (block 2)
@@ -171,6 +242,7 @@ namespace SDRCrew.Web.Services.Satellite
                 {
                     var h = Header(d);
                     if (System.Numerics.BitOperations.PopCount((uint)(h[24] << 24 | h[25] << 16 | h[26] << 8 | h[27])) > 5) continue;      // junk
+                    if (h[0] == 11) sounder.Push(d, outDir, files);
                     if (series.Count > 9 || (series.Count > 0 && series[^1].Id == 10)) Process();
                     if (h[0] >= 1 && h[0] <= 10)
                     {
@@ -181,7 +253,24 @@ namespace SDRCrew.Web.Services.Satellite
             }
             if (series.Count > 0) Process();
             Save();
+            sounder.Save(outDir, files);
             return files;
+        }
+
+        /// <summary>
+        /// Brightness temperature (K) of each 10-bit count of the four infrared channels, 4 x 1024 values, for the imagers of GOES-13, 14 and 15
+        /// (the first detector of the manufacturer's tables, as SatDump uses them); null for other satellites.
+        /// </summary>
+        public static float[]? TemperatureTable(int satellite)
+        {
+            if (satellite is < 13 or > 15) return null;
+            using var s = typeof(Gvar).Assembly.GetManifestResourceStream("SDRCrew.Web.Services.Satellite.Data.gvar_temperatures.bin.gz");
+            if (s == null) return null;
+            using var zip = new System.IO.Compression.GZipStream(s, System.IO.Compression.CompressionMode.Decompress);
+            var all = new MemoryStream(); zip.CopyTo(all);
+            var table = new float[4 * 1024];
+            Buffer.BlockCopy(all.ToArray(), (satellite - 13) * table.Length * 4, table, 0, table.Length * 4);
+            return table;
         }
 
         /// <summary>A missing row is the average of the nearest rows received above and below.</summary>

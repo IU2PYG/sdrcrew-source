@@ -86,7 +86,7 @@ public class SatArchiveRegressionTests
     public void Coriolis_frames_give_the_windsat_scans()
     {
         var f = Sample("crosswalkersam_coriolis_db_2023_01_25_17_57_05.frm"); if (f == null) return; var tmp = Tmp("co");
-        try { Assert.True(CoriolisWindsat.Looks(f)); var r = CoriolisWindsat.Decode(f, tmp); _out.WriteLine($"scans {r.Scans} images {r.Images.Count}"); Assert.Equal(366, r.Scans); Assert.Equal(22, r.Images.Count); }
+        try { Assert.True(CoriolisWindsat.Looks(f)); var r = CoriolisWindsat.Decode(f, tmp); _out.WriteLine($"scans {r.Scans} images {r.Images.Count}"); Assert.Equal(359, r.Scans); Assert.Equal(22, r.Images.Count); }
         finally { try { Directory.Delete(tmp, true); } catch { } }
     }
 

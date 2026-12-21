@@ -58,7 +58,7 @@ namespace SDRCrew.Web.Services
             return english == null ? null : Loc.Country(english);
         }
 
-        private static string? LookupEnglish(string callsign)
+        public static string? LookupEnglish(string callsign)
         {
             if (string.IsNullOrWhiteSpace(callsign)) return null;
             if (!Loaded.Value) return null;

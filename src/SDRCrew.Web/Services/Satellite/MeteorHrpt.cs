@@ -84,6 +84,9 @@ namespace SDRCrew.Web.Services.Satellite
                     double lo = all[(int)(all.Length * 0.01)], hi = all[(int)(all.Length * 0.99)];
                     for (var r = 0; r < lines.Count; r++) for (var x = 0; x < Pixels; x++) px[r * Pixels + x] = (byte)Math.Clamp((lines[r].Channels[c][x] - lo) / Math.Max(1, hi - lo) * 255, 0, 255);
                     var path = Path.Combine(outFolder, $"{prefix}_msumr_ch{c + 1}.png"); PngWriter.Save(path, px, Pixels, lines.Count, 1); files.Add(path);
+                    if (c < 3)
+                        GeoRef.MsuMrLight(c + 1, Pixels, lines.Count, lo, Math.Max(1, hi - lo), System.Text.RegularExpressions.Regex.IsMatch(prefix, "M2[-_ ]?3"))
+                            .Save(outFolder, $"{prefix}_msumr_ch{c + 1}");
                 }
                 var byName = new Dictionary<string, byte[]>();          // channels that are transmitted, stretched, for the colour composites
                 for (var c = 0; c < 6; c++) if (lines.Count(l => l.Channels[c].Any(v => v > 0)) >= lines.Count / 2) byName[$"ch{c + 1}"] = SwathGeo.Stretch(lines.Select(l => l.Channels[c]).ToList());

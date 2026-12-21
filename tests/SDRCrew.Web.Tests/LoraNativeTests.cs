@@ -77,7 +77,7 @@ public class LoraNativeTests
     }
 
     /// <summary>A whole frame at <paramref name="os"/> samples per chip: preamble, sync word, 2.25 down chirps, payload.</summary>
-    private static List<Complex> BuildFrame(byte[] payload, int sf, int cr, int bw, int sync, int os, bool crc = true)
+    internal static List<Complex> BuildFrame(byte[] payload, int sf, int cr, int bw, int sync, int os, bool crc = true)
     {
         var ldro = (double)(1 << sf) * 1000.0 / bw > 16.0; var ids = EncodeIds(payload, sf, cr, ldro, crc); var sig = new List<Complex>();
         for (var i = 0; i < 8; i++) sig.AddRange(Chirp(0, sf, os));
@@ -87,7 +87,7 @@ public class LoraNativeTests
         return sig;
     }
 
-    private static float[] ToBand(List<Complex> frame, int os, int bw, double rate, double offsetHz, double cfoHz, double snrDb, int lead, int tail, Random rnd)
+    internal static float[] ToBand(List<Complex> frame, int os, int bw, double rate, double offsetHz, double cfoHz, double snrDb, int lead, int tail, Random rnd)
     {
         // frame is at os*bw; the tests use rate = os*bw exactly (no resampling) then mix to the channel offset
         var n = lead + frame.Count + tail; var iq = new float[2 * n]; var sigPower = 1.0; var noise = Math.Sqrt(sigPower / Math.Pow(10, snrDb / 10) / 2);
@@ -101,7 +101,7 @@ public class LoraNativeTests
         return iq;
     }
 
-    private static double Gauss(Random r) { var u1 = 1 - r.NextDouble(); var u2 = r.NextDouble(); return Math.Sqrt(-2 * Math.Log(u1)) * Math.Cos(2 * Math.PI * u2); }
+    internal static double Gauss(Random r) { var u1 = 1 - r.NextDouble(); var u2 = r.NextDouble(); return Math.Sqrt(-2 * Math.Log(u1)) * Math.Cos(2 * Math.PI * u2); }
 
     private static Action<string>? _trace; private static List<int>? _bins;
     private static List<LoraPacket> Decode(float[] iq, double rate, double center, double channel, int bw, int sf, int sync, int chunk = 1 << 16)

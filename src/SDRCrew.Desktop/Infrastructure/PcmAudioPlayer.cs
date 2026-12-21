@@ -78,6 +78,8 @@ namespace SDRCrew.Desktop.Infrastructure
         }
 
         private void Apply() => _volume.Volume = _muted ? 0f : _gain;
+        /// <summary>When set, this player's audio is not sent to the phone (another player is the one to listen to).</summary>
+        public bool SuppressRemote { get; set; }
 
         // Peak (0..1, decays) and RMS (0..1) of the audio written recently, before volume/mute.
         public float Peak { get { lock (_lock) { var p = _peak; _peak *= 0.85f; return p; } } }
@@ -100,7 +102,7 @@ namespace SDRCrew.Desktop.Infrastructure
                 pcm16 = _eqScratch;
             }
             // phone listening (RemoteListen): send it this block, and keep the PC quiet while it is connected
-            RemoteListen.Feed(this, pcm16, count, SampleRate, _channels);
+            if (!SuppressRemote) RemoteListen.Feed(this, pcm16, count, SampleRate, _channels);
             _volume.Volume = (_muted || RemoteListen.LocalSilenced) ? 0f : _gain;
             // The dongle's sample clock and the sound card's never match exactly, so the queue slowly grows
             // (and the start-up IQ backlog adds to it): drop it when the delay gets audible.

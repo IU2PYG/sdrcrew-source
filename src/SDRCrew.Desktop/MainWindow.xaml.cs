@@ -116,6 +116,8 @@ namespace SDRCrew.Desktop
 
             // A tab asked for a dongle that another tab is using: say so and let the user decide (instead of a bare error).
             _manager.ResolveBusyDevice = (device, holder, requester) => Dispatcher.Invoke(() =>
+                // a start asked from the phone cannot answer a question shown on the PC: the other reception is stopped
+                Infrastructure.RemoteListen.PhoneJustStarted ||
                 Controls.AppMessageBox.Show(this,
                     string.Format(System.Globalization.CultureInfo.CurrentCulture, Res.Strings.Busy_Text, device, ModuleName(holder), ModuleName(requester)),
                     Res.Strings.Busy_Title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes);
@@ -259,6 +261,7 @@ namespace SDRCrew.Desktop
             SDRCrew.Web.Models.ModuleKind.Ais => Res.Strings.Tab_Ais,
             SDRCrew.Web.Models.ModuleKind.Vor => "VOR/ILS",
             SDRCrew.Web.Models.ModuleKind.Meteor => "Meteor scatter",
+            SDRCrew.Web.Models.ModuleKind.Tetra => "TETRA",
             SDRCrew.Web.Models.ModuleKind.Acars => Res.Strings.Tab_Acars,
             SDRCrew.Web.Models.ModuleKind.Aprs => Res.Strings.Tab_Aprs,
             SDRCrew.Web.Models.ModuleKind.Vdl2 => Res.Strings.Tab_Vdl,
@@ -327,6 +330,13 @@ namespace SDRCrew.Desktop
         {
             var i = Array.FindIndex(Tabs, t => t.Key == key);
             if (i >= 0) TabStrip.SelectedIndex = i;
+        }
+
+        /// <summary>The view model behind a tab; with <paramref name="create"/> a tab never opened is opened now (the phone page asked for it).</summary>
+        public object? TabModel(string key, bool create)
+        {
+            if (!_views.ContainsKey(key) && create) ShowTab(key);
+            return _views.TryGetValue(key, out var v) ? v.DataContext : null;
         }
 
         /// <summary>Opens the SDR tab on a frequency (and a mode, when one is given): used by the signal database.</summary>

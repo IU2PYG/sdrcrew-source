@@ -217,6 +217,10 @@ namespace SDRCrew.Web.Services.Satellite
             {
                 var c = Channel(apid); if (c == null) continue;
                 var path = Path.Combine(folder, $"{prefix}_apid{apid}.png"); PngWriter.Save(path, c.Value.pixels, Width, c.Value.height, 1); files.Add(path);
+                // the LRPT pixels are the top eight of the instrument's ten bits
+                if (apid is >= 64 and <= 66)
+                    GeoRef.MsuMrLight(apid - 63, Width, c.Value.height, 0, 1020, System.Text.RegularExpressions.Regex.IsMatch(prefix, "M2[-_ ]?3"))
+                        .Save(folder, $"{prefix}_apid{apid}");
             }
             // colour composites from the visible / near-infrared channels (APID 64..69 = ch1..ch6): the same picture size for every channel is the shortest one
             try
@@ -226,7 +230,7 @@ namespace SDRCrew.Web.Services.Satellite
                 if (rows != int.MaxValue && rows > 8)
                 {
                     foreach (var kv in tmp) { var px = new byte[Width * rows]; Buffer.BlockCopy(kv.Value.pixels, 0, px, 0, px.Length); chans[kv.Key] = px; }
-                    foreach (var preset in ColorComposites.MsuMr)
+                    foreach (var preset in ColorComposites.MsuMr.Concat(SatDumpComposites.MsuMr))
                     {
                         var rgb = ColorComposites.Build(preset, chans, Width, rows); if (rgb == null) continue;
                         var path = Path.Combine(folder, $"{prefix}_rgb_{preset.Id}.png"); PngWriter.Save(path, rgb, Width, rows, 3); files.Add(path);

@@ -239,14 +239,17 @@ namespace SDRCrew.Web.Services
 
         private static void FinishFile(FileStream fs, long dataBytes) => PatchHeader(fs, dataBytes, withStopTime: true);
 
+        /// <summary>A RIFF size field: the real size, or 0xFFFFFFFF when the file is longer than the field can say.</summary>
+        internal static int Size32(long n) => n > uint.MaxValue ? -1 : unchecked((int)(uint)n);
+
         private static void PatchHeader(FileStream fs, long dataBytes, bool withStopTime)
         {
             var end = fs.Position;
             var at = fs.Name.EndsWith(IqCompressor.Extension, StringComparison.OrdinalIgnoreCase) ? IqCompressor.StreamPrefixBytes : 0;
             using var w = new BinaryWriter(fs, Encoding.ASCII, leaveOpen: true);
             fs.Flush();
-            fs.Position = at + 4; w.Write((int)(HeaderBytes - 8 + dataBytes));
-            fs.Position = at + HeaderBytes - 4; w.Write((int)dataBytes);
+            fs.Position = at + 4; w.Write(Size32(HeaderBytes - 8 + dataBytes));   // past 4 GiB the field stays at its maximum: players then read to the end of the file
+            fs.Position = at + HeaderBytes - 4; w.Write(Size32(dataBytes));
             if (withStopTime) { fs.Position = at + 36 + 8 + 16; WriteSystemTime(w, DateTime.UtcNow); }
             w.Flush();
             fs.Position = end;

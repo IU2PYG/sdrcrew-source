@@ -308,11 +308,11 @@
                                               RowBackground="Transparent" AlternatingRowBackground="Transparent"
                                               ColumnHeaderStyle="{StaticResource DgColumnHeader}" RowStyle="{StaticResource DgRow}" CellStyle="{StaticResource DgCell}">
                                         <DataGrid.Columns>
-                                            <DataGridTextColumn Header="{x:Static res:Strings.Dv_ColRepeaterIdShort}" Binding="{Binding Id}" Width="85" />
+                                            <DataGridTextColumn Header="{x:Static res:Strings.Dv_ColRepeaterIdShort}" Binding="{Binding Id, StringFormat='{}{0:0;-0;}'}" Width="85" />
                                             <DataGridTextColumn Header="{x:Static res:Strings.Dv_ColCallsign}" Binding="{Binding Callsign}" Width="95" />
                                             <DataGridTextColumn Header="MHz" Binding="{Binding FrequencyMHz, StringFormat=F4}" Width="95" />
                                             <DataGridTextColumn Header="Shift" Binding="{Binding OffsetMHz, StringFormat=+0.000;-0.000;0}" Width="80" />
-                                            <DataGridTextColumn Header="CC" Binding="{Binding ColorCode}" Width="50" />
+                                            <DataGridTextColumn Header="CC" Binding="{Binding ColorCode, StringFormat='{}{0:0;-0;}'}" Width="50" />
                                             <DataGridTextColumn Header="{x:Static res:Strings.Dv_ColLocation}" Binding="{Binding City}" Width="*" MinWidth="140" />
                                             <DataGridTextColumn Header="{x:Static res:Strings.Dv_ColCountry}" Binding="{Binding Country}" Width="70" />
                                             <DataGridTextColumn Header="{x:Static res:Strings.Dv_ColNetwork}" Binding="{Binding Network}" Width="90" />

@@ -25,7 +25,7 @@ namespace SDRCrew.Web.Services.Satellite
             public override float[] Eval(IReadOnlyDictionary<string, float[]> v, int n)
             {
                 var a = L.Eval(v, n); var b = R.Eval(v, n); var o = new float[n];
-                for (var i = 0; i < n; i++) o[i] = Op switch { '+' => a[i] + b[i], '-' => a[i] - b[i], '*' => a[i] * b[i], '/' => b[i] == 0 ? 0 : a[i] / b[i], _ => (float)Math.Pow(Math.Max(0, a[i]), b[i]) };
+                for (var i = 0; i < n; i++) o[i] = Op switch { '+' => a[i] + b[i], '-' => a[i] - b[i], '*' => a[i] * b[i], '/' => b[i] == 0 ? 0 : a[i] / b[i], '<' => a[i] < b[i] ? 1 : 0, '>' => a[i] > b[i] ? 1 : 0, 'l' => a[i] <= b[i] ? 1 : 0, 'g' => a[i] >= b[i] ? 1 : 0, _ => (float)Math.Pow(Math.Max(0, a[i]), b[i]) };
                 return o;
             }
         }
@@ -66,7 +66,7 @@ namespace SDRCrew.Web.Services.Satellite
 
         public static ImageExpression Parse(string text)
         {
-            var p = new Parser(text); var root = p.ParseExpr(); p.End(); return new ImageExpression(text, root);
+            var p = new Parser(text); var root = p.ParseTop(); p.End(); return new ImageExpression(text, root);
         }
 
         /// <summary>Evaluates over pictures of <paramref name="n"/> pixels (every variable an array of that length).</summary>
@@ -78,6 +78,28 @@ namespace SDRCrew.Web.Services.Satellite
             public Parser(string s) { _s = s; }
             private void Ws() { while (_i < _s.Length && char.IsWhiteSpace(_s[_i])) _i++; }
             public void End() { Ws(); if (_i < _s.Length) throw new FormatException($"unexpected '{_s[_i]}' at {_i}"); }
+            /// <summary>Lowest precedence: <c>cond ? a : b</c>, with the comparisons &lt; &gt; &lt;= &gt;= inside the condition.</summary>
+            public Node ParseTop()
+            {
+                var c = ParseCompare(); Ws();
+                if (_i < _s.Length && _s[_i] == '?')
+                {
+                    _i++; var a = ParseTop(); Ws();
+                    if (_i >= _s.Length || _s[_i] != ':') throw new FormatException("missing : in ?");
+                    _i++; var o = ParseTop(); var f = new Fn { Name = "if" }; f.Args.Add(c); f.Args.Add(a); f.Args.Add(o); return f;
+                }
+                return c;
+            }
+            private Node ParseCompare()
+            {
+                var l = ParseExpr();
+                while (true)
+                {
+                    Ws(); if (_i >= _s.Length || (_s[_i] != '<' && _s[_i] != '>')) return l;
+                    var lt = _s[_i++] == '<'; var eq = _i < _s.Length && _s[_i] == '='; if (eq) _i++;
+                    l = new Bin { Op = lt ? (eq ? 'l' : '<') : (eq ? 'g' : '>'), L = l, R = ParseExpr() };
+                }
+            }
             public Node ParseExpr()
             {
                 var l = ParseTerm();
@@ -104,7 +126,7 @@ namespace SDRCrew.Web.Services.Satellite
             {
                 Ws(); if (_i >= _s.Length) throw new FormatException("unexpected end");
                 var c = _s[_i];
-                if (c == '(') { _i++; var e = ParseExpr(); Ws(); if (_i >= _s.Length || _s[_i] != ')') throw new FormatException("missing )"); _i++; return e; }
+                if (c == '(') { _i++; var e = ParseTop(); Ws(); if (_i >= _s.Length || _s[_i] != ')') throw new FormatException("missing )"); _i++; return e; }
                 if (char.IsDigit(c) || c == '.')
                 {
                     var st = _i; while (_i < _s.Length && (char.IsDigit(_s[_i]) || _s[_i] == '.')) _i++;
@@ -118,7 +140,7 @@ namespace SDRCrew.Web.Services.Satellite
                     {
                         if (!Arity.TryGetValue(name, out var ar)) throw new FormatException($"unknown function {name}");
                         _i++; var f = new Fn { Name = name };
-                        Ws(); if (_i < _s.Length && _s[_i] != ')') { while (true) { f.Args.Add(ParseExpr()); Ws(); if (_i < _s.Length && _s[_i] == ',') { _i++; continue; } break; } }
+                        Ws(); if (_i < _s.Length && _s[_i] != ')') { while (true) { f.Args.Add(ParseTop()); Ws(); if (_i < _s.Length && _s[_i] == ',') { _i++; continue; } break; } }
                         Ws(); if (_i >= _s.Length || _s[_i] != ')') throw new FormatException("missing )"); _i++;
                         if (f.Args.Count != ar) throw new FormatException($"{name} takes {ar} arguments");
                         return f;

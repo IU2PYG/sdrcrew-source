@@ -81,7 +81,7 @@ namespace SDRCrew.Web.Services
             lock (_lock)
             {
                 _mode = mode;
-                _startUtc = DateTime.UtcNow;
+                _startUtc = ClockSync.UtcNow;
                 _totalOutSamples = 0;
                 _lastPeriodIndex = -1;
                 _resamplePhase = 0;
@@ -129,7 +129,7 @@ namespace SDRCrew.Web.Services
                 // seconds, so nothing decodes: re-anchor it to the wall clock when the two differ by more than a second.
                 var chunkSec = n / (double)InputRateHz;
                 var expectedNow = _startUtc.AddSeconds(_totalOutSamples / (double)Jt9SampleRateHz);
-                var wallStart = DateTime.UtcNow.AddSeconds(-chunkSec);
+                var wallStart = ClockSync.UtcNow.AddSeconds(-chunkSec);
                 var lag = (wallStart - expectedNow).TotalSeconds;
                 if (lag > 1.0 && lag <= 20.0 && _lastPeriodIndex >= 0 && _totalOutSamples > 0)
                 {

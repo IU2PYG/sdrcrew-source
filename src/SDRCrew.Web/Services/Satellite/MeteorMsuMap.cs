@@ -130,6 +130,10 @@ namespace SDRCrew.Web.Services.Satellite
             for (var i = 1; i < times.Count; i++) if ((times[i] - times[i - 1]).TotalSeconds > 2) Array.Fill(lat[i - 1], double.NaN);
             // every channel is put on the grid once; the colour composites are made from those maps
             var grid = SwathGeo.MakeGrid(lat, lon, 2400); if (grid == null) return files;
+            // for the composites: the same positions, every 16th column
+            var columns = Enumerable.Range(0, width / 16 + 1).Select(i => Math.Min(width - 1, i * 16)).Distinct().ToArray();
+            GeoRef.FromPass(width, columns, lat.Select(r => columns.Select(c => r[c]).ToArray()).ToArray(), lon.Select(r => columns.Select(c => r[c]).ToArray()).ToArray(), times)
+                .Save(outDir, "scena_msu_mr");
             var maps = new Dictionary<string, byte[]>();
             void Save(string label, byte[] rgb) { var path = Path.Combine(outDir, $"mappa_meteor_{kind}_{label}.png"); SwathGeo.SaveMap(grid, rgb, path); files.Add(path); }
             foreach (var (channel, image) in channels)

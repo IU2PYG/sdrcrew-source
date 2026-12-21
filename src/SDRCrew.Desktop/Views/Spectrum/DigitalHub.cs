@@ -282,6 +282,29 @@ namespace SDRCrew.Desktop.Views.Spectrum
         {
             if (!ReferenceEquals(source, _source)) return;
             _digitalEngine.Stop(); _sstvEngine.Stop(); _modeEngine.Stop();
+            _stoppedWithReceiver = true;
+        }
+
+        private bool _stoppedWithReceiver;
+
+        private async void StartDigital()
+        {
+            _digitalEngine.Start(_selectedDigitalMode);
+            await ClockSync.RefreshAsync();
+            var off = ClockSync.Offset.TotalSeconds;
+            if (off != 0)
+                DigitalStatusText = SDRCrew.Web.Loc.T($"Orologio del PC sbagliato di {-off:+0.0;-0.0} s: la decodifica lo compensa. Conviene sincronizzarlo.",
+                    $"PC clock wrong by {-off:+0.0;-0.0} s: decoding makes up for it. Better synchronise it.");
+        }
+
+        /// <summary>The receiver is running again: restart the decoder that was on when it stopped, or it would stay deaf while looking active.</summary>
+        public void SourceStarted(IDecodeSource source)
+        {
+            if (!ReferenceEquals(source, _source) || !_stoppedWithReceiver) return;
+            _stoppedWithReceiver = false;
+            if (_displayMode is SdrDisplayMode.Digitale or SdrDisplayMode.Mappa) StartDigital();
+            else if (_displayMode == SdrDisplayMode.Sstv) _sstvEngine.Start();
+            else if (_displayMode == SdrDisplayMode.Modi) _modeEngine.Start(_selectedModeInfo.Id);
         }
 
         /// <summary>The window closed: decoders off, the receiver's mode and bandwidth back as they were.</summary>
@@ -365,7 +388,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
                 // the map is the decode list drawn on a map: both keep the digital decoder running, switching between them must not restart it
                 var digitalNow = value is SdrDisplayMode.Digitale or SdrDisplayMode.Mappa;
                 var digitalBefore = old is SdrDisplayMode.Digitale or SdrDisplayMode.Mappa;
-                if (digitalNow && !digitalBefore) _digitalEngine.Start(_selectedDigitalMode);
+                if (digitalNow && !digitalBefore) StartDigital();
                 else if (!digitalNow) _digitalEngine.Stop();
 
                 if (value == SdrDisplayMode.Sstv) _sstvEngine.Start();

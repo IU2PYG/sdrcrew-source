@@ -49,20 +49,67 @@ namespace SDRCrew.Web.Services.Satellite
 
         public static int Line(ReadOnlySpan<byte> frame) => frame[67] << 8 | frame[68];
 
+        // The documentation sector repeats 25 groups of 2097 bytes (byte 193 numbers them); together they carry, among other things,
+        // the calibration block of 25 x 1024 bytes: 64 albedo values for the visible counts and 1024 temperatures for each infrared channel.
+        private const int GroupStart = 196, CalibrationOffset = 894, CalibrationBytes = 1024, Groups = 25;
+
+        public sealed class Calibration
+        {
+            private readonly int[][] _ones = new int[Groups][];
+            private readonly int[] _copies = new int[Groups];
+
+            public void Push(ReadOnlySpan<byte> frame)
+            {
+                var g = frame[193] & 0x1F;
+                if (g >= Groups) return;
+                var ones = _ones[g] ??= new int[CalibrationBytes * 8];
+                var block = frame.Slice(GroupStart + CalibrationOffset, CalibrationBytes);
+                for (var i = 0; i < ones.Length; i++) ones[i] += block[i >> 3] >> (7 - (i & 7)) & 1;
+                _copies[g]++;
+            }
+
+            /// <summary>Albedo of the 64 visible counts and brightness temperature (K) of the 1024 counts of IR1 to IR4; null when a group never arrived or the values are not plausible.</summary>
+            public (float[] Visible, float[][] Kelvin)? Tables()
+            {
+                var block = new byte[Groups * CalibrationBytes];
+                for (var g = 0; g < Groups; g++)
+                {
+                    if (_copies[g] == 0) return null;
+                    for (var i = 0; i < CalibrationBytes * 8; i++)
+                        if (_ones[g][i] * 2 > _copies[g]) block[g * CalibrationBytes + (i >> 3)] |= (byte)(0x80 >> (i & 7));
+                }
+                uint Word(int at) => System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(block.AsSpan(at));
+                var visible = new float[64];
+                for (var i = 0; i < 64; i++) visible[i] = Word(256 + i * 4) * 1e-8f;
+                var kelvin = new float[4][]; var plausible = 0;
+                for (var c = 0; c < 4; c++)
+                {
+                    kelvin[c] = new float[1024];
+                    for (var i = 0; i < 1024; i++)
+                    {
+                        kelvin[c][i] = Word(1280 + 4096 * c + i * 4) * 1e-3f;
+                        if (kelvin[c][i] is > 100 and < 400) plausible++;
+                    }
+                }
+                return plausible > 2048 ? (visible, kelvin) : null;
+            }
+        }
+
         /// <summary>A file of frames to pictures: four infrared channels (2291 wide) and the visible one (9160 wide).</summary>
         public static List<string> Images(string framesFile, string outDir, Action<string>? log = null)
         {
             var ir = new byte[4][]; for (var c = 0; c < 4; c++) ir[c] = new byte[IrWidth * Lines];
-            var vis = new byte[VisWidth * Lines * 4]; var got = new bool[Lines]; var top = -1; var count = 0;
+            var vis = new byte[VisWidth * Lines * 4]; var ir4 = new ushort[IrWidth * Lines]; var calibration = new Calibration(); var got = new bool[Lines]; var top = -1; var count = 0;
             using (var f = File.OpenRead(framesFile))
             {
                 var d = new byte[FrameBytes];
                 while (f.ReadAtLeast(d, FrameBytes, false) == FrameBytes)
                 {
+                    calibration.Push(d);
                     var line = Line(d); if (line >= Lines) continue;
                     for (var c = 0; c < 3; c++) { var at = 2551 * (c + 1) + 2; for (var i = 0; i < IrWidth; i++) ir[c][line * IrWidth + i] = (byte)(255 - d[at + i]); }
                     var pos = (20408 * 4 + 57060 * 4 + 6662 * 3) / 8 + 2;
-                    for (var i = 0; i < IrWidth; i++) ir[3][line * IrWidth + i] = (byte)Math.Min(255, (1024 - Value(d, pos, 2, i, 10)) >> 2);
+                    for (var i = 0; i < IrWidth; i++) { var v = Value(d, pos, 2, i, 10); ir4[line * IrWidth + i] = (ushort)v; ir[3][line * IrWidth + i] = (byte)Math.Min(255, (1024 - v) >> 2); }
                     for (var run = 0; run < 4; run++)
                     {
                         var at = (20408 * 4 + 57060 * run) / 8 + (run % 2 == 0 ? -1 : 0) + 3; var shift = run % 2 == 0 ? 8 : 4;
@@ -79,6 +126,25 @@ namespace SDRCrew.Web.Services.Satellite
                 var path = Path.Combine(outDir, $"fy2_ir{c + 1}.png"); PngWriter.Save(path, ir[c].AsSpan(0, IrWidth * h).ToArray(), IrWidth, h); files.Add(path);
             }
             var visible = Path.Combine(outDir, "fy2_vis.png"); PngWriter.Save(visible, vis.AsSpan(0, VisWidth * h * 4).ToArray(), VisWidth, h * 4); files.Add(visible);
+            if (calibration.Tables() is var (albedo, kelvin))
+            {
+                // the tables are indexed by the level as received (10 bits; 8-bit channels are its upper bits)
+                var t = new double[IrWidth * h];
+                for (var c = 0; c < 4; c++)
+                {
+                    for (var y = 0; y < h; y++)
+                        for (var x = 0; x < IrWidth; x++)
+                        {
+                            var at = y * IrWidth + x;
+                            var k = got[y] ? kelvin[c][c < 3 ? (255 - ir[c][at]) << 2 : ir4[at]] : 0;
+                            t[at] = k is > 100 and < 400 ? k : double.NaN;
+                        }
+                    ProductOutput.Temperature(outDir, $"fy2_ir{c + 1}", t, IrWidth, h, files);
+                }
+                var a = new byte[VisWidth * h * 4];
+                for (var i = 0; i < a.Length; i++) a[i] = (byte)Math.Clamp((int)(albedo[vis[i] >> 2] * 255), 0, 255);
+                var albedoPath = Path.Combine(outDir, "fy2_vis_albedo.png"); PngWriter.Save(albedoPath, a, VisWidth, h * 4); files.Add(albedoPath);
+            }
             log?.Invoke($"S-VISSR: {count} righe, {files.Count} immagini");
             return files;
         }

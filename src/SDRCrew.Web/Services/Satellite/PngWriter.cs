@@ -44,5 +44,29 @@ namespace SDRCrew.Web.Services.Satellite
             Chunk(fs, "IDAT", ms.ToArray());
             Chunk(fs, "IEND", Array.Empty<byte>());
         }
+        /// <summary>16-bit gray or RGB, row by row (<paramref name="pixels"/> holds width*height*channels values; channels is 1 or 3, interleaved for RGB).</summary>
+        public static void Save16(string path, ushort[] pixels, int width, int height, int channels = 1)
+        {
+            using var fs = File.Create(path);
+            fs.Write(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }, 0, 8);
+            var ihdr = new byte[13];
+            System.Buffers.Binary.BinaryPrimitives.WriteUInt32BigEndian(ihdr.AsSpan(0), (uint)width);
+            System.Buffers.Binary.BinaryPrimitives.WriteUInt32BigEndian(ihdr.AsSpan(4), (uint)height);
+            ihdr[8] = 16; ihdr[9] = (byte)(channels == 3 ? 2 : 0);
+            Chunk(fs, "IHDR", ihdr);
+            using var ms = new MemoryStream();
+            using (var z = new ZLibStream(ms, CompressionLevel.Fastest, true))
+            {
+                var n = width * channels; var row = new byte[n * 2 + 1];
+                for (var y = 0; y < height; y++)
+                {
+                    row[0] = 0; var o = y * n;
+                    for (var i = 0; i < n; i++) { var v = pixels[o + i]; row[1 + 2 * i] = (byte)(v >> 8); row[2 + 2 * i] = (byte)v; }
+                    z.Write(row, 0, row.Length);
+                }
+            }
+            Chunk(fs, "IDAT", ms.ToArray());
+            Chunk(fs, "IEND", Array.Empty<byte>());
+        }
     }
 }

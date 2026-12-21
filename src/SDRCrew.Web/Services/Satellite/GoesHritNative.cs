@@ -79,7 +79,9 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(outDir);
             var asm = new HritAssembler(); var packets = new Dictionary<(int, int), List<byte[]>>();
             var images = new List<string>(); var others = new List<string>(); var nfile = 0;
-            var discs = new SortedDictionary<string, (int Width, int Lines, int First, int Last, int Bits, Dictionary<int, ushort[]> Segments)>(StringComparer.Ordinal);
+            var discs = new SortedDictionary<string, (int Width, int Lines, int First, int Last, int Bits, int Channel, Dictionary<int, ushort[]> Segments)>(StringComparer.Ordinal);
+            XritCalibration[]? elektro = null;
+            var places = new Dictionary<string, GeoRef>();
             asm.OnPacketData = (vc, apid, fl, seq, d) =>
             {
                 if (fl == 1 || fl == 3 || !packets.ContainsKey((vc, apid))) packets[(vc, apid)] = new List<byte[]>();
@@ -91,15 +93,27 @@ namespace SDRCrew.Web.Services.Satellite
                 var st = file.ImageStructure; var pk = packets.TryGetValue((file.VcId, file.Apid), out var pl) ? pl : new List<byte[]>();
                 var name = string.IsNullOrEmpty(file.Name) ? $"file{nfile}" : file.Name.Replace('/', '_').Replace('\\', '_').Replace(':', '_');
                 var lrit = Path.Combine(outDir, $"{nfile:000}_{name}.lrit"); File.WriteAllBytes(lrit, file.Bytes); others.Add(lrit);
+                if (name.Contains("PRO") && XritCalibration.ElektroTables(file.Data) is { } tables) { elektro = tables; log?.Invoke($"HRIT: tabella di calibrazione MSU-GS da {name}"); }
+                var table = file.Headers.TryGetValue(3, out var fn) ? XritCalibration.Parse(System.Text.Encoding.Latin1.GetString(fn)) : null;
+                // the position of a geostationary picture, from the navigation and time headers
+                var navigation = file.Headers.GetValueOrDefault(2);
+                var taken = file.Headers.TryGetValue(5, out var stamp) ? GeoRef.XritTime(stamp) : null;
+                void Place(int width, int height) { if (navigation != null) GeoRef.FromXritNavigation(navigation, width, height, taken)?.Save(outDir, $"{nfile:000}_{name}"); }
                 if (st != null && st.Value.Compression == 1 && EumetsatWavelet.IsWavelet(file.Data))
                 {   // Elektro-L / Meteosat: the channel is sent in wavelet-compressed slices, put together below
                     var s = st.Value; var samples = EumetsatWavelet.Decode(file.Data, s.Columns, s.Lines, s.Bits);
                     if (samples is null) { log?.Invoke($"HRIT: segmento wavelet non leggibile: {name}"); return; }
-                    int seq = 1, first = 1, last = 1;
-                    if (file.Headers.TryGetValue(128, out var h) && h.Length >= 9) { seq = (h[3] << 8) | h[4]; first = (h[5] << 8) | h[6]; last = (h[7] << 8) | h[8]; }
+                    int seq = 1, first = 1, last = 1, channel = -1;
+                    if (file.Headers.TryGetValue(128, out var h) && h.Length >= 9) { channel = h[2]; seq = (h[3] << 8) | h[4]; first = (h[5] << 8) | h[6]; last = (h[7] << 8) | h[8]; }
                     var parts = name.Split('-'); var key = parts.Length >= 7 ? $"{parts[4].Trim('_')}_{parts[6].Trim('_')}" : name;
-                    if (!discs.TryGetValue(key, out var disc)) discs[key] = disc = (s.Columns, s.Lines, first, Math.Clamp(last, first, first + 63), s.Bits, new Dictionary<int, ushort[]>());
+                    if (!discs.TryGetValue(key, out var disc)) discs[key] = disc = (s.Columns, s.Lines, first, Math.Clamp(last, first, first + 63), s.Bits, channel, new Dictionary<int, ushort[]>());
                     if (s.Columns == disc.Width && s.Lines == disc.Lines) disc.Segments[seq] = samples;
+                    if (navigation != null && !places.ContainsKey(key) && GeoRef.FromXritNavigation(navigation, disc.Width, disc.Lines * (disc.Last - disc.First + 1), taken) is { Geos: { } g } place)
+                    {
+                        // a segment may state its own line offset or the one of the whole disc: the latter is near the middle of the disc
+                        if (Math.Abs(g.Loff - place.Height / 2.0) > s.Lines / 2.0) place.Geos = g with { Loff = g.Loff + (seq - disc.First) * s.Lines };
+                        places[key] = place;
+                    }
                 }
                 else if (st != null && st.Value.Compression == 1 && pk.Count > 2)
                 {
@@ -107,6 +121,8 @@ namespace SDRCrew.Web.Services.Satellite
                     for (var k = 1; k < pk.Count; k++) rows.Add(HritAssembler.LritFile.DecodeRiceLine(pk[k], cols));
                     var img = new byte[rows.Count * cols]; for (var r = 0; r < rows.Count; r++) Array.Copy(rows[r], 0, img, r * cols, cols);
                     var png = Path.Combine(outDir, $"{nfile:000}_{name}.png"); PngWriter.Save(png, img, cols, rows.Count, 1); images.Add(png);
+                    table?.Save(outDir, $"{nfile:000}_{name}", Array.ConvertAll(img, b => (int)b), cols, rows.Count, 255, images);
+                    Place(cols, rows.Count);
                 }
                 else if (file.DecodeJpeg2000() is { } j2k && j2k.Data.Length > 0)
                 {
@@ -114,6 +130,12 @@ namespace SDRCrew.Web.Services.Satellite
                     var comp = j2k.Data[0]; var px = new byte[j2k.Width * j2k.Height]; var shift = Math.Max(0, j2k.BitDepth - 8); var off = j2k.Signed ? 1 << (j2k.BitDepth - 1) : 0;
                     for (var k = 0; k < px.Length && k < comp.Length; k++) px[k] = (byte)Math.Clamp((comp[k] + off) >> shift, 0, 255);
                     var png = Path.Combine(outDir, $"{nfile:000}_{name}.png"); PngWriter.Save(png, px, j2k.Width, j2k.Height, 1); images.Add(png);
+                    Place(j2k.Width, j2k.Height);
+                    if (table != null && comp.Length >= px.Length && j2k.BitDepth <= 16)
+                    {
+                        var counts = new int[px.Length]; for (var k = 0; k < counts.Length; k++) counts[k] = comp[k] + off;
+                        table.Save(outDir, $"{nfile:000}_{name}", counts, j2k.Width, j2k.Height, (1 << j2k.BitDepth) - 1, images);
+                    }
                 }
             };
             foreach (var v in vcdus) asm.PushVcdu(v);
@@ -128,6 +150,15 @@ namespace SDRCrew.Web.Services.Satellite
                 }
                 var png = Path.Combine(outDir, $"{key}.png"); PngWriter.Save(png, pixels, disc.Width, disc.Lines * count, 1); images.Add(png);
                 log?.Invoke($"HRIT: {key}: {disc.Segments.Count} segmenti su {count}");
+                if (places.TryGetValue(key, out var at2)) at2.Save(outDir, key);
+                if (elektro != null && disc.Channel is >= 0 and < 10 && disc.Bits == 10)
+                {
+                    var counts = new int[pixels.Length];
+                    foreach (var (seq, samples) in disc.Segments)
+                        if (seq >= disc.First && seq <= disc.Last)
+                            for (var k = 0; k < samples.Length; k++) counts[(seq - disc.First) * disc.Width * disc.Lines + k] = samples[k];
+                    elektro[disc.Channel].Save(outDir, key, counts, disc.Width, disc.Lines * count, 1023, images);
+                }
             }
             log?.Invoke($"HRIT: {asm.Frames} VCDU, {asm.FilesDone} file completi, {asm.FilesBroken} interrotti, {images.Count} immagini");
             return new Result(asm.Frames, asm.FilesDone, asm.FilesBroken, images, others);

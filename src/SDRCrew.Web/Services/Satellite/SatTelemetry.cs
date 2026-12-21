@@ -40,6 +40,10 @@ namespace SDRCrew.Web.Services.Satellite
             public List<Field> Fields { get; set; } = new();
         }
 
+        private static volatile int _following;
+        /// <summary>The satellite being received (NORAD number), 0 when not known: it chooses among the layouts of <see cref="SatLayouts"/>.</summary>
+        public static int Norad { get => _following; set => _following = value; }
+
         public static string FilePath => Path.Combine(SDRCrew.Web.Services.Rtl433.Rtl433SettingsStore.AppDataDir, "satellite", "telemetry_formats.json");
 
         private static List<Format>? _formats; private static DateTime _loaded;
@@ -67,11 +71,16 @@ namespace SDRCrew.Web.Services.Satellite
         }
 
         /// <summary>The telemetry lines for a binary AX.25 frame (empty for a text frame).</summary>
-        public static IReadOnlyList<string> Describe(byte[] frame)
+        public static IReadOnlyList<string> Describe(byte[] frame) => Logged(DescribeInner(frame));
+
+        /// <summary>Keeps the numbers of the lines for the graphs over time (only when the satellite is known).</summary>
+        internal static IReadOnlyList<string> Logged(IReadOnlyList<string> lines, int norad = -1) { if (lines.Count > 0) SatTelemetryLog.Record(norad < 0 ? Norad : norad, lines); return lines; }
+
+        private static IReadOnlyList<string> DescribeInner(byte[] frame)
         {
-            var raw = DescribeCsp(frame); if (raw.Count > 0) return raw;          // a frame with no AX.25 header whose first bytes match a built-in raw layout (FramSat-1)
+            var raw = DescribeCspInner(frame); if (raw.Count > 0) return raw;          // a frame with no AX.25 header whose first bytes match a built-in raw layout (FramSat-1)
             var bin = SatBinaryBeacons.Describe(frame); if (bin.Count > 0) return bin;        // QUBE and AEPEX: binary layouts with bit fields
-            var sp = Split(frame); if (sp == null) return Array.Empty<string>();
+            var sp = Split(frame); if (sp == null) return SatLayouts.Describe(Norad, frame);
             var (src, info) = sp.Value;
             if (info.Count(b => b >= 32 && b < 127) >= info.Length * 0.85) return SatTextBeacons.Describe(src, info);       // a text frame: only the known comma-separated beacons give lines
             var fmt = Formats().FirstOrDefault(x => x.Kind == "ax25" && (x.Callsign.Length == 0 || x.Callsign.Equals(src, StringComparison.OrdinalIgnoreCase)) && info.Length >= x.MinLength && Matches(x, info));
@@ -80,6 +89,7 @@ namespace SDRCrew.Web.Services.Satellite
             {
                 return FormatLines(fmt, info);
             }
+            if (SatLayouts.Describe(Norad, frame) is { Count: > 0 } known) return known;
             var words = new List<string>();
             for (var i = 0; i + 1 < info.Length && i < 64; i += 2) words.Add(((info[i] << 8) | info[i + 1]).ToString(CultureInfo.InvariantCulture));
             lines.Add("    " + Loc.T("parole a 16 bit (big-endian): ", "16-bit words (big-endian): ") + string.Join(" ", words) + (info.Length > 64 ? " …" : "")
@@ -104,10 +114,12 @@ namespace SDRCrew.Web.Services.Satellite
         }
 
         /// <summary>The telemetry lines of a bare CSP packet (GomSpace AX100 radios: GOMX-3, VZLUSat-2 ...); empty when no format matches.</summary>
-        public static IReadOnlyList<string> DescribeCsp(byte[] packet)
+        public static IReadOnlyList<string> DescribeCsp(byte[] packet) => Logged(DescribeCspInner(packet));
+
+        private static IReadOnlyList<string> DescribeCspInner(byte[] packet)
         {
             var fmt = Formats().FirstOrDefault(x => x.Kind == "csp" && packet.Length >= x.MinLength && Matches(x, packet));
-            return fmt == null ? Array.Empty<string>() : FormatLines(fmt, packet);
+            return fmt == null ? SatLayouts.Describe(Norad, packet) : FormatLines(fmt, packet);
         }
 
         private static double? Read(byte[] b, Field f)

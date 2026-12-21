@@ -7,7 +7,8 @@ namespace SDRCrew.Web.Services.Satellite
 {
     /// <summary>
     /// Binary telemetry beacons that need more than a flat field table (bit fields, packet headers):
-    /// QUBE (Würzburg, CSP + COMPASS beacon), AEPEX (LASP, CCSDS space packet with the full software status) and CP16/SAL-E (Cal Poly, AX.25 + IPv4/UDP + fixed binary block).
+    /// QUBE (Würzburg, CSP + COMPASS beacon), AEPEX (LASP, CCSDS space packet with the full software status) CP16/SAL-E (Cal Poly, AX.25 + IPv4/UDP + fixed binary block),
+    /// BOTAN and SLEDGE.
     /// Layouts from the satnogs-decoders kaitai files, checked on real frames from the SatNOGS network
     /// (battery voltages, sun vector and quaternion lengths, dates).
     /// </summary>
@@ -30,9 +31,115 @@ namespace SDRCrew.Web.Services.Satellite
             if (f.Length < 24) return Array.Empty<string>();
             var dest = Callsign(f, 0); var src = Callsign(f, 7);
             if (src.StartsWith("DP2QU", StringComparison.Ordinal)) return Qube(f);
+            if (src == "SPRITE") return Sprite(f);
+            if (src == "KE5DTW") return Armadillo(f);
             if (src == "APX" || dest == "LASP" || dest == "APX") return Aepex(f);
             if (src == "KK6HIT") return Cp16(f);
+            if (dest.StartsWith("JS1Y", StringComparison.Ordinal)) return Botan(f);
+            if (dest == "ABCDEF" && src == "ESGS01") return Sledge(f);      // the default callsigns of EnduroSat radios
             return Array.Empty<string>();
+        }
+
+        // ---- BOTAN --------------------------------------------------------------------------------------
+
+        private static IReadOnlyList<string> Botan(byte[] f)
+        {
+            // 86-byte housekeeping beacon: type 0x11 at 17, sequence number 19-21, header 0x33 at 22, big-endian values; no published conversion, so the sensors stay raw counts
+            if (f.Length != 86 || f[17] != 0x11 || f[18] != 0xFF || f[22] != 0x33) return Array.Empty<string>();
+            int U16(int o) => (f[o] << 8) | f[o + 1];
+            string Words(int at, int n) => string.Join(" / ", Enumerable.Range(0, n).Select(k => U16(at + 2 * k).ToString(CultureInfo.InvariantCulture)));
+            string Bytes(int at, int n) => string.Join(" / ", Enumerable.Range(at, n).Select(k => f[k].ToString(CultureInfo.InvariantCulture)));
+            var raw = Loc.T("valori grezzi", "raw values");
+            var l = new List<string> { "    [BOTAN · " + Loc.T("beacon di telemetria", "telemetry beacon") + "]" };
+            Add(l, Loc.T("numero di sequenza", "sequence number"), ((f[19] << 16) | (f[20] << 8) | f[21]).ToString(CultureInfo.InvariantCulture));
+            Add(l, Loc.T("tempo di bordo", "on-board time"), $"{U16(26)} {Loc.T("giorni", "days")} {f[25]:00}:{f[24]:00}:{f[23]:00}");
+            Add(l, Loc.T("temperature facce", "face temperatures") + " +X/-X/+Y/-Y/+Z/-Z", Words(28, 6) + " (" + raw + ")");
+            Add(l, Loc.T("tensioni pannelli", "panel voltages") + " -X/+Y/-Y/+Z/-Z", Words(43, 5) + " (" + raw + ")");
+            Add(l, Loc.T("correnti pannelli", "panel currents") + " -X/+Y/-Y/+Z/-Z", Bytes(53, 5) + " (" + raw + ")");
+            Add(l, Loc.T("batteria: temperatura / tensione / corrente", "battery: temperature / voltage / current"), $"{f[58]} / {f[59]} / {U16(60)} ({raw})");
+            Add(l, Loc.T("riavvii del computer", "computer resets"), f[77].ToString(CultureInfo.InvariantCulture));
+            Add(l, "RSSI", f[78] + " (" + raw + ")");
+            Add(l, Loc.T("missione in corso / eseguite", "current mission / count"), f[83] + " / " + f[84]);
+            return l;
+        }
+
+        // ---- SPRITE -------------------------------------------------------------------------------------
+
+        private static IReadOnlyList<string> Sprite(byte[] f)
+        {
+            // CCSDS space packet (APID 1) after the AX.25 header: 6 primary + 6 secondary header bytes, then the software status block; all big-endian
+            const int info = 16, s = info + 12;
+            if (f.Length < s + 124 || f[info] != 0x08 || f[info + 1] != 0x01) return Array.Empty<string>();
+            int U16(int o) => (f[o] << 8) | f[o + 1];
+            uint U32(int o) => ((uint)f[o] << 24) | ((uint)f[o + 1] << 16) | ((uint)f[o + 2] << 8) | f[o + 3];
+            var raw = Loc.T("valori grezzi", "raw values");
+            string Mode(int v) => v switch { 0 => "PHOENIX", 1 => "SAFE", 2 => "NOMINAL", _ => v.ToString(CultureInfo.InvariantCulture) };
+            string OnOff(int bit, byte v) => ((v >> bit) & 1) != 0 ? "1" : "0";
+            var l = new List<string> { "    [SPRITE · " + Loc.T("stato del software di bordo", "on-board software status") + "]" };
+            Add(l, Loc.T("tempo di bordo", "on-board time"), U32(info + 6).ToString(CultureInfo.InvariantCulture) + " s");
+            Add(l, Loc.T("modo di sistema", "system mode"), Mode(f[s + 22]));
+            Add(l, Loc.T("comandi: ricevuti / rifiutati / eseguiti", "commands: received / rejected / executed"), $"{U16(s)} / {U16(s + 4)} / {U16(s + 6)}");
+            Add(l, Loc.T("tempo dall'ultimo pacchetto ricevuto", "time since the last packet received"), U32(s + 16).ToString(CultureInfo.InvariantCulture) + " s");
+            Add(l, Loc.T("batteria viva", "battery alive"), f[s + 20] != 0 ? Loc.T("sì", "yes") : Loc.T("no", "no"));
+            Add(l, Loc.T("alimentazioni accese", "power switches on") + " htr2/hvps/relay/det/deploy/sband/uhf/adcs", string.Join(" ", Enumerable.Range(0, 8).Select(k => OnOff(7 - k, f[s + 15]))));
+            Add(l, Loc.T("temperatura radio UHF", "UHF radio temperature"), ((sbyte)f[s + 30]).ToString(CultureInfo.InvariantCulture) + " °C");
+            Add(l, Loc.T("tensioni batterie 1 / 2", "battery 1 / 2 voltages"), $"{U16(s + 118)} / {U16(s + 120)} ({raw})");
+            Add(l, Loc.T("tensione di bus", "bus voltage"), $"{U16(s + 92)} ({raw})");
+            return l;
+        }
+
+        // ---- ARMADILLO ----------------------------------------------------------------------------------
+
+        private static IReadOnlyList<string> Armadillo(byte[] f)
+        {
+            // 256-byte frame: 5 magic bytes, then little-endian fields; position in km and velocity in km/s, battery in mV, currents in mA
+            const int p = 16 + 5;
+            if (f.Length != 272 || f[16] != 0x08 || f[17] != 0x17) return Array.Empty<string>();
+            uint U32(int o) => BitConverter.ToUInt32(f, o);
+            float Fl(int o) => BitConverter.ToSingle(f, o);
+            var l = new List<string> { "    [ARMADILLO · " + Loc.T("telemetria di bordo", "on-board telemetry") + "]" };
+            Add(l, Loc.T("ora del giorno di bordo", "spacecraft time of day"), U32(p).ToString(CultureInfo.InvariantCulture) + " s");
+            Add(l, Loc.T("tempo dall'ultimo riavvio", "time since last reboot"), U32(p + 4).ToString(CultureInfo.InvariantCulture) + " s");
+            Add(l, Loc.T("posizione X/Y/Z", "position X/Y/Z"), $"{F(Fl(p + 12), "0.0")} / {F(Fl(p + 16), "0.0")} / {F(Fl(p + 20), "0.0")} km");
+            Add(l, Loc.T("velocità X/Y/Z", "velocity X/Y/Z"), $"{F(Fl(p + 24), "0.00")} / {F(Fl(p + 28), "0.00")} / {F(Fl(p + 32), "0.00")} km/s");
+            var pw = f[p + 36];
+            Add(l, Loc.T("modo", "mode"), (pw & 1) != 0 ? Loc.T("basso consumo", "low power") : Loc.T("normale", "nominal"));
+            Add(l, "GPS / ADC / " + Loc.T("antenna", "antenna") + " / PDD", string.Join(" ", new[] { 4, 3, 2, 1 }.Select(k => ((pw >> k) & 1).ToString(CultureInfo.InvariantCulture))));
+            Add(l, Loc.T("batteria", "battery"), BitConverter.ToUInt16(f, p + 37).ToString(CultureInfo.InvariantCulture) + " mV");
+            Add(l, Loc.T("corrente in ingresso / uscita", "input / output current"), $"{BitConverter.ToUInt16(f, p + 39)} / {BitConverter.ToUInt16(f, p + 41)} mA");
+            Add(l, Loc.T("riavvii", "boot count"), U32(p + 43).ToString(CultureInfo.InvariantCulture));
+            return l;
+        }
+
+        // ---- SLEDGE -------------------------------------------------------------------------------------
+
+        private static IReadOnlyList<string> Sledge(byte[] f)
+        {
+            // the telemetry packet comes cut in blocks: 4 header bytes (bit 4 of the last = block), piece, offset and total length (big-endian)
+            const int info = 16; var n = f.Length - info;
+            if (n < 12 || (f[info + 3] & 0x10) == 0) return Array.Empty<string>();
+            uint Be(int o) => ((uint)f[o] << 24) | ((uint)f[o + 1] << 16) | ((uint)f[o + 2] << 8) | f[o + 3];
+            var off = Be(f.Length - 8); var total = Be(f.Length - 4); var body = f.AsSpan(info + 4, n - 12).ToArray();
+            var l = new List<string>();
+            if (off == 0 && body.Length >= 52 && ((body[0] << 8 | body[1]) & 0x7FF) == 0xF1)
+            {
+                var d = body.AsSpan(16).ToArray(); var ts = BitConverter.ToDouble(d, 0);
+                l.Add("    [SLEDGE · " + Loc.T("alimentazione", "power system") + "]");
+                if (ts > 1e9 && ts < 4e9) Add(l, Loc.T("data/ora bordo", "on-board time"), DateTimeOffset.FromUnixTimeSeconds((long)ts).UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC");
+                Add(l, Loc.T("canali accesi (1-9)", "channels on (1-9)"), string.Join(" ", Enumerable.Range(8, 9).Select(k => d[k] != 0 ? "1" : "0")));
+                Add(l, Loc.T("correnti canali", "channel currents") + " 1-9", string.Join(" / ", Enumerable.Range(0, 9).Select(k => BitConverter.ToUInt16(d, 18 + 2 * k).ToString(CultureInfo.InvariantCulture))) + " (" + Loc.T("valori grezzi", "raw values") + ")");
+            }
+            else if (off == 65 && total == 136 && body.Length >= 62)
+            {
+                l.Add("    [SLEDGE · " + Loc.T("batterie e spiegamenti", "batteries and deployments") + "]");
+                Add(l, Loc.T("tensione batteria 1", "battery 1 voltage"), F(BitConverter.ToSingle(body, 3), "0.00") + " V");
+                Add(l, Loc.T("temperatura batteria 1", "battery 1 temperature"), F(BitConverter.ToInt16(body, 19) * 0.1, "0.0") + " °C");     // the second sensor of pack 1 always reads 344.8: left out
+                Add(l, Loc.T("tensione batteria 2", "battery 2 voltage"), F(BitConverter.ToSingle(body, 39), "0.00") + " V");
+                Add(l, Loc.T("temperature batteria 2", "battery 2 temperatures"), F(BitConverter.ToInt16(body, 55) * 0.1, "0.0") + " / " + F(BitConverter.ToInt16(body, 57) * 0.1, "0.0") + " °C");
+                string Out(int o) => body[o] != 0 ? Loc.T("aperto", "deployed") : Loc.T("chiuso", "stowed");
+                Add(l, Loc.T("antenna UHF / pannello 1 / pannello 2", "UHF antenna / panel 1 / panel 2"), Out(59) + " / " + Out(60) + " / " + Out(61));
+            }
+            return l;
         }
 
         // ---- QUBE ---------------------------------------------------------------------------------------

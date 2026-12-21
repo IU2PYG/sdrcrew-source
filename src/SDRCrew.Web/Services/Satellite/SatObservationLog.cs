@@ -45,7 +45,13 @@ namespace SDRCrew.Web.Services.Satellite
         {
             var sb = new StringBuilder();
             sb.Append("SDRCrew satellite observations\n").Append(Field("ADIF_VER", "3.1.4")).Append(Field("PROGRAMID", programId)).Append("<EOH>\n\n");
-            foreach (var o in items)
+            foreach (var o in items) sb.Append(Record(o));
+            return sb.ToString();
+        }
+
+        /// <summary>One ADIF record (no header), the text loggers accept in a UDP datagram.</summary>
+        public static string Record(SatObservation o)
+        {
             {
                 var f = new StringBuilder();
                 f.Append(Field("SAT_NAME", o.Satellite.ToUpperInvariant())).Append(Field("PROP_MODE", "SAT"));
@@ -55,9 +61,15 @@ namespace SDRCrew.Web.Services.Satellite
                 f.Append(Field("MODE", o.Mode.Length == 0 ? "" : o.Mode.ToUpperInvariant())).Append(Field("MY_GRIDSQUARE", o.Grid.ToUpperInvariant()));
                 var comment = $"NORAD {o.Norad}, max elevation {o.MaxElevationDeg:0} deg, {o.Frames} frames" + (o.Comment.Length > 0 ? ". " + o.Comment : "");
                 f.Append(Field("COMMENT", comment)).Append("<EOR>\n");
-                sb.Append(f);
+                return f.ToString();
             }
-            return sb.ToString();
+        }
+
+        /// <summary>Sends one observation as an ADIF record in a UDP datagram, the way loggers that listen for ADIF on the network expect it.</summary>
+        public static void SendAdif(SatObservation o, string host, int port)
+        {
+            var data = Encoding.UTF8.GetBytes(Record(o));
+            using var udp = new UdpClient(); udp.Send(data, data.Length, host, port);
         }
 
         /// <summary>Six-character Maidenhead locator of a position (for example 45.4, 9.2 gives JN45QK).</summary>

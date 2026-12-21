@@ -305,6 +305,49 @@
                       </Expander>
                     </Border>
 
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14" Padding="0">
+                      <Expander Style="{StaticResource CardExpander}" IsExpanded="False">
+                        <Expander.Header>
+                            <TextBlock Text="{Binding RadioSection}" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </Expander.Header>
+                        <StackPanel Margin="16,0,16,16">
+                            <TextBlock Text="{Binding RadioIntro}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding RadioHostLabel}" Style="{StaticResource FieldLabel}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="70" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding RadioHost, UpdateSourceTrigger=LostFocus}" />
+                                <TextBox Grid.Column="2" Text="{Binding RadioPortText, UpdateSourceTrigger=LostFocus}" />
+                            </Grid>
+                            <CheckBox Content="{Binding Radio2Label}" IsChecked="{Binding Radio2Enabled, Mode=TwoWay}" MinWidth="0" Margin="0,8,0,0" />
+                            <Grid Visibility="{Binding Radio2Enabled, Converter={StaticResource B2V}}" Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="70" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding Radio2Host, UpdateSourceTrigger=LostFocus}" />
+                                <TextBox Grid.Column="2" Text="{Binding Radio2PortText, UpdateSourceTrigger=LostFocus}" />
+                            </Grid>
+                            <TextBlock Text="{Binding RadioModeLabel}" Style="{StaticResource FieldLabel}" />
+                            <ComboBox ItemsSource="{Binding RadioModes}" SelectedItem="{Binding RadioMode, Mode=TwoWay}" />
+                            <TextBlock Text="{Binding RadioCtcssLabel}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding RadioCtcssText, UpdateSourceTrigger=LostFocus}" />
+                            <TextBlock Text="{Binding RadioOffsetLabel}" Style="{StaticResource FieldLabel}" ToolTip="{Binding RadioOffsetTip}" />
+                            <TextBox Text="{Binding RadioOffsetText, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding RadioOffsetTip}" />
+                            <CheckBox Content="{Binding StationAutoLabel}" IsChecked="{Binding StationAuto, Mode=TwoWay}" ToolTip="{Binding StationAutoTip}" MinWidth="0" Margin="0,10,0,0" />
+                            <TextBlock Text="{Binding StationMinElLabel}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding StationMinElText, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding StationAutoTip}" />
+                            <CheckBox Content="{Binding AdifUdpLabel}" IsChecked="{Binding AdifUdpEnabled, Mode=TwoWay}" ToolTip="{Binding AdifUdpTip}" MinWidth="0" Margin="0,10,0,0" />
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="80" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding AdifUdpHost, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding AdifUdpTip}" />
+                                <TextBox Grid.Column="1" Text="{Binding AdifUdpPortText, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding AdifUdpTip}" Margin="6,0,0,0" />
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Button Content="{Binding RadioStart}" Command="{Binding StartRadioCommand}" Style="{StaticResource GhostButton}" />
+                                <Button Content="{Binding RadioStop}" Command="{Binding StopRadioCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" />
+                                <TextBlock Text="{Binding RadioInfo}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                      </Expander>
+                    </Border>
+
                     <Border Style="{StaticResource Card}" Margin="0,0,0,0" Padding="0">
                       <Expander Style="{StaticResource CardExpander}" IsExpanded="True">
                         <Expander.Header>
@@ -639,6 +682,14 @@
                                                 <Button Content="{Binding DataContext.Txt.HamSsdvFile, RelativeSource={RelativeSource AncestorType=UserControl}}" Command="{Binding OpenSsdvFileCommand}" Style="{StaticResource GhostButton}" Margin="0,0,6,0" />
                                                 <Button Content="{Binding DataContext.Txt.HamSstvFolder, RelativeSource={RelativeSource AncestorType=UserControl}}" Command="{Binding OpenSsdvFolderCommand2}" Style="{StaticResource GhostButton}" />
                                             </WrapPanel>
+                                        </StackPanel>
+                                        <StackPanel Visibility="{Binding HasTlm, Converter={StaticResource B2V}}" Margin="0,10,0,0">
+                                            <TextBlock Text="{Binding TlmTitle}" Style="{StaticResource SmallMutedText}" />
+                                            <ComboBox ItemsSource="{Binding TlmFields}" SelectedItem="{Binding TlmField, Mode=TwoWay}" Margin="0,4,0,0" />
+                                            <Border Height="84" BorderThickness="1" BorderBrush="#33808080" Margin="0,4,0,0" Padding="2" HorizontalAlignment="Left" Width="304">
+                                                <Polyline Points="{Binding TlmPoints}" Stroke="#4FC3F7" StrokeThickness="1.5" StrokeLineJoin="Round" />
+                                            </Border>
+                                            <TextBlock Text="{Binding TlmRange}" Style="{StaticResource SmallMutedText}" Margin="0,2,0,0" />
                                         </StackPanel>
                                         <CheckBox Content="{Binding DataContext.Txt.HamRecord, RelativeSource={RelativeSource AncestorType=UserControl}}" IsChecked="{Binding RecordAudio, Mode=TwoWay}" MinWidth="0" Margin="0,10,0,0" />
                                         <StackPanel Visibility="{Binding HasRecordings, Converter={StaticResource B2V}}" Margin="0,4,0,0">

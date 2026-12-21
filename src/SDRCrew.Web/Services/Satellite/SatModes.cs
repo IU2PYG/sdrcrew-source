@@ -212,7 +212,7 @@ namespace SDRCrew.Web.Services.Satellite
             Ham("TEVEL2-1", 63217, 436.400, FM, "Faro in 9600 bps BPSK (G3RUH); transponder FM a 145,970 su altri orari.", "Beacon at 9600 bps BPSK (G3RUH)."),
             Ham("RS-44 & BREEZE-KM R/B", 44909, 435.640, USB, "Transponder lineare SSB/CW: banda 435,610-435,670, faro CW 435,605.", "Linear SSB/CW transponder: passband 435.610-435.670, CW beacon 435.605.", 30),
             Ham("JAS-2 (FO-29)", 24278, 435.850, USB, "Transponder lineare SSB/CW: banda 435,800-435,900, faro CW 435,795.", "Linear SSB/CW transponder: passband 435.800-435.900, CW beacon 435.795.", 50),
-            // FT4 calling frequencies agreed by the satellite community (downlink side; not in SatNOGS). Source: JH1NHK's list as reproduced by FBSAT59.
+            // FT4 calling frequencies agreed by the satellite community (downlink side; not in SatNOGS). Source: JH1NHK's list.
             Ham("RS-44 · FT4 (chiamata)", 44909, 435.612, USB, "Frequenza di chiamata FT4 della comunità dentro la banda del transponder. Il decodificatore FT4 si attiva da solo.", "Community FT4 calling frequency inside the transponder passband. The FT4 decoder switches on by itself.", 0, false, true),
             Ham("JO-97 · FT4 (chiamata)", 43803, 145.857, USB, "Frequenza di chiamata FT4 della comunità (transponder U/V).", "Community FT4 calling frequency (U/V transponder).", 0, false, true),
             Ham("MO-122 (MESAT-1) · FT4 (chiamata)", 60209, 435.812, USB, "Frequenza di chiamata FT4 della comunità.", "Community FT4 calling frequency.", 0, false, true),

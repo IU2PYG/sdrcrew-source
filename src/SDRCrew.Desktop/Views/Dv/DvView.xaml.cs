@@ -18,7 +18,7 @@ namespace SDRCrew.Desktop.Views.Dv
         {
             InitializeComponent();
             var services = App.Services;
-            _vm = new DvViewModel(manager, services.GetRequiredService<DmrUserDirectory>(),
+            _vm = new DvViewModel(manager, services.GetRequiredService<DmrUserDirectory>(), services.GetRequiredService<FusionRepeaterDirectory>(),
                 services.GetRequiredService<DeviceEnumerator>(), Dispatcher);
             DataContext = _vm;
             _vm.PropertyChanged += OnViewModelChanged;

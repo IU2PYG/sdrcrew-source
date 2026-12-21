@@ -44,12 +44,12 @@ namespace SDRCrew.Web.Services.Satellite
                 for (var p = 0; p < Px; p++) for (var c = 0; c < Ch; c++) rows[c][p] = (byte)(Word(s, FirstPixelWord + Ch * p + c) >> 2);
                 for (var c = 0; c < Ch; c++) lines[c].Add(rows[c]);
             }
-            var images = new List<string>(); var n = lines[0].Count;
+            var images = new List<string>(); var n = lines[0].Count; var chans = new Dictionary<string, byte[]>();
             if (n > 0)
                 for (var c = 0; c < Ch; c++)
                 {
                     var img = new byte[Px * n]; for (var r = 0; r < n; r++) Array.Copy(lines[c][r], 0, img, r * Px, Px); Stretch(img);
-                    var png = Path.Combine(outDir, $"virr_ch{c + 1}.png"); PngWriter.Save(png, img, Px, n, 1); images.Add(png);
+                    var png = Path.Combine(outDir, $"virr_ch{c + 1}.png"); PngWriter.Save(png, img, Px, n, 1); images.Add(png); chans["ch" + (c + 1)] = img;
                     // map (channels 1 and 4) when a TLE and the time of the middle of the pass are known: the VIRR line header time is not decoded, lines are 1/6 s apart
                     if (midUtc != null && (c == 0 || c == 3))
                     {
@@ -62,6 +62,7 @@ namespace SDRCrew.Web.Services.Satellite
                         catch (Exception ex) { log?.Invoke("Mappa VIRR non riuscita: " + ex.Message); }
                     }
                 }
+            if (n > 8) images.AddRange(SatDumpComposites.Save(SatDumpComposites.Virr, chans, Px, n, outDir, "virr"));
             log?.Invoke($"FY-3 VIRR: {nv} VCDU ({vc5} sul canale virtuale 5), {starts.Count} sincronismi, {n} righe, {images.Count} immagini");
             return new Result(nv, n, images);
         }

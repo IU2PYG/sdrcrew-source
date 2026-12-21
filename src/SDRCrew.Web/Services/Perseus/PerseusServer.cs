@@ -167,9 +167,7 @@ namespace SDRCrew.Web.Services.Perseus
         // The RTL-SDR gain scale (0 .. 49.6 dB) is spread over the attenuator of the Perseus (0, 10, 20, 30 dB); auto = no attenuation.
         private void ApplyGain()
         {
-            var top = SpectrumEngine.TunerGainStepsTenthsDb[^1];
-            var frac = _gainAuto ? 1.0 : Math.Clamp(_gainTenths / (double)top, 0, 1);
-            var att = frac > 0.75 ? 0 : frac > 0.5 ? 10 : frac > 0.25 ? 20 : 30;
+            var att = PerseusLevel.AttenuationDb(_gainAuto, _gainTenths, SpectrumEngine.TunerGainStepsTenthsDb[^1]);
             if (att == _attenuation || !_streaming) { return; }
             _attenuation = att;
             var rc = PerseusNative.SetAttenuator(_dev, att);

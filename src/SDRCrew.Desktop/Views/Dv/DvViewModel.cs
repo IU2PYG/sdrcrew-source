@@ -108,6 +108,7 @@ namespace SDRCrew.Desktop.Views.Dv
         private readonly ModuleManager _manager;
         private readonly DigitalVoiceEngine _engine;
         private readonly DmrUserDirectory _dmr;
+        private readonly FusionRepeaterDirectory _fusion;
         private readonly DeviceEnumerator _enumerator;
         private readonly Dispatcher _dispatcher;
         private readonly DvSettingsStore _store = new();
@@ -145,11 +146,12 @@ namespace SDRCrew.Desktop.Views.Dv
         private (int, DateTime?, int, DateTime?, int) _savedFingerprint;
         private int _historyTicks;
 
-        public DvViewModel(ModuleManager manager, DmrUserDirectory dmr, DeviceEnumerator enumerator, Dispatcher dispatcher)
+        public DvViewModel(ModuleManager manager, DmrUserDirectory dmr, FusionRepeaterDirectory fusion, DeviceEnumerator enumerator, Dispatcher dispatcher)
         {
             _manager = manager;
             _engine = manager.DigitalVoice;
             _dmr = dmr;
+            _fusion = fusion;
             _enumerator = enumerator;
             _dispatcher = dispatcher;
             _s = _store.Load();
@@ -195,6 +197,7 @@ namespace SDRCrew.Desktop.Views.Dv
             ReloadPersonalListCommand = new RelayCommand(() =>
                 ListsStatus = string.Format(CultureInfo.CurrentCulture, Res.Strings.Dv_PersonalLoaded, _dmr.ReloadPersonal()));
             _dmr.Refreshed += () => _dispatcher.BeginInvoke(RebuildLists);
+            _fusion.Refreshed += () => _dispatcher.BeginInvoke(RebuildLists);
 
             _selectedRepeater = Repeaters.FirstOrDefault(r => r.FrequencyHz == _frequencyHz);
 
@@ -248,6 +251,12 @@ namespace SDRCrew.Desktop.Views.Dv
                 var hz = (long)Math.Round(r.FrequencyMHz * 1e6);
                 if (!known.Add((r.Callsign.ToUpperInvariant(), hz))) continue;
                 list.Add(new RepeaterOption(hz, "DMR", r.Callsign, country == null ? $"{r.City}, {r.Country}".Trim(' ', ',') : r.City));
+            }
+            foreach (var r in _fusion.Repeaters
+                         .Where(r => country == null || r.Country.Equals(country, StringComparison.OrdinalIgnoreCase)))
+            {
+                if (!known.Add((r.Callsign.ToUpperInvariant(), r.FrequencyHz))) continue;
+                list.Add(new RepeaterOption(r.FrequencyHz, "C4FM", r.Callsign, country == null && r.Country.Length > 0 ? $"{r.City}, {r.Country}".Trim(' ', ',') : r.City));
             }
             _repeaters = list;
             var view = new ListCollectionView(list) { Filter = FilterRepeater };
@@ -656,7 +665,7 @@ namespace SDRCrew.Desktop.Views.Dv
         // The country list comes from the repeater directory, which can be (re)loaded after the tab is built.
         private void SyncCountries()
         {
-            var names = _dmr.Repeaters.Select(r => r.Country).Where(c => c.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase)
+            var names = _dmr.Repeaters.Select(r => r.Country).Concat(_fusion.Repeaters.Select(r => r.Country)).Where(c => c.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(c => c, StringComparer.CurrentCultureIgnoreCase).ToList();
             if (names.Count == _countriesBuilt) return;
             _countriesBuilt = names.Count;
@@ -677,7 +686,12 @@ namespace SDRCrew.Desktop.Views.Dv
             ListsStatus = Res.Strings.Dv_ListsDownloading;
             int repBefore = _dmr.RepeaterCount, tgBefore = _dmr.TalkgroupCount, usersBefore = _dmr.Count;
             var failed = false;
-            try { ListsStatus = await _dmr.RefreshAllAsync(); }
+            try
+            {
+                ListsStatus = await _dmr.RefreshAllAsync();
+                try { ListsStatus += " " + string.Format(CultureInfo.InvariantCulture, Loc.T("Ponti C4FM {0}.", "C4FM repeaters {0}."), await _fusion.RefreshAsync()); }
+                catch (Exception fx) { ListsStatus += " " + Loc.T("Ponti C4FM: errore (", "C4FM repeaters: error (") + fx.Message + ")."; }
+            }
             catch (Exception ex) { failed = true; ListsStatus = string.Format(CultureInfo.InvariantCulture, Res.Strings.Common_ErrorPrefix, ex.Message); }
             finally
             {
@@ -728,17 +742,25 @@ namespace SDRCrew.Desktop.Views.Dv
                 .Where(r => q.Length == 0 || Has(r.Callsign) || Has(r.City) || Has(r.State) || Has(r.Country) || Has(r.Network)
                             || r.Id.ToString(CultureInfo.InvariantCulture).StartsWith(q)
                             || r.FrequencyMHz.ToString("F4", CultureInfo.InvariantCulture).StartsWith(q))
+                .Concat(_fusion.Repeaters
+                    .Where(r => country == null || r.Country.Equals(country, StringComparison.OrdinalIgnoreCase))
+                    .Select(r => new DmrRepeaterInfo(uint.TryParse(r.Node, out var nodeId) ? nodeId : 0, r.Callsign, r.FrequencyHz / 1e6, r.OffsetHz / 1e6, 0, r.City, "", r.Country, r.Network.Length > 0 ? "C4FM · " + r.Network : "C4FM", ""))
+                    .Where(r => q.Length == 0 || Has(r.Callsign) || Has(r.City) || Has(r.Country) || Has(r.Network)
+                                || r.FrequencyMHz.ToString("F4", CultureInfo.InvariantCulture).StartsWith(q)))
                 .OrderBy(r => r.Country).ThenBy(r => r.Callsign).ToList();
 
             TalkgroupRows = tgAll.Take(MaxListRows).Select(t => new TalkgroupRow(t.Key, t.Value)).ToList();
             RepeaterRows = rpAll.Take(MaxListRows).ToList();
             _shownTalkgroups = _dmr.TalkgroupCount;
-            _shownRepeaters = _dmr.RepeaterCount;
+            _shownRepeaters = _dmr.RepeaterCount + _fusion.Count;
             var it = CultureInfo.GetCultureInfo("it-IT");
             ListCounts = string.Format(CultureInfo.InvariantCulture, Res.Strings.Dv_ListCountsTalkgroups, tgAll.Count.ToString("N0", it), _dmr.TalkgroupCount.ToString("N0", it))
                          + (tgAll.Count > MaxListRows ? string.Format(CultureInfo.InvariantCulture, Res.Strings.Dv_ListCountsShown, MaxListRows) : "")
                          + string.Format(CultureInfo.InvariantCulture, Res.Strings.Dv_ListCountsRepeaters, rpAll.Count.ToString("N0", it), _dmr.RepeaterCount.ToString("N0", it))
-                         + (rpAll.Count > MaxListRows ? string.Format(CultureInfo.InvariantCulture, Res.Strings.Dv_ListCountsShownNarrow, MaxListRows) : "");
+                         + (rpAll.Count > MaxListRows ? string.Format(CultureInfo.InvariantCulture, Res.Strings.Dv_ListCountsShownNarrow, MaxListRows) : "")
+                         + (_fusion.Count > 0 ? Environment.NewLine + string.Format(CultureInfo.InvariantCulture,
+                             Loc.T("Ponti C4FM (Fusion): {0} in elenco. Fonte: {1}.", "C4FM (Fusion) repeaters: {0} listed. Source: {1}."),
+                             _fusion.Count.ToString("N0", it), FusionRepeaterDirectory.Credit) : "");
         }
 
         // ----- decoded events -----
@@ -1199,7 +1221,7 @@ namespace SDRCrew.Desktop.Views.Dv
                 : _dmr.Status)
                 + SDRCrew.Web.Loc.T($", {_dmr.RepeaterCount.ToString("N0", it)} ponti, {_dmr.TalkgroupCount.ToString("N0", it)} talkgroup", $", {_dmr.RepeaterCount.ToString("N0", it)} repeaters, {_dmr.TalkgroupCount.ToString("N0", it)} talkgroups");
             // the lists finish loading in the background after start-up
-            if (_dmr.TalkgroupCount != _shownTalkgroups || _dmr.RepeaterCount != _shownRepeaters) RebuildLists();
+            if (_dmr.TalkgroupCount != _shownTalkgroups || _dmr.RepeaterCount + _fusion.Count != _shownRepeaters) RebuildLists();
         }
 
         private void Save() => _store.Save(_s);

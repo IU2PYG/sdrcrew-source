@@ -525,7 +525,7 @@ namespace SDRCrew.Web.Services
                 ModuleKind.CitizenBand => Pick(CitizenBand.IsRunning, CitizenBand.DeviceIndex),
                 ModuleKind.Milsat => Pick(Milsat.IsRunning, Milsat.DeviceIndex),
                 ModuleKind.Ham => Pick(Ham.IsRunning, Ham.DeviceIndex),
-                _ => -1,
+                _ => _outside.TryGetValue(kind, out var o) ? o.Active() : -1,
             };
         }
 
@@ -565,7 +565,7 @@ namespace SDRCrew.Web.Services
                     ModuleKind.CitizenBand => CitizenBand.IsRunning && CitizenBand.DeviceIndex == kv.Key,
                     ModuleKind.Milsat => Milsat.IsRunning && Milsat.DeviceIndex == kv.Key,
                     ModuleKind.Ham => Ham.IsRunning && Ham.DeviceIndex == kv.Key,
-                    _ => false,
+                    _ => _outside.TryGetValue(kv.Value, out var o) && o.Active() == kv.Key,
                 };
                 if (!stillRunning) _deviceAssignments.TryRemove(kv.Key, out _);
             }
@@ -605,8 +605,16 @@ namespace SDRCrew.Web.Services
                 case ModuleKind.Dab: StopDab(); StopDabScan(); break;
                 case ModuleKind.DigitalVoice: StopDigitalVoice(); StopDvScan(); StopDvFreqScan(); break;
                 case ModuleKind.Scanner: StopScanner(); break;
+                default: if (_outside.TryGetValue(kind, out var o)) o.Stop(); break;
             }
         }
+
+        // Modules whose engine lives in their own tab (TETRA): they say which dongle they use right now and how to stop them,
+        // so that another tab asking for the same dongle gets the usual question instead of a silent wait.
+        private readonly ConcurrentDictionary<ModuleKind, (Func<int> Active, Action Stop)> _outside = new();
+        public void RegisterOutside(ModuleKind kind, Func<int> activeDevice, Action stop) => _outside[kind] = (activeDevice, stop);
+        public void ClaimOutside(int deviceIndex, ModuleKind kind) => Claim(deviceIndex, kind);
+        public void ReleaseOutside(int deviceIndex, ModuleKind kind) => _deviceAssignments.TryRemove(new KeyValuePair<int, ModuleKind>(deviceIndex, kind));
 
         private void Claim(int deviceIndex, ModuleKind kind)
         {

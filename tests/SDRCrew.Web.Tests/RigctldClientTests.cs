@@ -48,4 +48,18 @@ public class RigctldClientTests
         Assert.Equal(3, t.Updates);
         l.Stop();
     }
+
+    [Fact]
+    public async Task A_second_radio_carries_the_uplink_and_the_offset_moves_it_with_the_downlink()
+    {
+        var (l1, got1, _) = Fake(); var (l2, got2, _) = Fake();
+        using var rx = new RigctldClient(); using var tx = new RigctldClient();
+        await rx.ConnectAsync("127.0.0.1", ((IPEndPoint)l1.LocalEndpoint).Port); await tx.ConnectAsync("127.0.0.1", ((IPEndPoint)l2.LocalEndpoint).Port);
+        var t = new RadioDopplerTracker { TxRig = tx, Invert = true, OffsetKHz = 5 };       // inverting transponder, 5 kHz up in the passband
+        Assert.True(await t.UpdateAsync(rx, 145.9, 435.3, _ => 0));
+        Assert.True(await tx.SetCtcssToneAsync(67.0));
+        lock (got1) Assert.Equal(new[] { "F 145905000" }, got1.ToArray());                    // no split command on the receive radio
+        lock (got2) Assert.Equal(new[] { "F 435295000", "C 670" }, got2.ToArray());           // uplink goes the other way, tone in tenths of Hz
+        l1.Stop(); l2.Stop();
+    }
 }

@@ -19,11 +19,15 @@ namespace SDRCrew.Desktop.Infrastructure
         /// channel (about -125 dBm) measured on a tester's RSPduo at 144.8 MHz, LNA state 4, 53.5 dB total gain, came out at -70 dBFS, which gives about 0 dBm.
         /// With -45 every S-meter on an RSP sat at zero.
         /// </summary>
-        public static double FullScaleDbm(int deviceIndex) => SdrplayStages.IsSdrplayIndex(deviceIndex) ? 0 : -45;
+        public static double FullScaleDbm(int deviceIndex) =>
+            SdrplayStages.IsSdrplayIndex(deviceIndex) ? 0 : SDRCrew.Web.Services.Sources.ExtraSources.IsPerseus(deviceIndex) ? SDRCrew.Web.Services.Perseus.PerseusLevel.FullScaleDbm : -45;
 
         public static double Effective(int deviceIndex, int directSampling, bool tunerAgc, double manualGainDb)
         {
             if (directSampling != 0) return 0;
+            // Perseus: no tuner gain, only the attenuator the server sets from the same slider (a loss, so a negative gain)
+            if (SDRCrew.Web.Services.Sources.ExtraSources.IsPerseus(deviceIndex))
+                return -SDRCrew.Web.Services.Perseus.PerseusLevel.AttenuationDb(tunerAgc, (int)Math.Round(manualGainDb * 10), SDRCrew.Web.Services.SpectrumEngine.TunerGainStepsTenthsDb[^1]);
             if (SdrplayStages.IsSdrplayIndex(deviceIndex) && SdrplayStages.Live is { Running: true } live) return live.GainDb;
             return tunerAgc ? AssumedAgcGainDb : manualGainDb;
         }

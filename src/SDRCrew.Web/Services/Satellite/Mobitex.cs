@@ -86,6 +86,7 @@ namespace SDRCrew.Web.Services.Satellite
         private bool Decode(int startAt)
         {
             var hdrBytes = _nx ? 11 : 3; var pos = startAt;
+            if (startAt < 0 || startAt + hdrBytes * 8 > _bits.Count) return false;      // at the end of the input a candidate can be cut short: nothing to read
             byte Take() { var v = 0; for (var i = 0; i < 8; i++) v = v << 1 | _bits[pos++]; return (byte)v; }
             var hdr = new byte[hdrBytes]; for (var i = 0; i < hdrBytes; i++) hdr[i] = Take();
             var f = new Frame { Header = hdr };
@@ -95,7 +96,7 @@ namespace SDRCrew.Web.Services.Satellite
                 f.CallsignOk = Crc16Ccitt(hdr.AsSpan(3, 6)) == (hdr[9] << 8 | hdr[10]);
             }
             // scrambler runs over all blocks together
-            var reg = 0x1FF; var total = Math.Min(_maxBlocks * 240, (_bits.Count - pos) / 240 * 240); var desc = new byte[total];
+            var reg = 0x1FF; var total = Math.Max(0, Math.Min(_maxBlocks * 240, (_bits.Count - pos) / 240 * 240)); var desc = new byte[total];
             for (var i = 0; i < total; i++)
             {
                 var o = reg & 1; var fb = System.Numerics.BitOperations.PopCount((uint)(reg & 0x22)) & 1; reg = reg >> 1 | fb << 9;

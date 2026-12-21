@@ -39,11 +39,13 @@ namespace SDRCrew.Desktop.Infrastructure
                 var h = new byte[44];
                 void P(int o, string s) { for (var i = 0; i < s.Length; i++) h[o + i] = (byte)s[i]; }
                 void I(int o, int v) { h[o] = (byte)v; h[o + 1] = (byte)(v >> 8); h[o + 2] = (byte)(v >> 16); h[o + 3] = (byte)(v >> 24); }
-                P(0, "RIFF"); I(4, (int)(36 + _bytes)); P(8, "WAVE"); P(12, "fmt "); I(16, 16);
-                h[20] = 1; h[22] = 1; I(24, _rate); I(28, _rate * 2); h[32] = 2; h[34] = 16; P(36, "data"); I(40, (int)_bytes);
+                P(0, "RIFF"); I(4, Size32(36 + _bytes)); P(8, "WAVE"); P(12, "fmt "); I(16, 16);
+                h[20] = 1; h[22] = 1; I(24, _rate); I(28, _rate * 2); h[32] = 2; h[34] = 16; P(36, "data"); I(40, Size32(_bytes));
                 _fs.Seek(0, SeekOrigin.Begin); _fs.Write(h, 0, 44); _fs.Dispose();
             }
         }
+
+        private static int Size32(long n) => n > uint.MaxValue ? -1 : unchecked((int)(uint)n);   // longer than 4 GiB: the field stays at its maximum
 
         public void Dispose() => Close();
     }

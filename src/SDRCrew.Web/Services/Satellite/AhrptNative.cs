@@ -154,7 +154,7 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(outDir);
             var state = new Dictionary<int, VcState>(); var nvc = 0; var npk = 0;
             var lines = new List<byte[]>[6]; for (var c = 0; c < 6; c++) lines[c] = new List<byte[]>();   // ch1, ch2, ch3a, ch3b, ch4, ch5
-            var perVc = new Dictionary<int, int>(); var amsuWords = new List<ushort[]>(); var raws = new List<AvhrrLine>(); var mhs = new List<ushort[][]>(); var mhsT = new List<DateTime>(); var mhsPk = new List<(DateTime Utc, byte[] Packet)>(); var amsu = new List<(int FirstChannel, ushort[][] Counts)>(); var amsuT = new List<DateTime>(); var ascat = new List<(int Beam, float[] Power)>(); var gome = new List<ushort[][]>(); var iasi = new List<MetopIasiImager.View>(); var sem = new List<MetopSem.Reading>(); var sounder = new List<MetopIasi.Pixel>(); var ascatT = new List<DateTime?>();
+            var perVc = new Dictionary<int, int>(); var amsuWords = new List<ushort[]>(); var raws = new List<AvhrrLine>(); var mhs = new List<ushort[][]>(); var mhsT = new List<DateTime>(); var mhsPk = new List<(DateTime Utc, byte[] Packet)>(); var amsu = new List<(int FirstChannel, ushort[][] Counts)>(); var amsuT = new List<DateTime>(); var ascat = new List<(int Beam, float[] Power)>(); var gome = new List<ushort[][]>(); var iasi = new List<MetopIasiImager.View>(); var sem = new List<MetopSem.Reading>(); var sounder = new List<MetopIasi.Pixel>(); var blackBody = 0.0; var ascatT = new List<DateTime?>();
             // an orbit more than two weeks from the pass would put the pictures in the wrong place: use the TLE only when it is close to the time of the data
             Func<(string L1, string L2)?>? tle = tleSource == null ? null : () =>
             {
@@ -185,7 +185,8 @@ namespace SDRCrew.Web.Services.Satellite
                     if (vc == MetopAscat.Vc && MetopAscat.Row(s.Buf.GetRange(pos, 6 + plen).ToArray()) is { } echo) { ascat.Add(echo); ascatT.Add(SwathGeo.MetopTime(s.Buf.GetRange(pos, 12).ToArray())); }
                     if (vc == MetopSem.Vc && plen == MetopSem.PacketBytes - 6 && MetopSem.Packet(s.Buf.GetRange(pos, 6 + plen).ToArray()) is { } particles) sem.AddRange(particles);
                     if (vc == MetopGome.Vc && plen == MetopGome.PacketBytes - 6 && MetopGome.Row(s.Buf.GetRange(pos, 6 + plen).ToArray()) is { } spectra) gome.Add(spectra);
-                    if (vc == MetopIasiImager.Vc && apid == MetopIasiImager.Apid && MetopIasiImager.Row(s.Buf.GetRange(pos, 6 + plen).ToArray()) is { } view) iasi.Add(view);
+                    if (vc == MetopIasiImager.Vc && apid == MetopIasiImager.Apid && MetopIasiImager.Row(s.Buf.GetRange(pos, 6 + plen).ToArray()) is { } view) iasi.Add(view with { Bbt = blackBody });
+                    if (vc == MetopIasiImager.Vc && apid == MetopIasiImager.CalibrationApid && MetopIasiImager.BlackBody(s.Buf.GetRange(pos, 6 + plen).ToArray()) is { } bbt) blackBody = bbt;
                     if (vc == MetopIasi.Vc && plen == MetopIasi.PacketBytes - 6 && MetopIasi.Packet(s.Buf.GetRange(pos, 6 + plen).ToArray()) is { } pixel) sounder.Add(pixel);
                     pos += 6 + plen;
                 }

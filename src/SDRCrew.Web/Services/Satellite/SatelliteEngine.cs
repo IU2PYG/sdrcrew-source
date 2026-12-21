@@ -50,6 +50,23 @@ namespace SDRCrew.Web.Services.Satellite
         public bool RotatorEnabled { get; set; }
         public string RotatorHost { get; set; } = "127.0.0.1";
         public int RotatorPort { get; set; } = 4533;
+        /// <summary>Hamlib rigctld of the radio that listens (and, working split, transmits); a second rigctld can carry the uplink alone.</summary>
+        public string RadioHost { get; set; } = "127.0.0.1";
+        public int RadioPort { get; set; } = 4532;
+        public bool Radio2Enabled { get; set; }
+        public string Radio2Host { get; set; } = "127.0.0.1";
+        public int Radio2Port { get; set; } = 4533;
+        /// <summary>Hamlib mode name sent to the radio ("" = not changed): FM, USB, LSB, CW...</summary>
+        public string RadioMode { get; set; } = "";
+        /// <summary>CTCSS tone for the uplink of FM satellites in Hz (0 = none).</summary>
+        public double RadioCtcssHz { get; set; }
+        /// <summary>Station on its own: during every HAM pass above <see cref="StationMinElevation"/> the radio and the rotator follow the satellite, one pass after the other.</summary>
+        public bool StationAuto { get; set; }
+        public int StationMinElevation { get; set; } = 10;
+        /// <summary>Send every recorded pass to a logger on the network as an ADIF record in a UDP datagram.</summary>
+        public bool AdifUdpEnabled { get; set; }
+        public string AdifUdpHost { get; set; } = "127.0.0.1";
+        public int AdifUdpPort { get; set; } = 12060;
         /// <summary>HAM satellites: follow the Doppler shift automatically while listening.</summary>
         public bool HamAutoDoppler { get; set; } = true;
         public int HamSquelchPercent { get; set; } = 10;
@@ -1223,12 +1240,12 @@ namespace SDRCrew.Web.Services.Satellite
 
             if (live != null)
             {
-                WriteMeta(folder, new RecordingMeta { Name = name, Pipeline = attempts[0].Pipeline, SampleRate = rate, FrequencyMHz = freqMHz, Format = "cu8", TimeUtc = DateTime.UtcNow, Norad = pass?.Target.Norad ?? 0, MaxElevationDeg = Math.Round(pass?.MaxElevationDeg ?? 0, 1) });
+                _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = name, Pipeline = attempts[0].Pipeline, SampleRate = rate, FrequencyMHz = freqMHz, Format = "cu8", TimeUtc = DateTime.UtcNow, Norad = pass?.Target.Norad ?? 0, MaxElevationDeg = Math.Round(pass?.MaxElevationDeg ?? 0, 1) }); SendAdifUdp(folder);
                 FinishLive(live, folder, name, attempts[0], rate, pass);
                 return;
             }
             if (!File.Exists(raw) || new FileInfo(raw).Length < rate * 2L * 5) { AddLog(Loc.T("Registrazione troppo corta, niente da decodificare.", "Recording too short, nothing to decode.")); if (pass != null) { pass.State = "failed"; PassesChanged?.Invoke(); } try { Directory.Delete(folder, true); } catch { } return; }
-            WriteMeta(folder, new RecordingMeta { Name = name, Pipeline = rawOnly ? "" : attempts[0].Pipeline, SampleRate = rate, FrequencyMHz = freqMHz, Format = "cu8", TimeUtc = DateTime.UtcNow, Norad = pass?.Target.Norad ?? 0, MaxElevationDeg = Math.Round(pass?.MaxElevationDeg ?? 0, 1) });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = name, Pipeline = rawOnly ? "" : attempts[0].Pipeline, SampleRate = rate, FrequencyMHz = freqMHz, Format = "cu8", TimeUtc = DateTime.UtcNow, Norad = pass?.Target.Norad ?? 0, MaxElevationDeg = Math.Round(pass?.MaxElevationDeg ?? 0, 1) }); SendAdifUdp(folder);
             if (rawOnly)
             {
                 AddLog(Loc.T($"{name}: registrazione IQ salvata ({new FileInfo(raw).Length / 1_000_000.0:0} MB, {freqMHz:0.000} MHz, {rate / 1000.0:0.#} kS/s). Per questo satellite non c'è un decodificatore automatico: aprila da «Risultati» in SatDump, oppure da «Da file» con una pipeline a scelta.",
@@ -1241,6 +1258,8 @@ namespace SDRCrew.Web.Services.Satellite
                     try
                     {
                         var frames = new List<byte[]>();
+                        try { SatSpectrogram.Render(rawFile, Path.Combine(folder, "decoded", "spettrogramma.png")); } catch { }
+                        SatTelemetry.Norad = target?.Norad ?? 0;
                         var res = SatIqPostDecoder.Decode(rawFile, Path.Combine(folder, "decoded"), rate, null, frames.Add);
                         if (s.SatNogsUpload && !string.IsNullOrWhiteSpace(s.SatNogsStation) && target != null && target.Norad > 0 && _hasObserver && frames.Count > 0)
                             foreach (var fr in frames)
@@ -1445,6 +1464,38 @@ namespace SDRCrew.Web.Services.Satellite
             StatusChanged?.Invoke();
         }
 
+        private readonly System.Collections.Concurrent.ConcurrentQueue<string> _toCompose = new();
+
+        /// <summary>Ends a decode; after the last one, the colour composites of the folders just written are built in the background.</summary>
+        private void EndDecoding()
+        {
+            if (Interlocked.Decrement(ref _decoding) > 0 || _toCompose.IsEmpty) return;
+            Task.Run(() =>
+            {
+                while (_toCompose.TryDequeue(out var folder))
+                {
+                    try { SatDumpScripts.ApplyToFolder(folder, m => AddLog(m)); }
+                    catch (Exception ex) { AddLog(Loc.T("Composizioni non riuscite: ", "Composites failed: ") + ex.Message); }
+                }
+                StatusChanged?.Invoke();
+            });
+        }
+
+        /// <summary>When the logger link is on, sends the recording just saved in <paramref name="folder"/> as an ADIF record by UDP.</summary>
+        private void SendAdifUdp(string folder)
+        {
+            try
+            {
+                var s = SettingsStore.Load(); if (!s.AdifUdpEnabled || s.AdifUdpHost.Length == 0) return;
+                var mp = Path.Combine(folder, "meta.json"); if (!File.Exists(mp)) return;
+                var m = JsonSerializer.Deserialize<RecordingMeta>(File.ReadAllText(mp)); if (m == null) return;
+                var name = m.Name; var i = name.IndexOf("  ", StringComparison.Ordinal); if (i > 0) name = name[..i];
+                var grid = _hasObserver ? SatObservationLog.Locator(_obsLat, _obsLon) : "";
+                SatObservationLog.SendAdif(new SatObservation(m.TimeUtc, m.TimeUtc, name, m.Norad, m.FrequencyMHz, m.Pipeline, m.MaxElevationDeg, 0, grid, ""), s.AdifUdpHost, s.AdifUdpPort);
+            }
+            catch (Exception ex) { AddLog(Loc.T("Invio ADIF al registro non riuscito: ", "Sending ADIF to the logger failed: ") + ex.Message); }
+        }
+
         private static void WriteMeta(string folder, RecordingMeta m)
         {
             try { File.WriteAllText(Path.Combine(folder, "meta.json"), JsonSerializer.Serialize(m)); } catch { }
@@ -1464,6 +1515,7 @@ namespace SDRCrew.Web.Services.Satellite
             StatusChanged?.Invoke();
             List<string> images = new(), others = new();
             var usedLabel = "";
+            if (format == "cu8" && sampleRate > 0 && File.Exists(inputFile)) { try { SatSpectrogram.Render(inputFile, Path.Combine(folder, "decoded", "spettrogramma.png")); } catch { } }      // a picture of the whole recording, kept with the results
             try
             {
                 foreach (var a in attempts)
@@ -1788,7 +1840,7 @@ namespace SDRCrew.Web.Services.Satellite
                 if (ownsInput && !keepRaw && images.Count + others.Count > 0) { try { File.Delete(inputFile); } catch { } }
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Errore di decodifica: ", "Decoding error: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); DecodeProgress = ""; }
+            finally { EndDecoding(); DecodeProgress = ""; }
 
             if (images.Count + others.Count == 0)
             {
@@ -1883,10 +1935,14 @@ namespace SDRCrew.Web.Services.Satellite
         {
             if (IsRecording || IsDecoding) return;
             if ((format == "raw16" || Path.GetExtension(inputFile).Equals(".raw16", StringComparison.OrdinalIgnoreCase)) && File.Exists(inputFile)) { await ProcessNoaaRaw16FileAsync(inputFile); return; }
+            if (ProductFiles.Looks(inputFile)) { await ProcessProductFileAsync(inputFile); return; }
+            if (BroadcastFiles.Looks(inputFile)) { await ProcessCaduFileAsync(inputFile); return; }
             if (NoaaGac.Looks(inputFile)) { await ProcessNoaaGacFileAsync(inputFile); return; }
             if (NoaaDsb.Looks(inputFile)) { await ProcessNoaaDsbFileAsync(inputFile); return; }
             if (AwsSterna.Looks(inputFile)) { await ProcessAwsFileAsync(inputFile); return; }
-            if (EosModis.Looks(inputFile)) { await ProcessModisFileAsync(inputFile); return; }
+            if (EosModis.Looks(inputFile) || EosInstruments.Looks(inputFile)) { await ProcessModisFileAsync(inputFile); return; }
+            if (MetopSg.Looks(inputFile)) { await ProcessMetopSgFileAsync(inputFile); return; }
+            if (GoesGrb.Looks(inputFile)) { await ProcessGoesGrbFileAsync(inputFile); return; }
             if (MeteorKmss.Looks(inputFile)) { await ProcessKmssFileAsync(inputFile); return; }
             if (ElektroMsuGs.Looks(inputFile)) { await ProcessMsuGsFileAsync(inputFile); return; }
             if ((format == "cadu" || LooksLikeFrameFile(inputFile)) && File.Exists(inputFile)) { await ProcessCaduFileAsync(inputFile); return; }
@@ -1902,7 +1958,7 @@ namespace SDRCrew.Web.Services.Satellite
             var folder = Path.Combine(OutputRoot, $"File_{Safe(pipeline.Name)}_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             Directory.CreateDirectory(folder);
             LastError = null; CurrentName = Path.GetFileName(inputFile);
-            WriteMeta(folder, new RecordingMeta { Name = pipeline.Name + " · " + Path.GetFileName(inputFile), Pipeline = pipeline.Id, SampleRate = sampleRate, Format = format, TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = pipeline.Name + " · " + Path.GetFileName(inputFile), Pipeline = pipeline.Id, SampleRate = sampleRate, Format = format, TimeUtc = DateTime.UtcNow });
             await DecodeAsync(inputFile, folder, pipeline.Name + " · " + Path.GetFileName(inputFile),
                 new[] { new SatAttempt(pipeline.Name, pipeline.Id, extra ?? "") }, sampleRate, format, null, keepRaw: true, ownsInput: false, level: level);
         }
@@ -1921,7 +1977,7 @@ namespace SDRCrew.Web.Services.Satellite
                 res = await Task.Run(() => { using var fs = File.OpenRead(inputFile); return DmspRtdReceiver.DecodeFile(fs, sampleRate, frm, DmspRtdReceiver.HasWavHeader(inputFile), format, 0.5, 0, p => DecodeProgress = p); });
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Ricevitore DMSP non riuscito: ", "DMSP receiver failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); DecodeProgress = ""; StatusChanged?.Invoke(); }
+            finally { EndDecoding(); DecodeProgress = ""; StatusChanged?.Invoke(); }
             if (res == null) return;
             if (res.Frames == 0) { AddLog(Loc.T("Nessun frame agganciato: controlla frequenza (2252,5 MHz), frequenza di campionamento (almeno 2,4 MS/s) e il passaggio.", "No frame locked: check the frequency (2252.5 MHz), the sample rate (at least 2.4 MS/s) and the pass.")); return; }
             AddLog(Loc.T($"{res.Frames} frame recuperati ({frm}).", $"{res.Frames} frames recovered ({frm})."));
@@ -1947,7 +2003,7 @@ namespace SDRCrew.Web.Services.Satellite
                 res = await Task.Run(() => SbandReceiver.DecodeFile(inputFile, format, sampleRate, m, cadu, 3, p => DecodeProgress = p, l => AddLog(l)));
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Ricevitore S-band non riuscito: ", "S-band receiver failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); DecodeProgress = ""; StatusChanged?.Invoke(); }
+            finally { EndDecoding(); DecodeProgress = ""; StatusChanged?.Invoke(); }
             if (res == null) return;
             if (res.Frames == 0) { AddLog(Loc.T("Nessun frame agganciato: controlla frequenza, frequenza di campionamento e che il passaggio sia quello giusto.", "No frame locked: check the frequency, the sample rate and that the pass is the right one.")); return; }
             AddLog(Loc.T($"{res.Frames} frame recuperati ({cadu}).", $"{res.Frames} frames recovered ({cadu})."));
@@ -1972,7 +2028,7 @@ namespace SDRCrew.Web.Services.Satellite
                 res = await Task.Run(() => SbandReceiver.DecodeFile(inputFile, format, sampleRate, link, frames, 3, p => DecodeProgress = p, l => AddLog(l)));
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Ricevitore generico non riuscito: ", "Generic receiver failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); DecodeProgress = ""; StatusChanged?.Invoke(); }
+            finally { EndDecoding(); DecodeProgress = ""; StatusChanged?.Invoke(); }
             if (res == null) return;
             if (res.Frames == 0) { AddLog(Loc.T("Nessun frame agganciato: controlla frequenza, frequenza di campionamento e che il passaggio sia quello giusto.", "No frame locked: check the frequency, the sample rate and that the pass is the right one.")); return; }
             if (link.Coding is "s2" or "spino" or "stx") { AddLog(Loc.T($"Fatto: {frames}", $"Done: {frames}")); return; }
@@ -1981,7 +2037,7 @@ namespace SDRCrew.Web.Services.Satellite
                 await Task.Run(() => GoesHritNative.Assemble(GoesHritNative.CaduFile(frames), Path.Combine(folder, "decoded", "hrit"), m => AddLog(m)));
                 return;
             }
-            if (link.Id == "goes_grb") { AddLog(Loc.T($"Fatto: {frames}", $"Done: {frames}")); return; }
+            if (link.Id == "goes_grb") { AddLog(Loc.T($"Fatto: {frames}", $"Done: {frames}")); await Task.Run(() => GrbPictures(frames, Path.Combine(folder, "decoded"))); return; }
             if (link.Coding == "gac") { await ProcessNoaaGacFileAsync(frames); return; }
             if (link.Coding == "dsb") { await ProcessNoaaDsbFileAsync(frames); return; }
             if (link.Coding is "dump" or "ax25" or "dvbs" or "mdl" or "insat" or "ham")
@@ -1999,7 +2055,7 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_Cubesat_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
-            WriteMeta(folder, new RecordingMeta { Name = "Cubesat · " + Path.GetFileName(inputFile), Pipeline = "cubesat", SampleRate = 0, Format = "wav", TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "Cubesat · " + Path.GetFileName(inputFile), Pipeline = "cubesat", SampleRate = 0, Format = "wav", TimeUtc = DateTime.UtcNow });
             try
             {
                 AddLog(Loc.T("Audio di un satellite radioamatoriale: provo tutte le trame note…", "Amateur satellite audio: trying every known frame format…"));
@@ -2008,7 +2064,7 @@ namespace SDRCrew.Web.Services.Satellite
                 else { File.WriteAllLines(Path.Combine(dir, "frames.txt"), lines); foreach (var l in lines.Take(30)) AddLog(l); AddLog(Loc.T($"{lines.Count} pacchetti decodificati (frames.txt).", $"{lines.Count} packets decoded (frames.txt).")); }
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi non riuscita: ", "Analysis failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); StatusChanged?.Invoke(); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
         }
 
         /// <summary>A NOAA GAC dump (.frm, recorded data sent in S band): AVHRR pictures, HIRS, AMSU-A, MHS and the SEM particle counts; needs no SatDump.</summary>
@@ -2017,7 +2073,7 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_GAC_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
-            WriteMeta(folder, new RecordingMeta { Name = "NOAA GAC · " + Path.GetFileName(inputFile), Pipeline = "noaa_gac", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "NOAA GAC · " + Path.GetFileName(inputFile), Pipeline = "noaa_gac", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
             try
             {
                 AddLog(Loc.T("File GAC NOAA: ricostruisco AVHRR, HIRS, AMSU-A, MHS e conteggi di particelle SEM…", "NOAA GAC file: rebuilding AVHRR, HIRS, AMSU-A, MHS and the SEM particle counts…"));
@@ -2025,7 +2081,7 @@ namespace SDRCrew.Web.Services.Satellite
                 AddLog(Loc.T($"NOAA GAC: {images.Count} immagini ricostruite.", $"NOAA GAC: {images.Count} pictures rebuilt."));
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi GAC non riuscita: ", "GAC analysis failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); StatusChanged?.Invoke(); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
         }
 
         /// <summary>The TIP frames of the NOAA 137 MHz beacon (.tip): HIRS pictures and the SEM particle counts; needs no SatDump.</summary>
@@ -2034,7 +2090,7 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_DSB_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
-            WriteMeta(folder, new RecordingMeta { Name = "NOAA DSB · " + Path.GetFileName(inputFile), Pipeline = "noaa_dsb", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "NOAA DSB · " + Path.GetFileName(inputFile), Pipeline = "noaa_dsb", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
             try
             {
                 AddLog(Loc.T("Trame DSB NOAA: ricostruisco HIRS e i conteggi di particelle SEM…", "NOAA DSB frames: rebuilding HIRS and the SEM particle counts…"));
@@ -2042,7 +2098,25 @@ namespace SDRCrew.Web.Services.Satellite
                 AddLog(Loc.T($"NOAA DSB: {files.Count} file prodotti.", $"NOAA DSB: {files.Count} files produced."));
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi DSB non riuscita: ", "DSB analysis failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); StatusChanged?.Invoke(); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
+        }
+
+        /// <summary>A ready-made product file (Himawari HSD, MSG or MetOp native, GOES-R / MTG / GK-2A NetCDF, FengYun / GPM HDF): the pictures of its channels, raw and calibrated.</summary>
+        public async Task ProcessProductFileAsync(string inputFile)
+        {
+            Directory.CreateDirectory(OutputRoot);
+            var what = ProductFiles.Describe(inputFile);
+            var folder = Path.Combine(OutputRoot, $"File_Prodotto_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
+            var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = what + " · " + Path.GetFileName(inputFile), Pipeline = "prodotto", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            try
+            {
+                AddLog(Loc.T($"File di prodotto {what}: ricostruisco le immagini dei canali…", $"{what} product file: rebuilding the channel pictures…"));
+                var files = await Task.Run(() => ProductFiles.Process(inputFile, dir, x => AddLog(x)));
+                AddLog(Loc.T($"{what}: {files.Count} immagini scritte (grezze e calibrate).", $"{what}: {files.Count} pictures written (raw and calibrated)."));
+            }
+            catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi non riuscita: ", "Analysis failed: ") + ex.Message); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
         }
 
         /// <summary>Frames (CADU) of the Arctic Weather Satellite: the pictures of its microwave radiometer; needs no SatDump.</summary>
@@ -2051,7 +2125,7 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_AWS_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
-            WriteMeta(folder, new RecordingMeta { Name = "Arctic Weather Satellite · " + Path.GetFileName(inputFile), Pipeline = "aws_pfm", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "Arctic Weather Satellite · " + Path.GetFileName(inputFile), Pipeline = "aws_pfm", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
             try
             {
                 AddLog(Loc.T("Trame dell'Arctic Weather Satellite: ricostruisco il radiometro a microonde…", "Arctic Weather Satellite frames: rebuilding the microwave radiometer…"));
@@ -2059,7 +2133,7 @@ namespace SDRCrew.Web.Services.Satellite
                 AddLog(Loc.T($"Arctic Weather Satellite: {files.Count} immagini ricostruite.", $"Arctic Weather Satellite: {files.Count} pictures rebuilt."));
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi non riuscita: ", "Analysis failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); StatusChanged?.Invoke(); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
         }
 
         /// <summary>An Elektro-L or Arktika-M RDAS file of frames: the MSU-GS pictures (three visible channels, seven infrared).</summary>
@@ -2068,7 +2142,7 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_MSUGS_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
-            WriteMeta(folder, new RecordingMeta { Name = "MSU-GS · " + Path.GetFileName(inputFile), Pipeline = "elektro_rdas", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "MSU-GS · " + Path.GetFileName(inputFile), Pipeline = "elektro_rdas", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
             try
             {
                 AddLog(Loc.T("Trame RDAS di Elektro-L / Arktika-M: ricostruisco le immagini MSU-GS (può richiedere qualche minuto)…", "Elektro-L / Arktika-M RDAS frames: rebuilding the MSU-GS pictures (this may take a few minutes)…"));
@@ -2076,7 +2150,7 @@ namespace SDRCrew.Web.Services.Satellite
                 AddLog(Loc.T($"MSU-GS: {files.Count} immagini ricostruite.", $"MSU-GS: {files.Count} pictures rebuilt."));
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi non riuscita: ", "Analysis failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); StatusChanged?.Invoke(); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
         }
 
         /// <summary>A Meteor-M KMSS (MSU-100) direct broadcast file of frames: six pictures (two camera heads, three channels).</summary>
@@ -2085,7 +2159,7 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_KMSS_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
-            WriteMeta(folder, new RecordingMeta { Name = "KMSS · " + Path.GetFileName(inputFile), Pipeline = "meteor_kmss", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "KMSS · " + Path.GetFileName(inputFile), Pipeline = "meteor_kmss", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
             try
             {
                 AddLog(Loc.T("Trame KMSS di Meteor-M: ricostruisco le immagini (può richiedere qualche minuto)…", "Meteor-M KMSS frames: rebuilding the pictures (this may take a few minutes)…"));
@@ -2093,7 +2167,43 @@ namespace SDRCrew.Web.Services.Satellite
                 AddLog(Loc.T($"KMSS: {files.Count} immagini ricostruite.", $"KMSS: {files.Count} pictures rebuilt."));
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi non riuscita: ", "Analysis failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); StatusChanged?.Invoke(); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
+        }
+
+        /// <summary>MetOp-SG direct broadcast CADUs: the MWS, METimage and 3MI pictures.</summary>
+        public async Task ProcessMetopSgFileAsync(string inputFile)
+        {
+            Directory.CreateDirectory(OutputRoot);
+            var folder = Path.Combine(OutputRoot, $"File_MetOpSG_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
+            var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "MetOp-SG · " + Path.GetFileName(inputFile), Pipeline = "metopsg_ddb", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            try
+            {
+                AddLog(Loc.T("Trame di MetOp-SG: ricostruisco MWS, METimage, 3MI, Sentinel-5 e messaggi (può richiedere diversi minuti)…", "MetOp-SG frames: rebuilding MWS, METimage, 3MI, Sentinel-5 and messages (this may take several minutes)…"));
+                var files = await Task.Run(() => MetopSg.Decode(inputFile, dir, x => AddLog(x)));
+                AddLog(Loc.T($"MetOp-SG: {files.Count} immagini ricostruite.", $"MetOp-SG: {files.Count} pictures rebuilt."));
+            }
+            catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi non riuscita: ", "Analysis failed: ") + ex.Message); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
+        }
+
+        private void GrbPictures(string file, string dir)
+        {
+            AddLog(Loc.T("Trame GOES-R GRB: ricostruisco ABI, SUVI e GLM (può richiedere diversi minuti)…", "GOES-R GRB frames: rebuilding ABI, SUVI and GLM (this may take several minutes)…"));
+            var r = GoesGrb.Decode(file, dir, x => AddLog(x));
+            AddLog(Loc.T($"GOES-R GRB: {r.Payloads} pacchetti di dati, {r.Files.Count} file ({r.BadCrc} con controllo errato scartati).", $"GOES-R GRB: {r.Payloads} data payloads, {r.Files.Count} files ({r.BadCrc} with a bad check discarded)."));
+        }
+
+        /// <summary>A file of GOES-R GRB frames: ABI and SUVI pictures, GLM lightning lists and the XML descriptions.</summary>
+        public async Task ProcessGoesGrbFileAsync(string inputFile)
+        {
+            Directory.CreateDirectory(OutputRoot);
+            var folder = Path.Combine(OutputRoot, $"File_GOESR_GRB_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
+            var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "GOES-R GRB · " + Path.GetFileName(inputFile), Pipeline = "goes_grb", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            try { await Task.Run(() => GrbPictures(inputFile, dir)); }
+            catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi non riuscita: ", "Analysis failed: ") + ex.Message); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
         }
 
         /// <summary>Terra or Aqua direct broadcast CADUs: the MODIS pictures, one per band.</summary>
@@ -2102,16 +2212,25 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_MODIS_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
-            WriteMeta(folder, new RecordingMeta { Name = "MODIS · " + Path.GetFileName(inputFile), Pipeline = "terra_aqua_db", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "MODIS · " + Path.GetFileName(inputFile), Pipeline = "terra_aqua_db", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
             try
             {
                 AddLog(Loc.T("Trame di Terra o Aqua: ricostruisco le immagini MODIS (può richiedere qualche minuto)…", "Terra or Aqua frames: rebuilding the MODIS pictures (this may take a few minutes)…"));
                 var modisNorad = EosModis.NoradOf(inputFile);
-                var files = await Task.Run(() => EosModis.Decode(inputFile, dir, x => AddLog(x), () => SatCatalog.Targets.FirstOrDefault(x => x.Norad == modisNorad) is { } mt && TryGetTleLines(mt, out var m1, out var m2) ? (m1, m2) : null));
-                AddLog(Loc.T($"MODIS: {files.Count} immagini ricostruite.", $"MODIS: {files.Count} pictures rebuilt."));
+                if (EosModis.Looks(inputFile))
+                {
+                    var files = await Task.Run(() => EosModis.Decode(inputFile, dir, x => AddLog(x), () => SatCatalog.Targets.FirstOrDefault(x => x.Norad == modisNorad) is { } mt && TryGetTleLines(mt, out var m1, out var m2) ? (m1, m2) : null));
+                    AddLog(Loc.T($"MODIS: {files.Count} immagini ricostruite.", $"MODIS: {files.Count} pictures rebuilt."));
+                }
+                if (EosInstruments.Looks(inputFile))
+                {
+                    AddLog(Loc.T("Aqua o Aura: ricostruisco AIRS, AMSU-A, CERES e OMI…", "Aqua or Aura: rebuilding AIRS, AMSU-A, CERES and OMI…"));
+                    var other = await Task.Run(() => EosInstruments.Decode(inputFile, dir, x => AddLog(x)));
+                    AddLog(Loc.T($"Altri strumenti: {other.Count} immagini ricostruite.", $"Other instruments: {other.Count} pictures rebuilt."));
+                }
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi non riuscita: ", "Analysis failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); StatusChanged?.Invoke(); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
         }
 
         /// <summary>
@@ -2123,7 +2242,7 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_HRPT_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
-            WriteMeta(folder, new RecordingMeta { Name = "NOAA HRPT · " + Path.GetFileName(inputFile), Pipeline = "noaa_hrpt", SampleRate = 0, Format = "raw16", TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "NOAA HRPT · " + Path.GetFileName(inputFile), Pipeline = "noaa_hrpt", SampleRate = 0, Format = "raw16", TimeUtc = DateTime.UtcNow });
             try
             {
                 AddLog(Loc.T("File HRPT NOAA: ricostruisco AVHRR, HIRS, AMSU-A, MHS e conteggi di particelle SEM…", "NOAA HRPT file: rebuilding AVHRR, HIRS, AMSU-A, MHS and the SEM particle counts…"));
@@ -2132,7 +2251,7 @@ namespace SDRCrew.Web.Services.Satellite
                 else AddLog(Loc.T($"NOAA HRPT: {result.Images.Count} immagini ricostruite.", $"NOAA HRPT: {result.Images.Count} pictures rebuilt."));
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi HRPT non riuscita: ", "HRPT analysis failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); StatusChanged?.Invoke(); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
         }
 
         /// <summary>
@@ -2144,7 +2263,7 @@ namespace SDRCrew.Web.Services.Satellite
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_CADU_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");
             var dir = Path.Combine(folder, "decoded"); Directory.CreateDirectory(dir); LastError = null; CurrentName = Path.GetFileName(inputFile); Interlocked.Increment(ref _decoding); StatusChanged?.Invoke();
-            WriteMeta(folder, new RecordingMeta { Name = "CADU · " + Path.GetFileName(inputFile), Pipeline = "cadu", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
+            _toCompose.Enqueue(folder); WriteMeta(folder, new RecordingMeta { Name = "CADU · " + Path.GetFileName(inputFile), Pipeline = "cadu", SampleRate = 0, Format = "cadu", TimeUtc = DateTime.UtcNow });
             try
             {
                 if (Path.GetExtension(inputFile).Equals(".pmss", StringComparison.OrdinalIgnoreCase))
@@ -2226,6 +2345,8 @@ namespace SDRCrew.Web.Services.Satellite
                     var co = await Task.Run(() => CoriolisWindsat.Decode(inputFile, Path.Combine(dir, "windsat"), m => AddLog(m)));
                     if (co.Images.Count > 0) return;
                 }
+                if (BroadcastFiles.Looks(inputFile)) { await Task.Run(() => BroadcastFiles.Process(inputFile, Path.Combine(dir, "trasmissioni"), m => AddLog(m))); return; }
+                if (SmallMissions.CaduBytes(inputFile) != 0 && (await Task.Run(() => SmallMissions.Decode(inputFile, Path.Combine(dir, "missioni_minori"), m => AddLog(m)))).Count > 0) return;
                 AddLog(Loc.T("Analizzo i frame CCSDS con il decodificatore nativo…", "Analysing the CCSDS frames with the native decoder…"));
                 if (await Task.Run(() => LrptNative.LooksLikeLrptCadu(inputFile)))
                 {
@@ -2248,6 +2369,7 @@ namespace SDRCrew.Web.Services.Satellite
                     {
                         var timed = JpssAtms.DecodeTimed(MetopMhs.ReadCadu(inputFile)); var atmsDir = Path.Combine(dir, "atms");
                         JpssAtms.Save(timed.Select(s => s.Counts).ToList(), atmsDir, m => AddLog(m));
+                        JpssAtmsCalibration.SaveFromFrames(MetopMhs.ReadCadu(inputFile), atmsDir, m => AddLog(m));
                         var first = MetopMhs.ReadCadu(inputFile).Take(1).FirstOrDefault(); var jn = first == null ? 0 : JpssAtms.SpacecraftId(first) switch { 157 => 37849, 159 => 43013, 177 => 54234, _ => 0 };
                         if (jn > 0 && SatCatalog.Targets.FirstOrDefault(x => x.Norad == jn) is { } jt && TryGetTleLines(jt, out var j1, out var j2)) JpssAtms.Maps(timed, j1, j2, atmsDir, m => AddLog(m));
                     });
@@ -2266,6 +2388,17 @@ namespace SDRCrew.Web.Services.Satellite
                 {
                     AddLog(Loc.T("Riconosciuto FengYun-3D: ricostruisco MWRI, MWTS-2 e WAI (può richiedere qualche minuto)…", "FengYun-3D recognised: rebuilding MWRI, MWTS-2 and WAI (this may take a few minutes)…"));
                     await Task.Run(() => Fy3dInstruments.Decode(inputFile, Path.Combine(dir, "fy3d"), m => AddLog(m)));
+                }
+                if (await Task.Run(() => Fy3eInstruments.Looks(inputFile)))
+                {
+                    AddLog(Loc.T("Riconosciuto FengYun-3E: ricostruisco XEUVI e WindRAD (può richiedere qualche minuto)…", "FengYun-3E recognised: rebuilding XEUVI and WindRAD (this may take a few minutes)…"));
+                    await Task.Run(() => Fy3eInstruments.Decode(inputFile, Path.Combine(dir, "fy3e"), m => AddLog(m)));
+                }
+                if (await Task.Run(() => TubinXband.LooksFile(inputFile)))
+                {
+                    AddLog(Loc.T("Riconosciuto TUBIN (banda X): ricostruisco le immagini (non verificato su registrazioni vere)…", "TUBIN X-band recognised: rebuilding the pictures (not verified on real recordings)…"));
+                    var tf = await Task.Run(() => TubinXband.Decode(inputFile, Path.Combine(dir, "tubin"), m => AddLog(m)));
+                    if (tf.Count > 0) { AddLog(Loc.T("TUBIN: immagini ricostruite.", "TUBIN: pictures rebuilt.")); return; }
                 }
                 if (await Task.Run(() => Fy3Sounders.Looks(MetopMhs.ReadCadu(inputFile).Take(4000))))
                 {
@@ -2287,6 +2420,16 @@ namespace SDRCrew.Web.Services.Satellite
                 {
                     var r = ProbaVSband.Assemble(vc4.SelectMany(ProbaVSband.ReadPacketFile), Path.Combine(dir, "probav"), m => AddLog(m));
                     if (r.Images.Count > 0) AddLog(Loc.T("PROBA-V: immagini ricostruite.", "PROBA-V: pictures rebuilt."));
+                    var vx = await Task.Run(() => ProbaVegetationX.Decode(dir, Path.Combine(dir, "probav_x"), m => AddLog(m)));
+                    if (vx.Count > 0) AddLog(Loc.T("PROBA-V VEGETATION-X: immagini ricostruite dal flusso compresso BPE (decodificatore uguale alla libreria di riferimento, non provato su registrazioni vere).", "PROBA-V VEGETATION-X: pictures rebuilt from the BPE-compressed stream (decoder identical to the reference library, not tried on real recordings)."));
+                }
+                var missionFiles = await Task.Run(() => MissionReaders.Decode(dir, Path.Combine(dir, "missioni"), m => AddLog(m)));
+                if (missionFiles.Count > 0) AddLog(Loc.T("Strumenti EarthCARE / GCOM-W1 / Landsat / AIM: immagini ricostruite (non verificate su registrazioni vere).", "EarthCARE / GCOM-W1 / Landsat / AIM instruments: pictures rebuilt (not verified on real recordings)."));
+                if (rep.Scid == 237 && rep.FrameSize == 1199)
+                {
+                    AddLog(Loc.T("Riconosciuto SciSat-1: ricostruisco lo spettrometro MAESTRO…", "SciSat-1 recognised: rebuilding the MAESTRO spectrometer…"));
+                    var sc = await Task.Run(() => SciSat1.Decode(inputFile, Path.Combine(dir, "scisat1"), m => AddLog(m)));
+                    if (sc.Count > 0) AddLog(Loc.T("SciSat-1: immagini ricostruite.", "SciSat-1: pictures rebuilt."));
                 }
                 var wsfFile = Path.Combine(dir, "vc35_apid1005.bin");
                 if (rep.Scid == 120 && File.Exists(wsfFile))
@@ -2297,8 +2440,10 @@ namespace SDRCrew.Web.Services.Satellite
                 var matsFile = Path.Combine(dir, "vc1_apid100.bin");
                 if (rep.Scid == 558 && File.Exists(matsFile))
                 {
-                    var mr = MatsNadir.Assemble(ProbaVSband.ReadPacketFile(matsFile), Path.Combine(dir, "mats"), m => AddLog(m));
-                    if (mr.Images.Count > 0) AddLog(Loc.T("MATS: immagine nadir ricostruita.", "MATS: nadir picture rebuilt."));
+                    var packets = ProbaVSband.ReadPacketFile(matsFile).ToList();
+                    var mr = MatsNadir.Assemble(packets, Path.Combine(dir, "mats"), m => AddLog(m));
+                    var limb = MatsNadir.Limb(packets, Path.Combine(dir, "mats"), m => AddLog(m));
+                    if (mr.Images.Count + limb.Count > 0) AddLog(Loc.T("MATS: immagini ricostruite.", "MATS: pictures rebuilt."));
                 }
                 if (rep.Scid == 524)
                 {
@@ -2316,7 +2461,7 @@ namespace SDRCrew.Web.Services.Satellite
                 File.WriteAllLines(txt, rep.Apids.Select(a => $"VC{a.Vc} APID {a.Apid}: {a.Packets} " + Loc.T("pacchetti", "packets") + $", {a.Bytes} " + Loc.T("byte", "bytes")));
             }
             catch (Exception ex) { LastError = ex.Message; AddLog(Loc.T("Analisi CADU non riuscita: ", "CADU analysis failed: ") + ex.Message); }
-            finally { Interlocked.Decrement(ref _decoding); StatusChanged?.Invoke(); }
+            finally { EndDecoding(); StatusChanged?.Invoke(); }
         }
 
         /// <summary>Decodes a kept raw recording again, with another pipeline (e.g. the other LRPT bit rate).</summary>
@@ -2487,7 +2632,20 @@ namespace SDRCrew.Web.Services.Satellite
         /// <summary>Re-projects a native map picture (Mercator, stereographic, or a globe view) using its GeoTIFF; returns the new PNG or null.</summary>
         public async Task<string?> ProjectNativeAsync(string imagePath, MapProjection.Kind kind)
         {
-            var tif = GeoTiffOf(imagePath); if (tif == null) { AddLog(Loc.T("Questa immagine non ha un GeoTIFF accanto: le proiezioni si fanno sulle mappe native (APT, HRPT, AHRPT, VIRR).", "This picture has no GeoTIFF next to it: projections work on native maps (APT, HRPT, AHRPT, VIRR).")); return null; }
+            var tif = GeoTiffOf(imagePath);
+            // a geostationary picture has no map yet: it is drawn on one first, from its position file
+            if (tif == null && GeoRef.For(imagePath) is { Geos: not null } place)
+            {
+                var map = await Task.Run(() =>
+                {
+                    var picture = PngReader.Read(File.ReadAllBytes(imagePath));
+                    var bytes = Array.ConvertAll(picture.Samples, v => (byte)Math.Clamp(v * 255 + 0.5f, 0, 255));
+                    var target = Path.Combine(Path.GetDirectoryName(imagePath) ?? "", "mappa_" + Path.GetFileNameWithoutExtension(imagePath) + ".png");
+                    return place.ToMap(bytes, picture.Width, picture.Height, picture.Channels, target);
+                });
+                if (map != null) { imagePath = map; tif = GeoTiffOf(map); AddLog(Loc.T("Mappa pronta: ", "Map ready: ") + Path.GetFileName(map)); }
+            }
+            if (tif == null) { AddLog(Loc.T("Questa immagine non ha un GeoTIFF accanto: le proiezioni si fanno sulle mappe native (APT, HRPT, AHRPT, VIRR).", "This picture has no GeoTIFF next to it: projections work on native maps (APT, HRPT, AHRPT, VIRR).")); return null; }
             return await Task.Run(() =>
             {
                 var r = GeoTiff.Read(tif); if (r == null) { AddLog(Loc.T("GeoTIFF non leggibile.", "GeoTIFF not readable.")); return null; }
@@ -2502,13 +2660,113 @@ namespace SDRCrew.Web.Services.Satellite
 
         private CancellationTokenSource? _radioCts;
         /// <summary>What the radio Doppler follower is doing ("" when off).</summary>
-        public string RadioStatus { get; private set; } = "";
+        public string RadioStatus { get => _radioStatus; private set { if (_radioStatus == value) return; _radioStatus = value; StatusChanged?.Invoke(); } }
+        private string _radioStatus = "";
 
         /// <summary>
         /// Follows the Doppler shift of <paramref name="t"/> on a radio controlled through Hamlib rigctld (host, port): the receive frequency is
         /// <paramref name="downMHz"/> plus the shift, the split transmit frequency (when <paramref name="upMHz"/> is above 0) is moved the other way. Runs once a second above the horizon.
         /// </summary>
-        public void StartRadioDoppler(SatTarget t, string host, int port, double downMHz, double upMHz)
+        public void StartRadioDoppler(SatTarget t, string host, int port, double downMHz, double upMHz) => StartRadio(t, host, port, downMHz, upMHz, null, 0, "", 0, false);
+
+        /// <summary>Where the uplink of a satellite sits (centre in MHz, 0 when unknown) and whether its transponder inverts, from the SatNOGS list.</summary>
+        public static (double UpMHz, bool Invert) UplinkOf(SatTarget t)
+        {
+            SatNogsRow? best = null;
+            foreach (var r in SatNogsDb.Rows)
+                if (r.Norad == t.Norad && r.UplinkMHz > 0 && (best == null || Math.Abs(r.DownlinkMHz - t.FrequencyMHz) < Math.Abs(best.DownlinkMHz - t.FrequencyMHz))) best = r;
+            return best == null ? (0, false) : (best.UplinkMHz, best.Invert);
+        }
+
+        /// <summary>Starts the radio on <paramref name="t"/> with the saved radio settings (uplink and inversion from the SatNOGS list).</summary>
+        public bool StartRadioFor(SatTarget t)
+        {
+            var s = SettingsStore.Load(); var (up, invert) = UplinkOf(t);
+            StartRadio(t, s.RadioHost, s.RadioPort, FrequencyOf(t), up, s.Radio2Enabled ? s.Radio2Host : null, s.Radio2Port, s.RadioMode, s.RadioCtcssHz, invert);
+            return invert;
+        }
+
+        // ---- station on its own: radio + rotator follow the HAM passes in sequence
+        private CancellationTokenSource? _stationCts;
+        public bool StationRunning { get; private set; }
+        /// <summary>The pass the station is following now, or null.</summary>
+        public SatPass? StationPass { get; private set; }
+
+        public void StartStation(double lat, double lon)
+        {
+            if (StationRunning) return;
+            SetObserver(lat, lon); _stationCts = new CancellationTokenSource(); StationRunning = true;
+            var token = _stationCts.Token;
+            AddLog(Loc.T("Stazione automatica attiva: radio e rotore seguono i passaggi HAM uno dopo l'altro.", "Automatic station on: radio and rotator follow the HAM passes one after the other."));
+            StatusChanged?.Invoke();
+            _ = Task.Run(() => StationLoopAsync(lat, lon, token));
+        }
+
+        public void StopStation()
+        {
+            _stationCts?.Cancel(); StationRunning = false; EndStationPass(false);
+            AddLog(Loc.T("Stazione automatica spenta.", "Automatic station off.")); StatusChanged?.Invoke();
+        }
+
+        private void EndStationPass(bool announce)
+        {
+            if (StationPass is not { } p) return;
+            StationPass = null; StopRadioDoppler(); StopRotator();
+            if (announce) Alert(p.Target.Name, Loc.T("Passaggio finito.", "Pass over."));
+            StatusChanged?.Invoke();
+        }
+
+        private async Task StationLoopAsync(double lat, double lon, CancellationToken token)
+        {
+            var lastRefresh = DateTime.MinValue;
+            try
+            {
+                while (!token.IsCancellationRequested)
+                {
+                    if (DateTime.UtcNow - lastRefresh > RefreshInterval() || Passes.Count == 0)
+                    {
+                        try { await RefreshPassesAsync(lat, lon); } catch (Exception ex) { AddLog("Passes: " + ex.Message); }
+                        lastRefresh = DateTime.UtcNow;
+                    }
+                    var now = DateTime.UtcNow; var minEl = Math.Clamp(SettingsStore.Load().StationMinElevation, 0, 80);
+                    var due = Passes.Where(p => p.Target.IsHam && p.MaxElevationDeg >= minEl && p.EndUtc > now.AddSeconds(60) && p.StartUtc - now <= TimeSpan.FromSeconds(20)).ToList();
+                    if (StationPass is { } cur)
+                    {
+                        var curPos = GetPosition(cur.Target, lat, lon, now, FrequencyOf(cur.Target));
+                        var over = now >= cur.EndUtc || curPos == null || (curPos.ElevationDeg < 0 && now > cur.MaxTimeUtc);
+                        // handoff: the current satellite is low and descending and another one is already above 10 degrees
+                        var other = !over && curPos != null && curPos.ElevationDeg < HandoffElevationDeg && now > cur.MaxTimeUtc
+                            ? due.Where(p => p.Target.Norad != cur.Target.Norad && GetPosition(p.Target, lat, lon, now, FrequencyOf(p.Target)) is { ElevationDeg: >= HandoffElevationDeg }).OrderBy(p => PriorityOf(p.Target.Norad)).FirstOrDefault()
+                            : null;
+                        if (over || other != null) { EndStationPass(true); if (other != null) BeginStationPass(other); }
+                    }
+                    else
+                    {
+                        var next = due.OrderBy(p => PriorityOf(p.Target.Norad)).ThenByDescending(p => p.MaxElevationDeg).ThenBy(p => p.StartUtc).FirstOrDefault();
+                        if (next != null) BeginStationPass(next);
+                    }
+                    await Task.Delay(2000, token);
+                }
+            }
+            catch (OperationCanceledException) { }
+        }
+
+        private void BeginStationPass(SatPass p)
+        {
+            StationPass = p; p.State = "station";
+            Alert(p.Target.Name, Loc.T($"Passaggio in corso: elevazione massima {p.MaxElevationDeg:0}°, finisce alle {p.EndUtc.ToLocalTime():HH:mm}. Radio e rotore agganciati.", $"Pass under way: max elevation {p.MaxElevationDeg:0}°, ends at {p.EndUtc.ToLocalTime():HH:mm}. Radio and rotator locked on."));
+            StartRotator(p.Target); StartRadioFor(p.Target);
+            StatusChanged?.Invoke();
+        }
+
+        /// <summary>Shift inside a linear transponder in kHz, changed while the radio follows: the uplink moves by the same amount (the other way when inverting).</summary>
+        public double RadioOffsetKHz { get; set; }
+
+        /// <summary>
+        /// The radio follows the satellite: downlink plus Doppler on the first rigctld; the uplink on the same radio (split) or on a second rigctld
+        /// (<paramref name="txHost"/>, empty = same radio). Sets the mode and the uplink CTCSS tone when given. We only set frequencies: the radio transmits when the operator keys it.
+        /// </summary>
+        public void StartRadio(SatTarget t, string host, int port, double downMHz, double upMHz, string? txHost, int txPort, string mode, double ctcssHz, bool invert)
         {
             StopRadioDoppler(); if (!_hasObserver) { RadioStatus = Loc.T("radio: manca la posizione del ricevitore", "radio: the receiver position is not set"); return; }
             _radioCts = new CancellationTokenSource(); var token = _radioCts.Token;
@@ -2518,18 +2776,31 @@ namespace SDRCrew.Web.Services.Satellite
                 {
                     using var rig = new RigctldClient();
                     if (!await rig.ConnectAsync(host, port)) { RadioStatus = Loc.T("radio: rigctld non raggiungibile", "radio: rigctld unreachable") + " (" + rig.LastError + ")"; AddLog(RadioStatus); return; }
-                    var tracker = new RadioDopplerTracker(); var now = DateTime.UtcNow;
+                    RigctldClient? txRig = null;
+                    if (!string.IsNullOrWhiteSpace(txHost) && upMHz > 0)
+                    {
+                        txRig = new RigctldClient();
+                        if (!await txRig.ConnectAsync(txHost!, txPort)) { RadioStatus = Loc.T("radio di salita: rigctld non raggiungibile", "uplink radio: rigctld unreachable") + " (" + txRig.LastError + ")"; AddLog(RadioStatus); txRig.Dispose(); return; }
+                    }
+                    try
+                    {
+                    if (!string.IsNullOrWhiteSpace(mode)) await rig.SetModeAsync(mode);
+                    if (upMHz > 0 && ctcssHz > 0) await (txRig ?? rig).SetCtcssToneAsync(ctcssHz);
+                    var tracker = new RadioDopplerTracker { TxRig = txRig, Invert = invert }; var now = DateTime.UtcNow;
                     while (!token.IsCancellationRequested)
                     {
                         now = DateTime.UtcNow; var pos = GetPosition(t, _obsLat, _obsLon, now, downMHz);
                         if (pos != null && pos.ElevationDeg >= 0)
                         {
+                            tracker.OffsetKHz = RadioOffsetKHz;
                             var ok = await tracker.UpdateAsync(rig, downMHz, upMHz, mhz => GetPosition(t, _obsLat, _obsLon, now, mhz)?.DopplerHz ?? 0);
                             RadioStatus = ok ? $"{downMHz:0.000} MHz {pos.DopplerHz:+0;-0} Hz" : Loc.T("radio: comando rifiutato", "radio: command refused");
                         }
                         else RadioStatus = Loc.T("radio: sotto l'orizzonte", "radio: below the horizon");
                         await Task.Delay(1000, token);
                     }
+                    }
+                    finally { txRig?.Dispose(); }
                 }
                 catch (OperationCanceledException) { }
                 catch (Exception ex) { RadioStatus = Loc.T("radio: ", "radio: ") + ex.Message; AddLog(RadioStatus); }
@@ -2548,6 +2819,6 @@ namespace SDRCrew.Web.Services.Satellite
             LogLine?.Invoke(text);
         }
 
-        public void Dispose() { _armCts?.Cancel(); _recordCts?.Cancel(); _watchCts?.Cancel(); StopRotator(); }
+        public void Dispose() { _stationCts?.Cancel(); _armCts?.Cancel(); _recordCts?.Cancel(); _watchCts?.Cancel(); StopRotator(); }
     }
 }

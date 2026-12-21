@@ -974,7 +974,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
                 if (_s.Muted == value) return;
                 _s.Muted = value;
                 OnPropertyChanged();
-                if (_player != null) _player.Muted = EffectiveMuted;
+                ApplyPlayerMute();
                 if (_dvPlayer != null) _dvPlayer.Muted = value;
                 Save();
             }
@@ -1257,6 +1257,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
             {
                 Volume = _s.VolumePercent / 100f,
                 Muted = EffectiveMuted,
+                SuppressRemote = _dvOn && !_analogWithDv,
             };
         }
 
@@ -1281,6 +1282,8 @@ namespace SDRCrew.Desktop.Views.Spectrum
         public string DvStatus { get => _dvStatus; private set => Set(ref _dvStatus, value); }
         // the Panadapter's own audio is the FM noise of the digital signal: silent unless asked for
         private bool EffectiveMuted => _s.Muted || (_dvOn && !_analogWithDv);
+        // with digital voice on, the Panadapter's own audio is only the FM noise of the digital signal: it must not reach the phone either (the phone follows one source at a time)
+        private void ApplyPlayerMute() { var p = _player; if (p == null) return; p.Muted = EffectiveMuted; p.SuppressRemote = _dvOn && !_analogWithDv; }
 
         public bool DigitalVoiceOn
         {
@@ -1291,7 +1294,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
                 _dvOn = value;
                 if (value && _mode != DemodMode.Nfm) Mode = DemodMode.Nfm;     // a digital repeater is received in narrow FM: spectrum and passband as for NFM
                 OnPropertyChanged(); OnPropertyChanged(nameof(DvVisible));
-                if (_player != null) _player.Muted = EffectiveMuted;
+                ApplyPlayerMute();
                 ApplyDigitalVoice();
             }
         }
@@ -1299,7 +1302,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
         public bool AnalogWithDv
         {
             get => _analogWithDv;
-            set { if (_analogWithDv == value) return; _analogWithDv = value; OnPropertyChanged(); if (_player != null) _player.Muted = EffectiveMuted; }
+            set { if (_analogWithDv == value) return; _analogWithDv = value; OnPropertyChanged(); ApplyPlayerMute(); }
         }
         public string DvTip => SDRCrew.Web.Loc.T("Voce digitale: decodifica DMR, P25 (fase 1 e 2), NXDN, YSF, D-STAR, M17, dPMR, X2-TDMA, EDACS e ProVoice sulla frequenza dove sei, con lo stesso dongle del Panadapter. L'audio analogico (il rumore del digitale) si spegne e si sente la voce decodificata.",
                                                   "Digital voice: decodes DMR, P25 (phase 1 and 2), NXDN, YSF, D-STAR, M17, dPMR, X2-TDMA, EDACS and ProVoice on the frequency you are on, with the Panadapter's own dongle. The analogue audio (the digital noise) is muted and the decoded voice is played.");
@@ -1330,7 +1333,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
                 _engine.IqBlock += OnDvIqBlock;
                 DvStatus = DvListening;
                 _dvFreq = _frequencyHz;
-                if (_player != null) _player.Muted = EffectiveMuted;
+                ApplyPlayerMute();
             }
             catch (Exception ex) { StopDigitalVoice(); DvStatus = ex.Message; }
         }
@@ -1340,7 +1343,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
             _engine.IqBlock -= OnDvIqBlock;
             _dvCts?.Cancel(); _dvCts = null; _dvQueue?.Writer.TryComplete(); _dvQueue = null; _dv = null;
             var p = _dvPlayer; _dvPlayer = null; p?.Dispose();
-            if (_player != null) _player.Muted = EffectiveMuted;
+            ApplyPlayerMute();
         }
 
         // The engine hands over blocks of 2048 samples (1 ms) and reuses their buffer: they are gathered into chunks of about 32 ms before they go to the decoding thread. One queue slot per
@@ -1403,6 +1406,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
             OnPropertyChanged(nameof(RdsVisible));
             CommandManager.InvalidateRequerySuggested();
             ApplyDigitalVoice();
+            if (_running) DigitalHub.Shared.SourceStarted(this);
         }
 
         // Rows arrive at ~10 Hz on the read-loop thread: keep only the newest per UI turn.
