@@ -422,6 +422,7 @@ namespace SDRCrew.Desktop
             catch { /* best effort - e.g. no default browser/mail client configured */ }
         }
 
+        private void WebLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.WebsiteUrl);
         private void QrzLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.QrzUrl);
         private void EmailLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.EmailMailto);
         private void BloggerLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.BloggerUrl);

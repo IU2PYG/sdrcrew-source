@@ -323,6 +323,7 @@ namespace SDRCrew.Desktop.Views.Tetra
             if (_selectedDevice != null) _manager.ReleaseOutside(_selectedDevice.Index, SDRCrew.Web.Models.ModuleKind.Tetra);
             _player?.Dispose(); _player = null;
             IsRunning = false;
+            SyncTalking();      // no halo left blinking on the map after stopping
             OnPropertyChanged(nameof(VoiceStatusText));
         }
 
@@ -441,7 +442,7 @@ namespace SDRCrew.Desktop.Views.Tetra
         private void SyncTalking()
         {
             long talker = 0;
-            if (_engine.VoiceActive && _engine.CurrentCall is { CallingIssi: > 0 } ci) talker = ci.CallingIssi;
+            if (IsRunning && _engine.VoiceActive && _engine.CurrentCall is { CallingIssi: > 0 } ci) talker = ci.CallingIssi;
             var changed = false;
             foreach (var m in MapItems) { var on = talker != 0 && m.Ssi == talker; if (m.Talking != on) { m.Talking = on; changed = true; } }
             if (changed) { MapVersion++; TetraMapHub.Publish(MapItems); }

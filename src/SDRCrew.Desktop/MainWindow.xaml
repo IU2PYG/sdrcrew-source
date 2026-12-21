@@ -73,6 +73,9 @@
                 <!-- Juri's own links - the real icon from each site (downloaded once, kept as Assets/Brand/*.png),
                      except email which is just a plain envelope glyph since it has no site/logo of its own. -->
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="22,0,0,0">
+                    <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="WebLink_Click" ToolTip="www.sdrcrew.com">
+                        <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="17" />
+                    </Button>
                     <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="QrzLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkQrz}">
                         <Image Source="Assets/Brand/qrz.png" Width="18" Height="18" />
                     </Button>

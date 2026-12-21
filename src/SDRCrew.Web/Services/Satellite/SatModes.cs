@@ -337,49 +337,12 @@ namespace SDRCrew.Web.Services.Satellite
         public static CcsdsLink? GenericLink(string? id) => id == null || OwnReceivers.Any(o => o.Id == id) ? null : CcsdsLinks.Get(id);
         public static bool IsNative(string? id) => id != null && Native.Any(n => n.Id == id);
 
-        /// <summary>Every pipeline of the installed SatDump, sorted by name. Empty until SatDump is installed.</summary>
+        /// <summary>Every mode SDRCrew decodes with its own receivers, sorted by name.</summary>
         public static IReadOnlyList<SatPipelineInfo> Load(bool refresh = false)
         {
             if (_cache != null && !refresh) return _cache;
             var list = new List<SatPipelineInfo>();
-            try
-            {
-                var dir = Path.Combine(SatelliteEngine.SatDumpDir, "pipelines");
-                if (Directory.Exists(dir))
-                {
-                    var opts = new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
-                    foreach (var file in Directory.EnumerateFiles(dir, "*.json").OrderBy(f => f))
-                    {
-                        try
-                        {
-                            using var doc = JsonDocument.Parse(File.ReadAllText(file), opts);
-                            foreach (var p in doc.RootElement.EnumerateObject())
-                            {
-                                if (p.Value.ValueKind != JsonValueKind.Object || !p.Value.TryGetProperty("name", out var nm)) continue;
-                                double sr = 0;
-                                if (p.Value.TryGetProperty("samplerate", out var s0) && s0.ValueKind == JsonValueKind.Number) sr = s0.GetDouble();
-                                else if (p.Value.TryGetProperty("parameters", out var pr) && pr.TryGetProperty("samplerate", out var s1) && s1.TryGetProperty("value", out var v) && v.ValueKind == JsonValueKind.Number) sr = v.GetDouble();
-                                var freqs = new List<(string, double)>();
-                                if (p.Value.TryGetProperty("frequencies", out var fr) && fr.ValueKind == JsonValueKind.Array)
-                                    foreach (var f in fr.EnumerateArray())
-                                        if (f.ValueKind == JsonValueKind.Array && f.GetArrayLength() >= 2 && f[1].ValueKind == JsonValueKind.Number)
-                                            freqs.Add((f[0].GetString() ?? "", f[1].GetDouble()));
-                                var levels = new List<string>();
-                                if (p.Value.TryGetProperty("work", out var wk) && wk.ValueKind == JsonValueKind.Object)
-                                    foreach (var l in wk.EnumerateObject()) levels.Add(l.Name);
-                                list.Add(new SatPipelineInfo
-                                {
-                                    Id = p.Name, Name = nm.GetString() ?? p.Name, Group = Path.GetFileNameWithoutExtension(file),
-                                    Live = p.Value.TryGetProperty("live", out var lv) && lv.ValueKind == JsonValueKind.True,
-                                    DefaultSampleRate = sr, Frequencies = freqs, Levels = levels,
-                                });
-                            }
-                        }
-                        catch { /* one broken file must not hide the others */ }
-                    }
-                }
-            }
-            catch { }
+
             // pipelines decoded by SDRCrew itself are always listed, with or without SatDump
             foreach (var n in Native)
                 if (!list.Any(x => x.Id == n.Id)) list.Add(new SatPipelineInfo { Id = n.Id, Name = n.Name, Group = "native", Live = false, DefaultSampleRate = n.Rate, Frequencies = new[] { ("", n.FreqHz) }, Levels = new[] { "baseband" } });

@@ -42,6 +42,7 @@ namespace SDRCrew.Desktop.Views.Tetra
         public string MapLabel => Talking ? SsiText + " ●" : SsiText;
         public string? MapGlyph => TetraPersonalList.IconFor(_t.Ssi);
         public Color MapColor => Talking ? Red : Amber;
+        public bool MapBlink => Talking;
         public TrackShape MapShape => _t.Position.HeadingDegrees != null ? TrackShape.Diamond : TrackShape.Dot;
         public bool MapStale => !Talking && (DateTime.UtcNow - _t.LastSeenUtc).TotalMinutes > 10;
         // no trails: neither in the TETRA tab nor in the general map

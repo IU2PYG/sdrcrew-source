@@ -3388,5 +3388,9 @@
 "Every saved recording is sent as an ADIF record to the logbook program (address and port below, port 12060 for N1MM+). They are listening observations, not contacts: LoTW does not accept them.": "Jede gespeicherte Aufnahme wird als ADIF-Eintrag an das Logbuchprogramm gesendet (Adresse und Port unten, Port 12060 für N1MM+). Es sind Hörbeobachtungen, keine Verbindungen: LoTW akzeptiert sie nicht.",
 "Sending ADIF to the logger failed: ": "Senden von ADIF an das Logbuch fehlgeschlagen: ",
 "Telemetry over time": "Telemetrie im Zeitverlauf",
-"readings": "Messwerte"
+"readings": "Messwerte",
+  "Orbital data": "Bahndaten",
+  "Free capture: pick a mode": "Freie Aufnahme: Modus wählen",
+  "Pick one of SDRCrew's modes, the frequency and the sample rate: the dongle records and SDRCrew decodes.": "Wähle einen der Modi von SDRCrew, die Frequenz und die Abtastrate: Der Dongle nimmt auf und SDRCrew dekodiert.",
+  "SDRCrew cannot decode this mode yet: the recorded IQ stays in the folder.": "SDRCrew kann diesen Modus noch nicht dekodieren: Das aufgenommene IQ bleibt im Ordner."
 }

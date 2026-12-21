@@ -14,6 +14,7 @@ namespace SDRCrew.Desktop.Infrastructure
     {
         public const string Email = "IU2PYG@outlook.com";
         public const string EmailMailto = "mailto:" + Email;
+        public const string WebsiteUrl = "https://www.sdrcrew.com";
         public const string QrzUrl = "https://www.qrz.com/db/IU2PYG";
         public const string BloggerUrl = "https://iu2pyg.blogspot.com/";
         public const string KofiUrl = "https://ko-fi.com/iu2pyg";

@@ -214,7 +214,8 @@ namespace SDRCrew.Web.Services.Satellite
         public static string SatDumpDir => Path.Combine(Rtl433SettingsStore.AppDataDir, "satdump");
         public static string SatDumpExe => PlatformPaths.ToolIn(SatDumpDir, "satdump");
         public static string SatDumpUiExe => PlatformPaths.ToolIn(SatDumpDir, "satdump-ui");
-        public static bool SatDumpInstalled => File.Exists(SatDumpExe);
+        /// <summary>SatDump is no longer used or offered: every decoder is SDRCrew's own, so the paths that still hand a job to it stay switched off.</summary>
+        public static bool SatDumpInstalled => false;
         public static string OutputRoot => Path.Combine(BaseDir, "passes");
         /// <summary>A world picture shipped with SatDump, used as the backdrop of the ground-track map (null if not installed).</summary>
         public static string? WorldMapPath
@@ -335,7 +336,7 @@ namespace SDRCrew.Web.Services.Satellite
 
         // ------------------------------------------------------------------ TLE + passes
 
-        private sealed class TleEntry { public string Name { get; set; } = ""; public string L1 { get; set; } = ""; public string L2 { get; set; } = ""; public DateTime FetchedUtc { get; set; } public string Source { get; set; } = ""; }
+        internal sealed class TleEntry { public string Name { get; set; } = ""; public string L1 { get; set; } = ""; public string L2 { get; set; } = ""; public DateTime FetchedUtc { get; set; } public string Source { get; set; } = ""; }
 
         private static Dictionary<int, TleEntry> LoadTleCache()
         {
@@ -491,6 +492,9 @@ namespace SDRCrew.Web.Services.Satellite
             if (LoadTleCache().TryGetValue(t.Norad, out var e) && e.L1.Length > 60 && e.L2.Length > 60) { l1 = e.L1; l2 = e.L2; return true; }
             return SatDumpTles.TryGet(t.Norad, out l1, out l2);
         }
+
+        /// <summary>Age of the orbit downloaded for <paramref name="t"/>, ignoring the old copy that may be lying around from another program (null if none was downloaded).</summary>
+        public static TimeSpan? DownloadedTleAge(SatTarget t) => t.Norad > 0 && LoadTleCache().TryGetValue(t.Norad, out var e) ? DateTime.UtcNow - e.FetchedUtc : null;
 
         /// <summary>Age of the stored TLE of <paramref name="t"/>, or null if there is none.</summary>
         public static TimeSpan? TleAge(SatTarget t)
@@ -755,9 +759,40 @@ namespace SDRCrew.Web.Services.Satellite
 
         private void Alert(string name, string text) { AddLog(Loc.T("Avviso: ", "Alert: ") + name + " - " + text); Notify?.Invoke(name, text); }
 
+        private DateTime _lastFullTleTry = DateTime.MinValue;
+        /// <summary>The oldest age a stored orbit may reach before all of them are downloaded again (the pass list only refreshes the followed satellites).</summary>
+        internal static readonly TimeSpan AllTlesMaxAge = TimeSpan.FromHours(24);
+
+        /// <summary>
+        /// Keeps the orbital elements of every low-orbit satellite of the catalogue up to date on its own, with no button to press: on the first check after start-up and then
+        /// whenever one of the stored ones is older than a day (tried at most every 6 hours, so a server that is down is not hammered).
+        /// </summary>
+        internal static bool AllTlesStale(IReadOnlyDictionary<int, TleEntry> cache, IEnumerable<int> wantedNorads, DateTime nowUtc)
+        {
+            var any = false;
+            foreach (var n in wantedNorads)
+            {
+                if (!cache.TryGetValue(n, out var e)) continue;      // never fetched (a decayed or unknown object): not a reason to retry all the time
+                any = true;
+                if (nowUtc - e.FetchedUtc > AllTlesMaxAge) return true;
+            }
+            return !any;                                              // nothing stored at all: download everything
+        }
+
+        private async Task EnsureAllTlesFreshAsync()
+        {
+            if (DateTime.UtcNow - _lastFullTleTry < TimeSpan.FromHours(6)) return;
+            var wanted = SatCatalog.Targets.Where(t => !t.IsGeo && t.Norad > 0).Select(t => t.Norad).Distinct().ToList();
+            if (!AllTlesStale(LoadTleCache(), wanted, DateTime.UtcNow)) return;
+            _lastFullTleTry = DateTime.UtcNow;
+            await RefreshTlesAsync();
+            _lastAutoRefresh = DateTime.MinValue;                    // the pass list is built again from the new orbits at the next tick
+        }
+
         private async Task WatchTickAsync()
         {
             try { await SDRCrew.Web.Services.Satellite.Iss.IssEventAlerts.TickAsync((t, m) => Alert(t, m)); } catch (Exception) { /* the ISS event alert must never stop the pass watcher */ }
+            try { await EnsureAllTlesFreshAsync(); } catch (Exception) { /* a failed download must never stop the pass watcher */ }
             var s = SettingsStore.Load();
             if (!_hasObserver)
             {
@@ -793,48 +828,7 @@ namespace SDRCrew.Web.Services.Satellite
             _notified.RemoveWhere(k => long.TryParse(k.Split('|')[1], out var ticks) && new DateTime(ticks, DateTimeKind.Utc) < now.AddHours(-3));
         }
 
-        // ------------------------------------------------------------------ SatDump download
 
-        public async Task DownloadSatDumpAsync(IProgress<double>? progress = null, CancellationToken token = default)
-        {
-            Directory.CreateDirectory(SatDumpDir);
-            var zip = Path.Combine(BaseDir, "satdump.zip");
-            Directory.CreateDirectory(BaseDir);
-            AddLog(Loc.T("Scarico SatDump ", "Downloading SatDump ") + SatDumpVersion + "…");
-            using (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(15) })
-            using (var resp = await http.GetAsync(SatDumpUrl, HttpCompletionOption.ResponseHeadersRead, token))
-            {
-                resp.EnsureSuccessStatusCode();
-                var total = resp.Content.Headers.ContentLength ?? 0;
-                await using var src = await resp.Content.ReadAsStreamAsync(token);
-                await using var dst = File.Create(zip);
-                var buf = new byte[81920]; long got = 0; int n;
-                while ((n = await src.ReadAsync(buf, token)) > 0)
-                {
-                    await dst.WriteAsync(buf.AsMemory(0, n), token);
-                    got += n;
-                    if (total > 0) progress?.Report((double)got / total);
-                }
-            }
-            AddLog(Loc.T("Estraggo SatDump…", "Extracting SatDump…"));
-            await Task.Run(() => ZipFile.ExtractToDirectory(zip, SatDumpDir, overwriteFiles: true), token);
-            try { File.Delete(zip); } catch { }
-            AddLog(SatDumpInstalled ? Loc.T("SatDump installato.", "SatDump installed.") : Loc.T("SatDump non trovato dopo l'estrazione.", "SatDump not found after extraction."));
-            SatPipelines.Load(refresh: true);
-            StatusChanged?.Invoke();
-        }
-
-        /// <summary>Opens SatDump's own window (viewer, projections, all its tools) on a folder of results.</summary>
-        public bool OpenInSatDump(string? folder = null)
-        {
-            try
-            {
-                if (!File.Exists(SatDumpUiExe)) return false;
-                ExternalTool.Start(new ProcessStartInfo(SatDumpUiExe) { WorkingDirectory = SatDumpDir, UseShellExecute = false });
-                return true;
-            }
-            catch { return false; }
-        }
 
         // ------------------------------------------------------------------ arming (automatic recording)
 
@@ -1138,7 +1132,7 @@ namespace SDRCrew.Web.Services.Satellite
             if (IsRecording) { AddLog(Loc.T($"Registrazione di {name} non avviata: ne è già in corso un'altra ({CurrentName}).", $"Recording of {name} not started: another one is already running ({CurrentName}).")); return; }          // a decode of the previous pass may still be running: it does not need the dongle
             var s = SettingsStore.Load();
             var rawOnly = attempts.Count == 0;      // a satellite with no decoding mode: the IQ is only recorded and kept
-            if (!rawOnly && !SatDumpInstalled && !attempts.All(a => a.Pipeline == "noaa_apt" || a.Pipeline == "noaa_hrpt" || a.Pipeline == "meteor_hrpt" || a.Pipeline == "goes_hrit" || a.Pipeline == "elektro_lrit" || a.Pipeline == "elektro_hrit" || a.Pipeline == "gk2a_lrit" || a.Pipeline == "inmarsat_std_c" || a.Pipeline == "inmarsat_aero_105" || a.Pipeline == "inmarsat_aero_84" || a.Pipeline == "fengyun4_a_lrit" || a.Pipeline == "fengyun4_b_lrit" || a.Pipeline == "fengyun4_a_hrit" || a.Pipeline == "metop_ahrpt" || a.Pipeline == "fengyun3_c_ahrpt" || a.Pipeline == "orbcomm" || a.Pipeline == "iridium" || a.Pipeline == "inmarsat_aero_6" || a.Pipeline == "inmarsat_aero_12" || SatPipelines.GenericLink(a.Pipeline) != null || IsNativeLrpt(a.Pipeline))) { LastError = Loc.T("SatDump non installato.", "SatDump is not installed."); AddLog(LastError); StatusChanged?.Invoke(); return; }
+            if (!rawOnly && !SatDumpInstalled && !attempts.All(a => a.Pipeline == "noaa_apt" || a.Pipeline == "noaa_hrpt" || a.Pipeline == "meteor_hrpt" || a.Pipeline == "goes_hrit" || a.Pipeline == "elektro_lrit" || a.Pipeline == "elektro_hrit" || a.Pipeline == "gk2a_lrit" || a.Pipeline == "inmarsat_std_c" || a.Pipeline == "inmarsat_aero_105" || a.Pipeline == "inmarsat_aero_84" || a.Pipeline == "fengyun4_a_lrit" || a.Pipeline == "fengyun4_b_lrit" || a.Pipeline == "fengyun4_a_hrit" || a.Pipeline == "metop_ahrpt" || a.Pipeline == "fengyun3_c_ahrpt" || a.Pipeline == "orbcomm" || a.Pipeline == "iridium" || a.Pipeline == "inmarsat_aero_6" || a.Pipeline == "inmarsat_aero_12" || SatPipelines.GenericLink(a.Pipeline) != null || IsNativeLrpt(a.Pipeline))) { LastError = Loc.T("Questo modo non è ancora decodificabile da SDRCrew: l'IQ registrato resta nella cartella.", "SDRCrew cannot decode this mode yet: the recorded IQ stays in the folder."); AddLog(LastError); StatusChanged?.Invoke(); return; }
             Directory.CreateDirectory(OutputRoot);
 
             // IQ is 2 bytes per sample: say so before a long capture fills the disk
@@ -1952,7 +1946,7 @@ namespace SDRCrew.Web.Services.Satellite
 
             if (pipeline.Id == "cubesat" && File.Exists(inputFile) && SatHamAudioFile.IsMonoAudio(inputFile)) { await ProcessHamAudioFileAsync(inputFile); return; }
             if (SatPipelines.GenericLink(pipeline.Id) is { } gl && format is "cu8" or "cs8" or "cs16" or "cf32" && File.Exists(inputFile)) { await ProcessLinkIqFileAsync(gl, inputFile, sampleRate, format); return; }
-            if (!SatDumpInstalled) { LastError = Loc.T("SatDump non installato.", "SatDump is not installed."); AddLog(LastError); StatusChanged?.Invoke(); return; }
+            if (!SatDumpInstalled) { LastError = Loc.T("Questo modo non è ancora decodificabile da SDRCrew: l'IQ registrato resta nella cartella.", "SDRCrew cannot decode this mode yet: the recorded IQ stays in the folder."); AddLog(LastError); StatusChanged?.Invoke(); return; }
             if (!File.Exists(inputFile)) { LastError = Loc.T("File non trovato.", "File not found."); AddLog(LastError); StatusChanged?.Invoke(); return; }
             Directory.CreateDirectory(OutputRoot);
             var folder = Path.Combine(OutputRoot, $"File_{Safe(pipeline.Name)}_{DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}");

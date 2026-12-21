@@ -344,10 +344,8 @@ namespace SDRCrew.Desktop.Views.Satellite
         public string FollowSection => Loc.T("Satelliti seguiti (orbita bassa)", "Followed satellites (low orbit)").ToUpper();
         public string FreqMHz => Loc.T("Frequenza MHz", "Frequency MHz");
         public string Mode => Loc.T("Modo", "Mode");
-        public string TleSection => Loc.T("Dati orbitali e SatDump", "Orbital data and SatDump").ToUpper();
+        public string TleSection => Loc.T("Dati orbitali", "Orbital data").ToUpper();
         public string TleRefresh => Loc.T("Aggiorna TLE", "Update TLEs");
-        public string OpenSatDump => Loc.T("Apri SatDump", "Open SatDump");
-        public string OpenSatDumpTip => Loc.T("Apre la finestra di SatDump (visualizzatore, proiezioni, tutti i suoi strumenti).", "Opens the SatDump window (viewer, projections, all its tools).");
         public string RotatorSection => Loc.T("Rotore d'antenna (rotctld)", "Antenna rotator (rotctld)").ToUpper();
         public string RotatorEnable => Loc.T("Segui il satellite con il rotore", "Point the rotator at the satellite");
         public string RotatorHost => Loc.T("Indirizzo rotctld", "rotctld address");
@@ -358,9 +356,9 @@ namespace SDRCrew.Desktop.Views.Satellite
                                             "They have no passes: pick the satellite and capture for a few minutes. A dish and an LNA are needed (L band). The frequency can be corrected.");
         public string CaptureNow => Loc.T("Cattura", "Capture");
         public string Minutes => Loc.T("Durata (minuti)", "Duration (minutes)");
-        public string FreeTitle => Loc.T("Cattura libera: qualsiasi pipeline di SatDump", "Free capture: any SatDump pipeline");
-        public string FreeIntro => Loc.T("Scegli una delle pipeline di SatDump, la frequenza e il campionamento: il dongle registra e SatDump decodifica.",
-                                         "Pick one of SatDump's pipelines, the frequency and the sample rate: the dongle records and SatDump decodes.");
+        public string FreeTitle => Loc.T("Cattura libera: scegli un modo", "Free capture: pick a mode");
+        public string FreeIntro => Loc.T("Scegli uno dei modi di SDRCrew, la frequenza e il campionamento: il dongle registra e SDRCrew decodifica.",
+                                         "Pick one of SDRCrew's modes, the frequency and the sample rate: the dongle records and SDRCrew decodes.");
         public string Pipeline => Loc.T("Pipeline", "Pipeline");
         public string SampleRate => Loc.T("Campionamento (S/s)", "Sample rate (S/s)");
         public string ExtraArgs => Loc.T("Opzioni extra di SatDump", "Extra SatDump options");
@@ -438,12 +436,10 @@ namespace SDRCrew.Desktop.Views.Satellite
             RefreshCommand = new RelayCommand(() => _ = UserRefreshAsync());
             ExportCsvCommand = new RelayCommand(ExportCsv, () => Passes.Count > 0);
             ExportAdifCommand = new RelayCommand(ExportAdif);
-            DownloadCommand = new RelayCommand(() => _ = DownloadAsync(), () => !_downloading && !SatelliteEngine.SatDumpInstalled);
             RecordNowCommand = new RelayCommand(() => _ = RecordNowAsync(), () => !_engine.IsRecording);
             StopCommand = new RelayCommand(() => _engine.StopRecording(), () => _engine.IsRecording || _engine.IsContinuous);
             OpenFolderCommand = new RelayCommand(OpenFolder, () => _selectedRecording != null);
             TleCommand = new RelayCommand(() => _ = UserRefreshTlesAsync());
-            OpenSatDumpCommand = new RelayCommand(() => _ = OpenSatDumpAsync());
             InfoCommand = new RelayCommand(p => { if (p is SatTargetItem it) new SatInfoWindow(it.Target).Show(); });
             LaunchesCommand = new RelayCommand(_ => new LaunchesWindow().Show());
             SpaceWeatherCommand = new RelayCommand(_ => new SpaceWeatherWindow().Show());
@@ -465,7 +461,6 @@ namespace SDRCrew.Desktop.Views.Satellite
             StopRadioCommand = new RelayCommand(() => { _engine.StopRadioDoppler(); OnPropertyChanged(nameof(RadioInfo)); });
             StopRotatorCommand = new RelayCommand(() => { _engine.StopRotator(); OnPropertyChanged(nameof(RotatorInfo)); });
             ToggleHighlightCommand = new RelayCommand(o => { var n = o as string; HighlightedSatellite = string.IsNullOrEmpty(n) || n == _highlightedSat ? null : n; });
-            ProjectCommand = new RelayCommand(() => _ = ProjectAsync(), () => !_projecting && !IsLive && _selectedImage is { IsImage: true } && SatelliteEngine.SatDumpInstalled);
             RedecodeCommand = new RelayCommand(() => _ = RedecodeAsync(), () => !IsLive && _selectedRecording?.Recording.HasRaw == true && _redecodePipeline != null);
 
             _engine.StatusChanged += () => _dispatcher.BeginInvoke(OnStatusChanged);
@@ -686,12 +681,10 @@ namespace SDRCrew.Desktop.Views.Satellite
         public ICommand RefreshCommand { get; }
         public ICommand ExportCsvCommand { get; }
         public ICommand ExportAdifCommand { get; }
-        public ICommand DownloadCommand { get; }
         public ICommand RecordNowCommand { get; }
         public ICommand StopCommand { get; }
         public ICommand OpenFolderCommand { get; }
         public ICommand TleCommand { get; }
-        public ICommand OpenSatDumpCommand { get; }
         public ICommand CaptureCommand { get; }
         public ICommand VerifyFreqCommand { get; }
         public ICommand PointingCommand { get; }
@@ -703,7 +696,6 @@ namespace SDRCrew.Desktop.Views.Satellite
         public ICommand ProcessFileCommand { get; }
         public ICommand DeleteRecordingCommand { get; }
         public ICommand DeleteBlankCommand { get; }
-        public ICommand ProjectCommand { get; }
         public ICommand ProjectMercatorCommand { get; }
         public ICommand ProjectStereoCommand { get; }
         public ICommand ProjectGlobeCommand { get; }
@@ -737,21 +729,6 @@ namespace SDRCrew.Desktop.Views.Satellite
         }
         private bool _projecting;
 
-        private async Task ProjectAsync()
-        {
-            if (_selectedImage == null || _projecting) return;
-            _projecting = true; CommandManager.InvalidateRequerySuggested();
-            try
-            {
-                var made = await _engine.ProjectAsync(_selectedImage.Path);
-                _dispatcher.Invoke(() =>
-                {
-                    ReloadRecordings();
-                    if (made != null) SelectedImage = Images.FirstOrDefault(i => string.Equals(i.Path, made, StringComparison.OrdinalIgnoreCase)) ?? _selectedImage;
-                });
-            }
-            finally { _projecting = false; CommandManager.InvalidateRequerySuggested(); }
-        }
         private bool _continuousCapture;
         public bool ContinuousCapture { get => _continuousCapture; set => Set(ref _continuousCapture, value); }
         public string MinFreeGBText
@@ -813,11 +790,11 @@ namespace SDRCrew.Desktop.Views.Satellite
             var all = Recordings.ToList();
             var blank = await Task.Run(() => all.Where(SatImageCheck.IsEmpty).ToList());
             if (blank.Count == 0)
-            { AppMessageBox.Show(Application.Current?.MainWindow, Loc.T("Nessun passaggio vuoto.", "No blank passes."), "SatDump", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+            { AppMessageBox.Show(Application.Current?.MainWindow, Loc.T("Nessun passaggio vuoto.", "No blank passes."), "SDRCrew", MessageBoxButton.OK, MessageBoxImage.Information); return; }
             var rawCount = blank.Count(b => b.Recording.HasRaw);
             var msg = Loc.T($"Eliminare {blank.Count} passaggi vuoti (senza immagini o con immagini nere/piatte)?", $"Delete {blank.Count} blank passes (no pictures, or black/flat ones)?")
                       + (rawCount > 0 ? "\n" + Loc.T($"{rawCount} hanno ancora il file grezzo IQ e andrà perso.", $"{rawCount} still have the raw IQ file, which will be lost.") : "");
-            if (AppMessageBox.Show(Application.Current?.MainWindow, msg, "SatDump", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (AppMessageBox.Show(Application.Current?.MainWindow, msg, "SDRCrew", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             foreach (var b in blank) SatelliteEngine.DeleteRecording(b.Recording);
             ReloadRecordings();
             if (_showGallery) _ = BuildGalleryAsync();
@@ -826,13 +803,6 @@ namespace SDRCrew.Desktop.Views.Satellite
         public ICommand RedecodeCommand { get; }
 
         public bool IsRecording => _engine.IsRecording;
-        public bool SatDumpInstalled => SatelliteEngine.SatDumpInstalled;
-        public bool NeedsSatDump => !SatelliteEngine.SatDumpInstalled;
-        public string SatDumpBannerTitle => Loc.T("SatDump è opzionale: i decodificatori nativi di SDRCrew funzionano senza", "SatDump is optional: SDRCrew's native decoders work without it");
-        public string SatDumpBannerText => Loc.T("APT, LRPT, HRPT (NOAA e Meteor), HRIT GOES, Inmarsat STD-C e Aero 10,5k, più AX.25/AX100/U482C/Mobitex, sono decodificati da SDRCrew stesso. Serve SatDump (programma libero, non incluso nell'installatore, circa 48 MB) solo per i modi non ancora nativi: te lo propongo io quando serve.",
-            "APT, LRPT, HRPT (NOAA and Meteor), GOES HRIT, Inmarsat STD-C and Aero 10.5k, plus AX.25/AX100/U482C/Mobitex, are decoded by SDRCrew itself. SatDump (free software, not part of the installer, about 48 MB) is needed only for modes that are not native yet: I offer it when needed.");
-        public bool Downloading { get => _downloading; private set { Set(ref _downloading, value); OnPropertyChanged(nameof(NeedsDownloadButton)); } }
-        public bool NeedsDownloadButton => !SatelliteEngine.SatDumpInstalled && !_downloading;
         public double DownloadProgress { get => _downloadProgress; private set => Set(ref _downloadProgress, value); }
         public string Log { get => _log; private set => Set(ref _log, value); }
 
@@ -1075,7 +1045,7 @@ namespace SDRCrew.Desktop.Views.Satellite
         {
             get
             {
-                var ages = SatCatalog.Targets.Where(t => !t.IsGeo).Select(SatelliteEngine.TleAge).Where(a => a != null).Select(a => a!.Value).ToList();
+                var ages = SatCatalog.Targets.Where(t => !t.IsGeo).Select(SatelliteEngine.DownloadedTleAge).Where(a => a != null).Select(a => a!.Value).ToList();
                 if (ages.Count == 0) return Loc.T("TLE non ancora scaricati.", "TLEs not downloaded yet.");
                 var oldest = ages.Max();
                 var src = SatelliteEngine.TleSources();
@@ -1084,9 +1054,6 @@ namespace SDRCrew.Desktop.Views.Satellite
         }
         private static string FormatAge(TimeSpan a) => a.TotalHours < 48 ? $"{(int)a.TotalHours} h" : $"{(int)a.TotalDays} {Loc.T("giorni", "days")}";
 
-        public string SatDumpInfo => SatelliteEngine.SatDumpInstalled
-            ? $"SatDump {SatelliteEngine.SatDumpVersion} · {Pipelines.Count} pipeline"
-            : "";
 
         // ---- passes + tracking
         public SatPassItem? SelectedPass
@@ -1349,7 +1316,7 @@ namespace SDRCrew.Desktop.Views.Satellite
             _filePipeline = null;
             FilePipeline = Pipelines.FirstOrDefault(p => p.Id == "meteor_m2-x_lrpt") ?? Pipelines.FirstOrDefault();
             _redecodePipeline = Pipelines.FirstOrDefault(p => p.Id == "meteor_m2-x_lrpt_80k") ?? Pipelines.FirstOrDefault();
-            OnPropertyChanged(nameof(RedecodePipeline)); OnPropertyChanged(nameof(SatDumpInfo));
+            OnPropertyChanged(nameof(RedecodePipeline));
         }
 
         // ---- actions
@@ -1362,7 +1329,7 @@ namespace SDRCrew.Desktop.Views.Satellite
         private static readonly TimeSpan RefreshCooldown = TimeSpan.FromMinutes(10);
 
         private static void Notify(string text) =>
-            AppMessageBox.Show(Application.Current?.MainWindow, text, "SatDump", MessageBoxButton.OK, MessageBoxImage.Information);
+            AppMessageBox.Show(Application.Current?.MainWindow, text, "SDRCrew", MessageBoxButton.OK, MessageBoxImage.Information);
 
         // The Update buttons say what happened: done, or "already up to date" when pressed again soon after.
         /// <summary>Raised when something needs the position and there is none: the view opens the Source card and puts the cursor in the locator field.</summary>
@@ -1445,43 +1412,10 @@ namespace SDRCrew.Desktop.Views.Satellite
             catch (Exception ex) { Notify(ex.Message); }
         }
 
-        /// <summary>SatDump is not part of the installer. Any action that needs it comes here first: if it is missing the user is asked once, and it is downloaded and installed on the spot.</summary>
-        private async Task<bool> EnsureSatDumpAsync(string? pipeline = null)
-        {
-            if (SatelliteEngine.SatDumpInstalled || SatPipelines.IsNative(pipeline)) return true;
-            if (_downloading) return false;
-            var yes = AppMessageBox.Show(Application.Current?.MainWindow,
-                Loc.T("Per questa funzione serve SatDump, un programma libero che non è incluso nell'installatore.\n\nLo scarico e lo installo adesso? Sono circa 48 MB (150 MB installato) e si fa una volta sola: poi riprendo da dove eri.",
-                      "This function needs SatDump, a free program that is not part of the installer.\n\nDownload and install it now? It is about 48 MB (150 MB installed), done only once: then I carry on from where you were."),
-                "SatDump", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
-            if (!yes) return false;
-            await DownloadAsync();
-            return SatelliteEngine.SatDumpInstalled;
-        }
-
-        private async Task OpenSatDumpAsync()
-        {
-            if (!await EnsureSatDumpAsync()) return;
-            if (!_engine.OpenInSatDump())
-                AppMessageBox.Show(Application.Current?.MainWindow, Loc.T("Non riesco ad aprire SatDump.", "Cannot open SatDump."), "SatDump", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-
-        private async Task DownloadAsync()
-        {
-            Downloading = true; DownloadProgress = 0;
-            try { await _engine.DownloadSatDumpAsync(new Progress<double>(v => DownloadProgress = v)); }
-            catch (Exception ex) { AppMessageBox.Show(Application.Current?.MainWindow, string.Format(CultureInfo.InvariantCulture, Res.Strings.Sat_DownloadError, ex.Message), "SatDump", MessageBoxButton.OK, MessageBoxImage.Warning); }
-            Downloading = false;
-            LoadPipelines();
-            OnStatusChanged();
-        }
-
         private async Task RecordNowAsync()
         {
             // the selected pass, else the pass in progress, else the next one: recording starts now and runs to its end
             var pass = (_selectedPass?.Pass) ?? _engine.Passes.FirstOrDefault(p => p.EndUtc > DateTime.UtcNow);
-            // a satellite with no SatDump pipeline is recorded as raw IQ and decoded natively: it does not need SatDump
-            if (pass != null && pass.Target.ModeIds.Length > 0 && !pass.Target.ModeIds.All(m => m == "noaa_apt" || m == "lrpt72" || m == "lrpt80" || m == "noaa_hrpt" || m == "meteor_hrpt" || m == "goes_hrit" || m == "elektro_lrit" || m == "elektro_hrit" || m == "gk2a_lrit" || m == "fy4a_lrit" || m == "fy4b_lrit" || m == "fy4a_hrit" || m == "metop_ahrpt" || m == "fy3c_ahrpt" || m == "orbcomm" || m == "iridium" || m == "stdc" || m == "aero105" || m == "aero6" || m == "aero12") && !await EnsureSatDumpAsync()) return;
             if (pass == null)
             {
                 AppLog.Write("Satellite", Loc.T("Pulsante Registra: nessun passaggio disponibile (scegli un satellite seguito e aggiorna i passaggi, oppure imposta il locatore).", "Record button: no pass available (pick a followed satellite and refresh the passes, or set the locator)."));
@@ -1499,7 +1433,6 @@ namespace SDRCrew.Desktop.Views.Satellite
 
         private async Task CaptureAsync(SatTargetItem it)
         {
-            if (!it.Target.ModeIds.All(m => SatPipelines.IsNative(SatCatalog.Mode(m)?.Pipeline)) && !await EnsureSatDumpAsync()) return;
             AppLog.Write("Satellite", Loc.T($"Pulsante Cattura: {it.Target.Name}" + (_continuousCapture ? ", in continuo." : $", {_settings.GeoMinutes} min."), $"Capture button: {it.Target.Name}" + (_continuousCapture ? ", continuous." : $", {_settings.GeoMinutes} min.")));
             if (_continuousCapture) await _engine.CaptureContinuousAsync(it.Target, _settings.GeoMinutes);
             else await _engine.CaptureAsync(it.Target, _settings.GeoMinutes);
@@ -1508,11 +1441,10 @@ namespace SDRCrew.Desktop.Views.Satellite
         private async Task FreeCaptureAsync()
         {
             if (_freePipeline == null) return;
-            if (!await EnsureSatDumpAsync(_freePipeline.Id)) return;
             if (!double.TryParse(_freeFreqText.Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var f) || f < SDRCrew.Web.Services.Soapy.SourceLimits.For(_selectedDevice?.Index ?? _settings.DeviceIndex).MinFreqMHz || f > SatCatalog.MaxFreqMHz)
-            { AppMessageBox.Show(Application.Current?.MainWindow, Loc.T($"Frequenza non valida: {SatCatalog.SourceName} copre circa {SDRCrew.Web.Services.Soapy.SourceLimits.For(_selectedDevice?.Index ?? _settings.DeviceIndex).MinFreqMHz:0.###}-{SatCatalog.MaxFreqMHz:0.###} MHz.", $"Invalid frequency: {SatCatalog.SourceName} covers about {SDRCrew.Web.Services.Soapy.SourceLimits.For(_selectedDevice?.Index ?? _settings.DeviceIndex).MinFreqMHz:0.###}-{SatCatalog.MaxFreqMHz:0.###} MHz."), "SatDump", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+            { AppMessageBox.Show(Application.Current?.MainWindow, Loc.T($"Frequenza non valida: {SatCatalog.SourceName} copre circa {SDRCrew.Web.Services.Soapy.SourceLimits.For(_selectedDevice?.Index ?? _settings.DeviceIndex).MinFreqMHz:0.###}-{SatCatalog.MaxFreqMHz:0.###} MHz.", $"Invalid frequency: {SatCatalog.SourceName} covers about {SDRCrew.Web.Services.Soapy.SourceLimits.For(_selectedDevice?.Index ?? _settings.DeviceIndex).MinFreqMHz:0.###}-{SatCatalog.MaxFreqMHz:0.###} MHz."), "SDRCrew", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
             if (!int.TryParse(_freeRateText.Trim(), out var rate) || rate < 225_000 || rate > SatCatalog.MaxSampleRate)
-            { AppMessageBox.Show(Application.Current?.MainWindow, Loc.T($"Campionamento non valido (225000-{SatCatalog.MaxSampleRate} S/s per {SatCatalog.SourceName}).", $"Invalid sample rate (225000-{SatCatalog.MaxSampleRate} S/s for {SatCatalog.SourceName})."), "SatDump", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+            { AppMessageBox.Show(Application.Current?.MainWindow, Loc.T($"Campionamento non valido (225000-{SatCatalog.MaxSampleRate} S/s per {SatCatalog.SourceName}).", $"Invalid sample rate (225000-{SatCatalog.MaxSampleRate} S/s for {SatCatalog.SourceName})."), "SDRCrew", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
             if (!int.TryParse(_freeMinutesText.Trim(), out var min) || min < 1) min = 10;
             AppLog.Write("Satellite", Loc.T($"Cattura libera: {_freePipeline.Name}, {f:0.###} MHz, {rate} S/s, {min} min" + (_continuousCapture ? ", in continuo." : "."), $"Free capture: {_freePipeline.Name}, {f:0.###} MHz, {rate} S/s, {min} min" + (_continuousCapture ? ", continuous." : ".")));
             if (_continuousCapture) await _engine.CaptureFreeContinuousAsync(_freePipeline, f, rate, min, _freeExtra);
@@ -1535,7 +1467,6 @@ namespace SDRCrew.Desktop.Views.Satellite
         private async Task ProcessFileAsync()
         {
             if (_filePipeline == null) return;
-            if (_fileFormat is not ("cadu" or "raw16") && !await EnsureSatDumpAsync(_filePipeline.Id)) return;
             var extra = new StringBuilder();
             if (_fileLevel == "baseband")
             {
@@ -1560,7 +1491,7 @@ namespace SDRCrew.Desktop.Views.Satellite
         private void DeleteRecording()
         {
             if (_selectedRecording == null) return;
-            if (AppMessageBox.Show(Application.Current?.MainWindow, Loc.T("Eliminare questa registrazione e le sue immagini?", "Delete this recording and its images?"), "SatDump", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (AppMessageBox.Show(Application.Current?.MainWindow, Loc.T("Eliminare questa registrazione e le sue immagini?", "Delete this recording and its images?"), "SDRCrew", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             SatelliteEngine.DeleteRecording(_selectedRecording.Recording);
             ReloadRecordings();
         }
@@ -1621,7 +1552,7 @@ namespace SDRCrew.Desktop.Views.Satellite
         {
             OnPropertyChanged(nameof(StatusLabel)); OnPropertyChanged(nameof(IsLive)); OnPropertyChanged(nameof(IsRecording)); OnPropertyChanged(nameof(ShowIqLevel));
             OnPropertyChanged(nameof(IsLiveDecode)); OnPropertyChanged(nameof(LockLabel)); OnPropertyChanged(nameof(LockKey)); OnPropertyChanged(nameof(WaterfallIdle));
-            OnPropertyChanged(nameof(AutoRecord)); OnPropertyChanged(nameof(SatDumpInstalled)); OnPropertyChanged(nameof(NeedsSatDump)); OnPropertyChanged(nameof(NeedsDownloadButton));
+            OnPropertyChanged(nameof(AutoRecord)); 
             OnPropertyChanged(nameof(TleInfo)); OnPropertyChanged(nameof(RadioInfo));
             CommandManager.InvalidateRequerySuggested();
             if (!_engine.IsRecording) _ = LoadDevicesAsync();

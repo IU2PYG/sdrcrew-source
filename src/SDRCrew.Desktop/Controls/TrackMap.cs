@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 using SDRCrew.Desktop.Infrastructure;
 
 namespace SDRCrew.Desktop.Controls
@@ -25,6 +26,8 @@ namespace SDRCrew.Desktop.Controls
         /// <summary>A picture (emoji) drawn instead of the shape, in the item's colour; null = the shape.</summary>
         string? MapGlyph => null;
         bool MapStale { get; }
+        /// <summary>A halo pulses around the item while true (a radio that is transmitting now).</summary>
+        bool MapBlink => false;
         IReadOnlyList<(double Lat, double Lon)> MapTrail { get; }
         /// <summary>Planned route (origin and destination airports), drawn as a dashed line while the item is selected.</summary>
         TrackRoute? MapRoute => null;
@@ -116,11 +119,25 @@ namespace SDRCrew.Desktop.Controls
         private bool _pressed, _dragged;
         private readonly List<(ITrackItem Item, Point Pt)> _hits = new();
 
+        private readonly DispatcherTimer _blinkTimer = new() { Interval = TimeSpan.FromMilliseconds(400) };
+        private bool _blinkOn, _blinkDrawn;
+
         public TrackMap()
         {
             ClipToBounds = true;
-            Loaded += (_, __) => OsmTileCache.Instance.TilesArrived += OnTilesArrived;
-            Unloaded += (_, __) => OsmTileCache.Instance.TilesArrived -= OnTilesArrived;
+            _blinkTimer.Tick += (_, __) => BlinkTick();
+            Loaded += (_, __) => { OsmTileCache.Instance.TilesArrived += OnTilesArrived; _blinkTimer.Start(); };
+            Unloaded += (_, __) => { OsmTileCache.Instance.TilesArrived -= OnTilesArrived; _blinkTimer.Stop(); };
+        }
+
+        // redraws only while something blinks (and once more when it stops, to take the halo away)
+        private void BlinkTick()
+        {
+            if (!IsVisible) return;
+            var any = Items?.Cast<ITrackItem>().Any(a => a.MapBlink) == true;
+            if (!any && !_blinkDrawn) return;
+            _blinkOn = any && !_blinkOn;
+            InvalidateVisual();
         }
 
         private void OnTilesArrived() => InvalidateVisual();
@@ -262,10 +279,16 @@ namespace SDRCrew.Desktop.Controls
             }
 
             var labelAll = items.Count <= 50 && z >= 7;
+            _blinkDrawn = false;
             foreach (var a in items)
             {
                 var pt = Project(a.MapLat!.Value, a.MapLon!.Value);
                 if (pt.X < -40 || pt.Y < -40 || pt.X > w + 40 || pt.Y > h + 40) continue;
+                if (a.MapBlink)
+                {
+                    _blinkDrawn = true;
+                    dc.DrawEllipse(new SolidColorBrush(a.MapColor) { Opacity = _blinkOn ? 0.45 : 0.12 }, new Pen(new SolidColorBrush(a.MapColor) { Opacity = _blinkOn ? 1 : 0.35 }, 2), pt, _blinkOn ? 18 : 12, _blinkOn ? 18 : 12);
+                }
                 var fill = new SolidColorBrush(a.MapColor) { Opacity = a.MapStale ? 0.45 : 1 };
 
                 if (a.MapGlyph is string glyph)

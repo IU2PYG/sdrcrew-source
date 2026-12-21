@@ -272,12 +272,6 @@
                                 <TextBlock Text="Token" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="10,0,8,0" />
                                 <TextBox Width="110" Text="{Binding SatNogsToken, UpdateSourceTrigger=LostFocus}" ToolTip="{Binding SatNogsTip}" />
                             </StackPanel>
-                            <StackPanel Visibility="{Binding NeedsSatDump, Converter={StaticResource B2V}}" Margin="0,12,0,0">
-                                <TextBlock Text="{x:Static res:Strings.Sat_NeedSatDump}" TextWrapping="Wrap" Style="{StaticResource SmallMutedText}" />
-                                <Button Content="{x:Static res:Strings.Sat_Download}" Command="{Binding DownloadCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,8,0,0" />
-                                <ProgressBar Minimum="0" Maximum="1" Value="{Binding DownloadProgress, Mode=OneWay}" Height="6" Margin="0,8,0,0"
-                                             Visibility="{Binding Downloading, Converter={StaticResource B2V}}" />
-                            </StackPanel>
                             <TextBlock Text="{x:Static res:Strings.Sat_Hint}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,12,0,0" />
                         </StackPanel>
                       </Expander>
@@ -356,8 +350,6 @@
                         <StackPanel Margin="16,0,16,16">
                             <TextBlock Text="{Binding TleInfo}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" />
                             <Button Content="{Binding Txt.TleRefresh}" Command="{Binding TleCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,8,0,0" />
-                            <TextBlock Text="{Binding SatDumpInfo}" Style="{StaticResource SmallMutedText}" Margin="0,12,0,0" />
-                            <Button Content="{Binding Txt.OpenSatDump}" ToolTip="{Binding Txt.OpenSatDumpTip}" Command="{Binding OpenSatDumpCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,6,0,0" />
                         </StackPanel>
                       </Expander>
                     </Border>
@@ -375,18 +367,8 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- SatDump is not part of the installer (it is downloaded on request): without it there is nothing to demodulate and the pipeline list is empty -->
+                
                 <StackPanel Grid.Row="0">
-                <Border Style="{StaticResource Card}" Margin="0,0,0,8" Padding="14,10" Visibility="{Binding NeedsSatDump, Converter={StaticResource B2V}}">
-                    <StackPanel>
-                        <TextBlock Text="{Binding SatDumpBannerTitle}" FontWeight="SemiBold" Foreground="{DynamicResource OrangeBrush}" TextWrapping="Wrap" />
-                        <TextBlock Text="{Binding SatDumpBannerText}" Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,4,0,8" />
-                        <Button Content="{x:Static res:Strings.Sat_Download}" Command="{Binding DownloadCommand}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" />
-                        <ProgressBar Minimum="0" Maximum="1" Value="{Binding DownloadProgress, Mode=OneWay}" Height="6" Margin="0,8,0,0"
-                                     Visibility="{Binding Downloading, Converter={StaticResource B2V}}" />
-                    </StackPanel>
-                </Border>
-
                 <!-- the passes are computed from the user's own position: without a locator there is nothing to show -->
                 <Border Style="{StaticResource Card}" Margin="0,0,0,8" Padding="14,10" Visibility="{Binding NoPosition, Converter={StaticResource B2V}}">
                     <StackPanel>
@@ -826,8 +808,6 @@
                                             <StackPanel Grid.Column="2"><TextBlock Text="{Binding Txt.SampleRate}" Style="{StaticResource FieldLabel}" /><TextBox Text="{Binding FreeRateText}" /></StackPanel>
                                             <StackPanel Grid.Column="4"><TextBlock Text="{Binding Txt.Minutes}" Style="{StaticResource FieldLabel}" /><TextBox Text="{Binding FreeMinutesText}" /></StackPanel>
                                         </Grid>
-                                        <TextBlock Text="{Binding Txt.ExtraArgs}" Style="{StaticResource FieldLabel}" />
-                                        <TextBox Text="{Binding FreeExtra}" />
                                         <Button Content="{Binding Txt.CaptureNow}" Style="{StaticResource GhostButton}" Command="{Binding FreeCaptureCommand}" HorizontalAlignment="Left" Margin="0,12,0,0" />
                                     </StackPanel>
                                 </Border>
@@ -861,8 +841,6 @@
                                         <TextBlock Text="{Binding Txt.FreqShift}" Style="{StaticResource SmallMutedText}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                         <TextBox Width="80" Text="{Binding FileShiftText}" />
                                     </StackPanel>
-                                    <TextBlock Text="{Binding Txt.ExtraArgs}" Style="{StaticResource FieldLabel}" />
-                                    <TextBox Text="{Binding FileExtra}" />
                                     <Button Content="{Binding Txt.Process}" Style="{StaticResource GhostButton}" Command="{Binding ProcessFileCommand}" HorizontalAlignment="Left" Margin="0,12,0,0" />
                                 </StackPanel>
                             </Border>
@@ -879,7 +857,6 @@
                                     <ToggleButton DockPanel.Dock="Top" Content="{Binding Txt.Gallery}" ToolTip="{Binding Txt.GalleryTip}" IsChecked="{Binding ShowGallery, Mode=TwoWay}" Style="{StaticResource RangeButton}" HorizontalAlignment="Left" Margin="0,0,0,6" />
                                     <StackPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
                                         <Button Content="{x:Static res:Strings.Sat_OpenFolder}" Command="{Binding OpenFolderCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" />
-                                        <Button Content="{Binding Txt.OpenSatDump}" ToolTip="{Binding Txt.OpenSatDumpTip}" Command="{Binding OpenSatDumpCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,4,0,0" />
                                         <Button Content="{Binding Txt.Delete}" Command="{Binding DeleteRecordingCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,4,0,0" />
                                         <Button Content="{Binding Txt.DeleteBlank}" Command="{Binding DeleteBlankCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Margin="0,4,0,0" />
                                         <CheckBox Content="{Binding Txt.AutoDeleteBlank}" ToolTip="{Binding Txt.AutoDeleteBlankTip}" IsChecked="{Binding AutoDeleteBlank, Mode=TwoWay}" MinWidth="0" Margin="0,6,0,0" />
@@ -905,7 +882,6 @@
                                         <Button DockPanel.Dock="Right" Content="{Binding Txt.ProjGlobe}" ToolTip="{Binding Txt.ProjNativeTip}" Command="{Binding ProjectGlobeCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" />
                                         <Button DockPanel.Dock="Right" Content="{Binding Txt.ProjStereo}" ToolTip="{Binding Txt.ProjNativeTip}" Command="{Binding ProjectStereoCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" />
                                         <Button DockPanel.Dock="Right" Content="{Binding Txt.ProjMercator}" ToolTip="{Binding Txt.ProjNativeTip}" Command="{Binding ProjectMercatorCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" />
-                                        <Button DockPanel.Dock="Right" Content="{Binding Txt.Project}" ToolTip="{Binding Txt.ProjectTip}" Command="{Binding ProjectCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" />
                                         <Slider DockPanel.Dock="Right" Width="110" Minimum="10" Maximum="400" Value="{Binding Zoom, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="{Binding Txt.Zoom}" Margin="8,0,0,0" />
                                         <ToggleButton DockPanel.Dock="Right" Content="{Binding Txt.Fit}" IsChecked="{Binding ZoomFit, Mode=TwoWay}" Style="{StaticResource RangeButton}" Margin="8,0,0,0" />
                                         <ComboBox ItemsSource="{Binding Images}" SelectedItem="{Binding SelectedImage, Mode=TwoWay}" DisplayMemberPath="Name" />
