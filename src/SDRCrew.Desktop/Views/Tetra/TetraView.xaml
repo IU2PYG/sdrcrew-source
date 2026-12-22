@@ -139,7 +139,17 @@
                                         <Border Padding="6,4" Cursor="Hand" Background="Transparent">
                                             <DockPanel>
                                                 <TextBlock DockPanel.Dock="Right" Text="{Binding LevelText}" Style="{StaticResource SmallMutedText}" />
-                                                <TextBlock Text="{Binding FrequencyText}" FontFamily="Consolas" />
+                                                <TextBlock Text="{Binding FrequencyText}" FontFamily="Consolas" DockPanel.Dock="Left" />
+                                                <TextBlock Text="{Binding EncryptionText}" ToolTip="{Binding EncryptionHint}" Margin="10,0,8,0" VerticalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource SmallMutedText}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Candidate.AirEncryption}" Value="True"><Setter Property="Foreground" Value="#ef4444" /></DataTrigger>
+                                                                <DataTrigger Binding="{Binding Candidate.AirEncryption}" Value="False"><Setter Property="Foreground" Value="#22c55e" /></DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </DockPanel>
                                         </Border>
                                     </DataTemplate>

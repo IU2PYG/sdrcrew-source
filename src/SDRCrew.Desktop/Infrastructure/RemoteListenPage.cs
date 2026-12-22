@@ -5,7 +5,7 @@ namespace SDRCrew.Desktop.Infrastructure
     // first byte is the type: 0 = 20 ms of mu-law mono audio, 1 = waterfall row [centre Hz int64][rate int32][512 bins].
     // The phone sends text JSON commands ({"cmd":"tune","v":14074000}, "nudge", "mode" with "s", "step", "squelch", "start", "stop",
     // "bw" 0-1000 on the log bandwidth slider, "agc" 0/1, "gain" index, "nb" / "dnr" / "ai" 0-10, "notch" 0/1, "nhz"; "dv..." for the DMR tab).
-    // "watch" (a module id, "dec" or "") picks the list sent once a second ({"mod":{...}} / {"dec":{...}}); "mstart"/"mstop"/"mpause"/"mresume"/"mact"
+    // "watch" (a module id, "dec" or "") picks the list sent once a second ({"mod":{...}} / {"dec":{...}}); "mstart"/"mstop"/"mpause"/"mresume"/"mact"/"mtune"/"mscan"
     // drive the other receivers, "decmode"/"decdig"/"dectext"/"decclear" the decoders. SSTV pictures come over HTTP from /sstv.
     // Everything else (memories, band list, signal seek, memory scan, zoom, audio recording, language) lives in the page.
     internal static class RemoteListenPage
@@ -175,6 +175,7 @@ nav button.on{color:var(--acc);background:var(--card2)}
     <div class="hint" id="mstat"></div>
     <div class="devw" id="devmod" hidden><select data-dev="mod"></select><div class="hint"></div></div>
     <div class="row" id="scanrow" hidden><button class="sec" id="spause"></button><button class="sec" id="sresume"></button></div>
+    <div id="tetw" hidden><div class="row"><input id="tfin" inputmode="decimal"><button id="tgo" class="fix" style="width:80px"></button></div><div class="row"><button class="sec" id="tsc"></button></div></div>
     <input id="mfind" style="margin-top:8px">
     <canvas id="radar" width="512" height="400" hidden></canvas>
    </div>
@@ -302,7 +303,7 @@ pt:{t_login:'Ouvir a partir da estação',dvTog:'Voz digital',l_adv:'Ouvir tamb�
  freqHint:'toque por cima/baixo de um dígito para o alterar',signal:'sinal',silence:'silêncio',seekNone:'Nenhum sinal neste troço',recStart:'Gravação iniciada',recSaved:'Gravação guardada',saved:'Memória guardada',
  bFm:'Rádio FM',bAir:'Aviões',bMar:'Marítimo VHF',bPmr:'PMR446',b2m:'Radioamador 2 m',b70:'Radioamador 70 cm',bCb:'CB 27 MHz',bApt:'Meteo APT 137',bRail:'Serviços 160 MHz'}};
 const MT={it:{n_dec:'Decodifica',n_mods:'Altro',mStart:'Avvia',mStop:'Ferma',mPause:'Pausa',mResume:'Riprendi',mEmpty:'Ancora niente.',mNote:'Avviando un servizio si ferma quello che usa la stessa chiavetta.',mFind:'Cerca…',mLoad:'Carico…',dStart:'Avvia decodifica',dStop:'Ferma decodifica',dNote:'Usa il ricevitore SDR: avvia la ricezione e scegli la frequenza.',dEmpty:'Nessun messaggio decodificato. FT8 vuole l’orologio del PC preciso entro 1 secondo.',tDab:'Radio DAB',tScanner:'Scanner',tAdsb:'Aerei',tAis:'Navi',tAprs:'APRS',tRtl:'Sensori 433',tPager:'Cercapersone',tAcars:'ACARS',tVdl:'VDL2',tHfdl:'HFDL',tSonde:'Radiosonde',tSat:'Satelliti'},en:{n_dec:'Decode',n_mods:'More',mStart:'Start',mStop:'Stop',mPause:'Pause',mResume:'Resume',mEmpty:'Nothing yet.',mNote:'Starting one service stops the one using the same dongle.',mFind:'Search…',mLoad:'Loading…',dStart:'Start decoding',dStop:'Stop decoding',dNote:'Uses the SDR receiver: start reception and pick the frequency.',dEmpty:'No messages decoded. FT8 needs the PC clock accurate to 1 second.',tDab:'DAB radio',tScanner:'Scanner',tAdsb:'Aircraft',tAis:'Ships',tAprs:'APRS',tRtl:'433 sensors',tPager:'Pagers',tAcars:'ACARS',tVdl:'VDL2',tHfdl:'HFDL',tSonde:'Radiosondes',tSat:'Satellites'},fr:{n_dec:'Décodage',n_mods:'Plus',mStart:'Démarrer',mStop:'Arrêter',mPause:'Pause',mResume:'Reprendre',mEmpty:'Rien pour l’instant.',mNote:'Démarrer un service arrête celui qui utilise la même clé.',mFind:'Chercher…',mLoad:'Chargement…',dStart:'Démarrer le décodage',dStop:'Arrêter le décodage',dNote:'Utilise le récepteur SDR : démarrez la réception et choisissez la fréquence.',dEmpty:'Aucun message décodé. FT8 exige une horloge du PC précise à 1 seconde.',tDab:'Radio DAB',tScanner:'Scanner',tAdsb:'Avions',tAis:'Navires',tAprs:'APRS',tRtl:'Capteurs 433',tPager:'Radiomessagerie',tAcars:'ACARS',tVdl:'VDL2',tHfdl:'HFDL',tSonde:'Radiosondes',tSat:'Satellites'},de:{n_dec:'Dekodieren',n_mods:'Mehr',mStart:'Starten',mStop:'Stoppen',mPause:'Pause',mResume:'Weiter',mEmpty:'Noch nichts.',mNote:'Ein Dienst stoppt den, der denselben Stick benutzt.',mFind:'Suchen…',mLoad:'Lädt…',dStart:'Dekodierung starten',dStop:'Dekodierung stoppen',dNote:'Nutzt den SDR-Empfänger: Empfang starten und Frequenz wählen.',dEmpty:'Keine Nachrichten dekodiert. FT8 braucht eine auf 1 Sekunde genaue PC-Uhr.',tDab:'DAB-Radio',tScanner:'Scanner',tAdsb:'Flugzeuge',tAis:'Schiffe',tAprs:'APRS',tRtl:'433-Sensoren',tPager:'Funkrufe',tAcars:'ACARS',tVdl:'VDL2',tHfdl:'HFDL',tSonde:'Radiosonden',tSat:'Satelliten'},es:{n_dec:'Decodificar',n_mods:'Más',mStart:'Iniciar',mStop:'Detener',mPause:'Pausa',mResume:'Reanudar',mEmpty:'Todavía nada.',mNote:'Al iniciar un servicio se detiene el que usa el mismo dongle.',mFind:'Buscar…',mLoad:'Cargando…',dStart:'Iniciar decodificación',dStop:'Detener decodificación',dNote:'Usa el receptor SDR: inicia la recepción y elige la frecuencia.',dEmpty:'Ningún mensaje decodificado. FT8 necesita el reloj del PC exacto a 1 segundo.',tDab:'Radio DAB',tScanner:'Escáner',tAdsb:'Aviones',tAis:'Barcos',tAprs:'APRS',tRtl:'Sensores 433',tPager:'Buscapersonas',tAcars:'ACARS',tVdl:'VDL2',tHfdl:'HFDL',tSonde:'Radiosondas',tSat:'Satélites'},pt:{n_dec:'Descodificar',n_mods:'Mais',mStart:'Iniciar',mStop:'Parar',mPause:'Pausa',mResume:'Retomar',mEmpty:'Ainda nada.',mNote:'Ao iniciar um serviço para-se o que usa a mesma pen.',mFind:'Procurar…',mLoad:'A carregar…',dStart:'Iniciar descodificação',dStop:'Parar descodificação',dNote:'Usa o recetor SDR: inicie a receção e escolha a frequência.',dEmpty:'Nenhuma mensagem descodificada. FT8 precisa do relógio do PC certo a 1 segundo.',tDab:'Rádio DAB',tScanner:'Scanner',tAdsb:'Aviões',tAis:'Navios',tAprs:'APRS',tRtl:'Sensores 433',tPager:'Pagers',tAcars:'ACARS',tVdl:'VDL2',tHfdl:'HFDL',tSonde:'Radiossondas',tSat:'Satélites'}};
-for(const k in MT)Object.assign(T[k],MT[k]);
+for(const k in MT)Object.assign(T[k],MT[k],{tTetra:'TETRA'});
 const DT={it:'Ferma la ricezione per cambiare chiavetta.',en:'Stop reception to change dongle.',fr:'Arrêtez la réception pour changer de clé.',de:'Zum Wechseln des Sticks den Empfang stoppen.',es:'Detén la recepción para cambiar de dongle.',pt:'Pare a receção para mudar de pen.'};
 /* the dongle picker: shown only when there is something to choose, locked while that receiver is running */
 function showDev(id,dev,running){
@@ -488,7 +489,7 @@ function scanTick(fromStatus){
 function stopScan(){scanning=false;clearInterval(scanTimer);$('mscan').textContent=tr('scan');$('mscan').className='sec'}
 $('mscan').onclick=()=>{if(scanning){stopScan();return}scanning=true;lastOpen=Date.now();scanIdx=-1;scanTimer=setInterval(()=>scanTick(false),700);$('mscan').textContent=tr('scanStop');$('mscan').className='off'};
 /* ---------------------------------------------------------------- other receivers */
-const MODS=[['dab','📻','tDab'],['scanner','🔎','tScanner'],['adsb','✈️','tAdsb'],['ais','🚢','tAis'],['aprs','📍','tAprs'],['rtl433','🌡️','tRtl'],['pager','📟','tPager'],['acars','🛫','tAcars'],['vdl2','📡','tVdl'],['hfdl','🌍','tHfdl'],['sonde','🎈','tSonde'],['sat','🛰️','tSat']];
+const MODS=[['dab','📻','tDab'],['scanner','🔎','tScanner'],['adsb','✈️','tAdsb'],['ais','🚢','tAis'],['aprs','📍','tAprs'],['rtl433','🌡️','tRtl'],['pager','📟','tPager'],['acars','🛫','tAcars'],['vdl2','📡','tVdl'],['hfdl','🌍','tHfdl'],['sonde','🎈','tSonde'],['sat','🛰️','tSat'],['tetra','🚓','tTetra']];
 let RUN={},M=null,mod=null,mKey='';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 function buildTiles(){const box=$('tiles');box.textContent='';for(const [id,ic,k] of MODS){const b=el('button');b.dataset.id=id;b.appendChild(el('i','',ic));b.appendChild(el('span','',tr(k)));b.onclick=()=>openMod(id);box.appendChild(b)}showRun()}
@@ -500,6 +501,8 @@ function showMod(){
   const d=MODS.find(x=>x[0]===mod);$('mtitle').textContent=d[1]+' '+tr(d[2]);
   const on=M?M.running:RUN[mod];showDev('devmod',M&&M.dev,on);$('mpwr').textContent=on?tr('mStop'):tr('mStart');$('mpwr').className=on?'off':'';
   $('mstat').textContent=M?M.status:tr('mLoad');$('scanrow').hidden=mod!=='scanner';
+  const tt=mod==='tetra'&&M?M.tet:null;$('tetw').hidden=!tt;
+  if(tt){$('tfin').placeholder='MHz, '+tt.freq;$('tgo').textContent=tr('gob');$('tsc').textContent=tt.scan;$('tsc').className=tt.scanning?'off':'sec';$('tsc').disabled=!!M.running}
   const f=$('mfind').value.trim().toLowerCase(),all=M?M.rows:[],rows=f?all.filter(r=>(r.t+' '+r.s+' '+r.r).toLowerCase().includes(f)):all;
   drawRadar(rows);
   const key=JSON.stringify([rows,mod,!!M]);if(key===mKey)return;mKey=key;
@@ -525,6 +528,8 @@ $('mback').onclick=()=>{mod=null;M=null;showMod();watch()};
 $('mpwr').onclick=()=>send({cmd:(M?M.running:RUN[mod])?'mstop':'mstart',s:mod});
 $('spause').onclick=()=>send({cmd:'mpause',s:'scanner'});$('sresume').onclick=()=>send({cmd:'mresume',s:'scanner'});
 $('mfind').oninput=showMod;
+function tgo(){const v=$('tfin').value.replace(',','.').trim();if(!(parseFloat(v)>0))return;send({cmd:'mtune',s:'tetra',k:v});$('tfin').value='';$('tfin').blur()}
+$('tgo').onclick=tgo;$('tfin').onkeydown=e=>{if(e.key==='Enter')tgo()};$('tsc').onclick=()=>send({cmd:'mscan',s:'tetra'});
 /* ---------------------------------------------------------------- decoders */
 let DEC=null,decKey='',galKey='';
 function showDec(){
@@ -560,7 +565,7 @@ function decLists(d){
   const t=$('txtsel');t.textContent='';const gr={};for(const m of d.text){if(!gr[m.g]){gr[m.g]=el('optgroup');gr[m.g].label=m.g;t.appendChild(gr[m.g])}const o=el('option','',m.n);o.value=m.id;gr[m.g].appendChild(o)}
   showDec();
 }
-function audioCard(){const c=document.querySelector('.card.audio');c.hidden=!(tab==='listen'||tab==='dec'||(tab==='mods'&&(mod==='dab'||mod==='scanner')))}
+function audioCard(){const c=document.querySelector('.card.audio');c.hidden=!(tab==='listen'||tab==='dec'||(tab==='mods'&&(mod==='dab'||mod==='scanner'||mod==='tetra')))}
 /* ---------------------------------------------------------------- navigation */
 function tabTo(t){tab=t;for(const id of ['listen','dec','mods','mem','set'])$('tab_'+id).hidden=id!==t;$('src').hidden=t==='dec'||t==='mods';audioCard();watch();showDec();for(const b of $('nav').children)b.className=b.dataset.t===t?'on':'';renderMem();window.scrollTo(0,0)}
 for(const b of $('nav').children)b.onclick=()=>tabTo(b.dataset.t);

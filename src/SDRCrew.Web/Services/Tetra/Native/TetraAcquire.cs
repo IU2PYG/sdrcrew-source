@@ -46,8 +46,13 @@ namespace SDRCrew.Web.Services.Tetra.Native
             return (int)Math.Round(bestCentre * binHz);
         }
 
-        public static int? FindShift(float[] bi, float[] bq, out TetraSyncPdu? sync, out long syncBlocks)
+        public static int? FindShift(float[] bi, float[] bq, out TetraSyncPdu? sync, out long syncBlocks) => FindShift(bi, bq, out sync, out syncBlocks, out _);
+
+        /// <summary>As above; <paramref name="airEncryption"/> says whether the cell announces air interface encryption in its SYSINFO broadcast (null = no SYSINFO
+        /// read in this capture).</summary>
+        public static int? FindShift(float[] bi, float[] bq, out TetraSyncPdu? sync, out long syncBlocks, out bool? airEncryption)
         {
+            airEncryption = null;
             var est = EstimateOffsetHz(bi, bq); var tried = new HashSet<int>();
             var order = new List<int> { est, est + 1500, est - 1500, est + 3000, est - 3000 };
             order.AddRange(Shifts); foreach (var extra in new[] { 9000, -9000, 12000, -12000, 15000, -15000 }) order.Add(extra);
@@ -63,7 +68,13 @@ namespace SDRCrew.Web.Services.Tetra.Native
                     ri[k] = bi[k] * c + bq[k] * s; rq[k] = bq[k] * c - bi[k] * s;
                 }
                 rx.Process(ri, rq);
-                if (rx.SyncBlocks > 0 || rx.Sync != null) { sync = rx.Sync; syncBlocks = Math.Max(rx.SyncBlocks, 1); return shift; }
+                if (rx.SyncBlocks > 0 || rx.Sync != null)
+                {
+                    sync = rx.Sync; syncBlocks = Math.Max(rx.SyncBlocks, 1);
+                    if (rx.Sysinfo == null) { rx.LockNow(); rx.Process(ri, rq); }
+                    airEncryption = rx.Sysinfo?.AirInterfaceEncryption;
+                    return shift;
+                }
             }
             sync = null; syncBlocks = 0; return null;
         }

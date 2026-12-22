@@ -3392,5 +3392,14 @@
   "Orbital data": "Bahndaten",
   "Free capture: pick a mode": "Freie Aufnahme: Modus wählen",
   "Pick one of SDRCrew's modes, the frequency and the sample rate: the dongle records and SDRCrew decodes.": "Wähle einen der Modi von SDRCrew, die Frequenz und die Abtastrate: Der Dongle nimmt auf und SDRCrew dekodiert.",
-  "SDRCrew cannot decode this mode yet: the recorded IQ stays in the folder.": "SDRCrew kann diesen Modus noch nicht dekodieren: Das aufgenommene IQ bleibt im Ordner."
+  "SDRCrew cannot decode this mode yet: the recorded IQ stays in the folder.": "SDRCrew kann diesen Modus noch nicht dekodieren: Das aufgenommene IQ bleibt im Ordner.",
+  "Back to the window (Esc)": "Zurück zum Fenster (Esc)",
+  "Map full screen": "Karte im Vollbild",
+  "🔒 encrypted": "🔒 verschlüsselt",
+  "🔓 clear": "🔓 unverschlüsselt",
+  "encryption ?": "Verschlüsselung ?",
+  "The cell announces air interface encryption: speech and messages are normally not readable.": "Die Zelle meldet Funkschnittstellen-Verschlüsselung: Sprache und Nachrichten sind normalerweise nicht lesbar.",
+  "The cell does not use air interface encryption. Some users may still encrypt end to end.": "Die Zelle nutzt keine Funkschnittstellen-Verschlüsselung. Manche Nutzer verschlüsseln dennoch Ende-zu-Ende.",
+  "The check did not receive the encryption information: listen to the carrier to find out.": "Bei der Prüfung kam die Angabe zur Verschlüsselung nicht an: Träger abhören, um es zu erfahren.",
+  "neighbour cell {} · LA {}": "Nachbarzelle {0} · LA {1}"
 }

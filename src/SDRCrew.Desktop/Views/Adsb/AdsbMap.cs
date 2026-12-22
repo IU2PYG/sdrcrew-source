@@ -68,6 +68,7 @@ namespace SDRCrew.Desktop.Views.Adsb
 
         public AdsbMap()
         {
+            SDRCrew.Desktop.Controls.MapFullscreen.Attach(this);
             ClipToBounds = true;
             Loaded += (_, __) => OsmTileCache.Instance.TilesArrived += OnTilesArrived;
             Unloaded += (_, __) => OsmTileCache.Instance.TilesArrived -= OnTilesArrived;
@@ -239,6 +240,7 @@ namespace SDRCrew.Desktop.Views.Adsb
 
             DrawLegend(dc, h);
             DrawAttribution(dc, w, h);
+            SDRCrew.Desktop.Controls.MapFullscreen.Draw(this, dc);
         }
 
         private void DrawLegend(DrawingContext dc, double h)

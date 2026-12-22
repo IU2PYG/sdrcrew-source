@@ -125,6 +125,7 @@ namespace SDRCrew.Desktop.Controls
         public TrackMap()
         {
             ClipToBounds = true;
+            MapFullscreen.Attach(this);
             _blinkTimer.Tick += (_, __) => BlinkTick();
             Loaded += (_, __) => { OsmTileCache.Instance.TilesArrived += OnTilesArrived; _blinkTimer.Start(); };
             Unloaded += (_, __) => { OsmTileCache.Instance.TilesArrived -= OnTilesArrived; _blinkTimer.Stop(); };
@@ -366,6 +367,7 @@ namespace SDRCrew.Desktop.Controls
             }
 
             DrawInfoCard(dc, w, h);
+            MapFullscreen.Draw(this, dc);
 
             var ft = Formatted(SDRCrew.Desktop.Infrastructure.MapStyle.Attribution, 10.5, TextBrush);
             var rect2 = new Rect(w - ft.Width - 16, h - ft.Height - 8, ft.Width + 12, ft.Height + 4);

@@ -10,7 +10,8 @@ using System.Threading.Tasks;
 
 namespace SDRCrew.Web.Services.Tetra
 {
-    public record TetraCandidate(long FrequencyHz, double LevelDb);
+    /// <param name="AirEncryption">What the cell announces about air interface encryption; null when the check did not read that broadcast.</param>
+    public record TetraCandidate(long FrequencyHz, double LevelDb, bool? AirEncryption = null);
 
     /// <summary>
     /// Finds TETRA-shaped carriers (~15 kHz wide pi/4-DQPSK signals, on the standard 25 kHz TETRA raster) anywhere in
@@ -140,8 +141,8 @@ namespace SDRCrew.Web.Services.Tetra
             {
                 if (ct.IsCancellationRequested) break;
                 progress?.Invoke(Loc.T($"Verifica portante: {c.FrequencyHz / 1e6:0.0000} MHz…", $"Confirming carrier: {c.FrequencyHz / 1e6:0.0000} MHz…"));
-                int bursts, shiftHz;
-                try { (bursts, shiftHz) = await CountBurstsAsync(c.FrequencyHz, deviceIndex, gainTenthsDb, ppmError, ct, progress); }
+                int bursts, shiftHz; bool? encrypted;
+                try { (bursts, shiftHz, encrypted) = await CountBurstsAsync(c.FrequencyHz, deviceIndex, gainTenthsDb, ppmError, ct, progress); }
                 catch (Exception ex) when (ex is IOException or SocketException or InvalidOperationException && !ct.IsCancellationRequested)
                 {
                     // the dongle dropped while checking this one: give it a moment, the next EnsureAsync reopens it
@@ -154,19 +155,23 @@ namespace SDRCrew.Web.Services.Tetra
                     ? Loc.T($"{c.FrequencyHz / 1e6:0.0000} MHz: confermata ({bursts} burst)", $"{c.FrequencyHz / 1e6:0.0000} MHz: confirmed ({bursts} bursts)")
                     : Loc.T($"{c.FrequencyHz / 1e6:0.0000} MHz: scartata, non è TETRA ({bursts} burst)", $"{c.FrequencyHz / 1e6:0.0000} MHz: discarded, not TETRA ({bursts} bursts)"));
                 // the receiver also locks on a carrier a channel away (it tolerates several kHz): the frequency at which it locked says where the carrier really is
-                if (ok) confirmed.Add(c with { FrequencyHz = (long)Math.Round((c.FrequencyHz + shiftHz) / RasterHz) * (long)RasterHz });
+                if (ok) confirmed.Add(c with { FrequencyHz = (long)Math.Round((c.FrequencyHz + shiftHz) / RasterHz) * (long)RasterHz, AirEncryption = encrypted });
             }
             // the same carrier found from two neighbouring raster points is one carrier: keep the strongest
             var distinct = new List<TetraCandidate>();
             foreach (var c in confirmed.OrderByDescending(x => x.LevelDb))
-                if (!distinct.Any(d => Math.Abs(d.FrequencyHz - c.FrequencyHz) < 12_500)) distinct.Add(c);
+            {
+                var same = distinct.FindIndex(d => Math.Abs(d.FrequencyHz - c.FrequencyHz) < 12_500);
+                if (same < 0) distinct.Add(c);
+                else if (distinct[same].AirEncryption == null) distinct[same] = distinct[same] with { AirEncryption = c.AirEncryption };
+            }
             return distinct.OrderBy(x => x.FrequencyHz).ToList();
         }
 
         // Briefly listens at one frequency with the program's own TETRA receiver (Services/Tetra/Native) and counts the synchronisation blocks whose
         // check bits are correct (BSCH): random noise or any other signal never produces them, a real TETRA base station sends dozens a second.
         // Everything goes through ONE connection to the dongle's server and one short read: no other program to start, nothing that could keep the dongle busy.
-        private static async Task<(int Blocks, int ShiftHz)> CountBurstsAsync(long freqHz, int deviceIndex, int gainTenthsDb, int ppmError, CancellationToken ct, Action<string>? progress = null)
+        private static async Task<(int Blocks, int ShiftHz, bool? AirEncryption)> CountBurstsAsync(long freqHz, int deviceIndex, int gainTenthsDb, int ppmError, CancellationToken ct, Action<string>? progress = null)
         {
             var port = await RtlTcpHub.Instance.EnsureAsync(deviceIndex);
             using var client = new TcpClient();
@@ -183,13 +188,13 @@ namespace SDRCrew.Web.Services.Tetra
             // the candidate is on a 12,5 kHz grid but real carriers sit on a 6,25 kHz grid and the dongle has its own error: the channel is filtered and brought to
             // 72 kHz once, then tried with a few small frequency shifts (cheap at that rate)
             var (bi, bq) = Native.TetraAcquire.ToBaseband(capture, CaptureRateHz);
-            var shift = Native.TetraAcquire.FindShift(bi, bq, out var sync, out var blocks);
+            var shift = Native.TetraAcquire.FindShift(bi, bq, out var sync, out var blocks, out var encryption);
             if (shift != null)
             {
                 progress?.Invoke(Loc.T($"{freqHz / 1e6:0.0000} MHz: rete MCC {sync?.Mcc} MNC {sync?.Mnc}", $"{freqHz / 1e6:0.0000} MHz: network MCC {sync?.Mcc} MNC {sync?.Mnc}"));
-                return ((int)blocks, shift.Value);
+                return ((int)blocks, shift.Value, encryption);
             }
-            return (0, 0);
+            return (0, 0, null);
         }
 
         /// <summary>True when the block has no signal variation at all (all samples the same): the tuner is not delivering real data.</summary>

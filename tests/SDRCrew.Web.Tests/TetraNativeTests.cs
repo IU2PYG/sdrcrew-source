@@ -179,6 +179,29 @@ public class TetraNativeTests
         Assert.Contains(100702L, ssis); Assert.Contains(100601L, ssis);
     }
 
+    [Fact] public void Scan_confirmation_reads_the_cells_encryption_from_a_window_as_short_as_the_scan_one()
+    {
+        // the control carrier of a cell without air interface encryption, cut into windows of 1,2 s as the carrier scan captures them
+        var raw = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestData", "tetra_cc_weak_144k.cs16"));
+        var n = raw.Length / 8; const int window = 86400;
+        int found = 0, read = 0;
+        for (var start = 0; start + window <= n; start += window / 2)
+        {
+            var bi = new float[window]; var bq = new float[window];
+            for (var k = 0; k < window; k++)
+            {
+                var o = 8 * (start + k);
+                bi[k] = (BitConverter.ToInt16(raw, o) + BitConverter.ToInt16(raw, o + 4)) / 65536f;
+                bq[k] = (BitConverter.ToInt16(raw, o + 2) + BitConverter.ToInt16(raw, o + 6)) / 65536f;
+            }
+            if (TetraAcquire.FindShift(bi, bq, out _, out _, out var air) == null) continue;
+            found++;
+            if (air != null) { read++; Assert.False(air.Value); }
+        }
+        Console.WriteLine($"## windows with the carrier: {found}, with the encryption read: {read}");
+        Assert.True(found > 0 && read * 2 >= found, $"carrier found in {found} windows, encryption read in {read}");
+    }
+
     [Fact] public void Scan_confirmation_versus_carrier_offset()
     {
         if (Environment.GetEnvironmentVariable("TETRA_SCAN") != "1") return;
@@ -194,7 +217,7 @@ public class TetraNativeTests
         {
             var bi = new float[n]; var bq = new float[n];
             for (var k = 0; k < n; k++) { var w = 2 * Math.PI * off * k / 72000; var c = (float)Math.Cos(w); var s = (float)Math.Sin(w); bi[k] = bi0[k] * c - bq0[k] * s; bq[k] = bi0[k] * s + bq0[k] * c; }
-            var sh = TetraAcquire.FindShift(bi, bq, out _, out var blocks); var estOff = TetraAcquire.EstimateOffsetHz(bi, bq);
+            var sh = TetraAcquire.FindShift(bi, bq, out _, out var blocks, out var air); var estOff = TetraAcquire.EstimateOffsetHz(bi, bq);
             line += $" [{off:+0;-0}: {(sh == null ? "no" : "yes " + blocks)}, estimate {estOff}]";
         }
         Console.WriteLine("## scan confirmation by offset:" + line);

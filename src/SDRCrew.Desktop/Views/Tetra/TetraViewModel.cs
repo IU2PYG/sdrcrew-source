@@ -23,6 +23,18 @@ namespace SDRCrew.Desktop.Views.Tetra
         public TetraCandidate Candidate { get; }
         public string FrequencyText => (Candidate.FrequencyHz / 1e6).ToString("0.0000", CultureInfo.InvariantCulture) + " MHz";
         public string LevelText => Candidate.LevelDb.ToString("0.0", CultureInfo.InvariantCulture) + " dB";
+        public string EncryptionText => Candidate.AirEncryption switch
+        {
+            true => Loc.T("🔒 cifrata", "🔒 encrypted"),
+            false => Loc.T("🔓 in chiaro", "🔓 clear"),
+            null => Loc.T("cifratura ?", "encryption ?"),
+        };
+        public string EncryptionHint => Candidate.AirEncryption switch
+        {
+            true => Loc.T("La cella annuncia la cifratura radio: di norma voce e messaggi non sono leggibili.", "The cell announces air interface encryption: speech and messages are normally not readable."),
+            false => Loc.T("La cella non usa la cifratura radio. Alcuni utenti possono comunque cifrare da capo a capo.", "The cell does not use air interface encryption. Some users may still encrypt end to end."),
+            null => Loc.T("Durante la verifica non è arrivata l'informazione sulla cifratura: ascolta la portante per saperlo.", "The check did not receive the encryption information: listen to the carrier to find out."),
+        };
     }
 
     public sealed class TetraSsiRow

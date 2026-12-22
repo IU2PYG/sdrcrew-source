@@ -78,6 +78,7 @@ namespace SDRCrew.Desktop.Controls
 
         public GridMap()
         {
+            SDRCrew.Desktop.Controls.MapFullscreen.Attach(this);
             ClipToBounds = true;
             Loaded += (_, __) => OsmTileCache.Instance.TilesArrived += OnTiles;
             Unloaded += (_, __) => OsmTileCache.Instance.TilesArrived -= OnTiles;
@@ -241,6 +242,7 @@ namespace SDRCrew.Desktop.Controls
             var ar = new Rect(w - attribution.Width - 14, h - attribution.Height - 8, attribution.Width + 10, attribution.Height + 4);
             dc.DrawRoundedRectangle(BadgeBrush, null, ar, 4, 4);
             dc.DrawText(attribution, new Point(ar.X + 5, ar.Y + 2));
+            SDRCrew.Desktop.Controls.MapFullscreen.Draw(this, dc);
         }
 
         private static Color ColorOf(string band) => BandColors.TryGetValue(band, out var c) ? c : Color.FromRgb(0x94, 0xa3, 0xb8);

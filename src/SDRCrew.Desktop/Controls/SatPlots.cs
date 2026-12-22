@@ -118,7 +118,7 @@ namespace SDRCrew.Desktop.Controls
         private static T Freeze<T>(T f) where T : Freezable { f.Freeze(); return f; }
         private const double HitMarker = 14, HitTrack = 9;   // generous: a click near a marker or a track counts, not only on the exact pixel
 
-        public SatGroundMap() { MinHeight = 120; SnapsToDevicePixels = true; ClipToBounds = true; Cursor = System.Windows.Input.Cursors.Arrow; }
+        public SatGroundMap() { SDRCrew.Desktop.Controls.MapFullscreen.Attach(this);  MinHeight = 120; SnapsToDevicePixels = true; ClipToBounds = true; Cursor = System.Windows.Input.Cursors.Arrow; }
 
         private Point Pt(double lat, double lon) => new(_rect.X + (NormLon(lon) + 180) / 360.0 * _rect.Width, _rect.Y + (90 - Math.Clamp(lat, -90, 90)) / 180.0 * _rect.Height);
 
@@ -263,6 +263,7 @@ namespace SDRCrew.Desktop.Controls
                     dc.DrawText(ft, new Point(Math.Min(p.X + 8, x0 + w - ft.Width - 2), p.Y - ft.Height / 2));
                 }
             dc.Pop();
+            SDRCrew.Desktop.Controls.MapFullscreen.Draw(this, dc);
         }
 
         private static double NormLon(double lon) { while (lon > 180) lon -= 360; while (lon < -180) lon += 360; return lon; }

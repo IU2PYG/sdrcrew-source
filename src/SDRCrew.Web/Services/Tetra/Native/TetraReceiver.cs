@@ -57,6 +57,10 @@ namespace SDRCrew.Web.Services.Tetra.Native
         /// <summary>Feeds bits that were demodulated elsewhere (one byte per bit): the receiver then uses its own copy of the burst logic only.</summary>
         public void ProcessBits(ReadOnlySpan<byte> bits) { _chosen ??= _a; _a.Bursts.Feed(bits); }
 
+        /// <summary>For a short capture with a single synchronisation block (the carrier scan): take the reading that decoded it as good, so that feeding the same
+        /// samples again reads the other broadcasts of the cell too.</summary>
+        public void LockNow() => _chosen ??= Best();
+
         private Path? Best() => _a.BschOk >= _b.BschOk ? (_a.BschOk > 0 ? _a : null) : _b;
 
         public void Process(ReadOnlySpan<float> i, ReadOnlySpan<float> q)

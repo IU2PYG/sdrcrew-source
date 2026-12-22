@@ -332,7 +332,7 @@ namespace SDRCrew.Desktop.Infrastructure
                 var key = root.TryGetProperty("k", out var k) ? k.GetString() : null;
                 Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    if (cmd is "start" or "dvstart" or "mstart" or "mact" or "digital") _phoneStartTicks = Environment.TickCount64;
+                    if (cmd is "start" or "dvstart" or "mstart" or "mact" or "mtune" or "mscan" or "digital") _phoneStartTicks = Environment.TickCount64;
                     if (cmd != null && cmd.StartsWith("dv", StringComparison.Ordinal)) { DvCommand(cmd, num); return; }
                     if (cmd == "device") { PhoneModules.SelectDevice(text ?? "", (int)num); AppLog.Write("Remoto", $"chiavetta scelta dal telefono: {text} #{num}"); return; }
                     if (cmd == "watch")
@@ -343,7 +343,7 @@ namespace SDRCrew.Desktop.Infrastructure
                         return;
                     }
                     if (cmd != null && cmd.StartsWith("dec", StringComparison.Ordinal)) { PhoneModules.DecodeCommand(cmd, text); AppLog.Write("Remoto", $"decodifica dal telefono: {cmd} {text}"); return; }
-                    if (cmd is "mstart" or "mstop" or "mpause" or "mresume" or "mact") { PhoneModules.Command(cmd, text ?? "", key); AppLog.Write("Remoto", $"comando dal telefono: {cmd} {text} {key}"); return; }
+                    if (cmd is "mstart" or "mstop" or "mpause" or "mresume" or "mact" or "mtune" or "mscan") { PhoneModules.Command(cmd, text ?? "", key); AppLog.Write("Remoto", $"comando dal telefono: {cmd} {text} {key}"); return; }
                     if (Radio == null && cmd == "start") (Application.Current?.MainWindow as MainWindow)?.ShowTab("spectrum");
                     var r = Radio;
                     if (r == null) return;

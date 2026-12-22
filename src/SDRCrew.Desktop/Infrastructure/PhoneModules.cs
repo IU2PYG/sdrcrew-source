@@ -20,7 +20,7 @@ namespace SDRCrew.Desktop.Infrastructure
     /// </summary>
     internal static class PhoneModules
     {
-        public static readonly string[] Ids = { "dab", "scanner", "adsb", "ais", "aprs", "rtl433", "pager", "acars", "vdl2", "hfdl", "sonde", "sat" };
+        public static readonly string[] Ids = { "dab", "scanner", "adsb", "ais", "aprs", "rtl433", "pager", "acars", "vdl2", "hfdl", "sonde", "sat", "tetra" };
 
         private const int MaxRows = 60;
 
@@ -58,6 +58,7 @@ namespace SDRCrew.Desktop.Infrastructure
                 Views.Hfdl.HfdlViewModel v => (v.Devices, v.SelectedDevice, d => v.SelectedDevice = d),
                 Views.Sonde.SondeViewModel v => (v.Devices, v.SelectedDevice, d => v.SelectedDevice = d),
                 Views.Satellite.SatelliteViewModel v => (v.Devices, v.SelectedDevice, d => v.SelectedDevice = d),
+                Views.Tetra.TetraViewModel v => (v.Devices, v.SelectedDevice, d => v.SelectedDevice = d),
                 Views.Rtl433.Rtl433ViewModel v => (v.Dongles, v.SelectedDongle, d => v.SelectedDongle = d),
                 _ => (null, null, _ => { }),
             };
@@ -95,6 +96,7 @@ namespace SDRCrew.Desktop.Infrastructure
             "hfdl" => m.Hfdl.IsRunning,
             "sonde" => m.Sonde.IsRunning,
             "sat" => m.Satellite.IsArmed || m.Satellite.IsRecording,
+            "tetra" => Model(id, false) is Views.Tetra.TetraViewModel { IsRunning: true },
             _ => false,
         };
 
@@ -122,8 +124,10 @@ namespace SDRCrew.Desktop.Infrastructure
                 Views.Vdl.VdlViewModel v => (v.StartCommand, v.StopCommand),
                 Views.Hfdl.HfdlViewModel v => (v.StartCommand, v.StopCommand),
                 Views.Sonde.SondeViewModel v => (v.StartCommand, v.StopCommand),
+                Views.Tetra.TetraViewModel v => (v.StartCommand, v.StopCommand),
                 _ => (null, null),
             };
+            if (model is Views.Tetra.TetraViewModel tetra && TetraCommand(tetra, cmd, key)) return;
             switch (cmd)
             {
                 case "mstart" when model is Views.Satellite.SatelliteViewModel sat: sat.AutoRecord = true; break;
@@ -143,6 +147,40 @@ namespace SDRCrew.Desktop.Infrastructure
                     if (slot != null && scan.ListenMemoryCommand.CanExecute(slot)) scan.ListenMemoryCommand.Execute(slot);
                     break;
             }
+        }
+
+        // TETRA: a typed frequency, a carrier found by the search or a neighbour cell are tuned and listened to the way a double click does on the PC
+        private static bool TetraCommand(Views.Tetra.TetraViewModel tetra, string cmd, string? key)
+        {
+            switch (cmd)
+            {
+                case "mscan":
+                    if (tetra.ScanCommand.CanExecute(null)) tetra.ScanCommand.Execute(null);
+                    return true;
+                case "mtune" or "mact":
+                    if (tetra.IsScanning) return true;
+                    if (!double.TryParse((key ?? "").Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var mhz)
+                        || mhz < 30 || mhz > 1800) return true;
+                    tetra.FrequencyHz = (long)Math.Round(mhz * 1e6);
+                    if (!tetra.IsRunning && tetra.StartCommand.CanExecute(null)) tetra.StartCommand.Execute(null);
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        private static void TetraRows(Views.Tetra.TetraViewModel v, List<Row> rows)
+        {
+            static string Mhz(long hz) => (hz / 1e6).ToString("0.0000", System.Globalization.CultureInfo.InvariantCulture);
+            // carriers of the last search, then the neighbour cells, the radios with a position, text messages and addresses
+            rows.AddRange(v.Candidates.Select(x => new Row
+            { k = Mhz(x.Candidate.FrequencyHz), t = x.FrequencyText, s = x.EncryptionText, r = x.LevelText, a = true }));
+            rows.AddRange(v.NeighbourRows.Where(x => x.HasFrequency).Select(x => new Row
+            { k = Mhz(x.CarrierHz), t = x.Frequency, s = SDRCrew.Web.Loc.T($"cella vicina {x.CellId} · LA {x.LocationArea}", $"neighbour cell {x.CellId} · LA {x.LocationArea}"), a = true, on = x.Tuned }));
+            rows.AddRange(v.MapItems.Take(MaxRows).Select(x => new Row
+            { t = x.Title, s = x.Details, lat = x.MapLat, lon = x.MapLon, on = x.Talking }));
+            rows.AddRange(v.SdsRows.Take(20).Select(x => new Row { t = x.Text, s = Join(x.From + " → " + x.To, x.MessageType), r = x.Time }));
+            rows.AddRange(v.SsiRows.Take(MaxRows).Select(x => new Row { t = Join(x.Ssi, x.Name), s = x.Status, r = x.LastSeen }));
         }
 
         private static string DabKey(Views.Dab.StationRow r) => r.ChannelLabel + "/" + r.SId;
@@ -217,6 +255,12 @@ namespace SDRCrew.Desktop.Infrastructure
                     rows.AddRange(v.Sondes.OrderByDescending(x => x.LastHeard).Take(MaxRows).Select(x => new Row
                     { t = x.Id, s = Join(x.Type, x.AltitudeText, x.ClimbText, x.SpeedText), r = x.TimeText, lat = x.MapLat, lon = x.MapLon, on = x.Falling }));
                     break;
+                case Views.Tetra.TetraViewModel v:
+                    status = v.IsRunning
+                        ? Join(v.StatusText, v.HasNetwork ? v.NetworkText : null, v.HasNetwork ? v.EncryptionText : null, v.VoiceStatusText)
+                        : v.StatusText;
+                    TetraRows(v, rows);
+                    break;
                 case Views.Satellite.SatelliteViewModel v:
                     status = Join(v.StatusLabel);
                     rows.AddRange(v.Passes.Where(x => x.Pass.EndUtc > DateTime.UtcNow).OrderBy(x => x.Pass.StartUtc).Take(25).Select(x => new Row
@@ -236,7 +280,11 @@ namespace SDRCrew.Desktop.Infrastructure
             if (MaidenheadLocator.TryParse(StationLocator.Value, out var la, out var lo)) { mylat = la; mylon = lo; }
             return JsonSerializer.Serialize(new
             {
-                mod = new { id, running = Running(manager, id), status, rows, lat = mylat, lon = mylon, dev = Devices(model) }
+                mod = new
+                {
+                    id, running = Running(manager, id), status, rows, lat = mylat, lon = mylon, dev = Devices(model),
+                    tet = model is Views.Tetra.TetraViewModel t ? new { freq = t.FrequencyText, scan = $"{t.ScanButtonLabel} ({t.ScanLowText.Replace(".0000", "")}-{t.ScanHighText.Replace(".0000", "")} MHz)", scanning = t.IsScanning } : null,
+                }
             });
         }
 

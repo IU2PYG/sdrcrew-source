@@ -3393,5 +3393,14 @@
   "Orbital data": "Données orbitales",
   "Free capture: pick a mode": "Capture libre : choisissez un mode",
   "Pick one of SDRCrew's modes, the frequency and the sample rate: the dongle records and SDRCrew decodes.": "Choisissez un des modes de SDRCrew, la fréquence et l'échantillonnage : le dongle enregistre et SDRCrew décode.",
-  "SDRCrew cannot decode this mode yet: the recorded IQ stays in the folder.": "SDRCrew ne sait pas encore décoder ce mode : l'IQ enregistré reste dans le dossier."
+  "SDRCrew cannot decode this mode yet: the recorded IQ stays in the folder.": "SDRCrew ne sait pas encore décoder ce mode : l'IQ enregistré reste dans le dossier.",
+  "Back to the window (Esc)": "Revenir à la fenêtre (Esc)",
+  "Map full screen": "Carte en plein écran",
+  "🔒 encrypted": "🔒 chiffré",
+  "🔓 clear": "🔓 en clair",
+  "encryption ?": "chiffrement ?",
+  "The cell announces air interface encryption: speech and messages are normally not readable.": "La cellule annonce le chiffrement radio : la voix et les messages ne sont normalement pas lisibles.",
+  "The cell does not use air interface encryption. Some users may still encrypt end to end.": "La cellule n'utilise pas le chiffrement radio. Certains utilisateurs peuvent tout de même chiffrer de bout en bout.",
+  "The check did not receive the encryption information: listen to the carrier to find out.": "La vérification n'a pas reçu l'information sur le chiffrement : écoutez la porteuse pour le savoir.",
+  "neighbour cell {} · LA {}": "cellule voisine {0} · LA {1}"
 }
