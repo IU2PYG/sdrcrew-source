@@ -267,10 +267,11 @@ namespace SDRCrew.Desktop.Views.Tetra
         }
         public long FrequencyHz { get => _frequencyHz; set { _frequencyHz = value; _frequencyText = FormatMHz(value); _s.FrequencyHz = value; Save(); OnPropertyChanged(nameof(FrequencyText)); MarkTunedNeighbours(); if (TunedNodeText.Length > 0 && !NeighbourRows.Any(r => r.Id == _tunedCellId && r.Tuned) && _tunedFrequencyHz != value) TunedNodeText = ""; if (_running) RetuneIfRunning(); } }
 
-        public int GainIndex { get => _gainIndex; set { if (Set(ref _gainIndex, Math.Clamp(value, 0, GainMax))) { _s.ManualGainTenthsDb = GainSteps[_gainIndex]; Save(); } } }
+        public int GainIndex { get => _gainIndex; set { if (Set(ref _gainIndex, Math.Clamp(value, 0, GainMax))) { _s.ManualGainTenthsDb = GainSteps[_gainIndex]; Save(); _engine.SetGain(GainSteps[_gainIndex]); OnPropertyChanged(nameof(GainLabel)); } } }
         public int GainMax => GainSteps.Length - 1;
         public string GainLabel => (GainSteps[_gainIndex] / 10.0).ToString("0.0", CultureInfo.InvariantCulture) + " dB";
-        private static readonly int[] GainSteps = { 0, 90, 140, 270, 370, 770, 870, 1250, 1440, 1570, 1660, 1970, 2070, 2290, 2540, 2800, 2970, 3280, 3380, 3640, 3720, 3860, 4020, 4210, 4340, 4390, 4450, 4800, 4960 };
+        // the same RTL-SDR steps as every other tab, in tenths of a dB (0 ... 49,6 dB)
+        private static readonly int[] GainSteps = SpectrumEngine.TunerGainStepsTenthsDb;
 
         public string ScanLowText { get => _scanLowText; set { if (TryParseMHz(value, out var hz)) { _scanLowText = FormatMHz(hz); _s.ScanLowHz = hz; Save(); } OnPropertyChanged(); } }
         public string ScanHighText { get => _scanHighText; set { if (TryParseMHz(value, out var hz)) { _scanHighText = FormatMHz(hz); _s.ScanHighHz = hz; Save(); } OnPropertyChanged(); } }

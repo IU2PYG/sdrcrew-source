@@ -36,6 +36,20 @@ namespace SDRCrew.Web.Services.Tetra
         private Native.TetraReceiver? _native;
         private long _lastTraffic, _lastSpeech; private DateTime _lastSpeechAt;
         private TcpClient? _nativeClient;
+        private volatile int _gainTenthsDb;
+
+        /// <summary>The RF gain slider moved: applies to the running reception at once (and to the start in progress).</summary>
+        public void SetGain(int gainTenthsDb)
+        {
+            _gainTenthsDb = gainTenthsDb;
+            try
+            {
+                if (_nativeClient is not { Connected: true } client) return;
+                var v = (uint)Math.Max(0, gainTenthsDb);
+                client.GetStream().Write(new byte[] { 0x04, (byte)(v >> 24), (byte)(v >> 16), (byte)(v >> 8), (byte)v }, 0, 5);
+            }
+            catch { /* the connection is closing */ }
+        }
         private CancellationTokenSource? _cts;
         private readonly object _lock = new();
         private readonly ConcurrentDictionary<long, TetraSsiActivity> _ssiActivity = new();
@@ -78,6 +92,7 @@ namespace SDRCrew.Web.Services.Tetra
             _native = new Native.TetraReceiver(); _speech = null; _lastTraffic = _lastSpeech = 0; _lastSpeechAt = DateTime.MinValue;
             Hook(_native);
 
+            _gainTenthsDb = gainTenthsDb;
             _ = Task.Run(() => NativeDemodLoop(port, frequencyHz, gainTenthsDb, ppmError, _cts.Token));
 
             IsRunning = true;
@@ -243,7 +258,7 @@ namespace SDRCrew.Web.Services.Tetra
                 await client.ConnectAsync(IPAddress.Loopback, port, ct);
                 var stream = client.GetStream();
                 void Send(byte cmd, uint v) { var b = new byte[] { cmd, (byte)(v >> 24), (byte)(v >> 16), (byte)(v >> 8), (byte)v }; stream.Write(b, 0, 5); }
-                Send(0x02, Rate); Send(0x03, 1); Send(0x04, (uint)Math.Max(0, gainTenthsDb)); Send(0x05, unchecked((uint)ppmError));
+                Send(0x02, Rate); Send(0x03, 1); Send(0x04, (uint)Math.Max(0, _gainTenthsDb)); Send(0x05, unchecked((uint)ppmError));
                 Send(0x01, (uint)(carrierHz - 500_000));
                 await Task.Delay(300, ct);
                 async Task ReadAll(byte[] buf) { var off = 0; while (off < buf.Length) { var n = await stream.ReadAsync(buf.AsMemory(off), ct); if (n == 0) throw new IOException("rtl_tcp closed the connection"); off += n; } }
