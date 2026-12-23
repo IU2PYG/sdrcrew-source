@@ -246,12 +246,25 @@ namespace SDRCrew.Web.Services.DigitalVoice
         private readonly Queue<long> _dmrStarts = new();
         private readonly bool[] _dmrConfirmed = new bool[3];
 
+        /// <summary>Which DMR time slot is played: 0 = automatic (whoever starts first), 1 or 2 = only that one.</summary>
+        public int DmrSlotChoice { get => _dmrSlotChoice; set => _dmrSlotChoice = value is 1 or 2 ? value : 0; }
+        private volatile int _dmrSlotChoice;
+
+        /// <summary>The slot (1 or 2; direct mode counts as 1) whose voice has just started playing.</summary>
+        public event Action<int>? DmrSlotHeard;
+        private int _heardSlot; private DateTime _heardAt;
+
         private void PlayDmr(DmrVoiceBurst b)
         {
+            var choice = _dmrSlotChoice;
+            if (choice != 0 && b.Slot != 0 && b.Slot != choice) return;             // direct mode has no slot number: always played
             var now = DateTime.UtcNow;
             if (_owner != "DMR" && (now - _ownerAt).TotalSeconds < 1.5) return;
-            if (_owner == "DMR" && _dmrSlot != b.Slot && (now - _ownerAt).TotalSeconds < 1.5) return;   // the other time slot is being listened to
+            if (choice == 0 && _owner == "DMR" && _dmrSlot != b.Slot && (now - _ownerAt).TotalSeconds < 1.5) return;   // the other time slot is being listened to
             _dmrSlot = b.Slot;
+            var heard = b.Slot == 2 ? 2 : 1;
+            if (heard != _heardSlot || (now - _heardAt).TotalSeconds > 1.5) { _heardSlot = heard; DmrSlotHeard?.Invoke(heard); }
+            _heardAt = now;
             var si = Math.Clamp(b.Slot, 0, 2);
             var dec = _dmrAmbe[si];
             // a burst whose synchronisation was lost leaves a hole of 3 vocoder frames (60 ms) in the audio: fill it with the faded previous frame so the speech does not jump

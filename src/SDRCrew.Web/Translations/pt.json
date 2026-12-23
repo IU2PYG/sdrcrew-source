@@ -3399,5 +3399,7 @@
   "The cell announces air interface encryption: speech and messages are normally not readable.": "A célula anuncia cifragem rádio: normalmente a voz e as mensagens não são legíveis.",
   "The cell does not use air interface encryption. Some users may still encrypt end to end.": "A célula não usa cifragem rádio. Alguns utilizadores podem ainda assim cifrar de ponta a ponta.",
   "The check did not receive the encryption information: listen to the carrier to find out.": "A verificação não recebeu a informação sobre cifragem: ouça a portadora para saber.",
-  "neighbour cell {} · LA {}": "célula vizinha {0} · LA {1}"
+  "neighbour cell {} · LA {}": "célula vizinha {0} · LA {1}",
+  "DMR slot to listen to": "Slot DMR a ouvir",
+  "A DMR repeater carries two conversations at once. Auto: you hear whoever talks first. Slot 1 or 2: only that one. On weak signals the slot number is sometimes misread and a bit of audio can be lost.": "Um repetidor DMR leva duas conversas ao mesmo tempo. Auto: ouve-se quem fala primeiro. Slot 1 ou 2: só esse. Com sinais fracos o número do slot às vezes é mal lido e pode faltar um pedaço de áudio."
 }

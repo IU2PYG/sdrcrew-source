@@ -278,6 +278,8 @@
                                 <StackPanel>
                                     <TextBlock Text="{Binding DvTitle}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" ToolTip="{Binding DvTip}" />
                                     <TextBlock Text="{Binding DvStatus}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    <TextBlock Text="{Binding DmrSlotLabel}" Style="{StaticResource SmallMutedText}" Margin="0,8,0,0" />
+                                    <ComboBox ItemsSource="{Binding DmrSlots}" SelectedIndex="{Binding DmrSlotIndex, Mode=TwoWay}" ToolTip="{Binding DmrSlotTip}" Margin="0,4,0,0" HorizontalAlignment="Left" MinWidth="90" />
                                     <ToggleButton Content="{Binding AnalogWithDvText}" IsChecked="{Binding AnalogWithDv, Mode=TwoWay}" Style="{StaticResource RangeButton}" HorizontalAlignment="Left" Margin="0,8,0,0" Padding="10,4" />
                                 </StackPanel>
                             </Border>

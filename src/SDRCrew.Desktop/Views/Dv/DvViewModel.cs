@@ -184,7 +184,7 @@ namespace SDRCrew.Desktop.Views.Dv
             SweepStartCommand = new RelayCommand(() => _ = StartSweepAsync(), () => !SweepRunning && !_busy);
             SweepStopCommand = new RelayCommand(() => _manager.StopDvFreqScan(), () => SweepRunning);
             TuneCommand = new RelayCommand(p => { if (p is long hz) _ = TuneToAsync(hz); else if (p is ScanRow r) _ = TuneToAsync(r.FrequencyHz); else if (p is SweepHitRow h) _ = TuneToAsync(h.FrequencyHz); });
-            ClearEventsCommand = new RelayCommand(() => { Calls.Clear(); _openCalls.Clear(); });
+            ClearEventsCommand = new RelayCommand(() => { Calls.Clear(); _openCalls.Clear(); StopCallRecording(); });
             ClearHeardCommand = new RelayCommand(() => { _heard.Clear(); Heard.Clear(); });
             RefreshDevicesCommand = new RelayCommand(() => _ = LoadDevicesAsync());
             RefreshListsCommand = new RelayCommand(() => _ = RefreshListsAsync(), () => !_listsRefreshing);
@@ -203,6 +203,7 @@ namespace SDRCrew.Desktop.Views.Dv
 
             _engine.EventReceived += OnEngineEvent;
             _engine.DmrActivity += OnDmrActivity;
+            _engine.DmrSlotHeard += OnDmrSlotHeard;
             _manager.DvScanner.Tuning += OnScanTuning;
             _manager.DvScanner.ProgressChanged += OnScanProgress;
             _manager.DvScanner.RoundCompleted += OnScanRound;
@@ -439,27 +440,58 @@ namespace SDRCrew.Desktop.Views.Dv
         // ----- per-call recording and activity log (the request of an English-speaking user: identifiers in the file name, a .txt of who was heard) -----
         private readonly AudioRecorder _callRec = new();
         public static RecordingFormat[] RecordFormats => SDRCrew.Desktop.Views.HiFi.HiFiViewModel.RecordingFormats;
-        public bool RecordCalls { get => _s.RecordCalls; set { if (_s.RecordCalls == value) return; _s.RecordCalls = value; OnPropertyChanged(); if (!value) _callRec.Stop(); Save(); } }
+        public bool RecordCalls { get => _s.RecordCalls; set { if (_s.RecordCalls == value) return; _s.RecordCalls = value; OnPropertyChanged(); if (!value) _callRec.Stop(); else _recordedCall = null; Save(); SyncCallRecording(); } }
         public RecordingFormat RecordFormat { get => (RecordingFormat)Math.Clamp(_s.RecordFormat, 0, 2); set { _s.RecordFormat = (int)value; OnPropertyChanged(); Save(); } }
         public bool LogActivity { get => _s.LogActivity; set { if (_s.LogActivity == value) return; _s.LogActivity = value; OnPropertyChanged(); Save(); } }
         public bool Trunking { get => _s.Trunking; set { if (_s.Trunking == value) return; _s.Trunking = value; _engine.TrunkingEnabled = value; OnPropertyChanged(); Save(); } }
         public string DmrChannelMap { get => _s.DmrChannelMap; set { value ??= ""; if (_s.DmrChannelMap == value) return; _s.DmrChannelMap = value; _engine.DmrChannelMap = value; OnPropertyChanged(); Save(); } }
         public string TrunkTalkgroups { get => _s.TrunkTalkgroups; set { value ??= ""; if (_s.TrunkTalkgroups == value) return; _s.TrunkTalkgroups = value; _engine.TrunkTalkgroups = value; OnPropertyChanged(); Save(); } }
 
+        // ----- DMR time slot -----
+        public static string[] DmrSlots { get; } = { "Auto", "Slot 1", "Slot 2" };
+        public string DmrSlotLabel => SDRCrew.Web.Loc.T("Slot DMR da ascoltare", "DMR slot to listen to");
+        public string DmrSlotTip => SDRCrew.Web.Loc.T("Un ripetitore DMR porta due conversazioni insieme. Auto: si ascolta chi parla per primo. Slot 1 o 2: solo quello. Con segnali deboli il numero dello slot a volte è letto male e può mancare un pezzo di audio.",
+                                                    "A DMR repeater carries two conversations at once. Auto: you hear whoever talks first. Slot 1 or 2: only that one. On weak signals the slot number is sometimes misread and a bit of audio can be lost.");
+        // not saved: every start is automatic again, so a forgotten choice never leaves the receiver silent
+        public int DmrSlotIndex
+        {
+            get => _engine.DmrSlotChoice;
+            set { if (value < 0 || value == _engine.DmrSlotChoice) return; _engine.DmrSlotChoice = value; _heardSlot = 0; OnPropertyChanged(); SyncCallRecording(); }
+        }
+        private int _heardSlot; private DvCallRow? _recordedCall;
+
+        private void OnDmrSlotHeard(int slot) => _dispatcher.BeginInvoke(() => { _heardSlot = slot; SyncCallRecording(); });
+
+        /// <summary>The recording follows the slot being heard: a call on the other slot must not take over the file.</summary>
+        private void SyncCallRecording()
+        {
+            var choice = _engine.DmrSlotChoice;
+            var slot = choice != 0 ? choice : _heardSlot;
+            DvCallRow? target = null;
+            if (slot != 0) _openCalls.TryGetValue(slot.ToString(CultureInfo.InvariantCulture), out target);
+            if (target == null && choice == 0)
+                target = _recordedCall != null && _openCalls.ContainsValue(_recordedCall) ? _recordedCall : _openCalls.Values.FirstOrDefault();
+            if (target == _recordedCall) return;
+            if (target == null) StopCallRecording(); else BeginCallRecording(target);
+        }
+
+        private void StopCallRecording() { _callRec.Stop(); _recordedCall = null; }
+
         private void BeginCallRecording(DvCallRow row)
         {
+            _recordedCall = row;
             if (!_s.RecordCalls || _player == null) return;
             try { _callRec.Stop(); _callRec.Start(_player, "DMR", RecordFormat, CallLog.DmrBase(row.Start, row.TgId, row.OperatorIdText, row.ColorCode, row.Slot, row.Callsign)); }
             catch (Exception ex) { AppLog.Write("DV", "registrazione chiamata: " + ex.Message); }
         }
 
         /// <summary>A call is over (already out of the open list): its line goes to the day's log, and the recording stops when no other call is open.</summary>
-        private void CallEnded(DvCallRow row)
+        private void CallEnded(DvCallRow row, bool followRecording = true)
         {
             if (_s.LogActivity)
                 CallLog.AppendActivity(AudioRecorder.RecordingsFolder, "DMR", row.Start, "time	TG	TG name	RID	callsign	name	CC	slot	repeater	duration",
                     CallLog.ActivityLine(row.Start, (row.LastActivity - row.Start).TotalSeconds, row.TgId, row.TgName, row.OperatorIdText, row.Callsign, row.Name, row.ColorCode, row.Slot, row.RepeaterCallsign));
-            if (_openCalls.Count == 0) _callRec.Stop();
+            if (followRecording) SyncCallRecording();
         }
 
         public bool Muted
@@ -573,8 +605,8 @@ namespace SDRCrew.Desktop.Views.Dv
         {
             try { _manager.StopDigitalVoice(); } catch { }
             _engine.Unsubscribe(_subscription);
-            foreach (var kv in _openCalls.ToList()) { kv.Value.Close(); _openCalls.Remove(kv.Key); CallEnded(kv.Value); }
-            _callRec.Stop();
+            StopCallRecording(); _heardSlot = 0;
+            foreach (var kv in _openCalls.ToList()) { kv.Value.Close(); _openCalls.Remove(kv.Key); CallEnded(kv.Value, followRecording: false); }
             StopMonitor(keepFlag: true);
             if (!keepPlayer) DisposePlayer();
             _running = false;
@@ -805,7 +837,7 @@ namespace SDRCrew.Desktop.Views.Dv
                 }
                 open.Close();
                 _openCalls.Remove(call.Slot);
-                CallEnded(open);
+                CallEnded(open, followRecording: false);      // the new call below takes over
             }
 
             _dmr.TryLookup(call.SourceId, out var info);
@@ -828,7 +860,7 @@ namespace SDRCrew.Desktop.Views.Dv
             _openCalls[call.Slot] = row;
             Calls.Insert(0, row);
             while (Calls.Count > MaxCalls) Calls.RemoveAt(Calls.Count - 1);
-            BeginCallRecording(row);
+            SyncCallRecording();
 
             var who = row.Callsign.Length > 0 ? row.Callsign : $"ID {row.OperatorIdText}";
             LastEventText = string.Join(" · ", new[] { who, row.Name, row.City }.Where(s => s.Length > 0))

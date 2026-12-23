@@ -3401,5 +3401,7 @@
   "The cell announces air interface encryption: speech and messages are normally not readable.": "Die Zelle meldet Funkschnittstellen-Verschlüsselung: Sprache und Nachrichten sind normalerweise nicht lesbar.",
   "The cell does not use air interface encryption. Some users may still encrypt end to end.": "Die Zelle nutzt keine Funkschnittstellen-Verschlüsselung. Manche Nutzer verschlüsseln dennoch Ende-zu-Ende.",
   "The check did not receive the encryption information: listen to the carrier to find out.": "Bei der Prüfung kam die Angabe zur Verschlüsselung nicht an: Träger abhören, um es zu erfahren.",
-  "neighbour cell {} · LA {}": "Nachbarzelle {0} · LA {1}"
+  "neighbour cell {} · LA {}": "Nachbarzelle {0} · LA {1}",
+  "DMR slot to listen to": "DMR-Zeitschlitz zum Hören",
+  "A DMR repeater carries two conversations at once. Auto: you hear whoever talks first. Slot 1 or 2: only that one. On weak signals the slot number is sometimes misread and a bit of audio can be lost.": "Ein DMR-Relais überträgt zwei Gespräche gleichzeitig. Auto: Man hört, wer zuerst spricht. Slot 1 oder 2: nur dieser. Bei schwachem Signal wird die Slotnummer manchmal falsch gelesen und es kann etwas Audio fehlen."
 }

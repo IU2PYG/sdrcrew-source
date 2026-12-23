@@ -1299,6 +1299,16 @@ namespace SDRCrew.Desktop.Views.Spectrum
             }
         }
         public bool DvVisible => _dvOn;
+        public static string[] DmrSlots => SDRCrew.Desktop.Views.Dv.DvViewModel.DmrSlots;
+        public string DmrSlotLabel => SDRCrew.Web.Loc.T("Slot DMR da ascoltare", "DMR slot to listen to");
+        public string DmrSlotTip => SDRCrew.Web.Loc.T("Un ripetitore DMR porta due conversazioni insieme. Auto: si ascolta chi parla per primo. Slot 1 o 2: solo quello. Con segnali deboli il numero dello slot a volte è letto male e può mancare un pezzo di audio.",
+                                                    "A DMR repeater carries two conversations at once. Auto: you hear whoever talks first. Slot 1 or 2: only that one. On weak signals the slot number is sometimes misread and a bit of audio can be lost.");
+        private int _dmrSlotIndex;      // 0 automatic; not saved
+        public int DmrSlotIndex
+        {
+            get => _dmrSlotIndex;
+            set { if (value < 0 || !Set(ref _dmrSlotIndex, value)) return; if (_dv != null) _dv.Pipeline.DmrSlotChoice = value; }
+        }
         public bool AnalogWithDv
         {
             get => _analogWithDv;
@@ -1320,6 +1330,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
                 _dvPlayer = new PcmAudioPlayer(DigitalVoiceEngine.SampleRateHz, DigitalVoiceEngine.Channels, prebufferMs: 400) { Volume = _s.VolumePercent / 100f, Muted = _s.Muted };
                 _dv = new PanadapterDvDecoder(SpectrumEngine.CaptureSampleRateHz, _frequencyHz - _engine.CenterFrequencyHz,
                     text => OnDvEvent(text), pcm => OnDvAudio(pcm));
+                _dv.Pipeline.DmrSlotChoice = _dmrSlotIndex;
                 _dvAcc = null; _dvAccFrames = 0;
                 _dvQueue = Channel.CreateBounded<byte[]>(new BoundedChannelOptions(64) { FullMode = BoundedChannelFullMode.DropOldest });
                 _dvCts = new CancellationTokenSource();

@@ -60,6 +60,12 @@ namespace SDRCrew.Web.Services
         public long CurrentChannelHz { get; private set; }
         /// <summary>Follow the calls of a P25 trunked system: the frequency given at the start is its control channel.</summary>
         public bool TrunkingEnabled { get; set; }
+
+        /// <summary>DMR time slot to listen to: 0 = automatic, 1 or 2.</summary>
+        public int DmrSlotChoice { get => _dmrSlotChoice; set { _dmrSlotChoice = value; if (_pipe is { } p) p.DmrSlotChoice = value; } }
+        private int _dmrSlotChoice;
+        /// <summary>The slot whose voice has just started playing.</summary>
+        public event Action<int>? DmrSlotHeard;
         /// <summary>Talkgroups to follow, separated by commas or spaces; empty means all of them.</summary>
         public string TrunkTalkgroups { get; set; } = "";
         /// <summary>The channels of a DMR trunked site, one per line: number and frequency (MHz).</summary>
@@ -108,6 +114,8 @@ namespace SDRCrew.Web.Services
 
                     var down = new SDRCrew.Web.Services.Dsp.ChannelDownconverter(HubRate, TuneOffsetHz, boxcar: 12, firDecimation: 2, cutoffHz: 7_500, taps: 63);
                     var pipe = new SDRCrew.Web.Services.DigitalVoice.NativeDvPipeline(InjectEventLine, OnDmrActivity, PublishAudio);
+                    pipe.DmrSlotChoice = _dmrSlotChoice;
+                    pipe.DmrSlotHeard += slot => DmrSlotHeard?.Invoke(slot);
                     _pipe = pipe;
                     foreach (var tr in pipe.Trunkers) tr.ControlHz = FrequencyHz; string? tgText = null, mapText = null;
                     // follows a transmitter (or a dongle) a few kHz off: the mixer moves so that the channel filter does not cut the signal
