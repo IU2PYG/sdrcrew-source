@@ -20,6 +20,7 @@ namespace SDRCrew.Web.Services
         public static string UserFile => Path.Combine(Dir, "eibi_schedule.csv");
         private static string UserSeasonFile => Path.Combine(Dir, "eibi_season.txt");
         private static string StateFile => Path.Combine(Dir, "eibi_check.txt");
+        private static string UserDateFile => Path.Combine(Dir, "eibi_date.txt");
         private static string BundledDir => Path.Combine(AppContext.BaseDirectory, "data");
 
         private static DateTime LastSunday(int year, int month)
@@ -57,12 +58,39 @@ namespace SDRCrew.Web.Services
         public static string? BundledSeason => ReadSeason(Path.Combine(BundledDir, "eibi_season.txt")) ?? "a26";
         public static string? UserSeason => File.Exists(UserFile) ? ReadSeason(UserSeasonFile) : null;
 
-        /// <summary>The file the program should read: the downloaded one if it is of a later (or the same) season than the bundled one.</summary>
+        /// <summary>A downloaded file wins over the bundled one if it is of a later season, or of the same season and not older.</summary>
+        public static bool PreferUser(string? userSeason, DateTime? userDate, string? bundledSeason, DateTime? bundledDate)
+        {
+            if (userSeason == null || Rank(userSeason) < Rank(bundledSeason)) return false;
+            return Rank(userSeason) > Rank(bundledSeason) || userDate == null || bundledDate == null || userDate >= bundledDate;
+        }
+
+        /// <summary>True when the site's file is later than the copy we have (EiBi corrects the file of a season while the season runs).</summary>
+        public static bool IsNewer(DateTime? published, DateTime? have) => published != null && have != null && published.Value > have.Value.AddMinutes(1);
+
+        private static DateTime? ReadDate(string path)
+        {
+            try
+            {
+                return File.Exists(path) && DateTime.TryParse(File.ReadAllText(path).Trim(), System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var d) ? d : null;
+            }
+            catch { return null; }
+        }
+
+        private static DateTime? BundledDate => ReadDate(Path.Combine(BundledDir, "eibi_date.txt"));
+        // a copy downloaded before the date was recorded: the time it was written is no earlier than the site's date of it
+        private static DateTime? UserDate => ReadDate(UserDateFile) ?? (File.Exists(UserFile) ? File.GetLastWriteTimeUtc(UserFile) : null);
+
+        /// <summary>The date of the copy the program reads.</summary>
+        public static DateTime? BestDate() => BestFile().Path == UserFile ? UserDate : BundledDate;
+
+        /// <summary>The file the program should read: the downloaded one, or the bundled one if that is more recent.</summary>
         public static (string Path, string? Season) BestFile()
         {
             var bundled = (Path.Combine(BundledDir, "eibi_schedule.csv"), BundledSeason);
             var user = UserSeason;
-            return user != null && Rank(user) >= Rank(bundled.Item2) && File.Exists(UserFile) ? (UserFile, user) : bundled;
+            return File.Exists(UserFile) && PreferUser(user, UserDate, bundled.Item2, BundledDate) ? (UserFile, user) : bundled;
         }
 
         // eibispace.de answers on plain http (https gives nothing); https is tried second in case that changes. SDRCREW_EIBI_BASE is a test aid.
@@ -104,6 +132,39 @@ namespace SDRCrew.Web.Services
             return Rank(BestFile().Season) < Rank(current) ? current : null;
         }
 
+        /// <summary>A file worth offering: a new season, or the same season corrected on the site after our copy (NewSeason false).</summary>
+        public sealed record Offer(string Season, DateTime? Published, bool NewSeason)
+        {
+            /// <summary>What is remembered when the user says no.</summary>
+            public string Id => NewSeason || Published == null ? Season : $"{Season}@{Published:yyyy-MM-ddTHH:mm}";
+        }
+
+        /// <summary>Null when the copy we have is up to date. Asks the site only for the date of the file; throws if it cannot be reached.</summary>
+        public static async Task<Offer?> CheckAsync(CancellationToken token = default)
+        {
+            var needed = UpdateNeeded();
+            if (needed != null) return new Offer(needed, null, true);
+            var season = BestFile().Season;
+            if (Rank(season) < 0) return null;
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("SDRCrew");
+            var urls = Urls(season!);
+            foreach (var url in urls)
+            {
+                try
+                {
+                    using var req = new HttpRequestMessage(HttpMethod.Head, url);
+                    using var resp = await http.SendAsync(req, token);
+                    if (resp.StatusCode == System.Net.HttpStatusCode.NotFound) return null;
+                    resp.EnsureSuccessStatusCode();
+                    var published = resp.Content.Headers.LastModified?.UtcDateTime;
+                    return IsNewer(published, BestDate()) ? new Offer(season!, published, false) : null;
+                }
+                catch (HttpRequestException) when (url != urls[^1]) { }
+            }
+            return null;
+        }
+
         /// <summary>Downloads the file of a season into the user's data folder. Null when it worked, else the reason (in the user's language).</summary>
         public static async Task<string?> DownloadAsync(string season, CancellationToken token = default)
         {
@@ -134,6 +195,7 @@ namespace SDRCrew.Web.Services
                 await File.WriteAllBytesAsync(tmp, bytes, token);
                 File.Move(tmp, UserFile, true);
                 File.WriteAllText(UserSeasonFile, season);
+                File.WriteAllText(UserDateFile, (resp.Content.Headers.LastModified?.UtcDateTime ?? DateTime.UtcNow).ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture));
                 return null;
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException)

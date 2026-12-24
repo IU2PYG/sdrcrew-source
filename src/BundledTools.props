@@ -99,6 +99,10 @@
       <Link>data\eibi_season.txt</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="$(MSBuildThisFileDirectory)..\data\eibi_date.txt">
+      <Link>data\eibi_date.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="$(MSBuildThisFileDirectory)..\data\eibi_language_codes.json">
       <Link>data\eibi_language_codes.json</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

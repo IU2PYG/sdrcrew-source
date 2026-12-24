@@ -753,7 +753,6 @@
 "Downloading the model…": "Téléchargement du modèle…",
 "Downloading the model… {}%": "Téléchargement du modèle… {0} %",
 "Downloading {} ({} MB)…": "Téléchargement de {0} ({1} Mo)…",
-"Downloads from eibispace.de the schedule of the current season (summer or winter), if yours is of another season.": "Télécharge depuis eibispace.de la grille de la saison en cours (été ou hiver), si la vôtre est d'une autre saison.",
 "Drag the mouse over the damaged rows (right button: unmark).": "Faites glisser la souris sur les lignes abîmées (bouton droit : démarquer).",
 "Drag the orange edges to widen or narrow the band and cut interference next to the signal.": "Faites glisser les bords orange pour élargir ou resserrer la bande et éliminer les interférences proches du signal.",
 "Drag to move this card": "Faites glisser pour déplacer cette carte",
@@ -2569,7 +2568,6 @@
 "The segment did not start (dongle or SatDump unavailable): continuous decoding stopped.": "Le segment n’a pas démarré (clé ou SatDump indisponible) : décodage continu arrêté.",
 "The sentences are rules of thumb, not a forecast.": "Les phrases sont des règles empiriques, pas une prévision.",
 "The service sends its pages in a loop: it will arrive shortly.": "Le service envoie ses pages en boucle : elle arrivera bientôt.",
-"The shortwave schedule is already the one of the current season.": "La grille des ondes courtes est déjà celle de la saison en cours.",
 "The spectrum is already running.": "Le spectre est déjà en cours d’exécution.",
 "The spectrum is not running.": "Le spectre n’est pas en cours d’exécution.",
 "The squelch opened (alert asked for with the command).": "Le squelch s’est ouvert (alerte demandée avec la commande).",
@@ -3404,5 +3402,8 @@
   "The check did not receive the encryption information: listen to the carrier to find out.": "La vérification n'a pas reçu l'information sur le chiffrement : écoutez la porteuse pour le savoir.",
   "neighbour cell {} · LA {}": "cellule voisine {0} · LA {1}",
   "DMR slot to listen to": "Slot DMR à écouter",
-  "A DMR repeater carries two conversations at once. Auto: you hear whoever talks first. Slot 1 or 2: only that one. On weak signals the slot number is sometimes misread and a bit of audio can be lost.": "Un relais DMR transporte deux conversations à la fois. Auto : on écoute celui qui parle en premier. Slot 1 ou 2 : seulement celui-là. Avec un signal faible, le numéro du slot est parfois mal lu et un bout d'audio peut manquer."
+  "A DMR repeater carries two conversations at once. Auto: you hear whoever talks first. Slot 1 or 2: only that one. On weak signals the slot number is sometimes misread and a bit of audio can be lost.": "Un relais DMR transporte deux conversations à la fois. Auto : on écoute celui qui parle en premier. Slot 1 ou 2 : seulement celui-là. Avec un signal faible, le numéro du slot est parfois mal lu et un bout d'audio peut manquer.",
+"Checks eibispace.de for a newer schedule (new season or corrections) and downloads it if you say yes.": "Vérifie sur eibispace.de s'il existe une grille plus récente (nouvelle saison ou corrections) et la télécharge si vous acceptez.",
+"The shortwave schedule is already up to date.": "La grille des ondes courtes est déjà à jour.",
+"EiBi updated the {} shortwave station schedule on {}: yours is older.\n\nDownload the new list from eibispace.de (about 0.5 MB)?": "EiBi a mis à jour la grille {0} des stations en ondes courtes le {1} : la vôtre est plus ancienne.\n\nTélécharger la nouvelle liste depuis eibispace.de (environ 0,5 Mo) ?"
 }

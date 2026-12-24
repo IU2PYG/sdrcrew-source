@@ -48,6 +48,8 @@ T = {
   ct=[('Canale YouTube', YOUTUBE), ('Blog con le novità', BLOG), ('Versioni da scaricare', RELEASES), ('IU2PYG su QRZ', QRZ), ('Offrimi un caffè su Ko-fi', KOFI)],
   thanks="Un ringraziamento a Marco di AresValley, autore di Artemis, e alla Signal Identification Wiki: l'archivio della scheda «Identifica segnale» viene dal loro lavoro, e Marco ne ha approvato l'uso e il logo.",
   foot='73 de IU2PYG', foot2='Sito statico, senza cookie né statistiche.',
+  xmas_h='Buon Natale da SDRCrew!', xmas_alt='Auguri di Natale di SDRCrew',
+  xmas_p='A tutti voi che ascoltate, provate e ci scrivete: buon Natale e felice anno nuovo! Le richieste di modifiche e di nuove funzioni sono sempre ben accette: dite cosa manca, cosa non va e cosa vorreste vedere.',
   news_h='Novità: SDRCrew 3.4, riscritto con codice nostro',
   news_p='Stiamo riscrivendo tutto il software con codice nostro, togliendo i programmi esterni: voce digitale, TETRA, DRM, tutti i modi digitali radioamatoriali, i sensori 433/868 MHz e molti decodificatori satellitari sono ora nativi. Il prossimo obiettivo è renderlo compatibile anche con Linux e Mac (per ora è solo per Windows). La 3.4 sostituisce la 3.3.11 e le versioni di prova.',
   news_alt='Banner di SDRCrew 3.4: tutto riscritto con codice nostro', news_btn='Scarica la 3.4'),
@@ -82,6 +84,8 @@ T = {
   ct=[('YouTube channel', YOUTUBE), ('Blog with the news', BLOG), ('Releases to download', RELEASES), ('IU2PYG on QRZ', QRZ), ('Buy me a coffee on Ko-fi', KOFI)],
   thanks="Thanks to Marco of AresValley, author of Artemis, and to the Signal Identification Wiki: the database of the Identify signal tab comes from their work, and Marco approved the use of the data and the logo.",
   foot='73 de IU2PYG', foot2='A static site, with no cookies and no statistics.',
+  xmas_h='Merry Christmas from SDRCrew!', xmas_alt='SDRCrew Christmas greeting',
+  xmas_p='To all of you who listen, test and write to us: Merry Christmas and a happy new year! Requests for changes and new features are always welcome: tell us what is missing, what does not work and what you would like to see.',
   news_h='News: SDRCrew 3.4, rewritten in our own code',
   news_p='We are rewriting the whole software in our own code, removing external programs: digital voice, TETRA, DRM, all the amateur digital modes, the 433/868 MHz sensors and many satellite decoders are now native. The next goal is to make it compatible with Linux and Mac too (for now it is Windows only). 3.4 replaces 3.3.11 and the test builds.',
   news_alt='SDRCrew 3.4 banner: everything rewritten in our own code', news_btn='Download 3.4'),
@@ -193,6 +197,7 @@ def page(c):
 </div>
 {hero_shot}
 </div></div>
+<section class="news"><div class="wrap"><a class="shot" href="{pre}img/auguri-natale.webp" target="_blank" rel="noopener"><img src="{pre}img/auguri-natale.webp" alt="{e(c['xmas_alt'])}" width="1600" height="900" loading="lazy"></a><h2>{e(c['xmas_h'])}</h2><p class="sub">{e(c['xmas_p'])}</p></div></section>
 <section class="news"><div class="wrap"><a class="shot" href="{pre}img/novita-3-4.webp" target="_blank" rel="noopener"><img src="{pre}img/novita-3-4.webp" alt="{e(c['news_alt'])}" width="1600" height="900" loading="lazy"></a><h2>{e(c['news_h'])}</h2><p class="sub">{e(c['news_p'])}</p><div class="btns"><a class="btn primary" href="{RELEASES}" rel="noopener">{e(c['news_btn'])}</a></div></div></section>
 <section id="{ids[0]}"><div class="wrap"><h2>{e(c['what_h'])}</h2><p class="sub">{e(c['what_p'])}</p><div class="grid">{groups}</div></div></section>
 <section class="alt" id="{ids[1]}"><div class="wrap"><h2>{e(c['shots_h'])}</h2><p class="sub">{e(c['shots_p'])}</p>

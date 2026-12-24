@@ -440,7 +440,7 @@ namespace SDRCrew.Desktop.Views.Shortwave
         public ListCollectionView ResultsView { get; private set; }
         public System.Windows.Input.ICommand UpdateScheduleCommand { get; }
         public string UpdateScheduleText => SDRCrew.Web.Loc.T("Aggiorna l'elenco", "Update the list");
-        public string UpdateScheduleTip => SDRCrew.Web.Loc.T("Scarica da eibispace.de l'elenco della stagione in corso (estiva o invernale), se il tuo è di un'altra stagione.", "Downloads from eibispace.de the schedule of the current season (summer or winter), if yours is of another season.");
+        public string UpdateScheduleTip => SDRCrew.Web.Loc.T("Controlla su eibispace.de se c'è un elenco più recente (nuova stagione o correzioni) e lo scarica se dici di sì.", "Checks eibispace.de for a newer schedule (new season or corrections) and downloads it if you say yes.");
 
         private void RefreshSchedule()
         {
