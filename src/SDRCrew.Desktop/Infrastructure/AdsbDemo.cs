@@ -35,6 +35,20 @@ namespace SDRCrew.Desktop.Infrastructure
                 new() { Icao = "3944A0", Callsign = "AFR1233", Lat = 45.55, Lon = 9.25, AltFt = 5200, GsKt = 210, TrackDeg = 45, VRateFpm = -1200 },
                 new() { Icao = "0D0BBA", Callsign = "AMX1", Lat = 45.05, Lon = 9.70, AltFt = 35975, GsKt = 403, TrackDeg = 230, VRateFpm = 0 },
             };
+            // more traffic all around, plus one real airframe (EI-DTE) so that the card finds its data and photo
+            planes.Add(new() { Icao = "4CA798", Callsign = "ITY1463", Lat = 45.62, Lon = 11.35, AltFt = 24000, GsKt = 400, TrackDeg = 250, VRateFpm = -900 });
+            var rnd = new Random(7);
+            var airlines = new[] { ("300A", "ITY"), ("4CA2", "RYR"), ("3C65", "DLH"), ("4400", "AUA"), ("4B17", "SWR"), ("3949", "AFR"), ("4845", "KLM"), ("4068", "EZY"), ("47A1", "NOZ"), ("471F", "WZZ") };
+            for (var i = 0; i < 28; i++)
+            {
+                var (prefix, code) = airlines[i % airlines.Length];
+                planes.Add(new()
+                {
+                    Icao = prefix + i.ToString("X2"), Callsign = code + rnd.Next(100, 999),
+                    Lat = 44.1 + rnd.NextDouble() * 2.6, Lon = 8.2 + rnd.NextDouble() * 5.6,
+                    AltFt = rnd.Next(4, 40) * 1000, GsKt = rnd.Next(220, 480), TrackDeg = rnd.Next(0, 360),
+                });
+            }
 
             for (var tick = 0; ; tick++)
             {
@@ -62,12 +76,12 @@ namespace SDRCrew.Desktop.Infrastructure
         {
             var icao = Convert.ToInt32(p.Icao, 16);
             var squawks = new[] { "1000", "7000", "2000", "7700", "1200", "4521", "7000" };
-            manager.Adsb.InjectFrame(Short(5, icao, f => SetBits(f, 20, 13, SquawkField(squawks[index % squawks.Length]))));
+            manager.Adsb.InjectFrame(Short(5, icao, f => SetBits(f, 20, 13, SquawkField((index < squawks.Length ? squawks[index] : "1000")))));
             manager.Adsb.InjectFrame(Short(4, icao, f => SetBits(f, 20, 13, AltField((int)p.AltFt))));
             manager.Adsb.InjectFrame(Short(11, icao, f => { }));
             if (index == 3) manager.Adsb.InjectFrame(BuildMe(p.Icao, 28, me => { SetMe(me, 6, 3, 1); SetMe(me, 9, 3, 3); SetMe(me, 12, 13, SquawkField("7700")); }));
             if (index == 1) manager.Adsb.InjectFrame(BuildMe(p.Icao, 19, me => { SetMe(me, 6, 3, 3); SetMe(me, 14, 1, 1); SetMe(me, 15, 10, (int)(p.TrackDeg * 1024 / 360)); SetMe(me, 26, 10, 281); SetMe(me, 38, 9, 1); SetMe(me, 49, 1, 1); SetMe(me, 50, 7, 5); }));
-            if (index == 0) manager.Adsb.InjectFrame(BuildMe(p.Icao, 29, me => { SetMe(me, 6, 2, 1); SetMe(me, 10, 11, 34000 / 32 + 1); SetMe(me, 21, 9, 16); SetMe(me, 79, 1, 1); SetMe(me, 80, 1, 1); SetMe(me, 81, 1, 1); SetMe(me, 86, 1, 1); }));
+            if (index == 0) manager.Adsb.InjectFrame(BuildMe(p.Icao, 29, me => { SetMe(me, 6, 2, 1); SetMe(me, 10, 11, 34000 / 32 + 1); SetMe(me, 21, 9, 16); }));
             if (index == 0) manager.Adsb.InjectFrame(BuildMe(p.Icao, 31, me => { SetMe(me, 41, 3, 2); }));
             if (index == 2) manager.Adsb.InjectFrame(Reply(20, icao, f => { SetBits(f, 20, 13, AltField((int)p.AltFt)); SetBits(f, 33, 8, 0x20); SetBits(f, 41, 48, 0x0ABCDEF12345L >> 0); }));
         }
@@ -146,7 +160,7 @@ namespace SDRCrew.Desktop.Infrastructure
 
         private static byte[] IdentFrame(Plane p)
         {
-            ulong me = 4UL << 51 | (ulong)(Math.Abs(p.Icao.GetHashCode()) % 6 + 1) << 48;
+            ulong me = 4UL << 51 | (ulong)(p.Icao == "4CA798" ? 3 : Math.Abs(p.Icao.GetHashCode()) % 6 + 1) << 48;
             var text = p.Callsign.PadRight(8);
             for (var i = 0; i < 8; i++) me |= (ulong)Code(text[i]) << (42 - 6 * i);
             return Build(p.Icao, me);

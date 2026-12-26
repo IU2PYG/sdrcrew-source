@@ -428,6 +428,7 @@ namespace SDRCrew.Desktop
         private void BloggerLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.BloggerUrl);
         private void KofiLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.KofiUrl);
         private void PaypalLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.PaypalUrl);
+        private void FacebookLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.FacebookUrl);
         private void YoutubeLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.YoutubeUrl);
         private void BmcLink_Click(object sender, RoutedEventArgs e) => OpenLink(Infrastructure.ContactInfo.BuyMeACoffeeUrl);
 

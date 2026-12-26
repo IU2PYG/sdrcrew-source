@@ -19,6 +19,7 @@ namespace SDRCrew.Desktop.Infrastructure
         public const string BloggerUrl = "https://iu2pyg.blogspot.com/";
         public const string KofiUrl = "https://ko-fi.com/iu2pyg";
         public const string PaypalUrl = "https://paypal.me/IU2PYG";
+        public const string FacebookUrl = "https://www.facebook.com/SDRCrew";
         public const string YoutubeUrl = "https://www.youtube.com/channel/UCSAHgglGB3cc0H3-CYPdwkQ";
         public const string BuyMeACoffeeUrl = "https://buymeacoffee.com/iu2pyg";
 

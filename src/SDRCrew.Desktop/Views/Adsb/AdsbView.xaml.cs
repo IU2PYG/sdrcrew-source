@@ -25,6 +25,40 @@ namespace SDRCrew.Desktop.Views.Adsb
                 foreach (var (sq, alt, n) in new (int, int?, int)[] { (7700, null, 9), (4321, null, 14), (7000, null, 21), (5124, 35000, 12), (1200, null, 6) })
                     for (var k = 0; k < n; k++) manager.Adsb.InjectModeAc(new SDRCrew.Web.Services.ModeAcReply { Squawk = sq, AltitudeFt = alt, Level = 50, TimeUtc = System.DateTime.UtcNow });
             }
+            // dev aid: SDRCREW_AUTOSTART=1 starts the receiver as soon as the tab is shown; SDRCREW_SELECT=<seconds> then
+            // selects the best received aircraft (position and callsign), so its card shows up in screenshots
+            if (System.Environment.GetEnvironmentVariable("SDRCREW_AUTOSTART") == "1" || System.Environment.GetEnvironmentVariable("SDRCREW_SELECT") != null)
+                Loaded += async (_, __) =>
+                {
+                    await System.Threading.Tasks.Task.Delay(4000);
+                    // SDRCREW_DEVICE=<index> forces the receiver
+                    if (int.TryParse(System.Environment.GetEnvironmentVariable("SDRCREW_DEVICE"), out var device))
+                        _vm.SelectedDevice = System.Linq.Enumerable.FirstOrDefault(_vm.Devices, d => d.Index == device) ?? _vm.SelectedDevice;
+                    if (System.Environment.GetEnvironmentVariable("SDRCREW_AUTOSTART") == "1") _vm.StartCommand.Execute(null);
+                    if (!int.TryParse(System.Environment.GetEnvironmentVariable("SDRCREW_SELECT"), out var wait)) return;
+                    await System.Threading.Tasks.Task.Delay(wait * 1000);
+                    _vm.Selected = System.Linq.Enumerable.FirstOrDefault(System.Linq.Enumerable.OrderByDescending(
+                        System.Linq.Enumerable.Where(_vm.Aircraft, a => a.Lat != null && a.Callsign.Length > 0), a => a.MessageCount));
+                    // SDRCREW_PICK=<icao address> selects that one instead
+                    var pick = System.Environment.GetEnvironmentVariable("SDRCREW_PICK");
+                    if (!string.IsNullOrEmpty(pick))
+                        _vm.Selected = System.Linq.Enumerable.FirstOrDefault(_vm.Aircraft, a => a.Icao == pick) ?? _vm.Selected;
+                };
+            // dev aid: SDRCREW_SHOTSCALE=<0.5..1> shrinks the view and the table, so that the whole aircraft card fits in a screenshot
+            if (double.TryParse(System.Environment.GetEnvironmentVariable("SDRCREW_SHOTSCALE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var scale))
+            {
+                LayoutTransform = new ScaleTransform(scale, scale);
+                Loaded += (_, __) =>
+                {
+                    // the table keeps a few rows, the card gets the rest of the column
+                    if (Grid.Parent is FrameworkElement { Parent: FrameworkElement { Parent: System.Windows.Controls.Grid column } } && column.RowDefinitions.Count == 3)
+                    {
+                        column.RowDefinitions[1].Height = new GridLength(190);
+                        column.RowDefinitions[2].Height = new GridLength(1, GridUnitType.Star);
+                        if (column.Children[column.Children.Count - 1] is Border { Child: ScrollViewer scroll }) scroll.MaxHeight = double.PositiveInfinity;
+                    }
+                };
+            }
             _vm.PropertyChanged += OnViewModelChanged;
             UpdateStatusDot();
         }

@@ -14,13 +14,13 @@ namespace SDRCrew.Web.Services.Ais
     public sealed class AisStreamSettings
     {
         public bool Enabled { get; set; }
-        /// <summary>The user's own aisstream.io key. It lives only in this file, in the user's data folder, and is only ever sent to aisstream.io.</summary>
+        /// <summary>The user's own Open Waters AIS token. It lives only in this file, in the user's data folder, and is only ever sent to openwaters.io.</summary>
         public string ApiKey { get; set; } = "";
     }
 
     public sealed class AisStreamSettingsStore
     {
-        private static string Path_ => Path.Combine(Rtl433SettingsStore.AppDataDir, "aisstream_settings.json");
+        private static string Path_ => Path.Combine(Rtl433SettingsStore.AppDataDir, "openwaters_settings.json");
 
         public AisStreamSettings Load()
         {
@@ -41,14 +41,16 @@ namespace SDRCrew.Web.Services.Ais
     public sealed record AisStreamStatic(int Mmsi, string? Name, string? CallSign, int? Imo, int? ShipType, string? Destination);
 
     /// <summary>
-    /// Follows a few ships (by MMSI, up to 200) on the aisstream.io stream. Only the MMSIs asked for and the user's key leave the computer;
+    /// Follows a few ships (by MMSI, up to 200) on the Open Waters AIS stream (it speaks the
+    /// aisstream.io format; aisstream.io itself closed at the end of 2026). Only the MMSIs asked for and the user's token leave the computer;
     /// positions are passed on and never stored. The connection is rebuilt with a pause when it drops (the service gives no guarantee).
     /// </summary>
     public sealed class AisStreamClient : IDisposable
     {
-        private const string Url = "wss://stream.aisstream.io/v0/stream";
-        public const int MaxShips = 150;
-        public const int MaxStations = 50;
+        private const string Url = "wss://ais.openwaters.io/v0/stream";
+        // a personal token takes 50 MMSI numbers in one subscription: ten are kept for coast stations when some are wanted
+        public const int MaxShips = 50;
+        public const int MaxStations = 10;
 
         private readonly object _lock = new();
         private HashSet<int> _wanted = new();
@@ -119,7 +121,9 @@ namespace SDRCrew.Web.Services.Ais
                 {
                     using var ws = new ClientWebSocket();
                     ws.Options.DangerousDeflateOptions = new WebSocketDeflateOptions();
-                    Status?.Invoke(Loc.T("Collegamento a aisstream.io…", "Connecting to aisstream.io…"));
+                    // the service asks every client to say which program and version it is
+                    ws.Options.SetRequestHeader("User-Agent", "SDRCrew/" + (System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0") + " (https://www.sdrcrew.com)");
+                    Status?.Invoke(Loc.T("Collegamento a openwaters.io…", "Connecting to openwaters.io…"));
                     await ws.ConnectAsync(new Uri(Url), ct);
                     await SendSubscriptionAsync(ws, ct);
                     _resend = false;
@@ -148,7 +152,7 @@ namespace SDRCrew.Web.Services.Ais
                         using var ms = new MemoryStream();
                         WebSocketReceiveResult r;
                         do { r = await ws.ReceiveAsync(buf, ct); ms.Write(buf, 0, r.Count); } while (!r.EndOfMessage);
-                        if (r.MessageType == WebSocketMessageType.Close) { Status?.Invoke(Loc.T("aisstream.io ha chiuso il collegamento: ", "aisstream.io closed the connection: ") + (ws.CloseStatusDescription ?? ws.CloseStatus?.ToString())); break; }
+                        if (r.MessageType == WebSocketMessageType.Close) { Status?.Invoke(Loc.T("openwaters.io ha chiuso il collegamento: ", "openwaters.io closed the connection: ") + (ws.CloseStatusDescription ?? ws.CloseStatus?.ToString())); break; }
                         backoff = 5;
                         Handle(ms.ToArray());
                     }
@@ -170,13 +174,13 @@ namespace SDRCrew.Web.Services.Ais
             {
                 APIKey = key,
                 BoundingBoxes = new[] { new[] { new[] { -90.0, -180.0 }, new[] { 90.0, 180.0 } } },
-                FiltersShipMMSI = mmsis.Concat(stations).Select(m => m.ToString("D9")).ToArray(),
+                FiltersShipMMSI = mmsis.Take(MaxShips - stations.Length).Concat(stations).Select(m => m.ToString("D9")).ToArray(),
                 FilterMessageTypes = new[] { "PositionReport", "StandardClassBPositionReport", "ExtendedClassBPositionReport", "ShipStaticData", "StaticDataReport", "BaseStationReport" },
             });
             await ws.SendAsync(Encoding.UTF8.GetBytes(sub), WebSocketMessageType.Text, true, ct);
             Status?.Invoke(stations.Length == 0
-                ? string.Format(Loc.T("Segue {0} navi su aisstream.io", "Following {0} ships on aisstream.io"), mmsis.Length)
-                : string.Format(Loc.T("Segue {0} navi e cerca {1} stazioni costiere su aisstream.io", "Following {0} ships and looking for {1} coast stations on aisstream.io"), mmsis.Length, stations.Length));
+                ? string.Format(Loc.T("Segue {0} navi su openwaters.io", "Following {0} ships on openwaters.io"), Math.Min(mmsis.Length, MaxShips - stations.Length))
+                : string.Format(Loc.T("Segue {0} navi e cerca {1} stazioni costiere su openwaters.io", "Following {0} ships and looking for {1} coast stations on openwaters.io"), Math.Min(mmsis.Length, MaxShips - stations.Length), stations.Length));
         }
 
         private static JsonElement? Prop(JsonElement e, string name)
@@ -192,7 +196,7 @@ namespace SDRCrew.Web.Services.Ais
             {
                 using var doc = JsonDocument.Parse(data);
                 var root = doc.RootElement;
-                if (Prop(root, "error") is { } err) { Status?.Invoke(Loc.T("aisstream.io: ", "aisstream.io: ") + err.ToString()); return; }
+                if (Prop(root, "error") is { } err) { Status?.Invoke(Loc.T("openwaters.io: ", "openwaters.io: ") + err.ToString()); return; }
                 var type = Prop(root, "MessageType")?.GetString() ?? "";
                 if (Prop(root, "MetaData") is not { } meta) return;
                 if (Prop(meta, "MMSI") is not { } mm || !mm.TryGetInt32(out var mmsi)) return;

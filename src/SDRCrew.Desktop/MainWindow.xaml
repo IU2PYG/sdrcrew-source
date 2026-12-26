@@ -86,6 +86,14 @@
                     <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="BloggerLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkBlogger}">
                         <Image Source="Assets/Brand/blogger.png" Width="18" Height="18" />
                     </Button>
+                    <!-- Facebook page: the usual blue disc with a white f, drawn here (no downloaded logo) -->
+                    <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="FacebookLink_Click" ToolTip="Facebook: facebook.com/SDRCrew">
+                        <Grid Width="18" Height="18">
+                            <Ellipse Fill="#1877F2" />
+                            <TextBlock Text="f" Foreground="White" FontFamily="Segoe UI" FontWeight="Bold" FontSize="16"
+                                       HorizontalAlignment="Center" Margin="2,-2,0,-2" />
+                        </Grid>
+                    </Button>
                     <!-- YouTube channel: the usual red rounded rectangle with the white play triangle, drawn here (no downloaded logo) -->
                     <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="YoutubeLink_Click" ToolTip="{x:Static res:Strings.MainWindow_LinkYoutube}">
                         <Grid Width="22" Height="16">

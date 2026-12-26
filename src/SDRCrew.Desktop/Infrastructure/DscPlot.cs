@@ -33,7 +33,7 @@ namespace SDRCrew.Desktop.Infrastructure
             set { if (Set(ref _found, value)) { OnPropertyChanged(nameof(HasPosition)); OnPropertyChanged(nameof(Position)); } }
         }
         private string _found = "";
-        /// <summary>Name of the ship, when the local AIS or aisstream.io told it.</summary>
+        /// <summary>Name of the ship, when the local AIS or openwaters.io told it.</summary>
         public string ShipName
         {
             get => _shipName;
@@ -113,7 +113,7 @@ namespace SDRCrew.Desktop.Infrastructure
         /// <summary>Where the position comes from: "DSC", "AIS" (the local receiver), or "stazione fissa".</summary>
         public string Source { get; private set; } = "";
         public string? StationName { get; set; }
-        /// <summary>Name and details of the ship, from aisstream.io (not saved).</summary>
+        /// <summary>Name and details of the ship, from openwaters.io (not saved).</summary>
         public string ShipInfo { get; set; } = "";
         public (double Lat, double Lon, string Label)? Counterpart { get; set; }
 
@@ -164,7 +164,7 @@ namespace SDRCrew.Desktop.Infrastructure
         {
             "DSC" => Loc.T("posizione trasmessa nel DSC", "position sent in the DSC call"),
             "AIS" => Loc.T("dall'AIS ricevuto qui", "from the AIS received here"),
-            "Internet" => Loc.T("da Internet (aisstream.io)", "from the Internet (aisstream.io)"),
+            "Internet" => Loc.T("da Internet (openwaters.io)", "from the Internet (openwaters.io)"),
             _ => Loc.T("stazione fissa nota dall'AIS", "fixed station known from AIS"),
         };
     }
@@ -199,7 +199,7 @@ namespace SDRCrew.Desktop.Infrastructure
             DscLog.Received += c => dispatcher.BeginInvoke(() => Add(c));
             if (manager != null) manager.Ais.VesselUpdated += v => dispatcher.BeginInvoke(() => OnAis(v));
             CoastStationDb.Shared.Changed += () => dispatcher.BeginInvoke(RefreshStations);
-            // the ships that called are looked up on aisstream.io when the user has put their own key in (nothing is saved)
+            // the ships that called are looked up on openwaters.io when the user has put their own key in (nothing is saved)
             _netSettings = _netStore.Load();
             _net.Position += p => dispatcher.BeginInvoke(() => OnNetPosition(p));
             _net.Static += st => dispatcher.BeginInvoke(() => OnNetStatic(st));
@@ -230,7 +230,7 @@ namespace SDRCrew.Desktop.Infrastructure
 
         public event Action<double, double>? CenterRequested;
 
-        // ----- ships looked up on aisstream.io (the user's own key; only the MMSIs that called are sent) -----
+        // ----- ships looked up on openwaters.io (the user's own key; only the MMSIs that called are sent) -----
         public bool NetHasKey => _netSettings.ApiKey.Length >= 20;
         public bool NetEnabled
         {
@@ -244,13 +244,13 @@ namespace SDRCrew.Desktop.Infrastructure
             }
         }
         public string NetStatus { get => _netStatus; private set => Set(ref _netStatus, value); }
-        public string NetHeader => Loc.T("Posizioni da Internet (aisstream.io)", "Positions from the Internet (aisstream.io)");
-        public string NetEnabledText => Loc.T("Cerca le navi che chiamano su aisstream.io", "Look up the calling ships on aisstream.io");
+        public string NetHeader => Loc.T("Posizioni da Internet (openwaters.io)", "Positions from the Internet (openwaters.io)");
+        public string NetEnabledText => Loc.T("Cerca le navi che chiamano su openwaters.io", "Look up the calling ships on openwaters.io");
         public string NetSaveText => Loc.T("Salva la chiave", "Save the key");
         public string NetKeyText => NetHasKey ? Loc.T("Chiave: salvata (nascosta)", "Key: saved (hidden)") : Loc.T("Chiave: non inserita", "Key: not entered");
         public string NetHelp => Loc.T(
-            "Con la tua chiave gratuita di aisstream.io il programma cerca su Internet la posizione e i dati delle navi che hanno chiamato in DSC (fino a 150) e la posizione delle stazioni costiere che chiamano (fino a 50: sono fisse, quindi si ricordano). Escono solo i numeri MMSI e la chiave; le posizioni delle navi restano a schermo e non vengono salvate.",
-            "With your free aisstream.io key the program looks up on the Internet the position and details of the ships that called on DSC (up to 150) and the position of the coast stations that call (up to 50: they are fixed, so they are remembered). Only the MMSI numbers and the key leave the computer; ship positions stay on screen and are not saved.");
+            "Con la tua chiave gratuita (token personale) di openwaters.io il programma cerca su Internet la posizione e i dati delle navi che hanno chiamato in DSC (fino a 50) e la posizione delle stazioni costiere che chiamano (fino a 10: sono fisse, quindi si ricordano). Escono solo i numeri MMSI e la chiave; le posizioni delle navi restano a schermo e non vengono salvate.",
+            "With your free openwaters.io key (personal token) the program looks up on the Internet the position and details of the ships that called on DSC (up to 50) and the position of the coast stations that call (up to 10: they are fixed, so they are remembered). Only the MMSI numbers and the key leave the computer; ship positions stay on screen and are not saved.");
 
         public void SetNetKey(string key)
         {
@@ -279,7 +279,7 @@ namespace SDRCrew.Desktop.Infrastructure
             if (!string.IsNullOrWhiteSpace(p.Name)) SetShipName(key, p.Name!);
             var e = Calls.FirstOrDefault(c => c.Key == key && !c.HasPosition);
             if (e != null) e.FoundPosition = "📍 " + string.Format(CultureInfo.InvariantCulture, "{0:0.000}°{1}  {2:0.000}°{3}", Math.Abs(p.Lat), p.Lat >= 0 ? "N" : "S", Math.Abs(p.Lon), p.Lon >= 0 ? "E" : "W")
-                + "  (" + Loc.T("da Internet (aisstream.io)", "from the Internet (aisstream.io)") + ")";
+                + "  (" + Loc.T("da Internet (openwaters.io)", "from the Internet (openwaters.io)") + ")";
             Publish();
         }
 
