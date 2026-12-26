@@ -12,7 +12,7 @@ namespace SDRCrew.Desktop.Infrastructure
         string Message, string? Callsign, string? Country, string? Grid, double? DistanceKm);
 
     /// <summary>
-    /// The digital modes' log: every message decoded by FT8, FT4, FT2, WSPR, JT65, MSK144, Q65 and JS8 is appended to a monthly CSV file
+    /// The digital modes' log: every message decoded by FT8, FT4, FT2, LQ, WSPR, JT65, MSK144, Q65 and JS8 is appended to a monthly CSV file
     /// (Documents\SDRCrew\Log digitale\digitale_AAAA-MM.csv, times in UTC) the moment it is decoded, with no button to press. The statistics and the
     /// map are built from these files, so nothing is lost when the program is closed - and the files open in Excel as they are.
     /// </summary>

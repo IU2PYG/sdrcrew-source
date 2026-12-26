@@ -13,7 +13,7 @@ namespace SDRCrew.Web.Models
     // layout/offsets as FT8/FT4's classic format). JT9 mode (-9) is NOT included here: the previously
     // bundled Decodium build reliably segfaulted on that flag - not re-verified against WSJT-Z since
     // JT9 isn't otherwise needed.
-    public enum DigitalMode { Ft8, Ft4, Ft2, Jt65, Msk144, Wspr, Q65A15, Q65A30, Q65A60, Q65A120, Js8A, Js8B, Js8C, Js8E, Js8I, Q65B60, Q65C60, Q65D60, Q65E60, Q65B120, Q65C120, Q65D120, Q65E120 }
+    public enum DigitalMode { Ft8, Ft4, Ft2, Jt65, Msk144, Wspr, Q65A15, Q65A30, Q65A60, Q65A120, Js8A, Js8B, Js8C, Js8E, Js8I, Q65B60, Q65C60, Q65D60, Q65E60, Q65B120, Q65C120, Q65D120, Q65E120, Lq8, Lq4, Lq2, Lq16 }
 
     // One "tune here" suggestion for the frequency picker under the mode selector.
     public record FrequencyPreset(string Band, long Hz);
@@ -26,6 +26,10 @@ namespace SDRCrew.Web.Models
             DigitalMode.Ft8 => 15.0,
             DigitalMode.Ft4 => 7.5,
             DigitalMode.Ft2 => 3.75,
+            DigitalMode.Lq8 => 15.0,
+            DigitalMode.Lq4 => 7.5,
+            DigitalMode.Lq2 => 3.75,
+            DigitalMode.Lq16 => 30.0,
             DigitalMode.Jt65 => 60.0,
             DigitalMode.Msk144 => 15.0,
             DigitalMode.Wspr => 120.0,
@@ -66,6 +70,9 @@ namespace SDRCrew.Web.Models
             DigitalMode.Q65D60 or DigitalMode.Q65D120 => 3, DigitalMode.Q65E60 or DigitalMode.Q65E120 => 4, _ => 0,
         };
 
+        /// <summary>The LQ modes of HB9IPH (LQ8, LQ4, LQ2, LQ16), decoded by the same code as FT8 and FT4.</summary>
+        public static bool IsLq(DigitalMode mode) => mode is DigitalMode.Lq8 or DigitalMode.Lq4 or DigitalMode.Lq2 or DigitalMode.Lq16;
+
         public static bool IsJs8(DigitalMode mode) => mode is DigitalMode.Js8A or DigitalMode.Js8B or DigitalMode.Js8C or DigitalMode.Js8E or DigitalMode.Js8I;
 
         /// <summary>Submode letter js8cli takes (A normal, B fast, C turbo, E slow, I ultra).</summary>
@@ -74,7 +81,7 @@ namespace SDRCrew.Web.Models
         // Name as shown in the mode list.
         public static string DisplayName(DigitalMode mode) => mode switch
         {
-            DigitalMode.Ft8 => "FT8", DigitalMode.Ft4 => "FT4", DigitalMode.Ft2 => "FT2", DigitalMode.Jt65 => "JT65", DigitalMode.Msk144 => "MSK144", DigitalMode.Wspr => "WSPR",
+            DigitalMode.Ft8 => "FT8", DigitalMode.Ft4 => "FT4", DigitalMode.Ft2 => "FT2", DigitalMode.Lq8 => "LQ8", DigitalMode.Lq4 => "LQ4", DigitalMode.Lq2 => "LQ2", DigitalMode.Lq16 => "LQ16", DigitalMode.Jt65 => "JT65", DigitalMode.Msk144 => "MSK144", DigitalMode.Wspr => "WSPR",
             DigitalMode.Q65A15 => "Q65-15A", DigitalMode.Q65A30 => "Q65-30A", DigitalMode.Q65A60 => "Q65-60A", DigitalMode.Q65A120 => "Q65-120A",
             DigitalMode.Q65B60 => "Q65-60B", DigitalMode.Q65C60 => "Q65-60C", DigitalMode.Q65D60 => "Q65-60D", DigitalMode.Q65E60 => "Q65-60E",
             DigitalMode.Q65B120 => "Q65-120B", DigitalMode.Q65C120 => "Q65-120C", DigitalMode.Q65D120 => "Q65-120D", DigitalMode.Q65E120 => "Q65-120E",
@@ -105,6 +112,17 @@ namespace SDRCrew.Web.Models
                 new FrequencyPreset("2m", 144_174_000L),
                 new FrequencyPreset("70cm", 432_174_000L),
                 new FrequencyPreset("23cm", 1_296_174_000L),
+            },
+            // proposed by the author of the mode (lq8.org), still experimental
+            DigitalMode.Lq8 => new[]
+            {
+                new FrequencyPreset("40m", 7_084_000L),
+                new FrequencyPreset("30m", 10_146_000L),
+                new FrequencyPreset("20m", 14_084_000L),
+                new FrequencyPreset("17m", 18_106_000L),
+                new FrequencyPreset("15m", 21_084_000L),
+                new FrequencyPreset("12m", 24_925_000L),
+                new FrequencyPreset("10m", 28_084_000L),
             },
             DigitalMode.Ft4 => new[]
             {

@@ -32,8 +32,8 @@ namespace SDRCrew.Web.Services.Ftx
         public FtxFine(FtxProtocol protocol, int sampleRate)
         {
             Protocol = protocol; SampleRate = sampleRate;
-            if (protocol == FtxProtocol.Ft8) { Tones = 8; Symbols = 79; SymbolPeriod = 0.16; Sps = 32; _bt = 2.0; }
-            else { Tones = 4; Symbols = 105; SymbolPeriod = protocol == FtxProtocol.Ft2 ? 0.024 : 0.048; Sps = 16; _bt = 1.0; }
+            if (protocol.IsEight()) { Tones = 8; Symbols = 79; SymbolPeriod = protocol.SymbolSeconds(); Sps = 32; _bt = 2.0; }
+            else { Tones = 4; Symbols = 105; SymbolPeriod = protocol.SymbolSeconds(); Sps = 16; _bt = 1.0; }
             Decim = (int)Math.Round(SampleRate * SymbolPeriod / Sps);
             // low-pass for the extraction: flat over the tone band plus a margin, Blackman windowed sinc
             var cut = (Tones * ToneSpacing) / 2 + 12; _half = 8 * Decim; _kernel = new double[2 * _half + 1];
@@ -171,15 +171,15 @@ namespace SDRCrew.Web.Services.Ftx
         private int[] SyncSymbols()
         {
             var l = new List<int>();
-            if (Protocol == FtxProtocol.Ft8) { for (var m = 0; m < 3; m++) for (var k = 0; k < 7; k++) l.Add(36 * m + k); }
+            if (Protocol.IsEight()) { for (var m = 0; m < 3; m++) for (var k = 0; k < 7; k++) l.Add(36 * m + k); }
             else { for (var m = 0; m < 4; m++) for (var k = 0; k < 4; k++) l.Add(1 + 33 * m + k); }
             return l.ToArray();
         }
 
         private byte SyncTone(int symbol)
         {
-            if (Protocol == FtxProtocol.Ft8) return FtxCodec.Ft8Costas[symbol % 36];
-            var m = (symbol - 1) / 33; return FtxCodec.Ft4Costas[m][(symbol - 1) % 33];
+            if (Protocol.IsEight()) return Protocol.Costas8()[symbol % 36];
+            var m = (symbol - 1) / 33; return Protocol.Costas4()[m][(symbol - 1) % 33];
         }
 
         /// <summary>
@@ -248,7 +248,7 @@ namespace SDRCrew.Web.Services.Ftx
             var rate = BasebandRate; var tonesCentre = (Tones - 1) / 2.0 * ToneSpacing;
             // the synchronisation arrays: first symbol and length (FT8: three equal arrays of 7; FT4 and FT2: four arrays of 4, each with its own tone order)
             var arrays = new List<(int First, int Len, Complex[] Ref)>();
-            var ft8 = Protocol == FtxProtocol.Ft8; var count = ft8 ? 3 : 4; var length = ft8 ? 7 : 4;
+            var ft8 = Protocol.IsEight(); var count = ft8 ? 3 : 4; var length = ft8 ? 7 : 4;
             for (var ar = 0; ar < count; ar++)
             {
                 var first = ft8 ? 36 * ar : 1 + 33 * ar; var reference = new Complex[length * Sps]; double phi = 0;
@@ -338,7 +338,7 @@ namespace SDRCrew.Web.Services.Ftx
             }
             sigE /= sync.Length; noiE /= Math.Max(1, nn);                      // noiE = 2v (mean power of a noise-only tone)
             var v = Math.Max(noiE / 2, 1e-30); var a2 = Math.Max(sigE - noiE, 0.05 * noiE); var amp = Math.Sqrt(a2);
-            var llr = new float[FtxCodec.N]; var bps = Protocol == FtxProtocol.Ft8 ? 3 : 2; var data = DataSymbols(); var gray = Protocol == FtxProtocol.Ft8 ? FtxCodec.Ft8Gray : FtxCodec.Ft4Gray;
+            var llr = new float[FtxCodec.N]; var bps = Protocol.IsEight() ? 3 : 2; var data = DataSymbols(); var gray = Protocol.IsEight() ? FtxCodec.Ft8Gray : FtxCodec.Ft4Gray;
             var nbits = bps * nsym; var nt = 1 << nbits; var l = new double[nt];
             for (var d = 0; d + nsym <= data.Length; d += nsym)
             {
@@ -365,7 +365,7 @@ namespace SDRCrew.Web.Services.Ftx
         /// </summary>
         public float[] LlrRatio(Complex[][] c, int nsym = 1)
         {
-            var llr = new float[FtxCodec.N]; var bps = Protocol == FtxProtocol.Ft8 ? 3 : 2; var data = DataSymbols(); var gray = Protocol == FtxProtocol.Ft8 ? FtxCodec.Ft8Gray : FtxCodec.Ft4Gray;
+            var llr = new float[FtxCodec.N]; var bps = Protocol.IsEight() ? 3 : 2; var data = DataSymbols(); var gray = Protocol.IsEight() ? FtxCodec.Ft8Gray : FtxCodec.Ft4Gray;
             var nbits = bps * nsym; var nt = 1 << nbits; var s2 = new double[nt];
             for (var d = 0; d + nsym <= data.Length; d += nsym)
             {
@@ -392,7 +392,7 @@ namespace SDRCrew.Web.Services.Ftx
 
         public float[] Llr(Complex[][] c, int nsym)
         {
-            var llr = new float[FtxCodec.N]; var bps = Protocol == FtxProtocol.Ft8 ? 3 : 2; var data = DataSymbols(); var gray = Protocol == FtxProtocol.Ft8 ? FtxCodec.Ft8Gray : FtxCodec.Ft4Gray;
+            var llr = new float[FtxCodec.N]; var bps = Protocol.IsEight() ? 3 : 2; var data = DataSymbols(); var gray = Protocol.IsEight() ? FtxCodec.Ft8Gray : FtxCodec.Ft4Gray;
             var nbits = bps * nsym; var nt = 1 << nbits; var s2 = new double[nt];
             for (var d = 0; d + nsym <= data.Length; d += nsym)
             {
@@ -424,7 +424,7 @@ namespace SDRCrew.Web.Services.Ftx
         {
             if (_data != null) return _data;
             var l = new List<int>();
-            if (Protocol == FtxProtocol.Ft8) { for (var k = 0; k < 58; k++) l.Add(k + (k < 29 ? 7 : 14)); }
+            if (Protocol.IsEight()) { for (var k = 0; k < 58; k++) l.Add(k + (k < 29 ? 7 : 14)); }
             else { for (var k = 0; k < 87; k++) l.Add(k + (k < 29 ? 5 : k < 58 ? 9 : 13)); }
             return _data = l.ToArray();
         }

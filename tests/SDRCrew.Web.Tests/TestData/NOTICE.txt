@@ -36,4 +36,7 @@ drm_aac_golden.bin - runs of classic DRM audio frames (ES 201 980 clause 5.4: AA
 p25_vc_48k.cu8 - P25 phase 1 (C4FM) voice channel, NAC 0x293, talkgroup 1 in clear, 851.375 MHz, 48 kHz, unsigned 8-bit I/Q, 3 s: header word, five LDU1, four LDU2. RTL-SDR capture from the
 test fixtures of DSD-neo (tests/fixtures/iq/p25p1_c4fm_vc.iq of https://github.com/arancormonk/dsd-neo, GPL-3.0-or-later / ISC), used unchanged, renamed here.
 
+lq_golden.json - reference vectors (message text, 77 bit payload, channel tones) of the LQ modes, taken from the golden vectors of lq_lib, Copyright (c) 2026 Luis Quesada (HB9IPH), MIT licence,
+https://github.com/lquesada/lq_lib, used by LqModeTests.
+
 mt63/ and ofdm/ recordings are left out of this public source copy (their origin is not documented); the tests that use them need those files and will fail without them.

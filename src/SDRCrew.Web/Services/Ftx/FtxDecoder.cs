@@ -33,9 +33,10 @@ namespace SDRCrew.Web.Services.Ftx
         public FtxDecoder(FtxProtocol protocol, int sampleRate = 12000, FtxCallsignHash? hash = null)
         {
             Protocol = protocol; SampleRate = sampleRate; Hash = hash ?? new FtxCallsignHash();
-            if (protocol != FtxProtocol.Ft8) { MinScore = 3; MaxCandidates = 200; }         // short symbols: the sync score of a weak signal is low
-            if (protocol == FtxProtocol.Ft8) { _tones = 8; SymbolPeriod = 0.160; SlotSeconds = 15; _numSync = 3; _lengthSync = 7; _syncOffset = 36; _symbolsPerMessage = 79; }
-            else { _tones = 4; SymbolPeriod = protocol == FtxProtocol.Ft2 ? 0.024 : 0.048; SlotSeconds = protocol == FtxProtocol.Ft2 ? 3.75 : 7.5; _numSync = 4; _lengthSync = 4; _syncOffset = 33; _symbolsPerMessage = 105; }
+            if (!protocol.IsEight()) { MinScore = 3; MaxCandidates = 200; }         // short symbols: the sync score of a weak signal is low
+            SymbolPeriod = protocol.SymbolSeconds(); SlotSeconds = protocol.SlotSeconds();
+            if (protocol.IsEight()) { _tones = 8; _numSync = 3; _lengthSync = 7; _syncOffset = 36; _symbolsPerMessage = 79; }
+            else { _tones = 4; _numSync = 4; _lengthSync = 4; _syncOffset = 33; _symbolsPerMessage = 105; }
         }
 
         // ------------------------------------------------------------------ spectrogram
@@ -94,10 +95,10 @@ namespace SDRCrew.Web.Services.Ftx
             for (var m = 0; m < _numSync; m++)
                 for (var k = 0; k < _lengthSync; k++)
                 {
-                    var block = Protocol == FtxProtocol.Ft8 ? _syncOffset * m + k : 1 + _syncOffset * m + k;
+                    var block = Protocol.IsEight() ? _syncOffset * m + k : 1 + _syncOffset * m + k;
                     var abs = c.TimeOffset + block;
                     if (abs < 0) continue; if (abs >= wf.NumBlocks) break;
-                    var p = origin + block * stride; var sm = Protocol == FtxProtocol.Ft8 ? FtxCodec.Ft8Costas[k] : FtxCodec.Ft4Costas[m][k];
+                    var p = origin + block * stride; var sm = Protocol.IsEight() ? Protocol.Costas8()[k] : Protocol.Costas4()[m][k];
                     var top = _tones - 1;
                     if (sm > 0) { score += mag[p + sm] - mag[p + sm - 1]; num++; }
                     if (sm < top) { score += mag[p + sm] - mag[p + sm + 1]; num++; }
@@ -112,7 +113,7 @@ namespace SDRCrew.Web.Services.Ftx
             var list = new List<Candidate>();
             for (var ts = 0; ts < wf.TimeOsr; ts++)
                 for (var fs = 0; fs < wf.FreqOsr; fs++)
-                    for (var to = Protocol == FtxProtocol.Ft2 ? -20 : -10; to < (Protocol == FtxProtocol.Ft2 ? 40 : 20); to++)
+                    for (var to = Protocol is FtxProtocol.Ft2 or FtxProtocol.Lq2 ? -20 : -10; to < (Protocol is FtxProtocol.Ft2 or FtxProtocol.Lq2 ? 40 : 20); to++)
                         for (var fo = 0; fo + _tones - 1 < wf.NumBins; fo++)
                         {
                             var c = new Candidate(0, to, ts, fs, fo); var sc = SyncScore(wf, c);
@@ -126,7 +127,7 @@ namespace SDRCrew.Web.Services.Ftx
         private float[] Likelihood(Waterfall wf, Candidate c)
         {
             var llr = new float[FtxCodec.N]; var origin = CandMag(wf, c); var stride = wf.BlockStride; var mag = wf.Mag;
-            if (Protocol == FtxProtocol.Ft8)
+            if (Protocol.IsEight())
             {
                 var s2 = new float[8];
                 for (var k = 0; k < 58; k++)
@@ -174,7 +175,7 @@ namespace SDRCrew.Web.Services.Ftx
             var payload = new byte[10];
             // the payload is the first 77 bits as sent (the CRC zero padding is not part of it)
             for (var i = 0; i < 77; i++) if (plain[i] != 0) payload[i / 8] |= (byte)(0x80 >> (i % 8));
-            if (Protocol != FtxProtocol.Ft8) for (var i = 0; i < 10; i++) payload[i] ^= FtxCodec.Ft4Xor[i];
+            if (!Protocol.IsEight()) for (var i = 0; i < 10; i++) payload[i] ^= FtxCodec.Ft4Xor[i];
             return payload;
         }
 
@@ -189,8 +190,7 @@ namespace SDRCrew.Web.Services.Ftx
                 var key = Convert.ToHexString(payload); if (!seen.Add(key)) continue;
                 var freq = (wf.MinBin + c.FreqOffset + (double)c.FreqSub / wf.FreqOsr) / SymbolPeriod;
                 var time = (c.TimeOffset + (double)c.TimeSub / wf.TimeOsr) * SymbolPeriod;
-                var kind = FtxMessage.Kind(payload);
-                var text = FtxMessage.Unpack(payload, Hash) ?? $"[{kind}] " + Convert.ToHexString(payload);
+                if (!Describe(payload, out var kind, out var text, out _)) continue;
                 results.Add(new FtxDecode(text, freq, time, c.Score * 0.5, payload, c.Score, kind));
             }
             return results;
@@ -322,7 +322,7 @@ namespace SDRCrew.Web.Services.Ftx
             var extracted = FtxCodec.ExtractCrc(a91); a91[9] &= 0xF8; a91[10] = 0;
             if (extracted != FtxCodec.Crc14(a91, 96 - 14)) return null;
             var payload = new byte[10]; for (var i = 0; i < 77; i++) if (plain[i] != 0) payload[i / 8] |= (byte)(0x80 >> (i % 8));
-            if (Protocol != FtxProtocol.Ft8) for (var i = 0; i < 10; i++) payload[i] ^= FtxCodec.Ft4Xor[i];
+            if (!Protocol.IsEight()) for (var i = 0; i < 10; i++) payload[i] ^= FtxCodec.Ft4Xor[i];
             return payload;
         }
 
@@ -370,6 +370,31 @@ namespace SDRCrew.Web.Services.Ftx
             return true;
         }
 
+        /// <summary>The words of a decoded payload; false when an LQ payload is not a message.</summary>
+        private bool Describe(byte[] payload, out string kind, out string text, out IReadOnlyList<string> calls)
+        {
+            calls = Array.Empty<string>();
+            if (!Protocol.IsLq())
+            {
+                kind = FtxMessage.Kind(payload);
+                text = FtxMessage.Unpack(payload, Hash) ?? $"[{kind}] " + Convert.ToHexString(payload);
+                return true;
+            }
+            LqMessage.Decoded? m;
+            lock (LqCalls) m = LqMessage.Unpack(payload, LqCalls);
+            kind = m?.Type.ToString() ?? ""; text = m?.Text ?? "";
+            if (m == null || text.Length == 0) return false;
+            calls = m.Calls;
+            return true;
+        }
+
+        /// <summary>Callsigns heard by this decoder (or given to it), to write out those that LQ messages carry as a hash.</summary>
+        public HashSet<string> LqCalls { get; set; } = new();
+
+        // a message only the ordered statistics decoder found must name callsigns that can exist
+        private bool PlausibleLq(IReadOnlyList<string> calls) =>
+            calls.Count > 0 && (CallsignValidator == null || calls.All(c => CallsignValidator(c.EndsWith("/P") ? c[..^2] : c)));
+
         private Found? TryCandidate(float[] x, Waterfall wf, Candidate cand, FtxFine fine, FtxFine.Spectrum? sp)
         {
             var tq = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -388,7 +413,7 @@ namespace SDRCrew.Web.Services.Ftx
             else y = fine.Extract(x, fc, startSample, count);
             var m0 = (int)Math.Round((start0 - startSample / (double)SampleRate) * rate);
             var maxShift = (int)Math.Round(Math.Min(0.08, 1.7 * SymbolPeriod) * rate);
-            var replace = Protocol != FtxProtocol.Ft8 && CoherentReplaces;
+            var replace = !Protocol.IsEight() && CoherentReplaces;
             var sc = SearchScale ? fine.ToneSpacing / 6.25 : 1.0;      // the search ranges are those of FT8 (6.25 Hz tone spacing), scaled to the mode: with a wider spacing the candidates sit further from the signal
             var s1 = replace ? fine.SearchSyncCoherent(y, m0, maxShift, 3.0 * sc, 0.5 * sc) : fine.SearchSync(y, m0, maxShift, 3.0 * sc, 0.5 * sc); var s2 = replace ? fine.SearchSyncCoherent(y, m0 + s1.Shift, 1, 0.5 * sc, 0.1 * sc, s1.DfHz) : fine.SearchSync(y, m0 + s1.Shift, 1, 0.5 * sc, 0.1 * sc, s1.DfHz);
             var shift = s1.Shift + s2.Shift; var df = s2.DfHz;
@@ -400,7 +425,7 @@ namespace SDRCrew.Web.Services.Ftx
             if (ai == 0) { m = legacyM; tone0 = legacyTone0; }
             else
             {
-                if (Protocol != FtxProtocol.Ft8 || !CoherentSync || lastMatches < CoherentMinSync) break;
+                if (!Protocol.IsEight() || !CoherentSync || lastMatches < CoherentMinSync) break;
                 var k1 = fine.SearchSyncCoherent(y, legacyM, 3, 1.0, 0.25, legacyTone0 + tonesCentre); var k2 = fine.SearchSyncCoherent(y, legacyM + k1.Shift, 1, 0.25, 0.1, k1.DfHz);
                 var mk = legacyM + k1.Shift + k2.Shift; var tk = -tonesCentre + k2.DfHz;
                 if (mk == legacyM && Math.Abs(tk - legacyTone0) < 0.15) break;
@@ -416,7 +441,7 @@ namespace SDRCrew.Web.Services.Ftx
                 var c = fine.Amplitudes(y, m, 0, tone0); var plain = new byte[FtxCodec.N];
                 // as WSJT-X: with 6 or fewer of the 21 synchronisation symbols matching there is no signal worth the effort of decoding
                 lastMatches = fine.SyncMatches(c);
-                if (Protocol == FtxProtocol.Ft8 && MinSyncMatches > 0 && lastMatches < MinSyncMatches) { Trace?.Invoke(FormattableString.Invariant($"cand f {f0:0.0} t {start0:0.00} sync {lastMatches} < min: dropped")); if (ai == 1 || !CoherentSync || Protocol != FtxProtocol.Ft8) return null; break; }
+                if (Protocol.IsEight() && MinSyncMatches > 0 && lastMatches < MinSyncMatches) { Trace?.Invoke(FormattableString.Invariant($"cand f {f0:0.0} t {start0:0.00} sync {lastMatches} < min: dropped")); if (ai == 1 || !CoherentSync || !Protocol.IsEight()) return null; break; }
                 var variants = new List<float[]>();
                 foreach (var nsym in new[] { 1, 2, 3 }) { variants.Add(fine.Llr(c, nsym)); variants.Add(fine.LlrExact(c, nsym)); }
                 if (RatioVariant) { variants.Add(fine.LlrRatio(c)); if (RatioMulti) { variants.Add(fine.LlrRatio(c, 2)); variants.Add(fine.LlrRatio(c, 3)); } }
@@ -453,14 +478,14 @@ namespace SDRCrew.Web.Services.Ftx
                         }
                 }
                 Add(4, tq);
-                if (payload == null && UseAp && (Protocol == FtxProtocol.Ft8 || ApForFt4))
+                if (payload == null && UseAp && !Protocol.IsLq() && (Protocol == FtxProtocol.Ft8 || ApForFt4))
                 {
                     // a-priori decoding: the first call is CQ (or the station's own call), a type 1 message: those 32 bits are taken as known
                     foreach (var hyp in ApHypotheses())
                         foreach (var basicLlr in variants.Take(ApVariants))
                         {
                             var max = basicLlr.Max(Math.Abs); var forced = (float[])basicLlr.Clone(); var mag = 1.5f * max;
-                            foreach (var (idx, bit0) in hyp) { var bit = Protocol == FtxProtocol.Ft8 ? bit0 : (byte)(bit0 ^ ((FtxCodec.Ft4Xor[idx / 8] >> (7 - idx % 8)) & 1)); forced[idx] = bit != 0 ? mag : -mag; }
+                            foreach (var (idx, bit0) in hyp) { var bit = Protocol.IsEight() ? bit0 : (byte)(bit0 ^ ((FtxCodec.Ft4Xor[idx / 8] >> (7 - idx % 8)) & 1)); forced[idx] = bit != 0 ? mag : -mag; }
                             var bits = FtxCodec.BpDecode(forced, LdpcIterations, plain) == 0 ? plain : FtxOsd.Decode(forced, OsdPairs, out _);
                             if (bits == null) continue;
                             var ber = 0; for (var i = 0; i < FtxCodec.N; i++) if ((bits[i] != 0) != (basicLlr[i] > 0)) ber++;
@@ -486,20 +511,20 @@ namespace SDRCrew.Web.Services.Ftx
             if (fromOsd)
             {
                 // below the weakest signal the mode can carry a codeword found in the noise is far more likely than a real signal
-                if (snr < (Protocol == FtxProtocol.Ft8 ? -26 : Protocol == FtxProtocol.Ft4 ? -22 : -18)) return null;
-                var matches = fine.SyncMatches(amps, out var present); var need = (Protocol == FtxProtocol.Ft8 ? OsdMinSyncMatches : OsdMinSyncMatches - 4) * present / (Protocol == FtxProtocol.Ft8 ? 21.0 : 16.0);
+                if (snr < Protocol switch { FtxProtocol.Ft8 or FtxProtocol.Lq8 => -26, FtxProtocol.Lq16 => -29, FtxProtocol.Ft4 or FtxProtocol.Lq4 => -22, _ => -18 }) return null;
+                var matches = fine.SyncMatches(amps, out var present); var need = (Protocol.IsEight() ? OsdMinSyncMatches : OsdMinSyncMatches - 4) * present / (Protocol.IsEight() ? 21.0 : 16.0);
                 if (matches < Math.Floor(need) || present < 8) return null;
             }
             var startAbs = startSample / (double)SampleRate + t0; var freqAbs = fc + fz;
-            var kind = FtxMessage.Kind(payload);
-            var text = FtxMessage.Unpack(payload, Hash) ?? $"[{kind}] " + Convert.ToHexString(payload);
-            if (fromOsd && !PlausibleFromOsd(kind, text)) return null;
-            var code = FtxCodec.Encode174(FtxCodec.AddCrc(Protocol == FtxProtocol.Ft8 ? payload : payload.Select((b, i) => (byte)(b ^ FtxCodec.Ft4Xor[i])).ToArray()));
+            if (!Describe(payload, out var kind, out var text, out var lqCalls)) return null;
+            if (fromOsd && (Protocol.IsLq() ? !PlausibleLq(lqCalls) : !PlausibleFromOsd(kind, text))) return null;
+            var code = FtxCodec.Encode174(FtxCodec.AddCrc(Protocol.IsEight() ? payload : payload.Select((b, i) => (byte)(b ^ FtxCodec.Ft4Xor[i])).ToArray()));
             var rawErrors = 0; if (rawLlr != null) for (var i = 0; i < FtxCodec.N; i++) if ((code[i] != 0) != (rawLlr[i] > 0)) rawErrors++;
             var hits = 0; for (var sy = 0; sy < amps.Length; sy++) { var b = 0; for (var k = 1; k < amps[sy].Length; k++) if (amps[sy][k].Magnitude > amps[sy][b].Magnitude) b = k; if (b == tones[sy]) hits++; }
             // a codeword the ordered statistics decoder found in noise rarely has its tones on the strongest bins: measured on 69 real recordings, none of the 22 messages below 0.6 was confirmed by WSJT-X
-            if (fromOsd && Protocol == FtxProtocol.Ft8 && hits < OsdMinToneHits * amps.Length) return null;
+            if (fromOsd && Protocol.IsEight() && hits < OsdMinToneHits * amps.Length) return null;
             var syncMatches = fine.SyncMatches(amps);
+            if (lqCalls.Count > 0) lock (LqCalls) foreach (var c in lqCalls) LqCalls.Add(c);
             Add(5, tq);
             return new Found(new FtxDecode(text, freqAbs, startAbs, snr, payload, cand.Score, kind, fromOsd, rawErrors, syncMatches, hits / (double)amps.Length), tones, freqAbs, startAbs, fromOsd);
         }

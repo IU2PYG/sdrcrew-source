@@ -196,7 +196,10 @@ namespace SDRCrew.Web.Services
         // callsigns heard in earlier slots, so that a message that carries one only as a hash can be written out in full (one table per mode, kept while the engine lives)
         private readonly Dictionary<DigitalMode, SDRCrew.Web.Services.Ftx.FtxCallsignHash> _ftxHashes = new();
 
-        /// <summary>FT8, FT4 and FT2 are decoded by our own code (Services/Ftx): no jt9 process, no WAV file.</summary>
+        // callsigns heard in LQ messages (all four LQ modes), to write out those that later travel as a hash
+        private readonly HashSet<string> _lqCalls = new();
+
+        /// <summary>FT8, FT4, FT2 and the LQ modes are decoded by our own code (Services/Ftx): no jt9 process, no WAV file.</summary>
         private void DecodeNative(DateTime periodStartUtc, short[] samples, DigitalMode mode)
         {
             try
@@ -217,14 +220,22 @@ namespace SDRCrew.Web.Services
                         AppLog.Write("Digitale", $"Doppler residuo di {span:0.0} Hz nella finestra {periodStartUtc:HH:mm:ss}: corretto prima della decodifica");
                     }
                 }
-                var decoder = new SDRCrew.Web.Services.Ftx.FtxDecoder(mode == DigitalMode.Ft4 ? SDRCrew.Web.Services.Ftx.FtxProtocol.Ft4 : mode == DigitalMode.Ft2 ? SDRCrew.Web.Services.Ftx.FtxProtocol.Ft2 : SDRCrew.Web.Services.Ftx.FtxProtocol.Ft8, Jt9SampleRateHz, hash)
-                { CallsignValidator = c => CallsignCountry.Lookup(c) != null, MyCall = StationCallsign.IsValid(StationCallsign.Value) ? StationCallsign.Value : null };
+                var protocol = mode switch
+                {
+                    DigitalMode.Ft4 => SDRCrew.Web.Services.Ftx.FtxProtocol.Ft4, DigitalMode.Ft2 => SDRCrew.Web.Services.Ftx.FtxProtocol.Ft2,
+                    DigitalMode.Lq8 => SDRCrew.Web.Services.Ftx.FtxProtocol.Lq8, DigitalMode.Lq4 => SDRCrew.Web.Services.Ftx.FtxProtocol.Lq4,
+                    DigitalMode.Lq2 => SDRCrew.Web.Services.Ftx.FtxProtocol.Lq2, DigitalMode.Lq16 => SDRCrew.Web.Services.Ftx.FtxProtocol.Lq16,
+                    _ => SDRCrew.Web.Services.Ftx.FtxProtocol.Ft8,
+                };
+                if (DigitalModeInfo.IsLq(mode) && StationCallsign.IsValid(StationCallsign.Value)) lock (_lqCalls) _lqCalls.Add(StationCallsign.Value.ToUpperInvariant());
+                var decoder = new SDRCrew.Web.Services.Ftx.FtxDecoder(protocol, Jt9SampleRateHz, hash)
+                { CallsignValidator = c => CallsignCountry.Lookup(c) != null, MyCall = StationCallsign.IsValid(StationCallsign.Value) ? StationCallsign.Value : null, LqCalls = _lqCalls };
                 var sw = Stopwatch.StartNew(); var results = decoder.Decode(x); sw.Stop();
                 AppLog.Write("Digitale", $"periodo {periodStartUtc:HH:mm:ss} {mode}: {samples.Length} campioni, decodifica nativa {results.Count} messaggi in {sw.ElapsedMilliseconds} ms");
                 foreach (var r in results)
                 {
                     var call = ExtractCallsign(r.Text);
-                    Decoded?.Invoke(new DigitalDecode(periodStartUtc, mode, (int)Math.Round(r.SnrDb), Math.Round(r.TimeSeconds - (mode == DigitalMode.Ft2 ? 0.2 : 0.5), 1), (int)Math.Round(r.FrequencyHz), r.Text,
+                    Decoded?.Invoke(new DigitalDecode(periodStartUtc, mode, (int)Math.Round(r.SnrDb), Math.Round(r.TimeSeconds - (mode is DigitalMode.Ft2 or DigitalMode.Lq2 ? 0.2 : 0.5), 1), (int)Math.Round(r.FrequencyHz), r.Text,
                         call != null ? CallsignCountry.Lookup(call) : null, ExtractGrid(r.Text)));
                 }
             }
@@ -346,7 +357,7 @@ namespace SDRCrew.Web.Services
 
         private async Task DecodeSnippetAsync(DateTime periodStartUtc, short[] samples, DigitalMode mode)
         {
-            if (mode is DigitalMode.Ft8 or DigitalMode.Ft4 or DigitalMode.Ft2) { DecodeNative(periodStartUtc, samples, mode); return; }
+            if (mode is DigitalMode.Ft8 or DigitalMode.Ft4 or DigitalMode.Ft2 || DigitalModeInfo.IsLq(mode)) { DecodeNative(periodStartUtc, samples, mode); return; }
             if (mode == DigitalMode.Wspr) { DecodeWsprNative(periodStartUtc, samples); return; }
             if (DigitalModeInfo.IsJs8(mode)) { DecodeJs8Native(periodStartUtc, samples, mode); return; }
             if (mode == DigitalMode.Jt65) { DecodeJt65Native(periodStartUtc, samples); return; }

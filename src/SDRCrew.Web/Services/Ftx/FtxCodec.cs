@@ -3,7 +3,26 @@ using System;
 namespace SDRCrew.Web.Services.Ftx
 {
     /// <summary>FT2 is FT4 at twice the speed (24 ms symbols): the same 105 symbol frame, code, Costas blocks, Gray map and scrambling.</summary>
-    public enum FtxProtocol { Ft8, Ft4, Ft2 }
+    public enum FtxProtocol { Ft8, Ft4, Ft2, Lq8, Lq4, Lq2, Lq16 }
+
+    /// <summary>
+    /// The LQ modes (lq_lib, HB9IPH, MIT) use the FT8 frame (LQ8; LQ16 at half the speed) and the FT4 frame (LQ4; LQ2 at twice the speed) with other synchronisation arrays and other messages.
+    /// </summary>
+    public static class FtxProtocols
+    {
+        public static bool IsEight(this FtxProtocol p) => p is FtxProtocol.Ft8 or FtxProtocol.Lq8 or FtxProtocol.Lq16;
+        public static bool IsLq(this FtxProtocol p) => p >= FtxProtocol.Lq8;
+        public static double SymbolSeconds(this FtxProtocol p) => p switch
+        {
+            FtxProtocol.Ft8 or FtxProtocol.Lq8 => 0.160, FtxProtocol.Lq16 => 0.320, FtxProtocol.Ft2 or FtxProtocol.Lq2 => 0.024, _ => 0.048,
+        };
+        public static double SlotSeconds(this FtxProtocol p) => p switch
+        {
+            FtxProtocol.Ft8 or FtxProtocol.Lq8 => 15, FtxProtocol.Lq16 => 30, FtxProtocol.Ft2 or FtxProtocol.Lq2 => 3.75, _ => 7.5,
+        };
+        public static byte[] Costas8(this FtxProtocol p) => p.IsLq() ? FtxCodec.LqCostas8 : FtxCodec.Ft8Costas;
+        public static byte[][] Costas4(this FtxProtocol p) => p.IsLq() ? FtxCodec.LqCostas4 : FtxCodec.Ft4Costas;
+    }
 
     /// <summary>
     /// The channel code of FT8 and FT4: 77 message bits + 14 bit CRC = 91 bits, a (174,91) LDPC code, then 3 bits per tone (FT8, 8 tones, Gray coded) or 2 bits (FT4, 4 tones) between Costas
@@ -14,6 +33,8 @@ namespace SDRCrew.Web.Services.Ftx
         public const int N = 174, K = 91, M = 83;
         public static readonly byte[] Ft8Costas = { 3, 1, 4, 0, 6, 5, 2 };
         public static readonly byte[][] Ft4Costas = { new byte[] { 0, 1, 3, 2 }, new byte[] { 1, 0, 2, 3 }, new byte[] { 2, 3, 1, 0 }, new byte[] { 3, 2, 0, 1 } };
+        public static readonly byte[] LqCostas8 = { 2, 5, 6, 1, 3, 0, 4 };
+        public static readonly byte[][] LqCostas4 = { new byte[] { 1, 3, 2, 0 }, new byte[] { 3, 1, 0, 2 }, new byte[] { 0, 2, 3, 1 }, new byte[] { 2, 0, 1, 3 } };
         public static readonly byte[] Ft8Gray = { 0, 1, 3, 2, 5, 6, 4, 7 };
         public static readonly byte[] Ft4Gray = { 0, 1, 3, 2 };
         /// <summary>FT4 only: the message is XORed with this sequence before the CRC and the parity are computed, so that a CQ is not a long run of zeros.</summary>
@@ -62,26 +83,26 @@ namespace SDRCrew.Web.Services.Ftx
         public static byte[] Tones(byte[] payload, FtxProtocol proto)
         {
             var p = payload;
-            if (proto != FtxProtocol.Ft8) { p = new byte[10]; for (var i = 0; i < 10; i++) p[i] = (byte)(payload[i] ^ Ft4Xor[i]); }
+            if (!proto.IsEight()) { p = new byte[10]; for (var i = 0; i < 10; i++) p[i] = (byte)(payload[i] ^ Ft4Xor[i]); }
             var cw = Encode174(AddCrc(p)); var bit = 0;
-            if (proto == FtxProtocol.Ft8)
+            if (proto.IsEight())
             {
-                var t = new byte[79];
+                var costas8 = proto.Costas8(); var t = new byte[79];
                 for (var i = 0; i < 79; i++)
                 {
-                    if (i < 7) t[i] = Ft8Costas[i]; else if (i >= 36 && i < 43) t[i] = Ft8Costas[i - 36]; else if (i >= 72) t[i] = Ft8Costas[i - 72];
+                    if (i < 7) t[i] = costas8[i]; else if (i >= 36 && i < 43) t[i] = costas8[i - 36]; else if (i >= 72) t[i] = costas8[i - 72];
                     else { var v = cw[bit] * 4 + cw[bit + 1] * 2 + cw[bit + 2]; bit += 3; t[i] = Ft8Gray[v]; }
                 }
                 return t;
             }
             else
             {
-                var t = new byte[105];
+                var costas4 = proto.Costas4(); var t = new byte[105];
                 for (var i = 0; i < 105; i++)
                 {
                     if (i == 0 || i == 104) t[i] = 0;
-                    else if (i >= 1 && i < 5) t[i] = Ft4Costas[0][i - 1]; else if (i >= 34 && i < 38) t[i] = Ft4Costas[1][i - 34];
-                    else if (i >= 67 && i < 71) t[i] = Ft4Costas[2][i - 67]; else if (i >= 100 && i < 104) t[i] = Ft4Costas[3][i - 100];
+                    else if (i >= 1 && i < 5) t[i] = costas4[0][i - 1]; else if (i >= 34 && i < 38) t[i] = costas4[1][i - 34];
+                    else if (i >= 67 && i < 71) t[i] = costas4[2][i - 67]; else if (i >= 100 && i < 104) t[i] = costas4[3][i - 100];
                     else { var v = cw[bit] * 2 + cw[bit + 1]; bit += 2; t[i] = Ft4Gray[v]; }
                 }
                 return t;

@@ -505,7 +505,7 @@ namespace SDRCrew.Desktop.Views.Spectrum
         public bool IsMappa => _displayMode == SdrDisplayMode.Mappa;
 
         public static DigitalMode[] DigitalModes { get; } =
-            { DigitalMode.Ft8, DigitalMode.Ft4, DigitalMode.Ft2, DigitalMode.Jt65, DigitalMode.Msk144, DigitalMode.Wspr,
+            { DigitalMode.Ft8, DigitalMode.Ft4, DigitalMode.Ft2, DigitalMode.Lq8, DigitalMode.Lq4, DigitalMode.Lq2, DigitalMode.Lq16, DigitalMode.Jt65, DigitalMode.Msk144, DigitalMode.Wspr,
           DigitalMode.Q65A15, DigitalMode.Q65A30, DigitalMode.Q65A60, DigitalMode.Q65A120,
           DigitalMode.Q65B60, DigitalMode.Q65C60, DigitalMode.Q65D60, DigitalMode.Q65E60, DigitalMode.Q65B120, DigitalMode.Q65C120, DigitalMode.Q65D120, DigitalMode.Q65E120,
           DigitalMode.Js8A, DigitalMode.Js8B, DigitalMode.Js8C, DigitalMode.Js8E, DigitalMode.Js8I };
