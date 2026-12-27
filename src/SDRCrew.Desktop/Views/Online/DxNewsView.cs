@@ -14,17 +14,27 @@ using SDRCrew.Web.Services.Online;
 
 namespace SDRCrew.Desktop.Views.Online
 {
-    // Headlines of DX-World and ARRL; a click opens the article on their site.
+    // DX and short-wave listening headlines; a click opens the article on their site.
     public sealed class DxNewsView : OnlinePage
     {
         private readonly StackPanel _list = new() { Margin = new Thickness(20, 12, 28, 12) };
         private readonly Dictionary<string, BitmapSource?> _pictures = new();
         private readonly SemaphoreSlim _downloads = new(3);
         private bool _busy;
+        private List<NewsItem> _items = new();
+        private readonly List<Button> _filters = new();
+        private bool? _swl;   // null = everything
 
-        public DxNewsView() : base("DX News", Loc.T("Le notizie DX da DX-World e ARRL (in inglese): un clic apre l'articolo sul loro sito", "DX news from DX-World and ARRL: a click opens the article on their site"), TimeSpan.FromMinutes(30))
+        public DxNewsView() : base("DX News", Loc.T("Notizie DX e SWL (in inglese): un clic apre l'articolo sul sito di chi l'ha scritto", "DX and short-wave news: a click opens the article on the publisher's site"), TimeSpan.FromMinutes(30))
         {
             NightLook();
+            foreach (var (swl, text) in new (bool?, string)[] { (null, Loc.T("Tutte", "All")), (false, "DX"), (true, "SWL") })
+            {
+                var button = MakeButton(text, () => { _swl = swl; Draw(); });
+                button.Tag = swl;
+                _filters.Add(button);
+                Tools.Children.Add(button);
+            }
             Tools.Children.Add(MakeButton(Loc.T("Aggiorna", "Refresh"), RefreshNow));
             SetBody(new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = _list });
         }
@@ -36,13 +46,19 @@ namespace SDRCrew.Desktop.Views.Online
             StatusText.Text = Loc.T("Leggo le notizie…", "Reading the news…");
             try
             {
-                var items = await DxNews.FetchAsync();
-                _list.Children.Clear();
-                foreach (var i in items) _list.Children.Add(Card(i));
+                _items = await DxNews.FetchAsync();
+                Draw();
                 StatusText.Text = Loc.T("Aggiornato alle ", "Updated at ") + DateTime.Now.ToString("HH:mm", CultureInfo.InvariantCulture);
             }
             catch (Exception e) { StatusText.Text = Loc.T("Notizie non disponibili: ", "News not available: ") + e.Message; }
             finally { _busy = false; }
+        }
+
+        private void Draw()
+        {
+            foreach (var b in _filters) b.SetResourceReference(StyleProperty, (bool?)b.Tag == _swl ? "PrimaryButton" : "GhostButton");
+            _list.Children.Clear();
+            foreach (var i in _items) if (_swl == null || i.Swl == _swl) _list.Children.Add(Card(i));
         }
 
         // one colour after the other, so that a piece of news is told apart from the next

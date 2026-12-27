@@ -15,6 +15,32 @@ namespace SDRCrew.Web.Tests
         };
 
         [Fact]
+        public void Contest_periods_are_read_with_the_right_year()
+        {
+            var today = new System.DateTime(2026, 12, 27);
+            var one = Assert.Single(ContestCalendar.ParsePeriods("0000Z-2359Z, Dec 27", today));
+            Assert.Equal(new System.DateTime(2026, 12, 27, 23, 59, 0), one.End);
+            var long_ = Assert.Single(ContestCalendar.ParsePeriods("1800Z, Jan 2 to 2400Z, Jan 3", today));
+            Assert.Equal(new System.DateTime(2027, 1, 2, 18, 0, 0), long_.Start);
+            Assert.Equal(new System.DateTime(2027, 1, 4), long_.End);
+            var two = ContestCalendar.ParsePeriods("1400Z-1700Z, Jan 1 (144) and 1700Z-1800Z, Jan 1 (432)", today);
+            Assert.Equal(new[] { "144", "432" }, new[] { two[0].Note, two[1].Note });
+            var night = Assert.Single(ContestCalendar.ParsePeriods("2300Z-0100Z, Dec 31", today));
+            Assert.Equal(new System.DateTime(2027, 1, 1, 1, 0, 0), night.End);
+            var over = Assert.Single(ContestCalendar.ParsePeriods("1200Z, Dec 31 to 1200Z, Jan 1", today));
+            Assert.Equal(new System.DateTime(2027, 1, 1, 12, 0, 0), over.End);
+        }
+
+        [Fact]
+        public void A_preview_picture_may_sit_on_the_platform_of_the_site()
+        {
+            static string Meta(string url) => "<meta property=\"og:image\" content=\"" + url + "\">";
+            Assert.NotNull(DxNews.PictureOf("https://mt-shortwave.blogspot.com/a.html", Meta("https://blogger.googleusercontent.com/img/x.jpg")));
+            Assert.NotNull(DxNews.PictureOf("https://swling.com/a/", Meta("https://i0.wp.com/swling.com/blog/x.jpg")));
+            Assert.Null(DxNews.PictureOf("https://swling.com/a/", Meta("https://i0.wp.com/other.example/x.jpg")));
+        }
+
+        [Fact]
         public void Cluster_spot_is_read_with_east_positive_longitude()
         {
             var s = Assert.Single(DxCluster.Parse("[{\"dx_call\":\"KB1EFS\",\"frequency\":7074.0,\"time\":\"2026-12-27T07:16:16\",\"de_call\":\"F5NTV-@\",\"info\":null,\"dx_country\":\"United States\",\"dx_latitude\":42.38,\"dx_longitude\":71.65}]"));

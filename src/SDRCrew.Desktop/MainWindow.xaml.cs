@@ -74,6 +74,7 @@ namespace SDRCrew.Desktop
             new("dxnews", Res.Strings.NavGroup_Other, "DX News", _ => new Views.Online.DxNewsView()),
             new("cluster", Res.Strings.NavGroup_Other, "DX Cluster", _ => new Views.Online.ClusterView()),
             new("dxcalendar", Res.Strings.NavGroup_Other, SDRCrew.Web.Loc.T("Calendario DX", "DX calendar"), _ => new Views.Online.DxCalendarView()),
+            new("contest", Res.Strings.NavGroup_Other, SDRCrew.Web.Loc.T("Calendario contest", "Contest calendar"), _ => new Views.Online.ContestView()),
             new("worldclock", Res.Strings.NavGroup_Other, SDRCrew.Web.Loc.T("Orologio mondiale", "World clock"), _ => new Views.Online.WorldClockView()),
             new("swl", Res.Strings.NavGroup_Other, SDRCrew.Web.Loc.T("Strumenti SWL", "SWL tools"), _ => new Views.Online.SwlToolsView()),
             new("sources", Res.Strings.NavGroup_Other, SDRCrew.Web.Loc.T("Sorgenti", "Sources"), _ => new Views.Sources.SourcesView()),

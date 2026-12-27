@@ -3514,5 +3514,21 @@
   "Propagation data": "Dados de propagação",
   "HF bands": "Bandas HF",
   "Kp index: measured and forecast": "Índice Kp: medido e previsto",
-  "Full bars: measured. Hollow: NOAA forecast. Below 4 is quiet.": "Barras cheias: medido. Vazias: previsão NOAA. Abaixo de 4 está calmo."
+  "Full bars: measured. Hollow: NOAA forecast. Below 4 is quiet.": "Barras cheias: medido. Vazias: previsão NOAA. Abaixo de 4 está calmo.",
+  "Contest calendar": "Calendário de concursos",
+  "The contests of the week from the WA7BNM Contest Calendar (by Bruce Horn). A click opens the rules": "Os concursos da semana segundo o WA7BNM Contest Calendar (de Bruce Horn). Um clique abre o regulamento",
+  "Search a contest": "Procurar um concurso",
+  "Italian VHF contests": "Concursos VHF italianos",
+  "Reading the calendar…": "A ler o calendário…",
+  "Data: WA7BNM Contest Calendar. Updated at ": "Dados: WA7BNM Contest Calendar. Atualizado às ",
+  "On the air now": "A decorrer",
+  "Next one": "O próximo",
+  "Coming up": "Programados",
+  "● On the air": "● A decorrer",
+  "No contest found": "Nenhum concurso encontrado",
+  "local time ": "hora local ",
+  "ends in ": "termina em ",
+  "in ": "em ",
+  " d ": " d ",
+  "DX and short-wave news: a click opens the article on the publisher's site": "Notícias DX e de onda curta: um clique abre o artigo no site do autor"
 }

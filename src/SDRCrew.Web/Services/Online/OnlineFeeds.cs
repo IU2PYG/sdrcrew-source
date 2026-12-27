@@ -22,7 +22,7 @@ namespace SDRCrew.Web.Services.Online
     }
 
     /// <summary>One headline of a DX news feed.</summary>
-    public sealed record NewsItem(string Source, string Title, DateTime Utc, string Summary, string Link);
+    public sealed record NewsItem(string Source, string Title, DateTime Utc, string Summary, string Link, bool Swl = false);
     public sealed record KpPoint(DateTime Utc, double Kp, bool Predicted);
 
     /// <summary>One cell of the hamqsl band table, e.g. "30m-20m", day, "Good".</summary>
@@ -120,7 +120,29 @@ namespace SDRCrew.Web.Services.Online
         {
             ("DX-World", "https://www.dx-world.net/feed/"),
             ("ARRL", "https://www.arrl.org/news/rss"),
+            ("Amateur Radio Newsline", "https://www.arnewsline.org/news?format=rss"),
+            ("OnAllBands", "https://www.onallbands.com/feed/"),
+            ("SWLing Post", "https://swling.com/blog/feed/"),
+            ("Mount Shortwave", "https://mt-shortwave.blogspot.com/feeds/posts/default?alt=rss"),
         };
+
+        // the feeds for short-wave listeners; the others are amateur radio news
+        public static bool IsSwl(string source) => source is "SWLing Post" or "Mount Shortwave";
+
+        // so that a feed with a long history does not crowd out the others
+        private const int PerFeed = 25;
+
+        // the picture may sit on the image server of the platform the site is written with
+        private static bool PictureHostOf(Uri page, Uri picture)
+        {
+            static string Site(Uri u) => u.Host.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? u.Host[4..].ToLowerInvariant() : u.Host.ToLowerInvariant();
+            static bool Under(string host, string domain) => host == domain || host.EndsWith("." + domain, StringComparison.Ordinal);
+            string at = Site(page), from = Site(picture);
+            if (at == from) return true;
+            if (from is "i0.wp.com" or "i1.wp.com" or "i2.wp.com") return picture.AbsolutePath.Contains("/" + page.Host + "/", StringComparison.OrdinalIgnoreCase);
+            if (at.EndsWith(".blogspot.com", StringComparison.Ordinal)) return Under(from, "googleusercontent.com") || Under(from, "bp.blogspot.com");
+            return at == "arnewsline.org" && from == "static1.squarespace.com";
+        }
 
         public static List<NewsItem> Parse(string source, string xml)
         {
@@ -137,7 +159,7 @@ namespace SDRCrew.Web.Services.Online
                 var summary = item.Element("description")?.Value ?? "";
                 var footer = summary.IndexOf("The post <a", StringComparison.Ordinal);
                 if (footer > 0) summary = summary[..footer];
-                list.Add(new NewsItem(source, title, date, Plain(summary, 260), u.AbsoluteUri));
+                list.Add(new NewsItem(source, title, date, Plain(summary, 260), u.AbsoluteUri, IsSwl(source)));
             }
             return list;
         }
@@ -149,8 +171,7 @@ namespace SDRCrew.Web.Services.Online
             var found = Regex.Match(html, "<img[^>]+src=\"([^\"]*/img/[^\"]*/News/[^\"]+)\"", RegexOptions.IgnoreCase);
             if (!found.Success) found = Regex.Match(html, "<meta[^>]+property=\"og:image\"[^>]+content=\"([^\"]+)\"", RegexOptions.IgnoreCase);
             if (!found.Success || !Uri.TryCreate(pageUrl, UriKind.Absolute, out var page) || !Uri.TryCreate(page, WebUtility.HtmlDecode(found.Groups[1].Value), out var picture)) return null;
-            static string Site(Uri u) => u.Host.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? u.Host[4..].ToLowerInvariant() : u.Host.ToLowerInvariant();
-            if ((picture.Scheme != Uri.UriSchemeHttp && picture.Scheme != Uri.UriSchemeHttps) || Site(picture) != Site(page)) return null;
+            if ((picture.Scheme != Uri.UriSchemeHttp && picture.Scheme != Uri.UriSchemeHttps) || !PictureHostOf(page, picture)) return null;
             return "https://" + picture.Host + picture.PathAndQuery;
         }
 
@@ -180,7 +201,7 @@ namespace SDRCrew.Web.Services.Online
             Exception? last = null;
             var tasks = Feeds.Select(async f =>
             {
-                try { return Parse(f.Name, await Http.GetAsync(f.Url, ct)); }
+                try { return Parse(f.Name, await Http.GetAsync(f.Url, ct)).OrderByDescending(x => x.Utc).Take(PerFeed).ToList(); }
                 catch (Exception e) { last = e; return new List<NewsItem>(); }
             }).ToList();
             var all = (await Task.WhenAll(tasks)).SelectMany(x => x).OrderByDescending(x => x.Utc).ToList();
