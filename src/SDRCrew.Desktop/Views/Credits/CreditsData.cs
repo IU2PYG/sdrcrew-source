@@ -91,6 +91,12 @@ namespace SDRCrew.Desktop.Views.Credits
             {
                 new("Signal Identification Wiki", "Archivio dei segnali radio e dei loro campioni", "Archive of radio signals and their samples", "", "https://www.sigidwiki.com"),
                 new("Artemis-Database (AresValley)", "Il database del wiki, pronto da scaricare", "The wiki's database, ready to download", "", "https://github.com/AresValley/Artemis-Database"),
+                new("DXSummit", "Spot del DX cluster", "DX cluster spots", "", "https://dxsummit.fi"),
+                new("N0NBH (hamqsl.com)", "Dati solari e condizioni delle bande", "Solar data and band conditions", "", "https://www.hamqsl.com/solar.html"),
+                new("NOAA SWPC", "Indice Kp e previsione", "Kp index and forecast", "", "https://www.swpc.noaa.gov"),
+                new("NG3K ADXO (Bill Feidt)", "Calendario delle spedizioni DX", "Announced DX operations", "", "https://www.ng3k.com/Misc/adxo.html"),
+                new("DX-World e ARRL", "Notizie DX (titoli e link)", "DX news (headlines and links)", "", "https://www.dx-world.net"),
+                new("eQSL.cc", "Invio delle eQSL", "eQSL sending", "", "https://www.eqsl.cc"),
                 new("EiBi", "Programmi delle emittenti in onde corte", "Shortwave broadcast schedules", "", "http://www.eibispace.de"),
                 new("Country Files (cty.dat, Jim Reisert AD1C)", "Paese di ogni nominativo", "Country of every callsign", "Free", "https://www.country-files.com"),
                 new("Flagcdn", "Bandiere dei paesi", "Country flags", "Free", "https://flagcdn.com"),

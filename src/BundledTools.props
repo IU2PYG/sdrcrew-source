@@ -117,6 +117,11 @@
     </None>
     <!-- DXCC prefix->country table, for the Digitale decode table's "Paese" column (see
          CallsignCountry.cs for provenance/licence and refresh instructions) -->
+    <!-- call sign prefix -> CQ zone and continent (from AD1C's cty.dat, same licence as cty_prefixes.csv), for the SWL tool's zone filter -->
+    <None Include="$(MSBuildThisFileDirectory)..\data\cty_zones.csv">
+      <Link>data\cty_zones.csv</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="$(MSBuildThisFileDirectory)..\data\cty_prefixes.csv">
       <Link>data\cty_prefixes.csv</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

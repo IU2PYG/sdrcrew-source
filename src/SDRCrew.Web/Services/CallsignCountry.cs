@@ -58,6 +58,36 @@ namespace SDRCrew.Web.Services
             return english == null ? null : Loc.Country(english);
         }
 
+        private static readonly Lazy<Dictionary<string, (int Cq, string Continent)>> Zones = new(LoadZones);
+
+        private static Dictionary<string, (int, string)> LoadZones()
+        {
+            var map = new Dictionary<string, (int, string)>(StringComparer.Ordinal);
+            try
+            {
+                foreach (var line in File.ReadLines(Path.Combine(AppContext.BaseDirectory, "data", "cty_zones.csv")))
+                {
+                    var f = line.Split(',');
+                    if (f.Length == 3 && int.TryParse(f[1], out var cq)) map[f[0]] = (cq, f[2]);
+                }
+            }
+            catch { /* best effort: with no table no zone is known */ }
+            return map;
+        }
+
+        /// <summary>CQ zone and continent (EU, AS, AF, NA, SA, OC) of a call sign, or null when no prefix matches.</summary>
+        public static (int Cq, string Continent)? Zone(string callsign)
+        {
+            var call = (callsign ?? "").Trim().ToUpperInvariant();
+            var map = Zones.Value;
+            if (map.TryGetValue("=" + call, out var exact)) return exact;
+            var slash = call.IndexOf('/');
+            var baseCall = slash >= 0 ? call[..slash] : call;
+            for (var len = baseCall.Length; len >= 1; len--)
+                if (map.TryGetValue(baseCall[..len], out var z)) return z;
+            return null;
+        }
+
         public static string? LookupEnglish(string callsign)
         {
             if (string.IsNullOrWhiteSpace(callsign)) return null;

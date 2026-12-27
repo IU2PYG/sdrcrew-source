@@ -627,6 +627,21 @@ namespace SDRCrew.Web.Services.Satellite
             catch { return null; }
         }
 
+        /// <summary>The point of the Earth under a satellite and its height, from the orbit saved on this PC; null when there is none.</summary>
+        public static (double Lat, double Lon, double AltKm)? SubPoint(SatTarget t, DateTime utc)
+        {
+            var tle = CachedTle(t);
+            if (tle == null) return null;
+            try
+            {
+                var ep = new EpochTime(utc);
+                var sub = SatFunctions.calcSatSubPoint(ep, SatFunctions.getSatPositionAtTime(tle, ep, Sgp4.wgsConstant.WGS_84), Sgp4.wgsConstant.WGS_84);
+                var height = sub.getHeight();
+                return height > 100 && height < 3000 ? (sub.getLatitude(), sub.getLongitude(), height) : null;   // low orbits only; decayed or odd ones are left out
+            }
+            catch { return null; }
+        }
+
         /// <summary>When two stations can both see the satellite: from <see cref="MutualWindow.StartUtc"/> to <see cref="MutualWindow.EndUtc"/>, with the highest elevation each of them gets.</summary>
         public sealed record MutualWindow(DateTime StartUtc, DateTime EndUtc, double MaxElevationA, double MaxElevationB)
         {

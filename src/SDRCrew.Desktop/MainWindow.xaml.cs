@@ -71,6 +71,11 @@ namespace SDRCrew.Desktop
             new("shortwave", Res.Strings.NavGroup_Music, Res.Strings.Tab_Shortwave, m => new ShortwaveView(m)),
             new("drm", Res.Strings.NavGroup_Music, "DRM", m => new Views.Drm.DrmView(m)),
 
+            new("dxnews", Res.Strings.NavGroup_Other, "DX News", _ => new Views.Online.DxNewsView()),
+            new("cluster", Res.Strings.NavGroup_Other, "DX Cluster", _ => new Views.Online.ClusterView()),
+            new("dxcalendar", Res.Strings.NavGroup_Other, SDRCrew.Web.Loc.T("Calendario DX", "DX calendar"), _ => new Views.Online.DxCalendarView()),
+            new("worldclock", Res.Strings.NavGroup_Other, SDRCrew.Web.Loc.T("Orologio mondiale", "World clock"), _ => new Views.Online.WorldClockView()),
+            new("swl", Res.Strings.NavGroup_Other, SDRCrew.Web.Loc.T("Strumenti SWL", "SWL tools"), _ => new Views.Online.SwlToolsView()),
             new("sources", Res.Strings.NavGroup_Other, SDRCrew.Web.Loc.T("Sorgenti", "Sources"), _ => new Views.Sources.SourcesView()),
             new("hifi", Res.Strings.NavGroup_Other, Res.Strings.Tab_HiFi, _ => new HiFiView()),
             new("guida", Res.Strings.NavGroup_Other, Res.Strings.Tab_Guida, _ => new GuidaView()),

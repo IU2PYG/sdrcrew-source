@@ -1,0 +1,83 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:v="clr-namespace:SDRCrew.Desktop.Views.Online">
+    <!-- the night-blue look of the DX pages: bright, see-through colours and no sharp corner -->
+    <SolidColorBrush x:Key="TextBrush" Color="#E9EEFF" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#94A3D6" />
+    <SolidColorBrush x:Key="BgBrush" Color="#090B24" />
+    <SolidColorBrush x:Key="BgAltBrush" Color="#0E112E" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#14183E" />
+    <SolidColorBrush x:Key="BorderBrush2" Color="#313974" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#67E8F9" />
+
+    <Style x:Key="DgColumnHeader" TargetType="DataGridColumnHeader">
+        <Setter Property="Foreground" Value="#67E8F9" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridColumnHeader">
+                    <Border Background="Transparent" Padding="8,0"><ContentPresenter VerticalAlignment="Center" /></Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- each row is its own rounded strip, tinted by its band; neighbours of the same band alternate in strength -->
+    <Style x:Key="DgRow" TargetType="DataGridRow">
+        <Setter Property="Foreground" Value="#E9EEFF" />
+        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridRow">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Tint" CornerRadius="9" Background="#3C22D3EE" BorderBrush="#9022D3EE" BorderThickness="1" />
+                        <DataGridCellsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" Margin="1" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="AlternationIndex" Value="1">
+                            <Setter TargetName="Tint" Property="Background" Value="#3CF472B6" />
+                            <Setter TargetName="Tint" Property="BorderBrush" Value="#90F472B6" />
+                        </Trigger>
+                        <Trigger Property="AlternationIndex" Value="2">
+                            <Setter TargetName="Tint" Property="Background" Value="#3CFBBF24" />
+                            <Setter TargetName="Tint" Property="BorderBrush" Value="#90FBBF24" />
+                        </Trigger>
+                        <Trigger Property="AlternationIndex" Value="3">
+                            <Setter TargetName="Tint" Property="Background" Value="#3CA78BFA" />
+                            <Setter TargetName="Tint" Property="BorderBrush" Value="#90A78BFA" />
+                        </Trigger>
+                        <Trigger Property="AlternationIndex" Value="4">
+                            <Setter TargetName="Tint" Property="Background" Value="#3C34D399" />
+                            <Setter TargetName="Tint" Property="BorderBrush" Value="#9034D399" />
+                        </Trigger>
+                        <Trigger Property="AlternationIndex" Value="5">
+                            <Setter TargetName="Tint" Property="Background" Value="#3CFB923C" />
+                            <Setter TargetName="Tint" Property="BorderBrush" Value="#90FB923C" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Tint" Property="BorderBrush" Value="#B0FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Tint" Property="BorderBrush" Value="#67E8F9" />
+                            <Setter TargetName="Tint" Property="BorderThickness" Value="2.5" />
+                            <Setter Property="FontWeight" Value="Bold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DgCell" TargetType="DataGridCell">
+        <Setter Property="Foreground" Value="#E9EEFF" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="Transparent" Padding="8,0"><ContentPresenter VerticalAlignment="Center" /></Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

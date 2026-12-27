@@ -683,6 +683,11 @@ namespace SDRCrew.Desktop.Views.Spectrum
             DigitalLog.Append(new DigitalLogEntry(d.PeriodStartUtc.ToUniversalTime(), DigitalModeInfo.DisplayName(d.Mode), FrequencyHz / 1e6, bandLabel,
                 d.SnrDb, d.DtSeconds, d.AudioFreqHz, d.Message, d.Callsign, d.Country, d.Grid, distanceKm));
 
+            // the SWL tool only reports what the user's own receiver heard, never a remote KiwiSDR
+            if (_source is not Views.Kiwi.KiwiViewModel)
+                SwlService.OnDecoded(new DigitalLogEntry(d.PeriodStartUtc.ToUniversalTime(), DigitalModeInfo.DisplayName(d.Mode), FrequencyHz / 1e6, bandLabel,
+                    d.SnrDb, d.DtSeconds, d.AudioFreqHz, d.Message, d.Callsign, d.Country, d.Grid, distanceKm));
+
             _dispatcher.BeginInvoke(() =>
             {
                 if (d.Callsign != null) NoteStation(d.Callsign, bandLabel, DigitalModeInfo.DisplayName(d.Mode), d.Country, d.Grid, d.SnrDb, distanceKm, d.PeriodStartUtc.ToUniversalTime());
